@@ -1,0 +1,173 @@
+{
+  "scope": "Mainland China; adult personal accounts; selected agreement clauses only",
+  "observed_at": "2026-12-11",
+  "source_versions": [
+    {
+      "id": "taobao-cn-a381792eb5d0cab2",
+      "service": "taobao",
+      "official_url": "https://terms.alicdn.com/legal-agreement/terms/TD/TD201609301342_19559.html",
+      "retrieval_url": "https://terms.alicdn.com/legal-agreement/terms/TD/TD201609301342_19559.html",
+      "observed_at": "2026-12-11T14:35:45.717568+00:00",
+      "language": "zh-CN",
+      "country_version": "CN",
+      "published_on": null,
+      "effective_on": "2025-09-02",
+      "last_updated_on": null,
+      "date_evidence": "Official page label",
+      "raw_sha256": "a381792eb5d0cab2b1ef9529d9163ba915dc2943cae2b31b47bd97dccb74fbab",
+      "normalized_sha256": "5d09d4d122e259e64512e13d431deaf4c562c6e9b9528f80f8561bab34756e13",
+      "raw_bytes": 120859,
+      "normalized_bytes": 37176,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache"
+    },
+    {
+      "id": "wechat-cn-1c2f271f23ae9484",
+      "service": "wechat",
+      "official_url": "https://weixin.qq.com/agreement?lang=zh_CN",
+      "retrieval_url": "https://weixin.qq.com/agreement?lang=zh_CN",
+      "observed_at": "2026-12-11T14:35:45.841728+00:00",
+      "language": "zh-CN",
+      "country_version": "CN",
+      "published_on": null,
+      "effective_on": null,
+      "last_updated_on": null,
+      "date_evidence": "No date label found in captured official page; dates unknown",
+      "raw_sha256": "1c2f271f23ae94842a182fe46ede24e6353b068eb5765934da9c52e51187fce3",
+      "normalized_sha256": "82fb04a2631afba32034cf03eced7d4c75ba816f8ad80df8e932bbfae09af7c5",
+      "raw_bytes": 45267,
+      "normalized_bytes": 34921,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache"
+    },
+    {
+      "id": "douyin-cn-12e8d0a130a2dae1",
+      "service": "douyin",
+      "official_url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448",
+      "retrieval_url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448&ug_source=yd_dy_hjrjy",
+      "observed_at": "2026-12-11T14:37:08.170982+00:00",
+      "language": "zh-CN",
+      "country_version": "CN",
+      "published_on": null,
+      "effective_on": "2026-02-20",
+      "last_updated_on": "2026-02-13",
+      "date_evidence": "Official page label",
+      "raw_sha256": "12e8d0a130a2dae1d6f52c9bc18c4ea572ae1366c21b083936310b780b9cf2c7",
+      "normalized_sha256": "c74c25b5e99e476e8a0030678f00ec5c5516927acb409aca87829564b8a24c29",
+      "raw_bytes": 53326,
+      "normalized_bytes": 38874,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache"
+    }
+  ],
+  "passages": [
+    {
+      "id": "taobao.definition-ali-platform",
+      "source_version_id": "taobao-cn-a381792eb5d0cab2",
+      "clause": "Definition",
+      "excerpt": "阿里巴巴中文站（域名为1688.com）",
+      "start": 1001,
+      "end": 1021,
+      "excerpt_sha256": "e8860907316d9a5459b7b71778c9cf4b11e9243d354678b31e68e63b41b1c090"
+    },
+    {
+      "id": "taobao.recovery-power",
+      "source_version_id": "taobao-cn-a381792eb5d0cab2",
+      "clause": "3.2",
+      "excerpt": "如您的账户同时符合以下条件，则淘宝可回收您的账户",
+      "start": 2680,
+      "end": 2704,
+      "excerpt_sha256": "92e95df029f659ea732aa6b717484b6465673ca1724afd796607a93436ec6e08"
+    },
+    {
+      "id": "taobao.recovery-effect",
+      "source_version_id": "taobao-cn-a381792eb5d0cab2",
+      "clause": "3.2",
+      "excerpt": "您的账户将不能再登录任一阿里平台",
+      "start": 2705,
+      "end": 2721,
+      "excerpt_sha256": "af7a131bcdc7037bc10458ad9e140273a1e2e1d727a16333148b7b0054444556"
+    },
+    {
+      "id": "taobao.recovery-inactivity",
+      "source_version_id": "taobao-cn-a381792eb5d0cab2",
+      "clause": "3.2",
+      "excerpt": "连续六个月未用于登录任一阿里平台",
+      "start": 2755,
+      "end": 2771,
+      "excerpt_sha256": "3aed43a73a1b128d9da1e4fbc2ea7cd42e4245f3285c36500eaff7fb46fc6950"
+    },
+    {
+      "id": "taobao.recovery-business",
+      "source_version_id": "taobao-cn-a381792eb5d0cab2",
+      "clause": "3.2",
+      "excerpt": "不存在未到期的有效业务",
+      "start": 2776,
+      "end": 2787,
+      "excerpt_sha256": "0310cc49f64fb219c7bf7a768ac956f060a5783cb45dbbee7b114514c86a28e5"
+    },
+    {
+      "id": "wechat.qr-login",
+      "source_version_id": "wechat-cn-1c2f271f23ae9484",
+      "clause": "2.2.1",
+      "excerpt": "微信网页版、Windows版、Mac版、车载版、手表版等需要通过二维码扫描登录",
+      "start": 927,
+      "end": 966,
+      "excerpt_sha256": "35a33fa8a6900fc6ac300e2352394497d8a95fbd364d66f3a9d120066908b779"
+    },
+    {
+      "id": "wechat.multiple-versions",
+      "source_version_id": "wechat-cn-1c2f271f23ae9484",
+      "clause": "2.2.2",
+      "excerpt": "多个应用版本",
+      "start": 1096,
+      "end": 1102,
+      "excerpt_sha256": "249fa721b459894884e5dd5ecd0cbdc64eff3e0fcf9f04a1725dd5877b84660d"
+    },
+    {
+      "id": "wechat.single-device",
+      "source_version_id": "wechat-cn-1c2f271f23ae9484",
+      "clause": "2.3.1",
+      "excerpt": "在单一台终端设备上安装、使用、显示、运行本软件",
+      "start": 1186,
+      "end": 1209,
+      "excerpt_sha256": "670527bc95e3d6af3a7a9e58d565f2e163b1f3c24309658aa72a4b2d31426d8d"
+    },
+    {
+      "id": "douyin.nonpublic-content",
+      "source_version_id": "douyin-cn-12e8d0a130a2dae1",
+      "clause": "4.1",
+      "excerpt": "所发布信息内容（无论是否公开）",
+      "start": 4069,
+      "end": 4084,
+      "excerpt_sha256": "b56d7fc2bdfdf4ecbefacb1d63b2f0b225a7b24d20a61e53d269247c71cd2476"
+    },
+    {
+      "id": "douyin.automatic-sync",
+      "source_version_id": "douyin-cn-12e8d0a130a2dae1",
+      "clause": "3.9",
+      "excerpt": "发布的全部内容均授权抖音以您的账号自动同步",
+      "start": 3426,
+      "end": 3447,
+      "excerpt_sha256": "34832d88cf29911b7d8440a85279a049027b020f9489a15816ad3251f5406aa5"
+    },
+    {
+      "id": "douyin.content-grant",
+      "source_version_id": "douyin-cn-12e8d0a130a2dae1",
+      "clause": "10.3",
+      "excerpt": "对于您通过抖音上传发布的各种形式的内容",
+      "start": 8447,
+      "end": 8466,
+      "excerpt_sha256": "eb983158fa54c4ae7ec5bf8b2fb2fa870287a8e169176bc05b339eb814199e21"
+    },
+    {
+      "id": "douyin.promotional-use",
+      "source_version_id": "douyin-cn-12e8d0a130a2dae1",
+      "clause": "10.3",
+      "excerpt": "任何宣传、推广、广告、营销和/或研究",
+      "start": 8652,
+      "end": 8670,
+      "excerpt_sha256": "19f4f95d7ff00188026b13e82c5ceb362a3a747a1635440412d56537f3c45166"
+    }
+  ]
+}

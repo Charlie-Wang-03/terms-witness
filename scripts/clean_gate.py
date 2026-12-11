@@ -38,6 +38,7 @@ def main():
         ("generate", ["uv", "run", "--frozen", "--offline", "tw", "generate", "--check"]),
         ("search", ["uv", "run", "--frozen", "--offline", "tw", "search", "--all", "--check"]),
         ("verify", ["uv", "run", "--frozen", "--offline", "tw", "verify", "--all"]),
+        ("china_research", ["uv", "run", "--frozen", "--offline", "python", "research/china-platforms/check.py"]),
         ("report_build", ["uv", "run", "--frozen", "--offline", "tw", "report", "build"]),
         ("report_check", ["uv", "run", "--frozen", "--offline", "tw", "report", "build", "--check"]),
         ("site_build", ["uv", "run", "--frozen", "--offline", "tw", "site", "build"]),
