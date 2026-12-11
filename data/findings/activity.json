@@ -88,7 +88,7 @@
     "data/sources/activity.exception.legal.json",
     "data/interpretations/interpretation.microsoft.activity.json"
   ],
-  "dependency_sha256": "67047e2a695ba1dd2321e2f2d3e2e8529915995ec97e6e1e5c821967bc4b42eb",
+  "dependency_sha256": "9c05e2119c618666c24dcba80d7b270dbd6400bbab908e00b57cc6bf3a648627",
   "status_axes": {
     "proof": "kernel_checked",
     "semantic": "unreviewed",

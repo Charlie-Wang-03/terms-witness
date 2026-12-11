@@ -93,7 +93,7 @@
     "data/interpretations/interpretation.microsoft.closure.exclusive.json",
     "data/interpretations/interpretation.microsoft.closure.inclusive.json"
   ],
-  "dependency_sha256": "edd3d05ed02c40231b010c8570187a8b0d522f5a5d6c7e6ad604c2e136e03b25",
+  "dependency_sha256": "e4e8361f7125175549c95832847b15612e47e47e856eaee54f6929552d2463cf",
   "status_axes": {
     "proof": "kernel_checked",
     "semantic": "unreviewed",

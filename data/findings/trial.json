@@ -75,7 +75,7 @@
     "data/sources/apple.home_country.json",
     "data/interpretations/interpretation.apple.inclusive.json"
   ],
-  "dependency_sha256": "98843e377851aa5698c58deb6e851909f11ba231cd108acb917181266c880de8",
+  "dependency_sha256": "e0bdcbd33c13a919abc1457f791828957d043799fc941d904c01027811649571",
   "status_axes": {
     "proof": "kernel_checked",
     "semantic": "unreviewed",

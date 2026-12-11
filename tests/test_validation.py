@@ -21,10 +21,19 @@ class ValidationTests(unittest.TestCase):
         broken = copy.deepcopy(dataset)
         finding = next(r for r in broken["records"] if r["kind"] == "finding")
         finding["clause_ids"].append("clause.missing")
-        with self.assertRaisesRegex(ValueError, "missing clause_ids"):
+        with self.assertRaisesRegex(ValueError, "missing or mistyped clause_ids"):
             check_canonical_business(broken, models)
+        finding["clause_ids"][-1] = "company.apple"
+        with self.assertRaisesRegex(ValueError, "mistyped clause_ids"):
+            check_canonical_business(broken, models)
+        finding["clause_ids"].pop()
+        finding["agreement_version_ids"] = ["company.apple"]
+        with self.assertRaisesRegex(ValueError, "mistyped agreement_version_ids"):
+            check_canonical_business(broken, models)
+        finding["agreement_version_ids"] = next(
+            r["agreement_version_ids"] for r in dataset["records"] if r["id"] == finding["id"]
+        )
         finding["status_axes"]["publication"] = "approved"
-        finding["clause_ids"].remove("clause.missing")
         with self.assertRaisesRegex(ValueError, "publication approval absent"):
             check_canonical_business(broken, models)
 

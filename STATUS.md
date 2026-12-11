@@ -1,14 +1,22 @@
 # TermsWitness status
 
-Updated 2026-12-11. This file records the local state of the bilingual site update. For hosted results, inspect the repository's GitHub Actions and Pages deployment state.
+Updated 2026-12-11. This file records the current local engineering state. Hosted results refer to the last pushed commit, not the uncommitted maintenance changes below.
 
-## Current reading-content update
+## Repository-wide maintenance audit
 
-Starting point: clean `main` at `31ec54b`, with the bilingual site deployed and its prior local and hosted public gates passed. The user authorized four prioritized reading improvements. M6 public presentation now includes question-led case openings; a three-step explanation and case-specific timeline, branch diagram, or endpoint table; a bilingual beginner guide with a complete worked example and glossary; and a visible excerpt-to-interpretation-to-model-to-witness path in every case. All 22 HTML pages are generated from the existing records and a separate bilingual presentation layer. The existing three draft observations and official excerpts remain the source and scope boundary. Local public gate and fresh publication boundary audit passed; no blocker identified. Current phase: authorized push and hosted verification.
+Starting point: clean `main` at `eb3edfc` on 2026-12-11. The user authorized a repository-wide review and local fixes. The baseline public gate passed all 14 steps in `artifacts/runs/clean-20261211T122444124684Z/execution.json`. The audit then fixed canonical reference kind checking, expanded the forbidden Lean construct scan to every project Lean source, rejected stale files in the generated site, completed Chinese navigation labels, and made the WSL helper run the target checkout's own gate, including Git worktrees. Only the three derived finding fingerprints and their canonical/report projections changed in `data/` and `reports/`; source excerpts, model semantics, and review states did not change.
 
-## Current website update
+After these changes, `python scripts/clean_gate.py` passed all 14 steps in `artifacts/runs/clean-20261211T123142168247Z/execution.json`; `uv run --frozen --offline tw corpus verify --mode full` passed locally for three cached versions and 15 excerpts; and `wsl.exe bash -n` passed for the WSL helper. These are local results for uncommitted changes. No new public boundary audit, push, CI run, or Pages deployment has been performed for this audit.
 
-Starting point: clean `main` at `6030e5e`, with seven generated HTML pages and the shared local/CI public gate. The user authorized a bilingual website redesign and deployment, using the public lean-cn-law website and source repository as a frontend and content-presentation reference. M6 site presentation is implemented: 20 HTML pages (10 English root, 10 Chinese under `/zh-CN/`) plus two local assets are generated deterministically from the same records and a separate Chinese presentation layer. The home page presents public and technical paths; the three cases have standalone pages, and the site includes mobile navigation, contents navigation, reading progress, theme memory, and filtering of 15 excerpts. The exact local public gate and fresh publication boundary audit passed. Current phase: authorized deployment; hosted CI and Pages must be checked after push. Draft findings and semantic review status remain unchanged.
+Decision on the remaining maintenance items (2026-12-11): pushes and PRs retain the shared technical CI gate; Pages upload and deploy now require a manual `workflow_dispatch` on `main`, leaving a deliberate step for the fresh pre-public boundary audit. The three historical writers that can replace reviewed records (`build_registry.py`, `seed_ir.py`, `seed_observations.py`) now require `--replace-reviewed-data`; `seed_clauses.py` already refuses to replace a differing record. `release-check --local` keeps its independent candidate log despite repeating checks (6.47 seconds in the earlier run). The two Pages Actions retain their `@v4` references until a dependency-maintenance pass; version-style uniformity alone does not justify changing the working publishing path. The final local public gate passed all 14 steps, including 23 tests, in `artifacts/runs/clean-20261211T130312577946Z/execution.json`. No remote publication was performed.
+
+## Prior reading-content update (deployed)
+
+Starting point: clean `main` at `31ec54b`. The reading update added question-led case openings, comparisons, a bilingual beginner guide, and a visible source-to-witness path in 22 generated HTML pages. The local public gate and pre-public boundary audit passed. Commit `eb3edfc` was pushed; [run 48780455230](https://github.com/Charlie-Wang-03/terms-witness/actions/runs/48780455230) completed both verify and deploy successfully. The three draft observations and review states remained unchanged.
+
+## Prior website update (deployed)
+
+Starting point: clean `main` at `6030e5e`, with seven generated HTML pages. The bilingual redesign initially generated 20 pages and two local assets from the same records, with a public and technical path, three standalone case pages, mobile navigation, contents navigation, reading progress, theme memory, and filtering of 15 excerpts. The local public gate and pre-public boundary audit passed before deployment. The subsequent reading update above expanded the site to 22 pages.
 
 ## Technical package
 
@@ -25,7 +33,7 @@ Starting point: clean `main` at `6030e5e`, with seven generated HTML pages and t
 | `python scripts/clean_gate.py` after bilingual site update | Passed all 14 steps on 2026-12-11; see ignored `artifacts/runs/clean-20261211T113920291818Z/execution.json` | Windows local public technical gate, including bilingual site build/check and tests; private cache present but unused by public checks. |
 | `python scripts/clean_gate.py` after reading-content update | Passed all 14 steps on 2026-12-11; see ignored `artifacts/runs/clean-20261211T121151584183Z/execution.json` | Windows local public technical gate, including 22-page site build/check, Lean and Z3 checks, tests, and release check. |
 | `tw corpus verify --mode full` | Passed: three versions, 15 excerpts | This machine's private cached responses and extracted text only. |
-| Prior hosted GitHub Actions and Pages | [Run 48775651931](https://github.com/Charlie-Wang-03/terms-witness/actions/runs/48775651931) passed; both jobs succeeded for `31ec54b` | The current reading-content update requires a new hosted run after push. |
+| Last pushed hosted GitHub Actions and Pages | [Run 48780455230](https://github.com/Charlie-Wang-03/terms-witness/actions/runs/48780455230) passed; verify and deploy succeeded for `eb3edfc` | This audit's local changes have not been pushed or checked by hosted CI. |
 
 The same `scripts/clean_gate.py` script is the local and CI acceptance entry point. CI adds `--require-no-private-cache`. `uv sync --frozen` installs dependencies before the offline gate. Public proof logs replace the checkout path with `<checkout>`; unmodified process output remains in ignored local `*.raw.log` files.
 

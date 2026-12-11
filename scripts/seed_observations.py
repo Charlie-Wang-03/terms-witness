@@ -1,4 +1,5 @@
-"""Register the executed model observations without claiming semantic review."""
+"""Historical observation bootstrap; overwrites on explicit request, without claiming semantic review."""
+import argparse
 import json
 from pathlib import Path
 from termswitness.corpus import ROOT, load_versions, digest
@@ -11,7 +12,9 @@ def write(directory, name, payload):
     target.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-def main():
+def main(*, replace_reviewed_data=False):
+    if not replace_reviewed_data:
+        raise SystemExit("historical bootstrap: pass --replace-reviewed-data to rewrite observation records")
     versions = {v["agreement_id"]: v["id"] for v in load_versions()}
     cases = [
         {"id": "trial", "title": "Apple free trial equality boundary", "agreement": "apple-media-us", "model": "apple.trial.deadline",
@@ -117,4 +120,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replace-reviewed-data", action="store_true")
+    main(replace_reviewed_data=parser.parse_args().replace_reviewed_data)

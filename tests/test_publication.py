@@ -28,11 +28,21 @@ class PublicationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reporting.build(check=True)
 
+    def test_site_check_rejects_stale_generated_page(self):
+        with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory, patch.object(site, "ROOT", Path(directory)), patch.object(site, "outputs", return_value={"index.html": "safe"}):
+            site.build()
+            stale = Path(directory) / "site/old.html"
+            stale.write_text("obsolete", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unexpected generated site file"):
+                site.build(check=True)
+
     def test_bilingual_site_keeps_source_text_and_case_status(self):
         rendered = site.outputs()  # Also checks every generated local link and anchor.
         self.assertEqual(len([name for name in rendered if name.endswith(".html")]), 22)
         self.assertIn("glossary-grid", rendered["guide.html"])
         self.assertIn("glossary-grid", rendered["zh-CN/guide.html"])
+        self.assertIn('aria-label="页脚导航"', rendered["zh-CN/index.html"])
+        self.assertIn('01 / 公众阅读', rendered["zh-CN/index.html"])
         sources = {item["id"]: item for item in records("sources")}
         clauses = {item["id"]: item for item in records("clauses")}
         interpretations = {item["id"]: item for item in records("interpretations")}

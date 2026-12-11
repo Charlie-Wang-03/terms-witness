@@ -46,7 +46,7 @@ Assumptions:
 
 Limit: Other closure grounds and separate Outlook or OneDrive rules are outside this model.
 Proof/semantic/legal/publication: {'proof': 'kernel_checked', 'semantic': 'unreviewed', 'legal': 'not_assessed', 'publication': 'draft'}
-Evidence fingerprint: `67047e2a695ba1dd2321e2f2d3e2e8529915995ec97e6e1e5c821967bc4b42eb`
+Evidence fingerprint: `9c05e2119c618666c24dcba80d7b270dbd6400bbab908e00b57cc6bf3a648627`
 
 Reproduce: `uv run tw search --all --check` and `uv run tw verify --all`.
 
@@ -64,7 +64,7 @@ Assumptions:
 
 Limit: The text does not settle timestamp endpoint convention; this is no claim of actual closure behavior or universal account finality.
 Proof/semantic/legal/publication: {'proof': 'kernel_checked', 'semantic': 'unreviewed', 'legal': 'not_assessed', 'publication': 'draft'}
-Evidence fingerprint: `edd3d05ed02c40231b010c8570187a8b0d522f5a5d6c7e6ad604c2e136e03b25`
+Evidence fingerprint: `e4e8361f7125175549c95832847b15612e47e47e856eaee54f6929552d2463cf`
 
 Reproduce: `uv run tw search --all --check` and `uv run tw verify --all`.
 
@@ -80,7 +80,7 @@ Assumptions:
 
 Limit: No refund, actual charge, or late cancellation entitlement is inferred.
 Proof/semantic/legal/publication: {'proof': 'kernel_checked', 'semantic': 'unreviewed', 'legal': 'not_assessed', 'publication': 'draft'}
-Evidence fingerprint: `98843e377851aa5698c58deb6e851909f11ba231cd108acb917181266c880de8`
+Evidence fingerprint: `e0bdcbd33c13a919abc1457f791828957d043799fc941d904c01027811649571`
 
 Reproduce: `uv run tw search --all --check` and `uv run tw verify --all`.
 

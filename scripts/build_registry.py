@@ -1,15 +1,18 @@
 """Initial formal declaration registry from reviewed model files.
 
-Run after edits; review the diff. Verification later treats the JSON as a
-baseline and does not regenerate it to hide missing declarations.
+Historical bootstrap. Run with --replace-reviewed-data after reviewed model
+edits, then review the diff. Verification treats the JSON as a baseline.
 """
+import argparse
 import json
 import re
 from pathlib import Path
 from termswitness.corpus import ROOT, load_versions
 
 
-def main():
+def main(*, replace_reviewed_data=False):
+    if not replace_reviewed_data:
+        raise SystemExit("historical bootstrap: pass --replace-reviewed-data to rewrite registries")
     versions = {v["agreement_id"]: v["id"] for v in load_versions()}
     specs = [
         ("apple.trial.deadline", "TermsWitness/Models/Apple/Deadline.lean", "Trial", "apple-media-us", "interpretation.apple.inclusive"),
@@ -45,4 +48,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replace-reviewed-data", action="store_true")
+    main(replace_reviewed_data=parser.parse_args().replace_reviewed_data)

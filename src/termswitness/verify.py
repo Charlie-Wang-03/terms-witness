@@ -15,7 +15,8 @@ def verify():
     names = [x["name"] for x in registry]
     if len(names) < 12 or len(names) != len(set(names)):
         raise ValueError("empty, short or duplicate proof registry")
-    source_files = sorted({x["file"] for x in registry} | {"TermsWitness/Core/Semantics.lean", "TermsWitness.lean"})
+    source_files = sorted({"TermsWitness.lean"} | {entry["file"] for entry in registry} |
+                          {path.relative_to(ROOT).as_posix() for path in (ROOT / "TermsWitness").rglob("*.lean")})
     for path in source_files:
         content = (ROOT / path).read_text(encoding="utf-8")
         if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe|extern)\b", content):

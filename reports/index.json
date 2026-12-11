@@ -90,7 +90,7 @@
         "legal": "not_assessed",
         "publication": "draft"
       },
-      "dependency_sha256": "67047e2a695ba1dd2321e2f2d3e2e8529915995ec97e6e1e5c821967bc4b42eb"
+      "dependency_sha256": "9c05e2119c618666c24dcba80d7b270dbd6400bbab908e00b57cc6bf3a648627"
     },
     {
       "id": "finding.closure",
@@ -102,7 +102,7 @@
         "legal": "not_assessed",
         "publication": "draft"
       },
-      "dependency_sha256": "edd3d05ed02c40231b010c8570187a8b0d522f5a5d6c7e6ad604c2e136e03b25"
+      "dependency_sha256": "e4e8361f7125175549c95832847b15612e47e47e856eaee54f6929552d2463cf"
     },
     {
       "id": "finding.trial",
@@ -114,7 +114,7 @@
         "legal": "not_assessed",
         "publication": "draft"
       },
-      "dependency_sha256": "98843e377851aa5698c58deb6e851909f11ba231cd108acb917181266c880de8"
+      "dependency_sha256": "e0bdcbd33c13a919abc1457f791828957d043799fc941d904c01027811649571"
     }
   ]
 }

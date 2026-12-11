@@ -1,4 +1,5 @@
-"""Author the bounded typed IR records for the three source-linked cases."""
+"""Historical bootstrap for bounded typed IR records; overwrites on explicit request."""
+import argparse
 import json
 from termswitness.corpus import ROOT, load_versions
 
@@ -17,7 +18,9 @@ def integer(value, unit):
     return {"op": "int", "value": value, "unit": unit}
 
 
-def main():
+def main(*, replace_reviewed_data=False):
+    if not replace_reviewed_data:
+        raise SystemExit("historical bootstrap: pass --replace-reviewed-data to rewrite IR records")
     versions = {v["agreement_id"]: v["id"] for v in load_versions()}
     for name, domain in (("apple", "apple.com"), ("microsoft", "microsoft.com")):
         put("companies", name, {"kind": "company", "id": "company." + name, "name": name.title(), "official_domain": domain})
@@ -86,4 +89,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replace-reviewed-data", action="store_true")
+    main(replace_reviewed_data=parser.parse_args().replace_reviewed_data)

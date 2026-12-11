@@ -44,22 +44,33 @@ def check_canonical_business(dataset, models):
         raise ValueError("duplicate canonical record ID")
     by_id = {r["id"]: r for r in rows}
     model_by_id = {m["id"]: m for m in models}
+    target_kinds = {
+        "company_id": "company", "agreement_id": "agreement",
+        "agreement_version_id": "agreement_version", "agreement_version_ids": "agreement_version",
+        "canonical_source_reference_id": "source_reference", "source_reference_ids": "source_reference",
+        "clause_ids": "clause", "norm_ids": "norm", "interpretation_id": "interpretation",
+        "interpretation_ids": "interpretation", "alternative_interpretation_ids": "interpretation",
+        "guard_condition_id": "condition", "exception_ids": "exception",
+        "overrides_norm_ids": "norm", "priority_source_reference_ids": "source_reference",
+        "applies_to_norm_ids": "norm", "property_id": "verification_property",
+        "property_ids": "verification_property", "counterexample_ids": "counterexample",
+        "proof_artifact_ids": "proof_artifact", "review_record_ids": "review_record",
+        "replacement_norm_id": "norm", "supersedes_version_id": "agreement_version",
+        "supersedes_finding_id": "finding",
+    }
     single = {"company_id", "agreement_id", "agreement_version_id", "canonical_source_reference_id",
               "interpretation_id", "guard_condition_id", "property_id", "replacement_norm_id",
               "supersedes_version_id", "supersedes_finding_id"}
-    multi = {"source_reference_ids", "clause_ids", "norm_ids", "interpretation_ids", "exception_ids",
-             "overrides_norm_ids", "priority_source_reference_ids", "applies_to_norm_ids", "property_ids",
-             "counterexample_ids", "proof_artifact_ids", "review_record_ids", "subject_ids",
-             "alternative_interpretation_ids"}
+    multi = sorted((set(target_kinds) - single) | {"subject_ids"})
     for row in rows:
-        for key in single:
+        for key in sorted(single):
             target = row.get(key)
-            if target is not None and target not in by_id:
-                raise ValueError(f"canonical {row['id']} missing {key}: {target}")
+            if target is not None and (target not in by_id or by_id[target]["kind"] != target_kinds[key]):
+                raise ValueError(f"canonical {row['id']} missing or mistyped {key}: {target}")
         for key in multi:
             for target in row.get(key, []):
-                if target not in by_id:
-                    raise ValueError(f"canonical {row['id']} missing {key}: {target}")
+                if target not in by_id or (key in target_kinds and by_id[target]["kind"] != target_kinds[key]):
+                    raise ValueError(f"canonical {row['id']} missing or mistyped {key}: {target}")
         model_ref = row.get("model_ref")
         if model_ref and (model_ref["registry_path"] != "models/registry.json" or model_ref["model_id"] not in model_by_id):
             raise ValueError("canonical model reference invalid: " + row["id"])

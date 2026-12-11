@@ -129,7 +129,7 @@ def page(title, body, locale="en", path="index.html", active="home", description
         f'<main class="shell" id="content">{body}</main>'
         '<footer class="site-footer"><div class="shell footer-grid">'
         f'<div><strong>TermsWitness</strong><p>{h(t(locale, "footer_mission"))}</p></div>'
-        '<nav aria-label="Footer">'
+        f'<nav aria-label="{h(t(locale, "footer_nav"))}">'
         f'<a href="{link(path, route(locale, "reproduce.html"))}">{h(t(locale, "nav_reproduce"))}</a>'
         f'<a href="{link(path, route(locale, "findings.html"))}">{h(t(locale, "nav_findings"))}</a>'
         f'<a href="{link(path, route(locale, "contribute.html"))}">{h(t(locale, "nav_contribute"))}</a>'
@@ -194,13 +194,13 @@ def render_home(locale, path, counts, versions, findings):
         f'<a class="button button-outline" href="{link(path, route(locale, "sources.html"))}">{h(t(locale, "research_path"))} →</a></div>'
         f'<a class="guide-link" href="{link(path, route(locale, "guide.html"))}">'
         f'{h(t(locale, "guide_home_link"))} →</a>'
-        '</div><div class="hero-diagram" aria-label="Source to witness path">'
+        f'</div><div class="hero-diagram" aria-label="{h(t(locale, "trace_heading"))}">'
         f'<p class="diagram-caption">{h(t(locale, "trace_heading"))}</p><ol>{steps}</ol></div></section>'
         f'<dl class="metrics">{metrics}</dl>'
-        '<section class="path-grid" aria-label="Reading paths">'
-        f'<a class="path-card" href="{link(path, route(locale, "cases.html"))}"><span class="path-number">01 / PUBLIC</span>'
+        f'<section class="path-grid" aria-label="{h(t(locale, "reading_paths"))}">'
+        f'<a class="path-card" href="{link(path, route(locale, "cases.html"))}"><span class="path-number">01 / {h(t(locale, "public_label"))}</span>'
         f'<h2>{h(t(locale, "public_title"))}</h2><p>{h(t(locale, "public_desc"))}</p><span class="path-arrow">→</span></a>'
-        f'<a class="path-card" href="{link(path, route(locale, "method.html"))}"><span class="path-number">02 / RESEARCH</span>'
+        f'<a class="path-card" href="{link(path, route(locale, "method.html"))}"><span class="path-number">02 / {h(t(locale, "research_label"))}</span>'
         f'<h2>{h(t(locale, "research_title"))}</h2><p>{h(t(locale, "research_desc"))}</p><span class="path-arrow">→</span></a></section>'
         '<section class="editorial-section"><div class="section-head">'
         f'<div><p class="eyebrow">{h(t(locale, "selected_work"))}</p><h2>{h(t(locale, "selected_cases"))}</h2></div>'
@@ -747,5 +747,10 @@ def build(check=False):
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
+    if check:
+        extra = sorted(path.relative_to(directory).as_posix() for path in directory.rglob("*")
+                       if path.is_file() and path.relative_to(directory).as_posix() not in rendered)
+        if extra:
+            raise ValueError("unexpected generated site file: " + extra[0])
     return {"status": "passed", "check": check,
             "files": {name: digest(value.encode("utf-8")) for name, value in rendered.items()}}
