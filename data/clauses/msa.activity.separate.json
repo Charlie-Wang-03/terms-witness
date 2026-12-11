@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.msa.activity.separate",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "paraphrase": "Outlook inbox and OneDrive have separate object-specific activity rules; this case excludes them.",
+  "case": "activity",
+  "modeled": false,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.msa.activity.separate"
+}

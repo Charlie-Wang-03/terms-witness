@@ -1,0 +1,16 @@
+{
+  "kind": "proof_artifact",
+  "id": "proof.trial.one_second_late",
+  "theorem_name": "TermsWitness.Trial.one_second_late",
+  "source_file": "TermsWitness/Models/Apple/Deadline.lean",
+  "source_version_id": "apple-media-us-991f0f7cd3050171",
+  "interpretation_id": "interpretation.apple.inclusive",
+  "tool": "Lean 4.36.0",
+  "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+  "result": "kernel_checked",
+  "observed_axioms": [],
+  "source_sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+  "execution_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+  "execution_log": "artifacts/attestations/execution.json",
+  "semantic_review": "pending"
+}

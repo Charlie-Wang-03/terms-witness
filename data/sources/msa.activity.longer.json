@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.msa.activity.longer",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 12207,
+    "end": 12232,
+    "span_sha256": "c9b837ef3e4915263837a8486f84e65fb4bf4a71083ffabfd302d16edc55e7f6"
+  },
+  "excerpt": "longer period is provided",
+  "excerpt_sha256": "c9b837ef3e4915263837a8486f84e65fb4bf4a71083ffabfd302d16edc55e7f6",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "primary_agreement"
+}

@@ -1,0 +1,3211 @@
+{
+  "dataset_status": "draft",
+  "description": "Canonical production projection of local compact records; independent review and legal assessment pending.",
+  "model_registry_path": "models/registry.json",
+  "records": [
+    {
+      "agreement_type": "terms_and_conditions",
+      "canonical_source_reference_id": "source.apple.free_trial.cutoff",
+      "company_id": "company.apple",
+      "default_scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Paid renewals",
+          "Third-party billing",
+          "Unassessed legal overlays"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Apple Media Services free trial before first paid charge"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "id": "apple-media-us",
+      "kind": "agreement",
+      "language": "en-US",
+      "legal_role": "contractual_terms",
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0",
+      "title": "Apple Media Services Terms and Conditions, US"
+    },
+    {
+      "agreement_type": "account_policy",
+      "canonical_source_reference_id": "source.activity.exception.legal",
+      "company_id": "company.microsoft",
+      "default_scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Locked accounts",
+          "Other closure grounds",
+          "Separate Outlook and OneDrive rules"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Microsoft personal account activity policy; selected inactivity trigger"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "id": "microsoft-activity-policy",
+      "kind": "agreement",
+      "language": "en-US",
+      "legal_role": "support_guidance",
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0",
+      "title": "Microsoft account activity policy"
+    },
+    {
+      "agreement_type": "terms_and_conditions",
+      "canonical_source_reference_id": "source.msa.activity.base",
+      "company_id": "company.microsoft",
+      "default_scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Business accounts",
+          "Other services and closure grounds",
+          "Unassessed legal overlays"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Microsoft Services Agreement; personal account voluntary closure"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "id": "microsoft-msa-us",
+      "kind": "agreement",
+      "language": "en-US",
+      "legal_role": "contractual_terms",
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0",
+      "title": "Microsoft Services Agreement, US"
+    },
+    {
+      "agreement_id": "apple-media-us",
+      "capture": {
+        "failure_reason": null,
+        "normalized_cache_path": ".cache/sources/apple-media-us-991f0f7cd3050171.txt",
+        "normalized_sha256": "e5a888b2cb302b2af126c0dbcf5d99120769637ffa1942605fc491fa96269b44",
+        "normalizer_version": "htmlparser_text_nfc_v1",
+        "raw_cache_path": ".cache/sources/apple-media-us-991f0f7cd3050171.html",
+        "raw_sha256": "991f0f7cd3050171b63fe73b5317f6bce5382b85ba39a1d51fc0a469d06730a6",
+        "retrieved_at": "2026-12-11T14:48:05+08:00",
+        "status": "captured"
+      },
+      "date_notes": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+      "date_status": {
+        "effective": "unknown",
+        "last_updated": "source_declared",
+        "published": "unknown"
+      },
+      "effective_on": null,
+      "id": "apple-media-us-991f0f7cd3050171",
+      "kind": "agreement_version",
+      "last_updated_on": "2026-09-14",
+      "published_on": null,
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.apple.free_trial.cutoff",
+        "source.apple.free_trial.type",
+        "source.apple.home_country"
+      ],
+      "status": "current_candidate",
+      "supersedes_version_id": null,
+      "version_label": "Observed official response 2026-12-11T14:48:05+08:00"
+    },
+    {
+      "agreement_id": "microsoft-activity-policy",
+      "capture": {
+        "failure_reason": null,
+        "normalized_cache_path": ".cache/sources/microsoft-activity-policy-c9f0d74c96f3faf3.txt",
+        "normalized_sha256": "e1cefb8570b8bf8c6ccc6a624ab848126b2e841b418b81e150a269e621d637aa",
+        "normalizer_version": "htmlparser_text_nfc_v1",
+        "raw_cache_path": ".cache/sources/microsoft-activity-policy-c9f0d74c96f3faf3.html",
+        "raw_sha256": "c9f0d74c96f3faf39446000f117248f5cc5fcfabe7f4045a7d37f169e123e2ad",
+        "retrieved_at": "2026-12-11T14:48:05+08:00",
+        "status": "captured"
+      },
+      "date_notes": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+      "date_status": {
+        "effective": "source_declared",
+        "last_updated": "source_declared",
+        "published": "source_declared"
+      },
+      "effective_on": "2019-08-30",
+      "id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "kind": "agreement_version",
+      "last_updated_on": "2020-11-06",
+      "published_on": "2019-07-01",
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.legal",
+        "source.activity.exception.purchase",
+        "source.activity.exception.subscription",
+        "source.activity.locked.branch"
+      ],
+      "status": "current_candidate",
+      "supersedes_version_id": null,
+      "version_label": "Observed official response 2026-12-11T14:48:05+08:00"
+    },
+    {
+      "agreement_id": "microsoft-msa-us",
+      "capture": {
+        "failure_reason": null,
+        "normalized_cache_path": ".cache/sources/microsoft-msa-us-87c0e478edb2583b.txt",
+        "normalized_sha256": "b3e105e60cf387c3a0d7d1a5c74f02b6245f2bfc3f2e107f4ca661d8df669690",
+        "normalizer_version": "htmlparser_text_nfc_v1",
+        "raw_cache_path": ".cache/sources/microsoft-msa-us-87c0e478edb2583b.html",
+        "raw_sha256": "87c0e478edb2583b3b35bbff184648493c5a3b2a3127a0b00fdea93dc291bda8",
+        "retrieved_at": "2026-12-11T14:48:03+08:00",
+        "status": "captured"
+      },
+      "date_notes": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+      "date_status": {
+        "effective": "source_declared",
+        "last_updated": "unknown",
+        "published": "source_declared"
+      },
+      "effective_on": "2026-09-30",
+      "id": "microsoft-msa-us-87c0e478edb2583b",
+      "kind": "agreement_version",
+      "last_updated_on": null,
+      "published_on": "2026-07-30",
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.activity.base",
+        "source.msa.activity.longer",
+        "source.msa.activity.separate",
+        "source.msa.closure.choice",
+        "source.msa.closure.expiry",
+        "source.msa.closure.recovery",
+        "source.msa.closure.request",
+        "source.msa.closure.retention"
+      ],
+      "status": "current_candidate",
+      "supersedes_version_id": null,
+      "version_label": "Observed official response 2026-12-11T14:48:03+08:00"
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "display_label": "clause.activity.exception.legal",
+      "heading": null,
+      "id": "clause.activity.exception.legal",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "Legal requirements and other communicated provisions can preserve activity; no legal conclusion is made.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.legal"
+      ],
+      "stable_key": "clause.activity.exception.legal",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "display_label": "clause.activity.exception.purchase",
+      "heading": null,
+      "id": "clause.activity.exception.purchase",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "Qualifying purchases form a distinct exception; the model aggregates it with other reviewed exceptions.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.purchase"
+      ],
+      "stable_key": "clause.activity.exception.purchase",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "display_label": "clause.activity.exception.subscription",
+      "heading": null,
+      "id": "clause.activity.exception.subscription",
+      "interpretation_ids": [
+        "interpretation.microsoft.activity"
+      ],
+      "kind": "clause",
+      "norm_ids": [
+        "norm.microsoft.inactivity"
+      ],
+      "paraphrase": "An associated active subscription maintains activity against this selected inactivity trigger.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.subscription"
+      ],
+      "stable_key": "clause.activity.exception.subscription",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "display_label": "clause.activity.locked.branch",
+      "heading": null,
+      "id": "clause.activity.locked.branch",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "Locked accounts have a separate branch excluded from the selected unlocked-account model.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.locked.branch"
+      ],
+      "stable_key": "clause.activity.locked.branch",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+      "display_label": "clause.apple.free_trial.cutoff",
+      "heading": null,
+      "id": "clause.apple.free_trial.cutoff",
+      "interpretation_ids": [
+        "interpretation.apple.inclusive"
+      ],
+      "kind": "clause",
+      "norm_ids": [
+        "norm.apple.trial_timing"
+      ],
+      "paraphrase": "An effective free-trial cancellation at least 24 hours before trial end meets the inclusive timing criterion.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.apple.free_trial.cutoff"
+      ],
+      "stable_key": "clause.apple.free_trial.cutoff",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+      "display_label": "clause.apple.free_trial.type",
+      "heading": null,
+      "id": "clause.apple.free_trial.type",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "The timing case is limited to a qualifying subscription free trial before the first paid charge.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.apple.free_trial.type"
+      ],
+      "stable_key": "clause.apple.free_trial.type",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+      "display_label": "clause.apple.home_country",
+      "heading": null,
+      "id": "clause.apple.home_country",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "Service availability depends on the account's Home Country; US page locale is not a conclusion about state law.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.apple.home_country"
+      ],
+      "stable_key": "clause.apple.home_country",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.activity.base",
+      "heading": null,
+      "id": "clause.msa.activity.base",
+      "interpretation_ids": [
+        "interpretation.microsoft.activity"
+      ],
+      "kind": "clause",
+      "norm_ids": [
+        "norm.microsoft.inactivity"
+      ],
+      "paraphrase": "The general Microsoft account sign-in window is two years, subject to stated alternatives.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.activity.base"
+      ],
+      "stable_key": "clause.msa.activity.base",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.activity.longer",
+      "heading": null,
+      "id": "clause.msa.activity.longer",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "The referenced policy or a paid service offer can extend the general window.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.activity.longer"
+      ],
+      "stable_key": "clause.msa.activity.longer",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.activity.separate",
+      "heading": null,
+      "id": "clause.msa.activity.separate",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "Outlook inbox and OneDrive have separate object-specific activity rules; this case excludes them.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.activity.separate"
+      ],
+      "stable_key": "clause.msa.activity.separate",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.closure.choice",
+      "heading": null,
+      "id": "clause.msa.closure.choice",
+      "interpretation_ids": [
+        "interpretation.microsoft.closure.exclusive",
+        "interpretation.microsoft.closure.inclusive"
+      ],
+      "kind": "clause",
+      "norm_ids": [
+        "norm.microsoft.close_request"
+      ],
+      "paraphrase": "The user can choose a 30 or 60 day suspended window.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.closure.choice"
+      ],
+      "stable_key": "clause.msa.closure.choice",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.closure.expiry",
+      "heading": null,
+      "id": "clause.msa.closure.expiry",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "The account closes after the selected period in the voluntary-closure branch.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.closure.expiry"
+      ],
+      "stable_key": "clause.msa.closure.expiry",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.closure.recovery",
+      "heading": null,
+      "id": "clause.msa.closure.recovery",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "A completed qualifying login during the window reactivates the account; endpoint remains an interpretation choice.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.closure.recovery"
+      ],
+      "stable_key": "clause.msa.closure.recovery",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.closure.request",
+      "heading": null,
+      "id": "clause.msa.closure.request",
+      "interpretation_ids": [
+        "interpretation.microsoft.closure.exclusive",
+        "interpretation.microsoft.closure.inclusive"
+      ],
+      "kind": "clause",
+      "norm_ids": [
+        "norm.microsoft.close_request"
+      ],
+      "paraphrase": "A user may request voluntary account closure; the local state machine models the request.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.closure.request"
+      ],
+      "stable_key": "clause.msa.closure.request",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "display_label": "clause.msa.closure.retention",
+      "heading": null,
+      "id": "clause.msa.closure.retention",
+      "interpretation_ids": [],
+      "kind": "clause",
+      "norm_ids": [],
+      "paraphrase": "Legal retention, return or transfer qualifies the data-consequence passage; it is outside the local closure transition.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.closure.retention"
+      ],
+      "stable_key": "clause.msa.closure.retention",
+      "text_status": "captured_excerpt"
+    },
+    {
+      "homepage_url": "https://www.apple.com/",
+      "id": "company.apple",
+      "kind": "company",
+      "name": "Apple",
+      "official_domains": [
+        "apple.com"
+      ],
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0"
+    },
+    {
+      "homepage_url": "https://www.microsoft.com/",
+      "id": "company.microsoft",
+      "kind": "company",
+      "name": "Microsoft",
+      "official_domains": [
+        "microsoft.com"
+      ],
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0"
+    },
+    {
+      "description": "condition.activity.domain model condition",
+      "id": "condition.activity.domain",
+      "kind": "condition",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "result_sort": "bool",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [],
+      "value": {
+        "op": "bool",
+        "value": true
+      }
+    },
+    {
+      "description": "condition.activity.trigger model condition",
+      "id": "condition.activity.trigger",
+      "kind": "condition",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "result_sort": "bool",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.activity.base",
+        "source.activity.exception.subscription"
+      ],
+      "value": {
+        "args": [
+          {
+            "name": "past_two_years",
+            "op": "field",
+            "sort": "bool",
+            "unit": null
+          },
+          {
+            "arg": {
+              "name": "active_subscription",
+              "op": "field",
+              "sort": "bool",
+              "unit": null
+            },
+            "op": "not"
+          },
+          {
+            "arg": {
+              "name": "other_exception",
+              "op": "field",
+              "sort": "bool",
+              "unit": null
+            },
+            "op": "not"
+          }
+        ],
+        "op": "and"
+      }
+    },
+    {
+      "description": "condition.closure.domain model condition",
+      "id": "condition.closure.domain",
+      "kind": "condition",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "result_sort": "bool",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.closure.choice"
+      ],
+      "value": {
+        "args": [
+          {
+            "args": [
+              {
+                "left": {
+                  "name": "window",
+                  "op": "field",
+                  "sort": "int",
+                  "unit": "days"
+                },
+                "op": "eq",
+                "right": {
+                  "op": "int",
+                  "unit": "days",
+                  "value": 30
+                }
+              },
+              {
+                "left": {
+                  "name": "window",
+                  "op": "field",
+                  "sort": "int",
+                  "unit": "days"
+                },
+                "op": "eq",
+                "right": {
+                  "op": "int",
+                  "unit": "days",
+                  "value": 60
+                }
+              }
+            ],
+            "op": "or"
+          },
+          {
+            "left": {
+              "op": "int",
+              "unit": "days",
+              "value": 0
+            },
+            "op": "le",
+            "right": {
+              "name": "elapsed",
+              "op": "field",
+              "sort": "int",
+              "unit": "days"
+            }
+          }
+        ],
+        "op": "and"
+      }
+    },
+    {
+      "description": "condition.trial.deadline model condition",
+      "id": "condition.trial.deadline",
+      "kind": "condition",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "result_sort": "bool",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.apple.free_trial.cutoff"
+      ],
+      "value": {
+        "left": {
+          "left": {
+            "name": "cancel_second",
+            "op": "field",
+            "sort": "int",
+            "unit": "seconds"
+          },
+          "op": "add",
+          "right": {
+            "op": "int",
+            "unit": "seconds",
+            "value": 86400
+          }
+        },
+        "op": "le",
+        "right": {
+          "name": "trial_end_second",
+          "op": "field",
+          "sort": "int",
+          "unit": "seconds"
+        }
+      }
+    },
+    {
+      "description": "condition.trial.domain model condition",
+      "id": "condition.trial.domain",
+      "kind": "condition",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "result_sort": "bool",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [],
+      "value": {
+        "args": [
+          {
+            "left": {
+              "op": "int",
+              "unit": "seconds",
+              "value": 0
+            },
+            "op": "le",
+            "right": {
+              "name": "cancel_second",
+              "op": "field",
+              "sort": "int",
+              "unit": "seconds"
+            }
+          },
+          {
+            "left": {
+              "name": "cancel_second",
+              "op": "field",
+              "sort": "int",
+              "unit": "seconds"
+            },
+            "op": "le",
+            "right": {
+              "name": "trial_end_second",
+              "op": "field",
+              "sort": "int",
+              "unit": "seconds"
+            }
+          }
+        ],
+        "op": "and"
+      }
+    },
+    {
+      "assignments": [
+        {
+          "field": "past_two_years",
+          "sort": "bool",
+          "unit": null,
+          "value": true
+        },
+        {
+          "field": "active_subscription",
+          "sort": "bool",
+          "unit": null,
+          "value": true
+        },
+        {
+          "field": "other_exception",
+          "sort": "bool",
+          "unit": null,
+          "value": false
+        }
+      ],
+      "assumption_ids": [],
+      "expected_evaluation": {
+        "baseline": "false",
+        "mutant": "true"
+      },
+      "id": "counterexample.activity",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "kind": "counterexample",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "mutation_description": null,
+      "observed_evaluation": {
+        "baseline": "false",
+        "mutant": "true"
+      },
+      "plain_language_scenario": "US English adult personal Microsoft account; unlocked account and only the selected inactivity trigger; pastTwoYears is a reviewed applicable calendar-window predicate, not 730 elapsed days; otherException=false means reviewed absence; missing facts remain unknown",
+      "proof_artifact_ids": [
+        "proof.witness.activity_witness"
+      ],
+      "property_id": "property.activity.subscription",
+      "record_origin": "model_draft",
+      "replay_status": "passed",
+      "scenario_type": "hypothetical_scenario",
+      "schema_version": "0.1.0",
+      "solver_result": "sat",
+      "trace": []
+    },
+    {
+      "assignments": [
+        {
+          "field": "elapsed",
+          "sort": "int",
+          "unit": "days",
+          "value": 30
+        },
+        {
+          "field": "window",
+          "sort": "int",
+          "unit": "days",
+          "value": 30
+        }
+      ],
+      "assumption_ids": [],
+      "expected_evaluation": {
+        "baseline": "false",
+        "mutant": "true"
+      },
+      "id": "counterexample.closure",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "kind": "counterexample",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "mutation_description": null,
+      "observed_evaluation": {
+        "baseline": "false",
+        "mutant": "true"
+      },
+      "plain_language_scenario": "US English adult personal account; user-initiated closure with selected 30 or 60 day window; elapsed is an exact abstract day coordinate; login means completed authentication and restoration requirements; local request IDs invalidate old timers",
+      "proof_artifact_ids": [
+        "proof.witness.closure_witness"
+      ],
+      "property_id": "property.closure.endpoint",
+      "record_origin": "model_draft",
+      "replay_status": "passed",
+      "scenario_type": "hypothetical_scenario",
+      "schema_version": "0.1.0",
+      "solver_result": "sat",
+      "trace": []
+    },
+    {
+      "assignments": [
+        {
+          "field": "cancel_second",
+          "sort": "int",
+          "unit": "seconds",
+          "value": 0
+        },
+        {
+          "field": "trial_end_second",
+          "sort": "int",
+          "unit": "seconds",
+          "value": 86400
+        }
+      ],
+      "assumption_ids": [],
+      "expected_evaluation": {
+        "baseline": "true",
+        "mutant": "false"
+      },
+      "id": "counterexample.trial",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "kind": "counterexample",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "mutation_description": "Strict cutoff comparison",
+      "observed_evaluation": {
+        "baseline": "true",
+        "mutant": "false"
+      },
+      "plain_language_scenario": "US English adult personal consumer; Apple Media Services subscription free trial before first paid charge; cancel is an effective event, measured in integer seconds from trial start",
+      "proof_artifact_ids": [
+        "proof.witness.trial_witness"
+      ],
+      "property_id": "property.trial.boundary",
+      "record_origin": "model_draft",
+      "replay_status": "passed",
+      "scenario_type": "synthetic_mutation_negative_control",
+      "schema_version": "0.1.0",
+      "solver_result": "sat",
+      "trace": []
+    },
+    {
+      "applies_to_norm_ids": [
+        "norm.microsoft.inactivity"
+      ],
+      "basis": "source_text",
+      "description": "Candidate exception: aggregated_reviewed_exceptions; semantic review pending",
+      "effect": "disable_rule",
+      "guard": {
+        "name": "other_exception",
+        "op": "field",
+        "sort": "bool",
+        "unit": null
+      },
+      "id": "exception.other_activity",
+      "kind": "exception",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "replacement_norm_id": null,
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.purchase",
+        "source.activity.exception.legal"
+      ]
+    },
+    {
+      "applies_to_norm_ids": [
+        "norm.microsoft.inactivity"
+      ],
+      "basis": "source_text",
+      "description": "Candidate exception: source_exception; semantic review pending",
+      "effect": "disable_rule",
+      "guard": {
+        "name": "active_subscription",
+        "op": "field",
+        "sort": "bool",
+        "unit": null
+      },
+      "id": "exception.subscription",
+      "kind": "exception",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "replacement_norm_id": null,
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.subscription"
+      ]
+    },
+    {
+      "applies_to_norm_ids": [
+        "norm.apple.trial_timing"
+      ],
+      "basis": "scope_exclusion",
+      "description": "Candidate exception: scope_exclusion; semantic review pending",
+      "effect": "disable_rule",
+      "guard": {
+        "name": "third_party_billing",
+        "op": "field",
+        "sort": "bool",
+        "unit": null
+      },
+      "id": "exception.third_party_billing",
+      "kind": "exception",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "record_origin": "model_draft",
+      "replacement_norm_id": null,
+      "schema_version": "0.1.0",
+      "source_reference_ids": []
+    },
+    {
+      "agreement_id": "microsoft-activity-policy",
+      "agreement_version_ids": [
+        "microsoft-activity-policy-c9f0d74c96f3faf3"
+      ],
+      "assumption_ids": [],
+      "clause_ids": [
+        "clause.msa.activity.base",
+        "clause.msa.activity.longer",
+        "clause.msa.activity.separate",
+        "clause.activity.exception.subscription",
+        "clause.activity.exception.purchase",
+        "clause.activity.locked.branch",
+        "clause.activity.exception.legal"
+      ],
+      "company_id": "company.microsoft",
+      "counterexample_ids": [
+        "counterexample.activity"
+      ],
+      "evidence_status": "kernel_checked",
+      "finding_type": "model_issue",
+      "id": "finding.activity",
+      "impact": {
+        "is_actual_company_defect_claim": false,
+        "scope": "Other closure grounds and separate Outlook or OneDrive rules are outside this model.",
+        "severity": "informational",
+        "summary": "With an active associated Microsoft subscription, a naive elapsed-window-only trigger misclassifies the selected inactivity closure ground."
+      },
+      "interpretation_ids": [
+        "interpretation.microsoft.activity"
+      ],
+      "kind": "finding",
+      "legal_outcome": "no_legal_determination",
+      "limitations": [
+        "Other closure grounds and separate Outlook or OneDrive rules are outside this model.",
+        "Independent semantic review pending."
+      ],
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "proof_artifact_ids": [
+        "proof.activity.naive_misclassification",
+        "proof.activity.exception_blocks",
+        "proof.activity.subscription_protection",
+        "proof.activity.ordinary_trigger",
+        "proof.activity.naive_counterexample",
+        "proof.witness.activity_witness"
+      ],
+      "property_ids": [
+        "property.activity.subscription"
+      ],
+      "record_origin": "model_draft",
+      "review_record_ids": [
+        "review.activity"
+      ],
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.legal",
+        "source.activity.exception.purchase",
+        "source.activity.exception.subscription",
+        "source.activity.locked.branch",
+        "source.msa.activity.base",
+        "source.msa.activity.longer",
+        "source.msa.activity.separate"
+      ],
+      "status_axes": {
+        "legal": "not_assessed",
+        "proof": "kernel_checked",
+        "publication": "draft",
+        "semantic": "unreviewed"
+      },
+      "supersedes_finding_id": null,
+      "taxonomy": [
+        "F3"
+      ],
+      "title": "Microsoft subscription exception in inactivity model"
+    },
+    {
+      "agreement_id": "microsoft-msa-us",
+      "agreement_version_ids": [
+        "microsoft-msa-us-87c0e478edb2583b"
+      ],
+      "assumption_ids": [],
+      "clause_ids": [
+        "clause.msa.closure.request",
+        "clause.msa.closure.choice",
+        "clause.msa.closure.recovery",
+        "clause.msa.closure.expiry",
+        "clause.msa.closure.retention"
+      ],
+      "company_id": "company.microsoft",
+      "counterexample_ids": [
+        "counterexample.closure"
+      ],
+      "evidence_status": "kernel_checked",
+      "finding_type": "interpretation_sensitive",
+      "id": "finding.closure",
+      "impact": {
+        "is_actual_company_defect_claim": false,
+        "scope": "The text does not settle timestamp endpoint convention; this is no claim of actual closure behavior or universal account finality.",
+        "severity": "informational",
+        "summary": "At the exact selected deadline, exclusive and inclusive suspension-window interpretations yield different local transition results."
+      },
+      "interpretation_ids": [
+        "interpretation.microsoft.closure.exclusive",
+        "interpretation.microsoft.closure.inclusive"
+      ],
+      "kind": "finding",
+      "legal_outcome": "no_legal_determination",
+      "limitations": [
+        "The text does not settle timestamp endpoint convention; this is no claim of actual closure behavior or universal account finality.",
+        "Independent semantic review pending."
+      ],
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "proof_artifact_ids": [
+        "proof.closure.thirty_days_admissible",
+        "proof.closure.login_day29",
+        "proof.closure.no_login_day29",
+        "proof.closure.endpoint_exclusive",
+        "proof.closure.endpoint_inclusive",
+        "proof.closure.endpoint_sensitive",
+        "proof.closure.login_inside",
+        "proof.closure.closed_absorbing",
+        "proof.closure.endpoints_agree_inside",
+        "proof.closure.request_starts_thirty",
+        "proof.closure.request_rejects_invalid",
+        "proof.closure.old_timer_ignored",
+        "proof.closure.wrong_request_ignored",
+        "proof.witness.closure_witness"
+      ],
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "review_record_ids": [
+        "review.closure"
+      ],
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.closure.choice",
+        "source.msa.closure.expiry",
+        "source.msa.closure.recovery",
+        "source.msa.closure.request",
+        "source.msa.closure.retention"
+      ],
+      "status_axes": {
+        "legal": "not_assessed",
+        "proof": "kernel_checked",
+        "publication": "draft",
+        "semantic": "unreviewed"
+      },
+      "supersedes_finding_id": null,
+      "taxonomy": [
+        "F2"
+      ],
+      "title": "Microsoft voluntary closure endpoint sensitivity"
+    },
+    {
+      "agreement_id": "apple-media-us",
+      "agreement_version_ids": [
+        "apple-media-us-991f0f7cd3050171"
+      ],
+      "assumption_ids": [],
+      "clause_ids": [
+        "clause.apple.free_trial.cutoff",
+        "clause.apple.free_trial.type",
+        "clause.apple.home_country"
+      ],
+      "company_id": "company.apple",
+      "counterexample_ids": [
+        "counterexample.trial"
+      ],
+      "evidence_status": "kernel_checked",
+      "finding_type": "model_issue",
+      "id": "finding.trial",
+      "impact": {
+        "is_actual_company_defect_claim": false,
+        "scope": "No refund, actual charge, or late cancellation entitlement is inferred.",
+        "severity": "informational",
+        "summary": "A cancellation effective exactly 24 hours before the trial ends satisfies the inclusive timing criterion. A deliberately strict implementation mutation rejects equality."
+      },
+      "interpretation_ids": [
+        "interpretation.apple.inclusive"
+      ],
+      "kind": "finding",
+      "legal_outcome": "no_legal_determination",
+      "limitations": [
+        "No refund, actual charge, or late cancellation entitlement is inferred.",
+        "Independent semantic review pending."
+      ],
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "proof_artifact_ids": [
+        "proof.trial.exact_boundary",
+        "proof.trial.strict_mutant_rejected",
+        "proof.trial.one_second_late",
+        "proof.trial.earlier_preserves",
+        "proof.trial.encoding_mutation_difference",
+        "proof.witness.trial_witness"
+      ],
+      "property_ids": [
+        "property.trial.boundary"
+      ],
+      "record_origin": "model_draft",
+      "review_record_ids": [
+        "review.trial"
+      ],
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.apple.free_trial.cutoff",
+        "source.apple.free_trial.type",
+        "source.apple.home_country"
+      ],
+      "status_axes": {
+        "legal": "not_assessed",
+        "proof": "kernel_checked",
+        "publication": "draft",
+        "semantic": "unreviewed"
+      },
+      "supersedes_finding_id": null,
+      "taxonomy": [
+        "F4"
+      ],
+      "title": "Apple free trial equality boundary"
+    },
+    {
+      "alternative_interpretation_ids": [],
+      "assumptions": [],
+      "clause_ids": [
+        "clause.apple.free_trial.cutoff",
+        "clause.apple.free_trial.type",
+        "clause.apple.home_country"
+      ],
+      "id": "interpretation.apple.inclusive",
+      "interpretation_type": "text_supported_candidate",
+      "kind": "interpretation",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Independent semantic review pending.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.apple.free_trial.cutoff",
+        "source.apple.free_trial.type",
+        "source.apple.home_country"
+      ],
+      "summary": "Inclusive at exactly 24 hours for the free-trial timing criterion; strict inequality is a test mutation."
+    },
+    {
+      "alternative_interpretation_ids": [],
+      "assumptions": [],
+      "clause_ids": [
+        "clause.activity.exception.legal",
+        "clause.activity.exception.purchase",
+        "clause.activity.exception.subscription",
+        "clause.activity.locked.branch"
+      ],
+      "id": "interpretation.microsoft.activity",
+      "interpretation_type": "text_supported_candidate",
+      "kind": "interpretation",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Independent semantic review pending.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.activity.exception.legal",
+        "source.activity.exception.purchase",
+        "source.activity.exception.subscription",
+        "source.activity.locked.branch"
+      ],
+      "summary": "An active associated subscription suppresses the selected inactivity trigger; other grounds are separate."
+    },
+    {
+      "alternative_interpretation_ids": [
+        "interpretation.microsoft.closure.inclusive"
+      ],
+      "assumptions": [],
+      "clause_ids": [
+        "clause.msa.activity.base",
+        "clause.msa.activity.longer",
+        "clause.msa.activity.separate",
+        "clause.msa.closure.choice",
+        "clause.msa.closure.expiry",
+        "clause.msa.closure.recovery",
+        "clause.msa.closure.request",
+        "clause.msa.closure.retention"
+      ],
+      "id": "interpretation.microsoft.closure.exclusive",
+      "interpretation_type": "text_supported_candidate",
+      "kind": "interpretation",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Independent semantic review pending.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.activity.base",
+        "source.msa.activity.longer",
+        "source.msa.activity.separate",
+        "source.msa.closure.choice",
+        "source.msa.closure.expiry",
+        "source.msa.closure.recovery",
+        "source.msa.closure.request",
+        "source.msa.closure.retention"
+      ],
+      "summary": "Suspension ends at the exact selected deadline; login then is outside the local window."
+    },
+    {
+      "alternative_interpretation_ids": [
+        "interpretation.microsoft.closure.exclusive"
+      ],
+      "assumptions": [],
+      "clause_ids": [
+        "clause.msa.activity.base",
+        "clause.msa.activity.longer",
+        "clause.msa.activity.separate",
+        "clause.msa.closure.choice",
+        "clause.msa.closure.expiry",
+        "clause.msa.closure.recovery",
+        "clause.msa.closure.request",
+        "clause.msa.closure.retention"
+      ],
+      "id": "interpretation.microsoft.closure.inclusive",
+      "interpretation_type": "text_supported_candidate",
+      "kind": "interpretation",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Independent semantic review pending.",
+      "record_origin": "model_draft",
+      "review_status": "unreviewed",
+      "schema_version": "0.1.0",
+      "source_reference_ids": [
+        "source.msa.activity.base",
+        "source.msa.activity.longer",
+        "source.msa.activity.separate",
+        "source.msa.closure.choice",
+        "source.msa.closure.expiry",
+        "source.msa.closure.recovery",
+        "source.msa.closure.request",
+        "source.msa.closure.retention"
+      ],
+      "summary": "Suspension includes the exact selected deadline; login then is within the local window."
+    },
+    {
+      "applicable_from": null,
+      "applicable_until": null,
+      "country_code": "US",
+      "id": "jurisdiction.us.document_locale",
+      "kind": "jurisdiction",
+      "label": "US document locale, not a governing-law conclusion",
+      "legal_system": "unspecified",
+      "notes": "State law and consumer residence not assessed.",
+      "record_origin": "source_metadata",
+      "schema_version": "0.1.0",
+      "scope_kind": "document_locale",
+      "source_reference_ids": [],
+      "subdivision_code": null
+    },
+    {
+      "action_id": "cancel_free_trial",
+      "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+      "binding_status": "candidate",
+      "clause_ids": [
+        "clause.apple.free_trial.cutoff"
+      ],
+      "counterparty": null,
+      "definition_nature": "timing_criterion",
+      "exception_ids": [
+        "exception.third_party_billing"
+      ],
+      "guard_condition_id": "condition.trial.deadline",
+      "id": "norm.apple.trial_timing",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "kind": "norm",
+      "modality": "timing_condition",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "overrides_norm_ids": [],
+      "priority_basis": "none",
+      "priority_source_reference_ids": [],
+      "record_origin": "model_draft",
+      "schema_version": "0.1.0",
+      "scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Paid renewals",
+          "Third-party billing",
+          "Unassessed legal overlays"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Apple Media Services free trial before first paid charge"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "source_reference_ids": [
+        "source.apple.free_trial.cutoff"
+      ],
+      "subject": {
+        "company_id": null,
+        "role": "consumer"
+      }
+    },
+    {
+      "action_id": "request_account_closure",
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "binding_status": "candidate",
+      "clause_ids": [
+        "clause.msa.closure.request",
+        "clause.msa.closure.choice"
+      ],
+      "counterparty": null,
+      "definition_nature": "normative_position",
+      "exception_ids": [],
+      "guard_condition_id": "condition.closure.domain",
+      "id": "norm.microsoft.close_request",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "kind": "norm",
+      "modality": "power",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "overrides_norm_ids": [],
+      "priority_basis": "none",
+      "priority_source_reference_ids": [],
+      "record_origin": "model_draft",
+      "schema_version": "0.1.0",
+      "scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Business accounts",
+          "Other services and closure grounds",
+          "Unassessed legal overlays"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Microsoft Services Agreement; personal account voluntary closure"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "source_reference_ids": [
+        "source.msa.closure.choice",
+        "source.msa.closure.request"
+      ],
+      "subject": {
+        "company_id": null,
+        "role": "consumer"
+      }
+    },
+    {
+      "action_id": "close_for_inactivity",
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "binding_status": "candidate",
+      "clause_ids": [
+        "clause.msa.activity.base",
+        "clause.activity.exception.subscription"
+      ],
+      "counterparty": null,
+      "definition_nature": "normative_position",
+      "exception_ids": [
+        "exception.subscription",
+        "exception.other_activity"
+      ],
+      "guard_condition_id": "condition.activity.trigger",
+      "id": "norm.microsoft.inactivity",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "kind": "norm",
+      "modality": "power",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "overrides_norm_ids": [],
+      "priority_basis": "none",
+      "priority_source_reference_ids": [],
+      "record_origin": "model_draft",
+      "schema_version": "0.1.0",
+      "scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Locked accounts",
+          "Other closure grounds",
+          "Separate Outlook and OneDrive rules"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Microsoft personal account activity policy; selected inactivity trigger"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "source_reference_ids": [
+        "source.activity.exception.subscription",
+        "source.msa.activity.base"
+      ],
+      "subject": {
+        "company_id": "company.microsoft",
+        "role": "provider"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.activity.exception_blocks",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Activity.lean",
+          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.activity.subscription"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Activity.exception_blocks",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.activity.naive_counterexample",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Activity.lean",
+          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.activity.subscription"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Activity.naive_counterexample",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.activity.naive_misclassification",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Activity.lean",
+          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.activity.subscription"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Activity.naive_misclassification",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.activity.ordinary_trigger",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Activity.lean",
+          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.activity.subscription"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Activity.ordinary_trigger",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.activity.subscription_protection",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Activity.lean",
+          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.activity.subscription"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Activity.subscription_protection",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.closed_absorbing",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.closed_absorbing",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.endpoint_exclusive",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.endpoint_exclusive",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.endpoint_inclusive",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.endpoint_inclusive",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.endpoint_sensitive",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.endpoint_sensitive",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.endpoints_agree_inside",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.endpoints_agree_inside",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.login_day29",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.login_day29",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.login_inside",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.login_inside",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.no_login_day29",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.no_login_day29",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.old_timer_ignored",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.old_timer_ignored",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.request_rejects_invalid",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.request_rejects_invalid",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.request_starts_thirty",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.request_starts_thirty",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.thirty_days_admissible",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.thirty_days_admissible",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.closure.wrong_request_ignored",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Microsoft/Closure.lean",
+          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Closure.wrong_request_ignored",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.trial.earlier_preserves",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Apple/Deadline.lean",
+          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.trial.boundary"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Trial.earlier_preserves",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.trial.encoding_mutation_difference",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Apple/Deadline.lean",
+          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.trial.boundary"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Trial.encoding_mutation_difference",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.trial.exact_boundary",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Apple/Deadline.lean",
+          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.trial.boundary"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Trial.exact_boundary",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.trial.one_second_late",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Apple/Deadline.lean",
+          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.trial.boundary"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Trial.one_second_late",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_theorem",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.trial.strict_mutant_rejected",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Models/Apple/Deadline.lean",
+          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.trial.boundary"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Trial.strict_mutant_rejected",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_witness_replay",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [
+        "counterexample.activity"
+      ],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.witness.activity_witness",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Generated/Witnesses.lean",
+          "sha256": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.activity.subscription"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Generated/Witnesses.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Generated.activityWitness",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_witness_replay",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [
+        "counterexample.closure"
+      ],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.witness.closure_witness",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Generated/Witnesses.lean",
+          "sha256": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.closure.endpoint"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Generated/Witnesses.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Generated.closureWitness",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "artifact_kind": "lean_witness_replay",
+      "axiom_audit_status": "passed",
+      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "counterexample_ids": [
+        "counterexample.trial"
+      ],
+      "execution_run_ids": [
+        "run.lean.26cf741f336e22b9"
+      ],
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "id": "proof.witness.trial_witness",
+      "input_digests": [
+        {
+          "path": "TermsWitness/Generated/Witnesses.lean",
+          "sha256": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+          "status": "known"
+        }
+      ],
+      "kind": "proof_artifact",
+      "log_path": "artifacts/attestations/execution.json",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "notes": "Actual local execution attestation; semantic review pending.",
+      "observed_axioms": [],
+      "observed_sorry_count": 0,
+      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "property_ids": [
+        "property.trial.boundary"
+      ],
+      "record_origin": "model_draft",
+      "result": "passed",
+      "schema_version": "0.1.0",
+      "solver_result": "not_applicable",
+      "source_file": "TermsWitness/Generated/Witnesses.lean",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "theorem_name": "TermsWitness.Generated.trialWitness",
+      "tool": {
+        "name": "lean",
+        "version": "4.36.0"
+      }
+    },
+    {
+      "decided_at": null,
+      "decision_summary": "No independent person has reviewed the source-to-model mapping.",
+      "id": "review.activity",
+      "kind": "review_record",
+      "limitations": [
+        "No independent human review completed."
+      ],
+      "record_origin": "review_record",
+      "requested_at": null,
+      "review_type": "semantic",
+      "reviewed_input_digests": [],
+      "reviewer": null,
+      "schema_version": "0.1.0",
+      "status": "pending",
+      "subject_ids": [
+        "finding.activity",
+        "interpretation.microsoft.activity"
+      ]
+    },
+    {
+      "decided_at": null,
+      "decision_summary": "No independent person has reviewed the source-to-model mapping.",
+      "id": "review.closure",
+      "kind": "review_record",
+      "limitations": [
+        "No independent human review completed."
+      ],
+      "record_origin": "review_record",
+      "requested_at": null,
+      "review_type": "semantic",
+      "reviewed_input_digests": [],
+      "reviewer": null,
+      "schema_version": "0.1.0",
+      "status": "pending",
+      "subject_ids": [
+        "finding.closure",
+        "interpretation.microsoft.closure.exclusive",
+        "interpretation.microsoft.closure.inclusive"
+      ]
+    },
+    {
+      "decided_at": null,
+      "decision_summary": "No independent person has reviewed the source-to-model mapping.",
+      "id": "review.trial",
+      "kind": "review_record",
+      "limitations": [
+        "No independent human review completed."
+      ],
+      "record_origin": "review_record",
+      "requested_at": null,
+      "review_type": "semantic",
+      "reviewed_input_digests": [],
+      "reviewer": null,
+      "schema_version": "0.1.0",
+      "status": "pending",
+      "subject_ids": [
+        "finding.trial",
+        "interpretation.apple.inclusive"
+      ]
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "excerpt": "Legal Requirements",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.activity.exception.legal",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 4191,
+        "method": "paragraph",
+        "start": 4173,
+        "value": "normalized_codepoints; span_sha256=2b47325b0264b98d4ef6364957e85aa7c9f5571a6d918e7f3791446330fb102c"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: referenced_policy",
+      "official_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "excerpt": "Purchases",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.activity.exception.purchase",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 1871,
+        "method": "paragraph",
+        "start": 1862,
+        "value": "normalized_codepoints; span_sha256=a0718ef8e427183fd892d83ae60cc023b92170e300d587d31730c2161f2839fd"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: referenced_policy",
+      "official_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "excerpt": "active Microsoft subscription",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.activity.exception.subscription",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 2336,
+        "method": "paragraph",
+        "start": 2307,
+        "value": "normalized_codepoints; span_sha256=60394f967492ba0eaacf040a7d6acc60a1809ef9b09304b29eba5cf139d49927"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: referenced_policy",
+      "official_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "excerpt": "locked for more than two years",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.activity.locked.branch",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 1499,
+        "method": "paragraph",
+        "start": 1469,
+        "value": "normalized_codepoints; span_sha256=27a4a308c93892f0f6c94779a896d0168c0148796e1baf56a184ea4c38ae905a"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: referenced_policy",
+      "official_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+      "excerpt": "at least twenty-four (24) hours before the free trial ends",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.apple.free_trial.cutoff",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 15201,
+        "method": "paragraph",
+        "start": 15143,
+        "value": "normalized_codepoints; span_sha256=07ad4a786ff03ad1fb76a4368c4528c6f5ce3a95c6bed4e993484820dfb97f0f"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+      "excerpt": "Certain Subscriptions may offer a free trial",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.apple.free_trial.type",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 14984,
+        "method": "paragraph",
+        "start": 14940,
+        "value": "normalized_codepoints; span_sha256=bc64d794db85bc358adae989aac7590058af6ab5a2b03af6de0aef886dfa8292"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+      "excerpt": "country or territory of residence",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.apple.home_country",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 1713,
+        "method": "paragraph",
+        "start": 1680,
+        "value": "normalized_codepoints; span_sha256=b8f601d920ce608c6c7a4ced82ffc4fcf913daf71b71b87075180c77c4b4e2ce"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "two-year period",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.activity.base",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 12103,
+        "method": "paragraph",
+        "start": 12088,
+        "value": "normalized_codepoints; span_sha256=6f24c3c731589eda2fed4025ae72e978a7a33e0fa82dc14400c057765cd3b999"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "longer period is provided",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.activity.longer",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 12232,
+        "method": "paragraph",
+        "start": 12207,
+        "value": "normalized_codepoints; span_sha256=c9b837ef3e4915263837a8486f84e65fb4bf4a71083ffabfd302d16edc55e7f6"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "OneDrive (separately)",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.activity.separate",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 12646,
+        "method": "paragraph",
+        "start": 12625,
+        "value": "normalized_codepoints; span_sha256=d115ee67589797dd7f30c93759397f3016fa5e6a587ccf3c2200ffb2d0b0a849"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "either 30 or 60 days",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.closure.choice",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 14281,
+        "method": "paragraph",
+        "start": 14261,
+        "value": "normalized_codepoints; span_sha256=6a265425fccb256c50ad5a6070f6e4dc363b013b9382dff19586812625648f5d"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "After that 30- or 60-day period",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.closure.expiry",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 14348,
+        "method": "paragraph",
+        "start": 14317,
+        "value": "normalized_codepoints; span_sha256=0b3a155d72c84a1472b4aca434c6b4cecc7745afd8dcea2086e6e00915bda822"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "Logging back in during the suspension period",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.closure.recovery",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 14544,
+        "method": "paragraph",
+        "start": 14500,
+        "value": "normalized_codepoints; span_sha256=9cbc8007fb285eca4d8c402092311b2d012132b60fc6e11ab64f74ff8da42de6"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "close your Microsoft account at any time",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.closure.request",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 14051,
+        "method": "paragraph",
+        "start": 14011,
+        "value": "normalized_codepoints; span_sha256=2dab14a5bd09a067da9184d34ca217a354be96991d5c372bcf45e4736e9a8fc4"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "excerpt": "required by law to keep it, return it",
+      "excerpt_status": "verified_against_capture",
+      "id": "source.msa.closure.retention",
+      "kind": "source_reference",
+      "normalized_locator": {
+        "end": 14961,
+        "method": "paragraph",
+        "start": 14924,
+        "value": "normalized_codepoints; span_sha256=36f92ccf8672a049fca93e7d87bc53665bdcc51afcb74ce90811ad0af06d5d1d"
+      },
+      "notes": "Short source span only; raw response stays in local cache. Source role: primary_agreement",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "quotation_policy": "minimal_excerpt",
+      "raw_locator": {
+        "end": null,
+        "method": "unresolved",
+        "start": null,
+        "value": "Raw response offsets not recorded; verify normalized span against captured text"
+      },
+      "record_origin": "source_metadata",
+      "retrieval_status": "retrieved",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "schema_version": "0.1.0",
+      "source_authority": "official_company"
+    },
+    {
+      "assumption_ids": [],
+      "claim_expr": null,
+      "domain_description": "US English adult personal consumer; scenario-limited",
+      "formal_statement": "TermsWitness.Activity.subscription_protection (see proof registry and Lean source)",
+      "id": "property.activity.subscription",
+      "interpretation_ids": [
+        "interpretation.microsoft.activity"
+      ],
+      "kind": "verification_property",
+      "model_ref": {
+        "model_id": "microsoft.activity",
+        "registry_path": "models/registry.json"
+      },
+      "name": "property.activity.subscription",
+      "origin": "project_audit_standard",
+      "property_family": "safety",
+      "quantification": "forall",
+      "record_origin": "model_draft",
+      "registry_key": "b_omitted_exception",
+      "schema_version": "0.1.0",
+      "scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Locked accounts",
+          "Other closure grounds",
+          "Separate Outlook and OneDrive rules"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Microsoft personal account activity policy; selected inactivity trigger"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "search_bounds": {
+        "max_trace_steps": null,
+        "time_max": null,
+        "time_min": null,
+        "time_unit": "days"
+      },
+      "source_reference_ids": [
+        "source.activity.exception.legal",
+        "source.activity.exception.purchase",
+        "source.activity.exception.subscription",
+        "source.activity.locked.branch"
+      ],
+      "status": "registered"
+    },
+    {
+      "assumption_ids": [],
+      "claim_expr": null,
+      "domain_description": "US English adult personal consumer; scenario-limited",
+      "formal_statement": "TermsWitness.Closure.endpoint_sensitive (see proof registry and Lean source)",
+      "id": "property.closure.endpoint",
+      "interpretation_ids": [
+        "interpretation.microsoft.closure.exclusive"
+      ],
+      "kind": "verification_property",
+      "model_ref": {
+        "model_id": "microsoft.closure",
+        "registry_path": "models/registry.json"
+      },
+      "name": "property.closure.endpoint",
+      "origin": "project_audit_standard",
+      "property_family": "boundary_equivalence",
+      "quantification": "forall",
+      "record_origin": "model_draft",
+      "registry_key": "c_endpoint",
+      "schema_version": "0.1.0",
+      "scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Business accounts",
+          "Other services and closure grounds",
+          "Unassessed legal overlays"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Microsoft Services Agreement; personal account voluntary closure"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "search_bounds": {
+        "max_trace_steps": null,
+        "time_max": null,
+        "time_min": null,
+        "time_unit": "days"
+      },
+      "source_reference_ids": [
+        "source.msa.activity.base",
+        "source.msa.activity.longer",
+        "source.msa.activity.separate",
+        "source.msa.closure.choice",
+        "source.msa.closure.expiry",
+        "source.msa.closure.recovery",
+        "source.msa.closure.request",
+        "source.msa.closure.retention"
+      ],
+      "status": "registered"
+    },
+    {
+      "assumption_ids": [],
+      "claim_expr": null,
+      "domain_description": "US English adult personal consumer; scenario-limited",
+      "formal_statement": "TermsWitness.Trial.exact_boundary (see proof registry and Lean source)",
+      "id": "property.trial.boundary",
+      "interpretation_ids": [
+        "interpretation.apple.inclusive"
+      ],
+      "kind": "verification_property",
+      "model_ref": {
+        "model_id": "apple.trial.deadline",
+        "registry_path": "models/registry.json"
+      },
+      "name": "property.trial.boundary",
+      "origin": "project_audit_standard",
+      "property_family": "boundary_equivalence",
+      "quantification": "forall",
+      "record_origin": "model_draft",
+      "registry_key": "a_boundary",
+      "schema_version": "0.1.0",
+      "scope": {
+        "billing_channel": "unspecified",
+        "excluded_cases": [
+          "Paid renewals",
+          "Third-party billing",
+          "Unassessed legal overlays"
+        ],
+        "jurisdiction_ids": [
+          "jurisdiction.us.document_locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Apple Media Services free trial before first paid charge"
+        ],
+        "user_type": "individual_consumer"
+      },
+      "search_bounds": {
+        "max_trace_steps": null,
+        "time_max": null,
+        "time_min": null,
+        "time_unit": "seconds"
+      },
+      "source_reference_ids": [
+        "source.apple.free_trial.cutoff",
+        "source.apple.free_trial.type",
+        "source.apple.home_country"
+      ],
+      "status": "registered"
+    }
+  ],
+  "schema_version": "0.1.0"
+}

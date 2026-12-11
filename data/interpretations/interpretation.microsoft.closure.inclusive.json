@@ -1,0 +1,7 @@
+{
+  "kind": "interpretation",
+  "id": "interpretation.microsoft.closure.inclusive",
+  "summary": "Suspension includes the exact selected deadline; login then is within the local window.",
+  "review_status": "unreviewed",
+  "independent_review": "pending"
+}

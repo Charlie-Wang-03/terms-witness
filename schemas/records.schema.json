@@ -1,0 +1,3480 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://termswitness.example/schemas/records.schema.json",
+  "title": "TermsWitness Records v0.1.0 — Design Starting Point",
+  "description": "Shape validation only. A separate business validator checks unique IDs, foreign keys, source fidelity, AST typing/units, precedence and dependency cycles, registry bindings, evidence freshness and publication requirements. The .example namespace is reserved documentation, not a deployed website.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "dataset_status": {
+      "type": "string",
+      "enum": [
+        "synthetic_draft",
+        "draft",
+        "reviewed"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_registry_path": {
+      "$ref": "#/$defs/RelativePath"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Record"
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_status",
+    "description",
+    "model_registry_path",
+    "records"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._:-][a-z0-9]+)*$",
+      "maxLength": 180
+    },
+    "RelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+$"
+    },
+    "Sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "Url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "Date": {
+      "type": "string",
+      "format": "date"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Identifier"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "Unit": {
+      "type": "string",
+      "enum": [
+        "dimensionless",
+        "count",
+        "seconds",
+        "minutes",
+        "hours",
+        "days",
+        "currency_minor_units"
+      ]
+    },
+    "NullableUnit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Unit"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "Sort": {
+      "type": "string",
+      "enum": [
+        "bool",
+        "int",
+        "string"
+      ]
+    },
+    "Capture": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "captured",
+            "failed"
+          ]
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "normalized_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "normalizer_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw_cache_path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelativePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "normalized_cache_path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelativePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failure_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "retrieved_at",
+        "raw_sha256",
+        "normalized_sha256",
+        "normalizer_version",
+        "raw_cache_path",
+        "normalized_cache_path",
+        "failure_reason"
+      ],
+      "additionalProperties": false,
+      "description": "AgreementVersion.capture owns raw and normalized hashes. Pending and failed contain no successfully captured bytes or invented digests. Locators in SourceReference point to this manifest.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "captured"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "retrieved_at": {
+                "$ref": "#/$defs/Timestamp"
+              },
+              "raw_sha256": {
+                "$ref": "#/$defs/Sha256"
+              },
+              "normalized_sha256": {
+                "$ref": "#/$defs/Sha256"
+              },
+              "normalizer_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "raw_cache_path": {
+                "$ref": "#/$defs/RelativePath"
+              },
+              "normalized_cache_path": {
+                "$ref": "#/$defs/RelativePath"
+              },
+              "failure_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending",
+                  "failed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "retrieved_at": {
+                "type": "null"
+              },
+              "raw_sha256": {
+                "type": "null"
+              },
+              "normalized_sha256": {
+                "type": "null"
+              },
+              "normalizer_version": {
+                "type": "null"
+              },
+              "raw_cache_path": {
+                "type": "null"
+              },
+              "normalized_cache_path": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "failure_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "failure_reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "DateStatus": {
+      "type": "string",
+      "enum": [
+        "source_declared",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "Role": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "consumer",
+            "provider",
+            "third_party",
+            "regulator"
+          ]
+        },
+        "company_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "company_id"
+      ],
+      "additionalProperties": false,
+      "description": "Symbolic contractual roles, not actual personal identifiers; binding is checked against the model registry."
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "jurisdiction_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$"
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "user_type": {
+          "type": "string",
+          "enum": [
+            "individual_consumer",
+            "business_user",
+            "mixed",
+            "unspecified"
+          ]
+        },
+        "billing_channel": {
+          "type": "string",
+          "enum": [
+            "provider_direct",
+            "third_party",
+            "any",
+            "unspecified"
+          ]
+        },
+        "excluded_cases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "jurisdiction_ids",
+        "language",
+        "products",
+        "user_type",
+        "billing_channel",
+        "excluded_cases"
+      ],
+      "additionalProperties": false,
+      "description": "Explicit product, user, locale and billing scope. Page locale is not proof of governing law."
+    },
+    "ModelRef": {
+      "type": "object",
+      "properties": {
+        "registry_path": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "model_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "registry_path",
+        "model_id"
+      ],
+      "additionalProperties": false,
+      "description": "The hand-maintained registry is authoritative for model and field signatures, semantics IDs and Lean/SMT bindings. Referencing a path does not assert that it has been implemented."
+    },
+    "Locator": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "heading",
+            "section",
+            "paragraph",
+            "byte_range",
+            "line_range",
+            "unresolved"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "method",
+        "value",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "description": "Offsets are zero-based and end-exclusive. Business validation checks ranges and source bytes; unresolved locators are not evidence."
+    },
+    "InputDigest": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "known"
+          ]
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "status",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sha256": {
+                "$ref": "#/$defs/Sha256"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sha256": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Expr": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/BoolLiteral"
+        },
+        {
+          "$ref": "#/$defs/IntLiteral"
+        },
+        {
+          "$ref": "#/$defs/StringLiteral"
+        },
+        {
+          "$ref": "#/$defs/FieldExpr"
+        },
+        {
+          "$ref": "#/$defs/AndExpr"
+        },
+        {
+          "$ref": "#/$defs/OrExpr"
+        },
+        {
+          "$ref": "#/$defs/NotExpr"
+        },
+        {
+          "$ref": "#/$defs/EqExpr"
+        },
+        {
+          "$ref": "#/$defs/LtExpr"
+        },
+        {
+          "$ref": "#/$defs/LeExpr"
+        },
+        {
+          "$ref": "#/$defs/AddExpr"
+        }
+      ],
+      "description": "Small data-only AST, never eval, arbitrary Python, raw SMT-LIB or free Lean text. JSON Schema checks shapes; business validation checks operand types, units and field signatures in the model registry. Integer elapsed time is not calendar arithmetic."
+    },
+    "BoolLiteral": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "bool"
+        },
+        "value": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "op",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "IntLiteral": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "int"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        }
+      },
+      "required": [
+        "op",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "StringLiteral": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "FieldExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "field"
+        },
+        "name": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "sort": {
+          "$ref": "#/$defs/Sort"
+        },
+        "unit": {
+          "$ref": "#/$defs/NullableUnit"
+        }
+      },
+      "required": [
+        "op",
+        "name",
+        "sort",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sort": {
+                "const": "int"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sort": {
+                "enum": [
+                  "bool",
+                  "string"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "AndExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "and"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Expr"
+          },
+          "minItems": 2
+        }
+      },
+      "required": [
+        "op",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "OrExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "or"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Expr"
+          },
+          "minItems": 2
+        }
+      },
+      "required": [
+        "op",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "NotExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "not"
+        },
+        "arg": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "op",
+        "arg"
+      ],
+      "additionalProperties": false
+    },
+    "EqExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "eq"
+        },
+        "left": {
+          "$ref": "#/$defs/Expr"
+        },
+        "right": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "op",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "LtExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "lt"
+        },
+        "left": {
+          "$ref": "#/$defs/Expr"
+        },
+        "right": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "op",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "LeExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "le"
+        },
+        "left": {
+          "$ref": "#/$defs/Expr"
+        },
+        "right": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "op",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "AddExpr": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "add"
+        },
+        "left": {
+          "$ref": "#/$defs/Expr"
+        },
+        "right": {
+          "$ref": "#/$defs/Expr"
+        }
+      },
+      "required": [
+        "op",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "Assignment": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "sort": {
+          "$ref": "#/$defs/Sort"
+        },
+        "value": {
+          "type": [
+            "boolean",
+            "integer",
+            "string"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/NullableUnit"
+        }
+      },
+      "required": [
+        "field",
+        "sort",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sort": {
+                "const": "int"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer"
+              },
+              "unit": {
+                "$ref": "#/$defs/Unit"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sort": {
+                "const": "bool"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              },
+              "unit": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sort": {
+                "const": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Assumption": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "source_text",
+            "interpretation",
+            "domain_restriction",
+            "audit_standard",
+            "synthetic_fixture"
+          ]
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accepted",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "basis",
+        "source_reference_ids",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "StatusAxes": {
+      "type": "object",
+      "properties": {
+        "proof": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "solver_only",
+            "kernel_checked",
+            "failed",
+            "stale"
+          ]
+        },
+        "semantic": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "disputed",
+            "rejected",
+            "stale"
+          ]
+        },
+        "legal": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "not_assessed",
+            "professional_review_pending",
+            "professionally_reviewed",
+            "disputed",
+            "stale"
+          ]
+        },
+        "publication": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "internal_review",
+            "approved",
+            "published",
+            "withdrawn",
+            "superseded"
+          ]
+        }
+      },
+      "required": [
+        "proof",
+        "semantic",
+        "legal",
+        "publication"
+      ],
+      "additionalProperties": false,
+      "description": "Independent axes; kernel checking is not semantic approval or a legal determination. Business validation enforces publication gates and staleness propagation."
+    },
+    "Company": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "company"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "official_domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "homepage_url": {
+          "$ref": "#/$defs/Url"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "name",
+        "official_domains",
+        "homepage_url"
+      ],
+      "additionalProperties": false,
+      "description": "Company metadata does not resolve which affiliate contracts with the user."
+    },
+    "Agreement": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "agreement"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "company_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agreement_type": {
+          "type": "string",
+          "enum": [
+            "tos",
+            "terms_and_conditions",
+            "eula",
+            "privacy_policy",
+            "aup",
+            "community_guidelines",
+            "subscription_terms",
+            "refund_policy",
+            "account_policy",
+            "data_processing_terms",
+            "other"
+          ]
+        },
+        "legal_role": {
+          "type": "string",
+          "enum": [
+            "contractual_terms",
+            "incorporated_policy",
+            "disclosure",
+            "support_guidance",
+            "mixed",
+            "unresolved"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}(?:-[A-Z]{2})?$"
+        },
+        "default_scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "canonical_source_reference_id": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "company_id",
+        "title",
+        "agreement_type",
+        "legal_role",
+        "language",
+        "default_scope",
+        "canonical_source_reference_id"
+      ],
+      "additionalProperties": false,
+      "description": "A document identity. Privacy disclosures and support pages are not automatically incorporated into a contract."
+    },
+    "AgreementVersion": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "agreement_version"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "agreement_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "version_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published_on": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effective_on": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_updated_on": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date_status": {
+          "type": "object",
+          "properties": {
+            "published": {
+              "$ref": "#/$defs/DateStatus"
+            },
+            "effective": {
+              "$ref": "#/$defs/DateStatus"
+            },
+            "last_updated": {
+              "$ref": "#/$defs/DateStatus"
+            }
+          },
+          "required": [
+            "published",
+            "effective",
+            "last_updated"
+          ],
+          "additionalProperties": false
+        },
+        "date_notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "capture": {
+          "$ref": "#/$defs/Capture"
+        },
+        "source_reference_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "supersedes_version_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "current_candidate",
+            "historical",
+            "superseded",
+            "withdrawn"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "agreement_id",
+        "version_label",
+        "published_on",
+        "effective_on",
+        "last_updated_on",
+        "date_status",
+        "date_notes",
+        "capture",
+        "source_reference_ids",
+        "supersedes_version_id",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "Published, effective and last-updated dates differ. Unknown dates stay null. An update label does not establish effectiveness or applicability to a specific user.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "published_on": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date_status": {
+                "properties": {
+                  "published": {
+                    "const": "source_declared"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "published_on": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date_status": {
+                "properties": {
+                  "published": {
+                    "enum": [
+                      "unknown",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "effective_on": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date_status": {
+                "properties": {
+                  "effective": {
+                    "const": "source_declared"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "effective_on": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date_status": {
+                "properties": {
+                  "effective": {
+                    "enum": [
+                      "unknown",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "last_updated_on": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date_status": {
+                "properties": {
+                  "last_updated": {
+                    "const": "source_declared"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "last_updated_on": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "date_status": {
+                "properties": {
+                  "last_updated": {
+                    "enum": [
+                      "unknown",
+                      "not_applicable"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Clause": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "clause"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "agreement_version_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "stable_key": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "source_reference_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "display_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paraphrase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_status": {
+          "type": "string",
+          "enum": [
+            "pending_capture",
+            "captured_excerpt",
+            "captured_full_local"
+          ]
+        },
+        "norm_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "interpretation_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "disputed",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "agreement_version_id",
+        "stable_key",
+        "source_reference_ids",
+        "display_label",
+        "heading",
+        "paraphrase",
+        "text_status",
+        "norm_ids",
+        "interpretation_ids",
+        "review_status"
+      ],
+      "additionalProperties": false,
+      "description": "A paraphrase is authored commentary, not official source text. Stable keys require review across versions."
+    },
+    "SourceReference": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "source_reference"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "agreement_version_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "official_url": {
+          "$ref": "#/$defs/Url"
+        },
+        "retrieval_url": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Url"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrieval_status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "retrieved",
+            "failed"
+          ]
+        },
+        "source_authority": {
+          "type": "string",
+          "enum": [
+            "official_company",
+            "official_legislation",
+            "official_regulator",
+            "court",
+            "research_paper",
+            "third_party",
+            "synthetic"
+          ]
+        },
+        "raw_locator": {
+          "$ref": "#/$defs/Locator"
+        },
+        "normalized_locator": {
+          "$ref": "#/$defs/Locator"
+        },
+        "excerpt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excerpt_status": {
+          "type": "string",
+          "enum": [
+            "not_captured",
+            "verified_against_capture",
+            "withheld_from_publication"
+          ]
+        },
+        "quotation_policy": {
+          "type": "string",
+          "enum": [
+            "link_only",
+            "minimal_excerpt",
+            "licensed_full_text",
+            "local_cache_only"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "agreement_version_id",
+        "official_url",
+        "retrieval_url",
+        "retrieval_status",
+        "source_authority",
+        "raw_locator",
+        "normalized_locator",
+        "excerpt",
+        "excerpt_status",
+        "quotation_policy",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "description": "AgreementVersion.capture owns raw/normalized hashes; this record owns locators and minimal excerpts. Retrieval URL records actual redirects only after a successful capture.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retrieval_status": {
+                "const": "retrieved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "retrieval_url": {
+                "$ref": "#/$defs/Url"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "retrieval_status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "retrieval_url": {
+                "type": "null"
+              },
+              "excerpt_status": {
+                "const": "not_captured"
+              },
+              "excerpt": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "excerpt_status": {
+                "const": "verified_against_capture"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "excerpt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "retrieval_status": {
+                "const": "retrieved"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "excerpt_status": {
+                "const": "not_captured"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "excerpt": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Norm": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "norm"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "agreement_version_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "clause_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "interpretation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "subject": {
+          "$ref": "#/$defs/Role"
+        },
+        "counterparty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Role"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modality": {
+          "type": "string",
+          "enum": [
+            "obligation",
+            "explicit_permission",
+            "prohibition",
+            "power",
+            "claim_right",
+            "immunity",
+            "timing_condition"
+          ]
+        },
+        "action_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "guard_condition_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "exception_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "overrides_norm_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "priority_basis": {
+          "type": "string",
+          "enum": [
+            "none",
+            "explicit_clause",
+            "jurisdiction_rule",
+            "reviewed_interpretation",
+            "synthetic_fixture"
+          ]
+        },
+        "priority_source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "binding_status": {
+          "type": "string",
+          "enum": [
+            "candidate",
+            "reviewed",
+            "rejected",
+            "retired"
+          ]
+        },
+        "definition_nature": {
+          "type": "string",
+          "enum": [
+            "normative_position",
+            "timing_criterion"
+          ],
+          "description": "timing_criterion defines only a temporal test for a stated objective; it is not an obligation, permission, prohibition, claim-right or legal power. Failure of this test does not imply loss of a cancellation right."
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "agreement_version_id",
+        "clause_ids",
+        "source_reference_ids",
+        "model_ref",
+        "interpretation_id",
+        "subject",
+        "counterparty",
+        "modality",
+        "action_id",
+        "guard_condition_id",
+        "exception_ids",
+        "overrides_norm_ids",
+        "priority_basis",
+        "priority_source_reference_ids",
+        "scope",
+        "binding_status",
+        "definition_nature"
+      ],
+      "additionalProperties": false,
+      "description": "Core modalities describe normative positions; power changes a normative position and is not mere capability. Auxiliary timing_condition records only a timing criterion for a stated objective, never a full O/P/F/Power conclusion. Weak permission is not inferred from missing prohibitions. Override relations need provenance, not arbitrary numerical priority.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "modality": {
+                "const": "timing_condition"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "definition_nature": {
+                "const": "timing_criterion"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "definition_nature": {
+                "const": "normative_position"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Condition": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "condition"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "result_sort": {
+          "const": "bool"
+        },
+        "value": {
+          "$ref": "#/$defs/Expr"
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "model_ref",
+        "result_sort",
+        "value",
+        "source_reference_ids",
+        "description"
+      ],
+      "additionalProperties": false,
+      "description": "Restricted typed boolean AST. Business validation must verify boolean result, declared fields and compatible units."
+    },
+    "Exception": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "exception"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "applies_to_norm_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "guard": {
+          "$ref": "#/$defs/Expr"
+        },
+        "effect": {
+          "type": "string",
+          "enum": [
+            "disable_rule",
+            "replace_effect",
+            "defer_decision"
+          ]
+        },
+        "replacement_norm_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "source_text",
+            "scope_exclusion",
+            "reviewed_interpretation",
+            "synthetic_fixture"
+          ]
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "model_ref",
+        "applies_to_norm_ids",
+        "guard",
+        "effect",
+        "replacement_norm_id",
+        "basis",
+        "source_reference_ids",
+        "description"
+      ],
+      "additionalProperties": false,
+      "description": "Scope exclusions are research boundaries, not asserted contractual exceptions. Guard typing and priority cycles require business validation.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "effect": {
+                "const": "replace_effect"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replacement_norm_id": {
+                "$ref": "#/$defs/Identifier"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "effect": {
+                "enum": [
+                  "disable_rule",
+                  "defer_decision"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "replacement_norm_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Jurisdiction": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "jurisdiction"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "country_code": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "subdivision_code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legal_system": {
+          "type": "string",
+          "enum": [
+            "common_law",
+            "civil_law",
+            "mixed",
+            "unspecified"
+          ]
+        },
+        "scope_kind": {
+          "type": "string",
+          "enum": [
+            "document_locale",
+            "governing_law",
+            "consumer_residence",
+            "regulatory_scope"
+          ]
+        },
+        "applicable_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "applicable_until": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "country_code",
+        "subdivision_code",
+        "label",
+        "legal_system",
+        "scope_kind",
+        "applicable_from",
+        "applicable_until",
+        "source_reference_ids",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "description": "Page locale, residence, governing law and regulatory scope are distinct; their applicability must be reviewed."
+    },
+    "Interpretation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "interpretation"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "clause_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "interpretation_type": {
+          "type": "string",
+          "enum": [
+            "text_supported_candidate",
+            "alternative_candidate",
+            "synthetic_mutation"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "minItems": 0
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "alternative_interpretation_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "unreviewed",
+            "reviewed",
+            "disputed",
+            "rejected"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "clause_ids",
+        "model_ref",
+        "interpretation_type",
+        "summary",
+        "assumptions",
+        "source_reference_ids",
+        "alternative_interpretation_ids",
+        "review_status",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "description": "A deliberately overstrict mutation is a negative control, not an equally plausible reading of inclusive language."
+    },
+    "VerificationProperty": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "verification_property"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "property_family": {
+          "type": "string",
+          "enum": [
+            "consistency",
+            "satisfiability",
+            "completeness",
+            "determinacy",
+            "compatibility",
+            "monotonicity",
+            "symmetry",
+            "reachability",
+            "safety",
+            "liveness",
+            "non_retroactivity",
+            "remedy_availability",
+            "cross_document_consistency",
+            "boundary_equivalence",
+            "translation_fidelity"
+          ]
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "registry_key": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "quantification": {
+          "type": "string",
+          "enum": [
+            "forall",
+            "exists",
+            "finite_trace",
+            "infinite_trace"
+          ]
+        },
+        "domain_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formal_statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_expr": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Expr"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "contract_text",
+            "law",
+            "regulatory_guidance",
+            "case_law",
+            "project_audit_standard",
+            "synthetic_negative_control"
+          ]
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "interpretation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "assumption_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "search_bounds": {
+          "type": "object",
+          "properties": {
+            "time_min": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_max": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "time_unit": {
+              "$ref": "#/$defs/Unit"
+            },
+            "max_trace_steps": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "time_min",
+            "time_max",
+            "time_unit",
+            "max_trace_steps"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "registered",
+            "retired"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "name",
+        "property_family",
+        "model_ref",
+        "registry_key",
+        "scope",
+        "quantification",
+        "domain_description",
+        "formal_statement",
+        "claim_expr",
+        "origin",
+        "source_reference_ids",
+        "interpretation_ids",
+        "assumption_ids",
+        "search_bounds",
+        "status"
+      ],
+      "additionalProperties": false,
+      "description": "formal_statement is documentation only, never executable Lean. Registry owns executable bindings. Audit norms need sources and applicability. Bounded search cannot establish unbounded completeness."
+    },
+    "Counterexample": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "counterexample"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "property_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "interpretation_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "scenario_type": {
+          "type": "string",
+          "enum": [
+            "source_model_candidate",
+            "synthetic_mutation_negative_control",
+            "hypothetical_scenario"
+          ]
+        },
+        "assignments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "minItems": 1
+        },
+        "trace": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "event_id": {
+                "$ref": "#/$defs/Identifier"
+              },
+              "state_assignments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Assignment"
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "step",
+              "event_id",
+              "state_assignments"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "expected_evaluation": {
+          "type": "object",
+          "properties": {
+            "baseline": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false",
+                "unknown"
+              ]
+            },
+            "mutant": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false",
+                "unknown",
+                "not_applicable"
+              ]
+            }
+          },
+          "required": [
+            "baseline",
+            "mutant"
+          ],
+          "additionalProperties": false
+        },
+        "observed_evaluation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "baseline": {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false",
+                    "unknown"
+                  ]
+                },
+                "mutant": {
+                  "type": "string",
+                  "enum": [
+                    "true",
+                    "false",
+                    "unknown",
+                    "not_applicable"
+                  ]
+                }
+              },
+              "required": [
+                "baseline",
+                "mutant"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "solver_result": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "sat",
+            "unsat",
+            "unknown"
+          ]
+        },
+        "replay_status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "proof_artifact_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "plain_language_scenario": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assumption_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "mutation_description": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "property_id",
+        "model_ref",
+        "interpretation_id",
+        "scenario_type",
+        "assignments",
+        "trace",
+        "expected_evaluation",
+        "observed_evaluation",
+        "solver_result",
+        "replay_status",
+        "proof_artifact_ids",
+        "plain_language_scenario",
+        "assumption_ids",
+        "mutation_description"
+      ],
+      "additionalProperties": false,
+      "description": "Expected values are proposed test oracles, not observed runs. Business validation must reject any asserted counterexample based solely on UNSAT/UNKNOWN; those belong in search artifacts, not verified witnesses.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "solver_result": {
+                "const": "not_run"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observed_evaluation": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "replay_status": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observed_evaluation": {
+                "type": "object"
+              },
+              "proof_artifact_ids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Identifier"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Finding": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "finding"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "company_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "agreement_id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "agreement_version_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "clause_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "source_reference_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "taxonomy": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "F1",
+              "F2",
+              "F3",
+              "F4",
+              "F5",
+              "F6",
+              "F7",
+              "F8"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "finding_type": {
+          "type": "string",
+          "enum": [
+            "model_issue",
+            "interpretation_sensitive",
+            "potential_contract_issue",
+            "potential_compliance_issue"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "property_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "interpretation_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "assumption_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "counterexample_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "proof_artifact_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "review_record_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "evidence_status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "search_only",
+            "replayed",
+            "kernel_checked",
+            "stale",
+            "withdrawn"
+          ]
+        },
+        "impact": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "informational",
+                "low",
+                "medium",
+                "high",
+                "unassessed"
+              ]
+            },
+            "is_actual_company_defect_claim": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "summary",
+            "scope",
+            "severity",
+            "is_actual_company_defect_claim"
+          ],
+          "additionalProperties": false
+        },
+        "status_axes": {
+          "$ref": "#/$defs/StatusAxes"
+        },
+        "legal_outcome": {
+          "const": "no_legal_determination"
+        },
+        "supersedes_finding_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "company_id",
+        "agreement_id",
+        "agreement_version_ids",
+        "clause_ids",
+        "source_reference_ids",
+        "taxonomy",
+        "finding_type",
+        "title",
+        "model_ref",
+        "property_ids",
+        "interpretation_ids",
+        "assumption_ids",
+        "counterexample_ids",
+        "proof_artifact_ids",
+        "review_record_ids",
+        "evidence_status",
+        "impact",
+        "status_axes",
+        "legal_outcome",
+        "supersedes_finding_id",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "description": "kind discriminates the record; finding_type classifies the issue. These fields neither establish illegality nor authorize publication. Professional review and independent semantic review need auditable process evidence.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "finding_type": {
+                "const": "model_issue"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "impact": {
+                "properties": {
+                  "is_actual_company_defect_claim": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ProofArtifact": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "proof_artifact"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "property_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "counterexample_ids": {
+          "$ref": "#/$defs/Refs"
+        },
+        "model_ref": {
+          "$ref": "#/$defs/ModelRef"
+        },
+        "artifact_kind": {
+          "type": "string",
+          "enum": [
+            "lean_theorem",
+            "lean_witness_replay",
+            "smt_search",
+            "python_validation",
+            "axiom_audit"
+          ]
+        },
+        "tool": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "lean",
+                "z3",
+                "python",
+                "other"
+              ]
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "input_digests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InputDigest"
+          },
+          "minItems": 1
+        },
+        "source_file": {
+          "$ref": "#/$defs/RelativePath"
+        },
+        "theorem_name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_.]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "solver_result": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "not_run",
+            "sat",
+            "unsat",
+            "unknown"
+          ]
+        },
+        "execution_run_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finished_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "log_path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelativePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "axiom_audit_status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "passed",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "observed_axioms": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_sorry_count": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "property_ids",
+        "counterexample_ids",
+        "model_ref",
+        "artifact_kind",
+        "tool",
+        "input_digests",
+        "source_file",
+        "theorem_name",
+        "command",
+        "result",
+        "solver_result",
+        "execution_run_ids",
+        "started_at",
+        "finished_at",
+        "log_path",
+        "output_sha256",
+        "axiom_audit_status",
+        "observed_axioms",
+        "observed_sorry_count",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "description": "Commands are reproduction instructions, not data to eval. Pending artifacts are not proofs. A passed SMT process is not a Lean proof. Run IDs, exact input hashes and logs must accompany observed results.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution_run_ids": {
+                "maxItems": 0
+              },
+              "started_at": {
+                "type": "null"
+              },
+              "finished_at": {
+                "type": "null"
+              },
+              "log_path": {
+                "type": "null"
+              },
+              "output_sha256": {
+                "type": "null"
+              },
+              "observed_axioms": {
+                "type": "null"
+              },
+              "observed_sorry_count": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "enum": [
+                  "passed",
+                  "failed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tool": {
+                "properties": {
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "execution_run_ids": {
+                "minItems": 1
+              },
+              "started_at": {
+                "$ref": "#/$defs/Timestamp"
+              },
+              "finished_at": {
+                "$ref": "#/$defs/Timestamp"
+              },
+              "log_path": {
+                "$ref": "#/$defs/RelativePath"
+              },
+              "output_sha256": {
+                "$ref": "#/$defs/Sha256"
+              },
+              "input_digests": {
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/InputDigest"
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "known"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "artifact_kind": {
+                "enum": [
+                  "lean_theorem",
+                  "lean_witness_replay"
+                ]
+              },
+              "result": {
+                "const": "passed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "theorem_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "axiom_audit_status": {
+                "const": "passed"
+              },
+              "observed_axioms": {
+                "type": "array"
+              },
+              "observed_sorry_count": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ReviewRecord": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "review_record"
+        },
+        "id": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "record_origin": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "model_draft",
+            "synthetic_fixture",
+            "review_record"
+          ]
+        },
+        "subject_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Identifier"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "review_type": {
+          "type": "string",
+          "enum": [
+            "source",
+            "semantic",
+            "formal",
+            "legal",
+            "publication"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "needs_changes",
+            "superseded"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "display_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "maintainer",
+                    "independent_reviewer",
+                    "legal_professional"
+                  ]
+                },
+                "independent_of_author": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "display_name",
+                "role",
+                "independent_of_author"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decided_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_input_digests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InputDigest"
+          },
+          "minItems": 0
+        },
+        "decision_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "schema_version",
+        "record_origin",
+        "subject_ids",
+        "review_type",
+        "status",
+        "reviewer",
+        "requested_at",
+        "decided_at",
+        "reviewed_input_digests",
+        "decision_summary",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "description": "Never invent reviewer identities or approval. Independence and legal qualifications are auditable process requirements, not facts established by valid JSON.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reviewer": {
+                "type": "null"
+              },
+              "decided_at": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved",
+                  "rejected",
+                  "needs_changes"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reviewer": {
+                "type": "object"
+              },
+              "decided_at": {
+                "$ref": "#/$defs/Timestamp"
+              },
+              "reviewed_input_digests": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Record": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Company"
+        },
+        {
+          "$ref": "#/$defs/Agreement"
+        },
+        {
+          "$ref": "#/$defs/AgreementVersion"
+        },
+        {
+          "$ref": "#/$defs/Clause"
+        },
+        {
+          "$ref": "#/$defs/SourceReference"
+        },
+        {
+          "$ref": "#/$defs/Norm"
+        },
+        {
+          "$ref": "#/$defs/Condition"
+        },
+        {
+          "$ref": "#/$defs/Exception"
+        },
+        {
+          "$ref": "#/$defs/Jurisdiction"
+        },
+        {
+          "$ref": "#/$defs/Interpretation"
+        },
+        {
+          "$ref": "#/$defs/VerificationProperty"
+        },
+        {
+          "$ref": "#/$defs/Counterexample"
+        },
+        {
+          "$ref": "#/$defs/Finding"
+        },
+        {
+          "$ref": "#/$defs/ProofArtifact"
+        },
+        {
+          "$ref": "#/$defs/ReviewRecord"
+        }
+      ],
+      "description": "Exactly 15 record kinds, discriminated by each definition’s distinct constant kind; no OpenAPI discriminator extension is needed."
+    }
+  }
+}

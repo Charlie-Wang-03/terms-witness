@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.msa.closure.choice",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "paraphrase": "The user can choose a 30 or 60 day suspended window.",
+  "case": "closure",
+  "modeled": true,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.msa.closure.choice"
+}

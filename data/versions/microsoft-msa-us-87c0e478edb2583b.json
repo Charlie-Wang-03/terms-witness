@@ -1,0 +1,20 @@
+{
+  "id": "microsoft-msa-us-87c0e478edb2583b",
+  "agreement_id": "microsoft-msa-us",
+  "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+  "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+  "observed_at": "2026-12-11T14:48:03+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": "2026-07-30",
+  "effective_on": "2026-09-30",
+  "last_updated_on": null,
+  "date_evidence": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+  "raw_sha256": "87c0e478edb2583b3b35bbff184648493c5a3b2a3127a0b00fdea93dc291bda8",
+  "normalized_sha256": "b3e105e60cf387c3a0d7d1a5c74f02b6245f2bfc3f2e107f4ca661d8df669690",
+  "raw_bytes": 305827,
+  "normalized_bytes": 116246,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

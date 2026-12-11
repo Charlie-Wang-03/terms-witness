@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.activity.exception.subscription",
+  "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 2307,
+    "end": 2336,
+    "span_sha256": "60394f967492ba0eaacf040a7d6acc60a1809ef9b09304b29eba5cf139d49927"
+  },
+  "excerpt": "active Microsoft subscription",
+  "excerpt_sha256": "60394f967492ba0eaacf040a7d6acc60a1809ef9b09304b29eba5cf139d49927",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "referenced_policy"
+}

@@ -1,0 +1,28 @@
+'TermsWitness.Trial.exact_boundary' does not depend on any axioms
+'TermsWitness.Trial.strict_mutant_rejected' does not depend on any axioms
+'TermsWitness.Trial.one_second_late' does not depend on any axioms
+'TermsWitness.Trial.earlier_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TermsWitness.Trial.encoding_mutation_difference' does not depend on any axioms
+'TermsWitness.Activity.naive_misclassification' does not depend on any axioms
+'TermsWitness.Activity.exception_blocks' does not depend on any axioms
+'TermsWitness.Activity.subscription_protection' depends on axioms: [propext]
+'TermsWitness.Activity.ordinary_trigger' does not depend on any axioms
+'TermsWitness.Activity.naive_counterexample' does not depend on any axioms
+'TermsWitness.Closure.thirty_days_admissible' does not depend on any axioms
+'TermsWitness.Closure.login_day29' does not depend on any axioms
+'TermsWitness.Closure.no_login_day29' does not depend on any axioms
+'TermsWitness.Closure.endpoint_exclusive' does not depend on any axioms
+'TermsWitness.Closure.endpoint_inclusive' does not depend on any axioms
+'TermsWitness.Closure.endpoint_sensitive' does not depend on any axioms
+'TermsWitness.Closure.login_inside' depends on axioms: [propext]
+'TermsWitness.Closure.closed_absorbing' does not depend on any axioms
+'TermsWitness.Closure.endpoints_agree_inside' depends on axioms: [propext, Quot.sound]
+'TermsWitness.Closure.request_starts_thirty' depends on axioms: [propext]
+'TermsWitness.Closure.request_rejects_invalid' depends on axioms: [propext]
+'TermsWitness.Closure.old_timer_ignored' depends on axioms: [propext]
+'TermsWitness.Closure.wrong_request_ignored' depends on axioms: [propext]
+'TermsWitness.Generated.trialWitness' does not depend on any axioms
+'TermsWitness.Generated.activityWitness' does not depend on any axioms
+'TermsWitness.Generated.closureWitness' does not depend on any axioms
+warning: could not canonicalize path: '<checkout>'
+warning: could not canonicalize path: '<checkout>'

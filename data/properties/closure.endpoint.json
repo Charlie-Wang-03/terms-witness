@@ -1,0 +1,11 @@
+{
+  "kind": "verification_property",
+  "id": "property.closure.endpoint",
+  "model_id": "microsoft.closure",
+  "interpretation_id": "interpretation.microsoft.closure.exclusive",
+  "query_id": "C_endpoint",
+  "theorem_name": "TermsWitness.Closure.endpoint_sensitive",
+  "property_family": "interpretation_comparison",
+  "origin": "model_or_external_audit",
+  "status": "kernel_checked_model_only"
+}

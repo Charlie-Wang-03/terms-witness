@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.apple.free_trial.cutoff",
+  "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 15143,
+    "end": 15201,
+    "span_sha256": "07ad4a786ff03ad1fb76a4368c4528c6f5ce3a95c6bed4e993484820dfb97f0f"
+  },
+  "excerpt": "at least twenty-four (24) hours before the free trial ends",
+  "excerpt_sha256": "07ad4a786ff03ad1fb76a4368c4528c6f5ce3a95c6bed4e993484820dfb97f0f",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "primary_agreement"
+}

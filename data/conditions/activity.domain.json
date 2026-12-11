@@ -1,0 +1,11 @@
+{
+  "kind": "condition",
+  "id": "condition.activity.domain",
+  "model_id": "microsoft.activity",
+  "result_sort": "bool",
+  "value": {
+    "op": "bool",
+    "value": true
+  },
+  "source_reference_ids": []
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "agreement",
+  "id": "microsoft-activity-policy",
+  "company_id": "company.microsoft",
+  "country_version": "US",
+  "language": "en",
+  "source_role": "referenced_policy",
+  "current_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "user_type": "adult_personal_consumer"
+}

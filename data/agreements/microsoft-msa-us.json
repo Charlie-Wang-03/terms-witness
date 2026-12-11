@@ -1,0 +1,10 @@
+{
+  "kind": "agreement",
+  "id": "microsoft-msa-us",
+  "company_id": "company.microsoft",
+  "country_version": "US",
+  "language": "en",
+  "source_role": "primary_agreement",
+  "current_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "user_type": "adult_personal_consumer"
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "exception",
+  "id": "exception.other_activity",
+  "model_id": "microsoft.activity",
+  "applies_to_norm_ids": [
+    "norm.microsoft.inactivity"
+  ],
+  "guard": {
+    "op": "field",
+    "name": "otherException",
+    "sort": "bool",
+    "unit": null
+  },
+  "effect": "disable_rule",
+  "basis": "aggregated_reviewed_exceptions",
+  "source_reference_ids": [
+    "source.activity.exception.purchase",
+    "source.activity.exception.legal"
+  ]
+}

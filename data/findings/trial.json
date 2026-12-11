@@ -1,0 +1,90 @@
+{
+  "kind": "finding",
+  "id": "finding.trial",
+  "title": "Apple free trial equality boundary",
+  "finding_type": "model_issue",
+  "taxonomy": [
+    "F4"
+  ],
+  "agreement_version_ids": [
+    "apple-media-us-991f0f7cd3050171"
+  ],
+  "clause_ids": [
+    "clause.apple.free_trial.cutoff",
+    "clause.apple.free_trial.type",
+    "clause.apple.home_country"
+  ],
+  "interpretation_ids": [
+    "interpretation.apple.inclusive"
+  ],
+  "model_id": "apple.trial.deadline",
+  "assumptions": [
+    "US English adult personal consumer",
+    "Apple Media Services subscription free trial before first paid charge",
+    "cancel is an effective event, measured in integer seconds from trial start"
+  ],
+  "scenario": "A cancellation effective exactly 24 hours before the trial ends satisfies the inclusive timing criterion. A deliberately strict implementation mutation rejects equality.",
+  "limitation": "No refund, actual charge, or late cancellation entitlement is inferred.",
+  "counterexample_id": "counterexample.trial",
+  "proof_artifact_ids": [
+    "proof.trial.exact_boundary",
+    "proof.trial.strict_mutant_rejected",
+    "proof.trial.one_second_late",
+    "proof.trial.earlier_preserves",
+    "proof.trial.encoding_mutation_difference",
+    "proof.witness.trialWitness"
+  ],
+  "evidence_status": "kernel_checked",
+  "dependency_paths": [
+    "uv.lock",
+    "lean-toolchain",
+    "proofs/registry.json",
+    "models/registry.json",
+    "smt/results.json",
+    "src/termswitness/search.py",
+    "src/termswitness/verify.py",
+    "src/termswitness/evaluate.py",
+    "src/termswitness/generate.py",
+    "src/termswitness/ir.py",
+    "src/termswitness/validation.py",
+    "src/termswitness/canonical.py",
+    "scripts/seed_observations.py",
+    "TermsWitness/Generated/Witnesses.lean",
+    "TermsWitness/Models/Apple/Deadline.lean",
+    "data/versions/apple-media-us-991f0f7cd3050171.json",
+    "data/conditions/activity.domain.json",
+    "data/conditions/activity.trigger.json",
+    "data/conditions/closure.domain.json",
+    "data/conditions/trial.deadline.json",
+    "data/conditions/trial.domain.json",
+    "data/exceptions/other_activity.json",
+    "data/exceptions/subscription.json",
+    "data/exceptions/third_party_billing.json",
+    "data/norms/apple.trial_timing.json",
+    "data/norms/microsoft.close_request.json",
+    "data/norms/microsoft.inactivity.json",
+    "data/properties/activity.subscription.json",
+    "data/properties/closure.endpoint.json",
+    "data/properties/trial.boundary.json",
+    "data/jurisdictions/us-document-locale.json",
+    "data/clauses/apple.free_trial.cutoff.json",
+    "data/sources/apple.free_trial.cutoff.json",
+    "data/clauses/apple.free_trial.type.json",
+    "data/sources/apple.free_trial.type.json",
+    "data/clauses/apple.home_country.json",
+    "data/sources/apple.home_country.json",
+    "data/interpretations/interpretation.apple.inclusive.json"
+  ],
+  "dependency_sha256": "98843e377851aa5698c58deb6e851909f11ba231cd108acb917181266c880de8",
+  "status_axes": {
+    "proof": "kernel_checked",
+    "semantic": "unreviewed",
+    "legal": "not_assessed",
+    "publication": "draft"
+  },
+  "actual_company_defect_claim": false,
+  "reproduce": [
+    "uv run tw search --all --check",
+    "uv run tw verify --all"
+  ]
+}

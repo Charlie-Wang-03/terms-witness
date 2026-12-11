@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.msa.closure.request",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 14011,
+    "end": 14051,
+    "span_sha256": "2dab14a5bd09a067da9184d34ca217a354be96991d5c372bcf45e4736e9a8fc4"
+  },
+  "excerpt": "close your Microsoft account at any time",
+  "excerpt_sha256": "2dab14a5bd09a067da9184d34ca217a354be96991d5c372bcf45e4736e9a8fc4",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "primary_agreement"
+}

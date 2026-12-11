@@ -1,0 +1,75 @@
+"""Run the public technical gate locally or in a clean checkout.
+
+Usage: python scripts/clean_gate.py [checkout-path] [--require-no-private-cache]
+Install locked dependencies first. Verification runs offline and never downloads source text.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+from hashlib import sha256
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkout", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--require-no-private-cache", action="store_true")
+    args = parser.parse_args()
+    root = args.checkout.resolve()
+    if not (root / ".git").exists() or not (root / "uv.lock").exists():
+        raise SystemExit("not a project checkout")
+    source_cache_present = (root / ".cache/sources").exists()
+    if args.require_no_private_cache and source_cache_present:
+        raise SystemExit("private source cache present")
+    run_dir = root / "artifacts/runs" / ("clean-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    run_dir.mkdir(parents=True)
+    env = os.environ.copy()
+    env["UV_OFFLINE"] = "1"
+    for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
+        env[key] = "http://127.0.0.1:9"
+    commands = [
+        ("sync", ["uv", "sync", "--frozen", "--offline"]),
+        ("doctor", ["uv", "run", "--frozen", "--offline", "tw", "doctor"]),
+        ("public", ["uv", "run", "--frozen", "--offline", "tw", "corpus", "verify", "--mode", "public"]),
+        ("validate", ["uv", "run", "--frozen", "--offline", "tw", "validate"]),
+        ("generate", ["uv", "run", "--frozen", "--offline", "tw", "generate", "--check"]),
+        ("search", ["uv", "run", "--frozen", "--offline", "tw", "search", "--all", "--check"]),
+        ("verify", ["uv", "run", "--frozen", "--offline", "tw", "verify", "--all"]),
+        ("report_build", ["uv", "run", "--frozen", "--offline", "tw", "report", "build"]),
+        ("report_check", ["uv", "run", "--frozen", "--offline", "tw", "report", "build", "--check"]),
+        ("site_build", ["uv", "run", "--frozen", "--offline", "tw", "site", "build"]),
+        ("site_check", ["uv", "run", "--frozen", "--offline", "tw", "site", "build", "--check"]),
+        ("coverage", ["uv", "run", "--frozen", "--offline", "tw", "coverage"]),
+        ("tests", ["uv", "run", "--frozen", "--offline", "python", "-m", "unittest", "discover", "-s", "tests", "-v"]),
+        ("release", ["uv", "run", "--frozen", "--offline", "tw", "release-check", "--local"]),
+    ]
+    steps = []
+    for name, argv in commands:
+        start = datetime.now(timezone.utc).isoformat()
+        proc = subprocess.run(argv, cwd=root, env=env, text=True, encoding="utf-8", errors="replace", capture_output=True)
+        end = datetime.now(timezone.utc).isoformat()
+        (run_dir / (name + ".stdout.log")).write_text(proc.stdout, encoding="utf-8", newline="\n")
+        (run_dir / (name + ".stderr.log")).write_text(proc.stderr, encoding="utf-8", newline="\n")
+        steps.append({"name": name, "argv": argv, "cwd": ".", "started_at": start,
+                      "finished_at": end, "exit_code": proc.returncode,
+                      "stdout_sha256": sha256(proc.stdout.encode()).hexdigest(),
+                      "stderr_sha256": sha256(proc.stderr.encode()).hexdigest()})
+        print(name, proc.returncode, flush=True)
+        if proc.returncode:
+            break
+    payload = {"status": "passed" if len(steps) == len(commands) and all(s["exit_code"] == 0 for s in steps) else "failed",
+               "source_cache_present": source_cache_present, "require_no_private_cache": args.require_no_private_cache,
+               "uv_offline": True, "proxy_disabled": True,
+               "network_namespace_isolated": False,
+               "input_sha256": {p: sha256((root / p).read_bytes()).hexdigest() for p in ("uv.lock", "lean-toolchain", "models/registry.json", "proofs/registry.json")},
+               "steps": steps}
+    (run_dir / "execution.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(run_dir.relative_to(root).as_posix(), payload["status"])
+    return 0 if payload["status"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

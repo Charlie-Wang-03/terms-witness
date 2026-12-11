@@ -1,0 +1,20 @@
+{
+  "id": "apple-media-us-991f0f7cd3050171",
+  "agreement_id": "apple-media-us",
+  "official_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+  "retrieval_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+  "observed_at": "2026-12-11T14:48:05+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-09-14",
+  "date_evidence": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+  "raw_sha256": "991f0f7cd3050171b63fe73b5317f6bce5382b85ba39a1d51fc0a469d06730a6",
+  "normalized_sha256": "e5a888b2cb302b2af126c0dbcf5d99120769637ffa1942605fc491fa96269b44",
+  "raw_bytes": 156343,
+  "normalized_bytes": 55916,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

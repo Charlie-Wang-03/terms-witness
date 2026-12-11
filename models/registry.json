@@ -1,0 +1,91 @@
+{
+  "schema_version": "0.1.0",
+  "models": [
+    {
+      "id": "apple.trial.deadline",
+      "implementation": "handwritten",
+      "lean_module": "TermsWitness.Models.Apple.Deadline",
+      "source_version_id": "apple-media-us-991f0f7cd3050171",
+      "interpretation_ids": [
+        "interpretation.apple.inclusive"
+      ],
+      "scope": "US English adult personal consumer; scenario-limited",
+      "review_status": "unreviewed",
+      "input_signature": {
+        "cancel_second": {
+          "sort": "int",
+          "unit": "seconds"
+        },
+        "trial_end_second": {
+          "sort": "int",
+          "unit": "seconds"
+        },
+        "third_party_billing": {
+          "sort": "bool",
+          "unit": null
+        }
+      },
+      "domain_condition_id": "condition.trial.domain",
+      "smt_adapter_id": "A"
+    },
+    {
+      "id": "microsoft.activity",
+      "implementation": "handwritten",
+      "lean_module": "TermsWitness.Models.Microsoft.Activity",
+      "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "interpretation_ids": [
+        "interpretation.microsoft.activity"
+      ],
+      "scope": "US English adult personal consumer; scenario-limited",
+      "review_status": "unreviewed",
+      "input_signature": {
+        "pastTwoYears": {
+          "sort": "bool",
+          "unit": null
+        },
+        "activeSubscription": {
+          "sort": "bool",
+          "unit": null
+        },
+        "otherException": {
+          "sort": "bool",
+          "unit": null
+        }
+      },
+      "domain_condition_id": "condition.activity.domain",
+      "smt_adapter_id": "B"
+    },
+    {
+      "id": "microsoft.closure",
+      "implementation": "handwritten",
+      "lean_module": "TermsWitness.Models.Microsoft.Closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_ids": [
+        "interpretation.microsoft.closure.exclusive",
+        "interpretation.microsoft.closure.inclusive"
+      ],
+      "scope": "US English adult personal consumer; scenario-limited",
+      "review_status": "unreviewed",
+      "input_signature": {
+        "elapsed": {
+          "sort": "int",
+          "unit": "days"
+        },
+        "window": {
+          "sort": "int",
+          "unit": "days"
+        },
+        "login": {
+          "sort": "bool",
+          "unit": null
+        },
+        "request_id": {
+          "sort": "int",
+          "unit": "count"
+        }
+      },
+      "domain_condition_id": "condition.closure.domain",
+      "smt_adapter_id": "C"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "agreement",
+  "id": "apple-media-us",
+  "company_id": "company.apple",
+  "country_version": "US",
+  "language": "en",
+  "source_role": "primary_agreement",
+  "current_version_id": "apple-media-us-991f0f7cd3050171",
+  "user_type": "adult_personal_consumer"
+}

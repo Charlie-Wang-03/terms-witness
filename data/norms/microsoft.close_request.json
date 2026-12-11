@@ -1,0 +1,19 @@
+{
+  "kind": "norm",
+  "id": "norm.microsoft.close_request",
+  "model_id": "microsoft.closure",
+  "modality": "power",
+  "definition_nature": "normative_position",
+  "holder_role": "consumer",
+  "action_id": "request_account_closure",
+  "guard_condition_id": "condition.closure.domain",
+  "exception_ids": [],
+  "clause_ids": [
+    "clause.msa.closure.request",
+    "clause.msa.closure.choice"
+  ],
+  "overrides_norm_ids": [],
+  "priority_basis": "none",
+  "status": "candidate_unreviewed",
+  "scope": "US adult personal consumer; case-limited"
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "condition",
+  "id": "condition.activity.trigger",
+  "model_id": "microsoft.activity",
+  "result_sort": "bool",
+  "value": {
+    "op": "and",
+    "args": [
+      {
+        "op": "field",
+        "name": "pastTwoYears",
+        "sort": "bool",
+        "unit": null
+      },
+      {
+        "op": "not",
+        "arg": {
+          "op": "field",
+          "name": "activeSubscription",
+          "sort": "bool",
+          "unit": null
+        }
+      },
+      {
+        "op": "not",
+        "arg": {
+          "op": "field",
+          "name": "otherException",
+          "sort": "bool",
+          "unit": null
+        }
+      }
+    ]
+  },
+  "source_reference_ids": [
+    "source.msa.activity.base",
+    "source.activity.exception.subscription"
+  ]
+}

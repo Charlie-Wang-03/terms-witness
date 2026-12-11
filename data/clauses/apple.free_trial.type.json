@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.apple.free_trial.type",
+  "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+  "paraphrase": "The timing case is limited to a qualifying subscription free trial before the first paid charge.",
+  "case": "trial",
+  "modeled": true,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.apple.free_trial.type"
+}

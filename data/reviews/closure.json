@@ -1,0 +1,14 @@
+{
+  "kind": "review_record",
+  "id": "review.closure",
+  "subjects": [
+    "finding.closure",
+    "interpretation.microsoft.closure.exclusive",
+    "interpretation.microsoft.closure.inclusive"
+  ],
+  "review_type": "independent_semantic",
+  "status": "pending",
+  "reviewer": null,
+  "decided_at": null,
+  "note": "No independent person has reviewed the source-to-model mapping."
+}

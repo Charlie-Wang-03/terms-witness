@@ -1,0 +1,598 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_status": "synthetic_draft",
+  "description": "One record of each of 15 kinds forms a synthetic Apple free-trial timing negative-control graph. Source metadata refer to a real official page; IDs, registry bindings and mutation are design examples. The bounded domain uses integer seconds from trial start and successful cancellation, with upper bound 172800. The auxiliary timing_condition is not a full legal obligation, permission, prohibition or power. Hashes, execution and review evidence remain pending; the strict mutation is not an alleged Apple terms defect.",
+  "model_registry_path": "models/registry.json",
+  "records": [
+    {
+      "kind": "company",
+      "id": "company.apple",
+      "schema_version": "0.1.0",
+      "record_origin": "source_metadata",
+      "name": "Apple — public-facing company label; contracting affiliate pending",
+      "official_domains": [
+        "apple.com"
+      ],
+      "homepage_url": "https://www.apple.com/"
+    },
+    {
+      "kind": "agreement",
+      "id": "agreement.apple.us.media",
+      "schema_version": "0.1.0",
+      "record_origin": "source_metadata",
+      "company_id": "company.apple",
+      "title": "Apple Media Services Terms and Conditions — United States",
+      "agreement_type": "terms_and_conditions",
+      "legal_role": "contractual_terms",
+      "language": "en-US",
+      "default_scope": {
+        "jurisdiction_ids": [
+          "jurisdiction.us.document.locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Apple Media Services free trial before first paid charge"
+        ],
+        "user_type": "individual_consumer",
+        "billing_channel": "provider_direct",
+        "excluded_cases": [
+          "Paid subscription renewals",
+          "Third-party billing and separately governed offers",
+          "Unresolved applicable-law overlays"
+        ]
+      },
+      "canonical_source_reference_id": "source.apple.media.us.demo"
+    },
+    {
+      "kind": "agreement_version",
+      "id": "version.apple.us.media.demo.20260914",
+      "schema_version": "0.1.0",
+      "record_origin": "source_metadata",
+      "agreement_id": "agreement.apple.us.media",
+      "version_label": "Demonstration manifest for source page reporting update 2026-09-14; capture pending",
+      "published_on": null,
+      "effective_on": null,
+      "last_updated_on": "2026-09-14",
+      "date_status": {
+        "published": "unknown",
+        "effective": "unknown",
+        "last_updated": "source_declared"
+      },
+      "date_notes": "The last-updated label was supplied by the research phase. It is not an effective date. This example has not captured or hashed official bytes; its demo ID is not a completed corpus version.",
+      "capture": {
+        "status": "pending",
+        "retrieved_at": null,
+        "raw_sha256": null,
+        "normalized_sha256": null,
+        "normalizer_version": null,
+        "raw_cache_path": null,
+        "normalized_cache_path": null,
+        "failure_reason": null
+      },
+      "source_reference_ids": [
+        "source.apple.media.us.demo"
+      ],
+      "supersedes_version_id": null,
+      "status": "draft"
+    },
+    {
+      "kind": "clause",
+      "id": "clause.apple.subscription.deadline.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "model_draft",
+      "agreement_version_id": "version.apple.us.media.demo.20260914",
+      "stable_key": "apple.media.free.trial.cancellation.cutoff",
+      "source_reference_ids": [
+        "source.apple.media.us.demo"
+      ],
+      "display_label": "Free-trial cancellation timing before first charge — source locator pending verification",
+      "heading": "Subscriptions",
+      "paraphrase": "For a free trial, the candidate timing test for cancellation before charging starts is cancel_second + 86400 <= trial_end_second. cancel_second is the instant at which cancellation has successfully taken effect, measured from trial start. This authored summary is not an official quotation and does not specify the consequences of later cancellation.",
+      "text_status": "pending_capture",
+      "norm_ids": [
+        "norm.apple.cancel.inclusive.demo"
+      ],
+      "interpretation_ids": [
+        "interpretation.apple.inclusive.candidate"
+      ],
+      "review_status": "unreviewed"
+    },
+    {
+      "kind": "source_reference",
+      "id": "source.apple.media.us.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "source_metadata",
+      "agreement_version_id": "version.apple.us.media.demo.20260914",
+      "official_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "retrieval_url": null,
+      "retrieval_status": "pending",
+      "source_authority": "official_company",
+      "raw_locator": {
+        "method": "unresolved",
+        "value": "Find the free-trial cancellation timing provision before charging starts; verify its current heading and paragraph in captured official HTML.",
+        "start": null,
+        "end": null
+      },
+      "normalized_locator": {
+        "method": "unresolved",
+        "value": "Pending deterministic extraction and review of the free-trial timing sentence and its surrounding context.",
+        "start": null,
+        "end": null
+      },
+      "excerpt": null,
+      "excerpt_status": "not_captured",
+      "quotation_policy": "link_only",
+      "notes": "Official URL only. No official text, retrieval timestamp, successful fetch or corpus hash is asserted by this example."
+    },
+    {
+      "kind": "norm",
+      "id": "norm.apple.cancel.inclusive.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "synthetic_fixture",
+      "agreement_version_id": "version.apple.us.media.demo.20260914",
+      "clause_ids": [
+        "clause.apple.subscription.deadline.demo"
+      ],
+      "source_reference_ids": [
+        "source.apple.media.us.demo"
+      ],
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "interpretation_id": "interpretation.apple.inclusive.candidate",
+      "subject": {
+        "role": "consumer",
+        "company_id": null
+      },
+      "counterparty": null,
+      "modality": "timing_condition",
+      "action_id": "free_trial_cancel_timing_criterion",
+      "guard_condition_id": "condition.cancel.by.cutoff.demo",
+      "exception_ids": [
+        "exception.thirdparty.outofscope.demo"
+      ],
+      "overrides_norm_ids": [],
+      "priority_basis": "none",
+      "priority_source_reference_ids": [],
+      "scope": {
+        "jurisdiction_ids": [
+          "jurisdiction.us.document.locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Apple Media Services free trial before first paid charge"
+        ],
+        "user_type": "individual_consumer",
+        "billing_channel": "provider_direct",
+        "excluded_cases": [
+          "Paid subscription renewals",
+          "Third-party billing and separately governed offers",
+          "Unresolved applicable-law overlays"
+        ]
+      },
+      "binding_status": "candidate",
+      "definition_nature": "timing_criterion"
+    },
+    {
+      "kind": "condition",
+      "id": "condition.cancel.by.cutoff.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "model_draft",
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "result_sort": "bool",
+      "value": {
+        "op": "le",
+        "left": {
+          "op": "add",
+          "left": {
+            "op": "field",
+            "name": "cancel_second",
+            "sort": "int",
+            "unit": "seconds"
+          },
+          "right": {
+            "op": "int",
+            "value": 86400,
+            "unit": "seconds"
+          }
+        },
+        "right": {
+          "op": "field",
+          "name": "trial_end_second",
+          "sort": "int",
+          "unit": "seconds"
+        }
+      },
+      "source_reference_ids": [
+        "source.apple.media.us.demo"
+      ],
+      "description": "Free-trial timing test only: cancel_second + 86400 <= trial_end_second. Both are integer elapsed seconds from trial start; cancel_second denotes successfully effective cancellation. Failure says nothing here about cancellation rights or other later-cancellation consequences. The registry owns field signatures and admissibility."
+    },
+    {
+      "kind": "exception",
+      "id": "exception.thirdparty.outofscope.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "synthetic_fixture",
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "applies_to_norm_ids": [
+        "norm.apple.cancel.inclusive.demo"
+      ],
+      "guard": {
+        "op": "field",
+        "name": "third_party_billing",
+        "sort": "bool",
+        "unit": null
+      },
+      "effect": "disable_rule",
+      "replacement_norm_id": null,
+      "basis": "scope_exclusion",
+      "source_reference_ids": [],
+      "description": "Project scope exclusion only: do not apply this provider-direct free-trial timing model to third-party billing. This does not assert a contractual exception or impose a cancellation prohibition."
+    },
+    {
+      "kind": "jurisdiction",
+      "id": "jurisdiction.us.document.locale",
+      "schema_version": "0.1.0",
+      "record_origin": "source_metadata",
+      "country_code": "US",
+      "subdivision_code": null,
+      "label": "United States document locale only",
+      "legal_system": "unspecified",
+      "scope_kind": "document_locale",
+      "applicable_from": null,
+      "applicable_until": null,
+      "source_reference_ids": [
+        "source.apple.media.us.demo"
+      ],
+      "notes": "This page locale is not a finding about consumer residence, applicable state law or enforceability."
+    },
+    {
+      "kind": "interpretation",
+      "id": "interpretation.apple.inclusive.candidate",
+      "schema_version": "0.1.0",
+      "record_origin": "model_draft",
+      "clause_ids": [
+        "clause.apple.subscription.deadline.demo"
+      ],
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "interpretation_type": "text_supported_candidate",
+      "summary": "Inclusive free-trial cutoff for the objective of cancellation before charging starts. Equality at 86400 seconds is included; a strict comparison is a deliberately overstrict implementation mutation, not an alternative legal reading.",
+      "assumptions": [
+        {
+          "id": "assumption.elapsed.seconds",
+          "statement": "Use integer elapsed seconds from trial start, with start at zero. This bounded demo assumes 0 <= cancel_second <= trial_end_second <= 172800; it does not resolve calendar, time-zone or daylight-saving arithmetic.",
+          "basis": "domain_restriction",
+          "source_reference_ids": [],
+          "status": "pending"
+        },
+        {
+          "id": "assumption.direct.billing",
+          "statement": "Restrict the demonstration to a provider-direct Apple Media Services free trial before its first paid charge; paid subscription renewals and third-party billing are out of scope.",
+          "basis": "domain_restriction",
+          "source_reference_ids": [],
+          "status": "pending"
+        },
+        {
+          "id": "assumption.inclusive.candidate",
+          "statement": "Preserve the inclusive 86400-second free-trial timing boundary. The strict variant is a deliberately overstrict mutation used only as a negative control, not an equally plausible reading and not a statement about late-cancellation rights.",
+          "basis": "interpretation",
+          "source_reference_ids": [
+            "source.apple.media.us.demo"
+          ],
+          "status": "pending"
+        },
+        {
+          "id": "assumption.cancellation.effective",
+          "statement": "cancel_second is the externally supplied instant at which cancellation has successfully taken effect, not merely when a request was sent. Processing success, delay and time-of-receipt disputes are outside this timing predicate.",
+          "basis": "domain_restriction",
+          "source_reference_ids": [],
+          "status": "pending"
+        }
+      ],
+      "source_reference_ids": [
+        "source.apple.media.us.demo"
+      ],
+      "alternative_interpretation_ids": [],
+      "review_status": "unreviewed",
+      "notes": "Pending independent source-to-model review. The model checks a timing condition only. It does not establish whether later cancellation is permitted, when later cancellation takes effect, whether a charge occurs in practice, or any refund entitlement."
+    },
+    {
+      "kind": "verification_property",
+      "id": "property.strict.mutation.equivalence.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "synthetic_fixture",
+      "name": "Negative control: overstrict free-trial timing mutation equals inclusive baseline",
+      "property_family": "boundary_equivalence",
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "registry_key": "strict.mutation.equivalence",
+      "scope": {
+        "jurisdiction_ids": [
+          "jurisdiction.us.document.locale"
+        ],
+        "language": "en-US",
+        "products": [
+          "Apple Media Services free trial before first paid charge"
+        ],
+        "user_type": "individual_consumer",
+        "billing_channel": "provider_direct",
+        "excluded_cases": [
+          "Paid subscription renewals",
+          "Third-party billing and separately governed offers",
+          "Unresolved applicable-law overlays"
+        ]
+      },
+      "quantification": "forall",
+      "domain_description": "Integer elapsed seconds from trial start; 0 <= cancel_second <= trial_end_second <= 172800; third_party_billing = false. cancel_second denotes successfully effective cancellation.",
+      "formal_statement": "For every admissible free-trial input, (cancel_second + 86400 <= trial_end_second) = (cancel_second + 86400 < trial_end_second). This deliberately false negative-control property should be refuted at equality. It does not assert a legal cancellation power.",
+      "claim_expr": {
+        "op": "eq",
+        "left": {
+          "op": "le",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "field",
+              "name": "cancel_second",
+              "sort": "int",
+              "unit": "seconds"
+            },
+            "right": {
+              "op": "int",
+              "value": 86400,
+              "unit": "seconds"
+            }
+          },
+          "right": {
+            "op": "field",
+            "name": "trial_end_second",
+            "sort": "int",
+            "unit": "seconds"
+          }
+        },
+        "right": {
+          "op": "lt",
+          "left": {
+            "op": "add",
+            "left": {
+              "op": "field",
+              "name": "cancel_second",
+              "sort": "int",
+              "unit": "seconds"
+            },
+            "right": {
+              "op": "int",
+              "value": 86400,
+              "unit": "seconds"
+            }
+          },
+          "right": {
+            "op": "field",
+            "name": "trial_end_second",
+            "sort": "int",
+            "unit": "seconds"
+          }
+        }
+      },
+      "origin": "synthetic_negative_control",
+      "source_reference_ids": [],
+      "interpretation_ids": [
+        "interpretation.apple.inclusive.candidate"
+      ],
+      "assumption_ids": [
+        "assumption.elapsed.seconds",
+        "assumption.direct.billing",
+        "assumption.inclusive.candidate",
+        "assumption.cancellation.effective"
+      ],
+      "search_bounds": {
+        "time_min": 0,
+        "time_max": 172800,
+        "time_unit": "seconds",
+        "max_trace_steps": null
+      },
+      "status": "draft"
+    },
+    {
+      "kind": "counterexample",
+      "id": "counterexample.exact.cutoff.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "synthetic_fixture",
+      "property_id": "property.strict.mutation.equivalence.demo",
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "interpretation_id": "interpretation.apple.inclusive.candidate",
+      "scenario_type": "synthetic_mutation_negative_control",
+      "assignments": [
+        {
+          "field": "cancel_second",
+          "sort": "int",
+          "value": 86400,
+          "unit": "seconds"
+        },
+        {
+          "field": "trial_end_second",
+          "sort": "int",
+          "value": 172800,
+          "unit": "seconds"
+        },
+        {
+          "field": "third_party_billing",
+          "sort": "bool",
+          "value": false,
+          "unit": null
+        }
+      ],
+      "trace": [],
+      "expected_evaluation": {
+        "baseline": "true",
+        "mutant": "false"
+      },
+      "observed_evaluation": null,
+      "solver_result": "not_run",
+      "replay_status": "pending",
+      "proof_artifact_ids": [
+        "proof.cutoff.replay.pending.demo"
+      ],
+      "plain_language_scenario": "In the bounded toy case, the free trial ends 172800 seconds after trial start. Cancellation has successfully taken effect at second 86400, exactly 86400 seconds before trial end. The inclusive timing criterion accepts this boundary; the deliberately overstrict mutation rejects it. These are proposed test expectations, not reported solver or Lean execution. No conclusion is made about later cancellation rights.",
+      "assumption_ids": [
+        "assumption.elapsed.seconds",
+        "assumption.direct.billing",
+        "assumption.inclusive.candidate",
+        "assumption.cancellation.effective"
+      ],
+      "mutation_description": "Replace le by lt in the free-trial timing test cancel_second + 86400 <= trial_end_second, retaining seconds, domain and the successful-cancellation interpretation."
+    },
+    {
+      "kind": "finding",
+      "id": "finding.synthetic.strict.mutation.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "synthetic_fixture",
+      "company_id": "company.apple",
+      "agreement_id": "agreement.apple.us.media",
+      "agreement_version_ids": [
+        "version.apple.us.media.demo.20260914"
+      ],
+      "clause_ids": [
+        "clause.apple.subscription.deadline.demo"
+      ],
+      "source_reference_ids": [
+        "source.apple.media.us.demo"
+      ],
+      "taxonomy": [
+        "F4"
+      ],
+      "finding_type": "model_issue",
+      "title": "Synthetic negative control: an overstrict free-trial timing implementation drops equality",
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "property_ids": [
+        "property.strict.mutation.equivalence.demo"
+      ],
+      "interpretation_ids": [
+        "interpretation.apple.inclusive.candidate"
+      ],
+      "assumption_ids": [
+        "assumption.elapsed.seconds",
+        "assumption.direct.billing",
+        "assumption.inclusive.candidate",
+        "assumption.cancellation.effective"
+      ],
+      "counterexample_ids": [
+        "counterexample.exact.cutoff.demo"
+      ],
+      "proof_artifact_ids": [
+        "proof.cutoff.replay.pending.demo"
+      ],
+      "review_record_ids": [
+        "review.semantic.pending.demo"
+      ],
+      "evidence_status": "draft",
+      "impact": {
+        "summary": "Checks detection of a deliberately injected equality-boundary mutation in a free-trial timing predicate.",
+        "scope": "Synthetic model fixture only, restricted to the before-first-charge free-trial timing test. No actual Apple defect, cancellation-right restriction or service behavior is asserted.",
+        "severity": "informational",
+        "is_actual_company_defect_claim": false
+      },
+      "status_axes": {
+        "proof": "pending",
+        "semantic": "unreviewed",
+        "legal": "not_applicable",
+        "publication": "draft"
+      },
+      "legal_outcome": "no_legal_determination",
+      "supersedes_finding_id": null,
+      "limitations": [
+        "Official source capture, offsets and hashes remain pending.",
+        "Integer seconds refer to trial start and successfully effective cancellation; receipt, processing delay and calendar/time-zone issues are excluded.",
+        "Only 0 <= cancel_second <= trial_end_second <= 172800 is used by the bounded demo.",
+        "This timing test does not determine late-cancellation rights, charging behavior or refund entitlement.",
+        "No solver, Lean kernel, axiom auditor or independent reviewer has executed or approved this example."
+      ]
+    },
+    {
+      "kind": "proof_artifact",
+      "id": "proof.cutoff.replay.pending.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "synthetic_fixture",
+      "property_ids": [
+        "property.strict.mutation.equivalence.demo"
+      ],
+      "counterexample_ids": [
+        "counterexample.exact.cutoff.demo"
+      ],
+      "model_ref": {
+        "registry_path": "models/registry.json",
+        "model_id": "apple.us.free.trial.deadline.candidate"
+      },
+      "artifact_kind": "lean_witness_replay",
+      "tool": {
+        "name": "lean",
+        "version": null
+      },
+      "input_digests": [
+        {
+          "path": "models/registry.json",
+          "status": "pending",
+          "sha256": null
+        },
+        {
+          "path": "TermsWitness/Models/Apple/Deadline.lean",
+          "status": "pending",
+          "sha256": null
+        }
+      ],
+      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
+      "theorem_name": "TermsWitness.Apple.Deadline.strictMutationRejected",
+      "command": "lake build TermsWitness.Models.Apple.Deadline",
+      "result": "pending",
+      "solver_result": "not_applicable",
+      "execution_run_ids": [],
+      "started_at": null,
+      "finished_at": null,
+      "log_path": null,
+      "output_sha256": null,
+      "axiom_audit_status": "pending",
+      "observed_axioms": null,
+      "observed_sorry_count": null,
+      "notes": "Proposed implementation target and reproduction command, not an existing tested artifact. Codex must register actual tool version, immutable input hashes, actual command, run ID, log and axiom dependencies after implementation. A record collection must not include a hash of itself."
+    },
+    {
+      "kind": "review_record",
+      "id": "review.semantic.pending.demo",
+      "schema_version": "0.1.0",
+      "record_origin": "review_record",
+      "subject_ids": [
+        "interpretation.apple.inclusive.candidate",
+        "norm.apple.cancel.inclusive.demo",
+        "finding.synthetic.strict.mutation.demo"
+      ],
+      "review_type": "semantic",
+      "status": "pending",
+      "reviewer": null,
+      "requested_at": null,
+      "decided_at": null,
+      "reviewed_input_digests": [],
+      "decision_summary": "No review has occurred. Confirm the official free-trial text, inclusive 86400-second boundary, successful-cancellation time origin and narrow timing-criterion scope; do not infer any loss of cancellation rights after the cutoff.",
+      "limitations": [
+        "No reviewer identity, independence determination or professional legal qualification is asserted."
+      ]
+    }
+  ]
+}

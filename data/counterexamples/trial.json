@@ -1,0 +1,17 @@
+{
+  "kind": "counterexample",
+  "id": "counterexample.trial",
+  "query_id": "A_boundary",
+  "query_sha256": "2f0c166bdb6350501465090a1f645d40ce56751292312a3a236b59ee3391fba5",
+  "assignments": {
+    "cancel": 0,
+    "ending": 86400
+  },
+  "replay_status": "passed",
+  "lean_witness": "TermsWitness.Generated.trialWitness",
+  "scope": [
+    "US English adult personal consumer",
+    "Apple Media Services subscription free trial before first paid charge",
+    "cancel is an effective event, measured in integer seconds from trial start"
+  ]
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc">
+  <title id="title">TermsWitness verification path</title>
+  <desc id="desc">Selected terms pass through explicit modeling, witness search, independent replay, and Lean checking before a draft review.</desc>
+  <rect width="1200" height="260" rx="20" fill="#f6f5f1"/>
+  <text x="54" y="53" fill="#23313a" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2">TERMSWITNESS / CHECK PATH</text>
+  <path d="M62 129 H1138" stroke="#a5b1b9" stroke-width="3"/>
+  <g fill="#145a85" stroke="#f6f5f1" stroke-width="8">
+    <circle cx="68" cy="129" r="15"/><circle cx="319" cy="129" r="15"/><circle cx="566" cy="129" r="15"/><circle cx="813" cy="129" r="15"/><circle cx="1062" cy="129" r="15"/>
+  </g>
+  <g fill="#182329" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="29" font-weight="650">
+    <text x="54" y="101">Source</text><text x="287" y="101">Model</text><text x="539" y="101">Z3</text><text x="779" y="101">Replay</text><text x="1031" y="101">Lean</text>
+  </g>
+  <g fill="#46545d" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21">
+    <text x="54" y="181">15 excerpts</text><text x="287" y="181">3 cases</text><text x="539" y="181">7 queries</text><text x="779" y="181">4 SAT checks</text><text x="1031" y="181">26 checked</text>
+  </g>
+  <text x="54" y="229" fill="#46545d" font-family="ui-monospace, Consolas, monospace" font-size="18">Selected scope · draft interpretation · no legal conclusion</text>
+</svg>

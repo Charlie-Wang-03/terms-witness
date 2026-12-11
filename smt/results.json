@@ -1,0 +1,77 @@
+{
+  "z3": "4.15.4",
+  "results": [
+    {
+      "id": "A_boundary",
+      "status": "sat",
+      "values": {
+        "cancel": 0,
+        "ending": 86400
+      },
+      "logic": "QF_LIA+Bool",
+      "timeout_ms": 10000,
+      "query_sha256": "2f0c166bdb6350501465090a1f645d40ce56751292312a3a236b59ee3391fba5"
+    },
+    {
+      "id": "A_monotonicity_negated",
+      "status": "unsat",
+      "values": {},
+      "logic": "QF_LIA+Bool",
+      "timeout_ms": 10000,
+      "query_sha256": "d555287d756d862a64bdff066a2779bbccf32d41efbcbc4418f70ce200b82852"
+    },
+    {
+      "id": "B_omitted_exception",
+      "status": "sat",
+      "values": {
+        "pastTwoYears": true,
+        "activeSubscription": true,
+        "otherException": false
+      },
+      "logic": "QF_LIA+Bool",
+      "timeout_ms": 10000,
+      "query_sha256": "a5ca25fdb31f64c26ddf71d89cc02bf44d148f7b12689a4a7e365434280e3591"
+    },
+    {
+      "id": "B_protection_negated",
+      "status": "unsat",
+      "values": {},
+      "logic": "QF_LIA+Bool",
+      "timeout_ms": 10000,
+      "query_sha256": "a223364c90aaf9e3fbc343e3439b6dcd2f866cbdb07d80b959a61765a7f096de"
+    },
+    {
+      "id": "B_premises_satisfiable",
+      "status": "sat",
+      "values": {
+        "pastTwoYears": true,
+        "activeSubscription": false,
+        "otherException": false
+      },
+      "logic": "QF_LIA+Bool",
+      "timeout_ms": 10000,
+      "query_sha256": "53b67647e614b44123ef5a9d2ba32f0b737a7d3f5241e6b37c89b1f736f06d6c"
+    },
+    {
+      "id": "C_endpoint",
+      "status": "sat",
+      "values": {
+        "elapsed": 30,
+        "window": 30
+      },
+      "logic": "QF_LIA+Bool",
+      "timeout_ms": 10000,
+      "query_sha256": "74ecc45521e45b35f438ae7aa39fa62737635ce5027782131eef276653e29a78"
+    },
+    {
+      "id": "C_inside_agreement_negated",
+      "status": "unsat",
+      "values": {},
+      "logic": "QF_LIA+Bool",
+      "timeout_ms": 10000,
+      "query_sha256": "84dc702d114651731949d9fb86efb283c30d2c8c207a09d9b8db3916d338cbe3"
+    }
+  ],
+  "independent_python_replay": "passed",
+  "scope": "model queries only; no company defect or legal finding established"
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "counterexample",
+  "id": "counterexample.activity",
+  "query_id": "B_omitted_exception",
+  "query_sha256": "a5ca25fdb31f64c26ddf71d89cc02bf44d148f7b12689a4a7e365434280e3591",
+  "assignments": {
+    "pastTwoYears": true,
+    "activeSubscription": true,
+    "otherException": false
+  },
+  "replay_status": "passed",
+  "lean_witness": "TermsWitness.Generated.activityWitness",
+  "scope": [
+    "US English adult personal Microsoft account",
+    "unlocked account and only the selected inactivity trigger",
+    "pastTwoYears is a reviewed applicable calendar-window predicate, not 730 elapsed days",
+    "otherException=false means reviewed absence; missing facts remain unknown"
+  ]
+}

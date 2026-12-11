@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.apple.free_trial.type",
+  "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 14940,
+    "end": 14984,
+    "span_sha256": "bc64d794db85bc358adae989aac7590058af6ab5a2b03af6de0aef886dfa8292"
+  },
+  "excerpt": "Certain Subscriptions may offer a free trial",
+  "excerpt_sha256": "bc64d794db85bc358adae989aac7590058af6ab5a2b03af6de0aef886dfa8292",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "primary_agreement"
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "proof_artifact",
+  "id": "proof.witness.closureWitness",
+  "theorem_name": "TermsWitness.Generated.closureWitness",
+  "source_file": "TermsWitness/Generated/Witnesses.lean",
+  "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "interpretation_id": "interpretation.microsoft.closure.exclusive",
+  "tool": "Lean 4.36.0",
+  "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+  "result": "kernel_checked",
+  "observed_axioms": [],
+  "source_sha256": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+  "execution_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+  "execution_log": "artifacts/attestations/execution.json",
+  "semantic_review": "pending"
+}

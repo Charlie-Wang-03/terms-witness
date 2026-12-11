@@ -1,0 +1,120 @@
+{
+  "coverage": {
+    "scope": "15 selected semantic fragments from three US English documents; no whole-agreement percentage",
+    "agreement_versions": 3,
+    "canonical_records": 92,
+    "fragments": {
+      "declared": 15,
+      "source_located": 15,
+      "structured": 15,
+      "candidate_interpretation": 15,
+      "modeled": 9,
+      "independently_reviewed": 0
+    },
+    "cases": 3,
+    "formal_declarations": 26,
+    "lean_sat_witnesses": 3,
+    "independent_semantic_reviews": 0,
+    "approved_public_findings": 0
+  },
+  "versions": [
+    {
+      "id": "apple-media-us-991f0f7cd3050171",
+      "agreement_id": "apple-media-us",
+      "official_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "retrieval_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html",
+      "observed_at": "2026-12-11T14:48:05+08:00",
+      "language": "en",
+      "country_version": "US",
+      "published_on": null,
+      "effective_on": null,
+      "last_updated_on": "2026-09-14",
+      "date_evidence": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+      "raw_sha256": "991f0f7cd3050171b63fe73b5317f6bce5382b85ba39a1d51fc0a469d06730a6",
+      "normalized_sha256": "e5a888b2cb302b2af126c0dbcf5d99120769637ffa1942605fc491fa96269b44",
+      "raw_bytes": 156343,
+      "normalized_bytes": 55916,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache",
+      "source_role": "primary_agreement"
+    },
+    {
+      "id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "agreement_id": "microsoft-activity-policy",
+      "official_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "retrieval_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+      "observed_at": "2026-12-11T14:48:05+08:00",
+      "language": "en",
+      "country_version": "US",
+      "published_on": "2019-07-01",
+      "effective_on": "2019-08-30",
+      "last_updated_on": "2020-11-06",
+      "date_evidence": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+      "raw_sha256": "c9f0d74c96f3faf39446000f117248f5cc5fcfabe7f4045a7d37f169e123e2ad",
+      "normalized_sha256": "e1cefb8570b8bf8c6ccc6a624ab848126b2e841b418b81e150a269e621d637aa",
+      "raw_bytes": 83630,
+      "normalized_bytes": 6731,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache",
+      "source_role": "referenced_policy"
+    },
+    {
+      "id": "microsoft-msa-us-87c0e478edb2583b",
+      "agreement_id": "microsoft-msa-us",
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "retrieval_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "observed_at": "2026-12-11T14:48:03+08:00",
+      "language": "en",
+      "country_version": "US",
+      "published_on": "2026-07-30",
+      "effective_on": "2026-09-30",
+      "last_updated_on": null,
+      "date_evidence": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+      "raw_sha256": "87c0e478edb2583b3b35bbff184648493c5a3b2a3127a0b00fdea93dc291bda8",
+      "normalized_sha256": "b3e105e60cf387c3a0d7d1a5c74f02b6245f2bfc3f2e107f4ca661d8df669690",
+      "raw_bytes": 305827,
+      "normalized_bytes": 116246,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache",
+      "source_role": "primary_agreement"
+    }
+  ],
+  "observations": [
+    {
+      "id": "finding.activity",
+      "title": "Microsoft subscription exception in inactivity model",
+      "finding_type": "model_issue",
+      "status_axes": {
+        "proof": "kernel_checked",
+        "semantic": "unreviewed",
+        "legal": "not_assessed",
+        "publication": "draft"
+      },
+      "dependency_sha256": "67047e2a695ba1dd2321e2f2d3e2e8529915995ec97e6e1e5c821967bc4b42eb"
+    },
+    {
+      "id": "finding.closure",
+      "title": "Microsoft voluntary closure endpoint sensitivity",
+      "finding_type": "interpretation_sensitivity",
+      "status_axes": {
+        "proof": "kernel_checked",
+        "semantic": "unreviewed",
+        "legal": "not_assessed",
+        "publication": "draft"
+      },
+      "dependency_sha256": "edd3d05ed02c40231b010c8570187a8b0d522f5a5d6c7e6ad604c2e136e03b25"
+    },
+    {
+      "id": "finding.trial",
+      "title": "Apple free trial equality boundary",
+      "finding_type": "model_issue",
+      "status_axes": {
+        "proof": "kernel_checked",
+        "semantic": "unreviewed",
+        "legal": "not_assessed",
+        "publication": "draft"
+      },
+      "dependency_sha256": "98843e377851aa5698c58deb6e851909f11ba231cd108acb917181266c880de8"
+    }
+  ]
+}

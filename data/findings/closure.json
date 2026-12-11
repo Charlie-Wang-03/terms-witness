@@ -1,0 +1,108 @@
+{
+  "kind": "finding",
+  "id": "finding.closure",
+  "title": "Microsoft voluntary closure endpoint sensitivity",
+  "finding_type": "interpretation_sensitivity",
+  "taxonomy": [
+    "F2"
+  ],
+  "agreement_version_ids": [
+    "microsoft-msa-us-87c0e478edb2583b"
+  ],
+  "clause_ids": [
+    "clause.msa.closure.request",
+    "clause.msa.closure.choice",
+    "clause.msa.closure.recovery",
+    "clause.msa.closure.expiry",
+    "clause.msa.closure.retention"
+  ],
+  "interpretation_ids": [
+    "interpretation.microsoft.closure.exclusive",
+    "interpretation.microsoft.closure.inclusive"
+  ],
+  "model_id": "microsoft.closure",
+  "assumptions": [
+    "US English adult personal account",
+    "user-initiated closure with selected 30 or 60 day window",
+    "elapsed is an exact abstract day coordinate",
+    "login means completed authentication and restoration requirements",
+    "local request IDs invalidate old timers"
+  ],
+  "scenario": "At the exact selected deadline, exclusive and inclusive suspension-window interpretations yield different local transition results.",
+  "limitation": "The text does not settle timestamp endpoint convention; this is no claim of actual closure behavior or universal account finality.",
+  "counterexample_id": "counterexample.closure",
+  "proof_artifact_ids": [
+    "proof.closure.thirty_days_admissible",
+    "proof.closure.login_day29",
+    "proof.closure.no_login_day29",
+    "proof.closure.endpoint_exclusive",
+    "proof.closure.endpoint_inclusive",
+    "proof.closure.endpoint_sensitive",
+    "proof.closure.login_inside",
+    "proof.closure.closed_absorbing",
+    "proof.closure.endpoints_agree_inside",
+    "proof.closure.request_starts_thirty",
+    "proof.closure.request_rejects_invalid",
+    "proof.closure.old_timer_ignored",
+    "proof.closure.wrong_request_ignored",
+    "proof.witness.closureWitness"
+  ],
+  "evidence_status": "kernel_checked",
+  "dependency_paths": [
+    "uv.lock",
+    "lean-toolchain",
+    "proofs/registry.json",
+    "models/registry.json",
+    "smt/results.json",
+    "src/termswitness/search.py",
+    "src/termswitness/verify.py",
+    "src/termswitness/evaluate.py",
+    "src/termswitness/generate.py",
+    "src/termswitness/ir.py",
+    "src/termswitness/validation.py",
+    "src/termswitness/canonical.py",
+    "scripts/seed_observations.py",
+    "TermsWitness/Generated/Witnesses.lean",
+    "TermsWitness/Models/Microsoft/Closure.lean",
+    "data/versions/microsoft-msa-us-87c0e478edb2583b.json",
+    "data/conditions/activity.domain.json",
+    "data/conditions/activity.trigger.json",
+    "data/conditions/closure.domain.json",
+    "data/conditions/trial.deadline.json",
+    "data/conditions/trial.domain.json",
+    "data/exceptions/other_activity.json",
+    "data/exceptions/subscription.json",
+    "data/exceptions/third_party_billing.json",
+    "data/norms/apple.trial_timing.json",
+    "data/norms/microsoft.close_request.json",
+    "data/norms/microsoft.inactivity.json",
+    "data/properties/activity.subscription.json",
+    "data/properties/closure.endpoint.json",
+    "data/properties/trial.boundary.json",
+    "data/jurisdictions/us-document-locale.json",
+    "data/clauses/msa.closure.request.json",
+    "data/sources/msa.closure.request.json",
+    "data/clauses/msa.closure.choice.json",
+    "data/sources/msa.closure.choice.json",
+    "data/clauses/msa.closure.recovery.json",
+    "data/sources/msa.closure.recovery.json",
+    "data/clauses/msa.closure.expiry.json",
+    "data/sources/msa.closure.expiry.json",
+    "data/clauses/msa.closure.retention.json",
+    "data/sources/msa.closure.retention.json",
+    "data/interpretations/interpretation.microsoft.closure.exclusive.json",
+    "data/interpretations/interpretation.microsoft.closure.inclusive.json"
+  ],
+  "dependency_sha256": "edd3d05ed02c40231b010c8570187a8b0d522f5a5d6c7e6ad604c2e136e03b25",
+  "status_axes": {
+    "proof": "kernel_checked",
+    "semantic": "unreviewed",
+    "legal": "not_assessed",
+    "publication": "draft"
+  },
+  "actual_company_defect_claim": false,
+  "reproduce": [
+    "uv run tw search --all --check",
+    "uv run tw verify --all"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.activity.exception.purchase",
+  "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "paraphrase": "Qualifying purchases form a distinct exception; the model aggregates it with other reviewed exceptions.",
+  "case": "activity",
+  "modeled": false,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.activity.exception.purchase"
+}

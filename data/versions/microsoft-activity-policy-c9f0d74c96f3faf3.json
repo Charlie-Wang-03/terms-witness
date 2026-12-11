@@ -1,0 +1,20 @@
+{
+  "id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "agreement_id": "microsoft-activity-policy",
+  "official_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+  "retrieval_url": "https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy",
+  "observed_at": "2026-12-11T14:48:05+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": "2019-07-01",
+  "effective_on": "2019-08-30",
+  "last_updated_on": "2020-11-06",
+  "date_evidence": "Official page labels; see quoted page and local full cache. Unknown fields remain null.",
+  "raw_sha256": "c9f0d74c96f3faf39446000f117248f5cc5fcfabe7f4045a7d37f169e123e2ad",
+  "normalized_sha256": "e1cefb8570b8bf8c6ccc6a624ab848126b2e841b418b81e150a269e621d637aa",
+  "raw_bytes": 83630,
+  "normalized_bytes": 6731,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

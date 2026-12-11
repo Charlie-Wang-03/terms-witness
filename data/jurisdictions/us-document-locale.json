@@ -1,0 +1,8 @@
+{
+  "kind": "jurisdiction",
+  "id": "jurisdiction.us.document_locale",
+  "country_code": "US",
+  "scope_kind": "document_locale",
+  "legal_system": "unspecified",
+  "state_law": "not_assessed"
+}

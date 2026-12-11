@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.msa.closure.request",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "paraphrase": "A user may request voluntary account closure; the local state machine models the request.",
+  "case": "closure",
+  "modeled": true,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.msa.closure.request"
+}

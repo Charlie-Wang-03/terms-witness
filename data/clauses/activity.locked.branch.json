@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.activity.locked.branch",
+  "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "paraphrase": "Locked accounts have a separate branch excluded from the selected unlocked-account model.",
+  "case": "activity",
+  "modeled": false,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.activity.locked.branch"
+}

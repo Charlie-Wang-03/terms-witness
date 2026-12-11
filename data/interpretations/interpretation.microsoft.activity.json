@@ -1,0 +1,7 @@
+{
+  "kind": "interpretation",
+  "id": "interpretation.microsoft.activity",
+  "summary": "An active associated subscription suppresses the selected inactivity trigger; other grounds are separate.",
+  "review_status": "unreviewed",
+  "independent_review": "pending"
+}

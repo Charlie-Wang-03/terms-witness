@@ -1,0 +1,32 @@
+{
+  "kind": "condition",
+  "id": "condition.trial.deadline",
+  "model_id": "apple.trial.deadline",
+  "result_sort": "bool",
+  "value": {
+    "op": "le",
+    "left": {
+      "op": "add",
+      "left": {
+        "op": "field",
+        "name": "cancel_second",
+        "sort": "int",
+        "unit": "seconds"
+      },
+      "right": {
+        "op": "int",
+        "value": 86400,
+        "unit": "seconds"
+      }
+    },
+    "right": {
+      "op": "field",
+      "name": "trial_end_second",
+      "sort": "int",
+      "unit": "seconds"
+    }
+  },
+  "source_reference_ids": [
+    "source.apple.free_trial.cutoff"
+  ]
+}

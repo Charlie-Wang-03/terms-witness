@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.activity.exception.subscription",
+  "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "paraphrase": "An associated active subscription maintains activity against this selected inactivity trigger.",
+  "case": "activity",
+  "modeled": true,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.activity.exception.subscription"
+}

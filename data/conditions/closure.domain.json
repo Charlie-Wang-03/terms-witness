@@ -1,0 +1,61 @@
+{
+  "kind": "condition",
+  "id": "condition.closure.domain",
+  "model_id": "microsoft.closure",
+  "result_sort": "bool",
+  "value": {
+    "op": "and",
+    "args": [
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "eq",
+            "left": {
+              "op": "field",
+              "name": "window",
+              "sort": "int",
+              "unit": "days"
+            },
+            "right": {
+              "op": "int",
+              "value": 30,
+              "unit": "days"
+            }
+          },
+          {
+            "op": "eq",
+            "left": {
+              "op": "field",
+              "name": "window",
+              "sort": "int",
+              "unit": "days"
+            },
+            "right": {
+              "op": "int",
+              "value": 60,
+              "unit": "days"
+            }
+          }
+        ]
+      },
+      {
+        "op": "le",
+        "left": {
+          "op": "int",
+          "value": 0,
+          "unit": "days"
+        },
+        "right": {
+          "op": "field",
+          "name": "elapsed",
+          "sort": "int",
+          "unit": "days"
+        }
+      }
+    ]
+  },
+  "source_reference_ids": [
+    "source.msa.closure.choice"
+  ]
+}

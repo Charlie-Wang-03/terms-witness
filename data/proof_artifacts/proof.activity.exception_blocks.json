@@ -1,0 +1,16 @@
+{
+  "kind": "proof_artifact",
+  "id": "proof.activity.exception_blocks",
+  "theorem_name": "TermsWitness.Activity.exception_blocks",
+  "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
+  "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "interpretation_id": "interpretation.microsoft.activity",
+  "tool": "Lean 4.36.0",
+  "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+  "result": "kernel_checked",
+  "observed_axioms": [],
+  "source_sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+  "execution_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+  "execution_log": "artifacts/attestations/execution.json",
+  "semantic_review": "pending"
+}

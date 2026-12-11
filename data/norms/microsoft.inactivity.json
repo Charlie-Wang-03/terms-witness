@@ -1,0 +1,22 @@
+{
+  "kind": "norm",
+  "id": "norm.microsoft.inactivity",
+  "model_id": "microsoft.activity",
+  "modality": "power",
+  "definition_nature": "normative_position",
+  "holder_role": "microsoft",
+  "action_id": "close_for_inactivity",
+  "guard_condition_id": "condition.activity.trigger",
+  "exception_ids": [
+    "exception.subscription",
+    "exception.other_activity"
+  ],
+  "clause_ids": [
+    "clause.msa.activity.base",
+    "clause.activity.exception.subscription"
+  ],
+  "overrides_norm_ids": [],
+  "priority_basis": "none",
+  "status": "candidate_unreviewed",
+  "scope": "US adult personal consumer; case-limited"
+}

@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "declarations": 26,
+  "axioms": {
+    "TermsWitness.Trial.exact_boundary": [],
+    "TermsWitness.Trial.strict_mutant_rejected": [],
+    "TermsWitness.Trial.one_second_late": [],
+    "TermsWitness.Trial.earlier_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TermsWitness.Trial.encoding_mutation_difference": [],
+    "TermsWitness.Activity.naive_misclassification": [],
+    "TermsWitness.Activity.exception_blocks": [],
+    "TermsWitness.Activity.subscription_protection": [
+      "propext"
+    ],
+    "TermsWitness.Activity.ordinary_trigger": [],
+    "TermsWitness.Activity.naive_counterexample": [],
+    "TermsWitness.Closure.thirty_days_admissible": [],
+    "TermsWitness.Closure.login_day29": [],
+    "TermsWitness.Closure.no_login_day29": [],
+    "TermsWitness.Closure.endpoint_exclusive": [],
+    "TermsWitness.Closure.endpoint_inclusive": [],
+    "TermsWitness.Closure.endpoint_sensitive": [],
+    "TermsWitness.Closure.login_inside": [
+      "propext"
+    ],
+    "TermsWitness.Closure.closed_absorbing": [],
+    "TermsWitness.Closure.endpoints_agree_inside": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TermsWitness.Closure.request_starts_thirty": [
+      "propext"
+    ],
+    "TermsWitness.Closure.request_rejects_invalid": [
+      "propext"
+    ],
+    "TermsWitness.Closure.old_timer_ignored": [
+      "propext"
+    ],
+    "TermsWitness.Closure.wrong_request_ignored": [
+      "propext"
+    ],
+    "TermsWitness.Generated.trialWitness": [],
+    "TermsWitness.Generated.activityWitness": [],
+    "TermsWitness.Generated.closureWitness": []
+  },
+  "commands": [
+    {
+      "step": "build",
+      "argv": [
+        "lake",
+        "build"
+      ],
+      "cwd": ".",
+      "started_at": "2026-12-11T10:42:48.573173+00:00",
+      "finished_at": "2026-12-11T10:42:48.845394+00:00",
+      "exit_code": 0,
+      "log_sha256": "80815f53fe22188cec5646c3d7cd3aa901cfd11332882f1a91b530d8ffa15afe"
+    },
+    {
+      "step": "axioms",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "TermsWitness/AxiomAudit.lean"
+      ],
+      "cwd": ".",
+      "started_at": "2026-12-11T10:42:48.847393+00:00",
+      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "exit_code": 0,
+      "log_sha256": "9996582baf13a1eaae3a1c885f4a0dfd53a839cc886c1d4e4b82d245b4644172"
+    }
+  ],
+  "input_sha256": {
+    "TermsWitness.lean": "861073a43c3f05469630bb3a8b8d99eba8f1f63214050cd3979f81e1f0ffb7c9",
+    "TermsWitness/Core/Semantics.lean": "1540def397436ba73ebc45116daff128f684331d4a571e87b0dbd20885fdd7e9",
+    "TermsWitness/Generated/Witnesses.lean": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+    "TermsWitness/Models/Apple/Deadline.lean": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+    "TermsWitness/Models/Microsoft/Activity.lean": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+    "TermsWitness/Models/Microsoft/Closure.lean": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+    "TermsWitness/AxiomAudit.lean": "166392008642438f21bc9787a98388143433a6141e3126952d9a3332c0811188",
+    "proofs/registry.json": "ce9135fe1cd90e70aa0c9becc748c7c7ac7541595bb8b2deda74df1cfba858e1",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "scope": "model-level kernel results; independent semantic review pending",
+  "public_log_path_policy": "checkout path replaced with <checkout>; unmodified output is retained in ignored *.raw.log"
+}

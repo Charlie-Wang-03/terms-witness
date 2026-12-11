@@ -1,0 +1,9 @@
+# Third-party materials
+
+TermsWitness original Python code, Lean models, tests and static site generator use the Apache License 2.0 in `LICENSE`. Original authored reports use CC BY 4.0; see `reports/LICENSE.md`.
+
+The Microsoft Services Agreement, Microsoft account activity policy and Apple Media Services terms remain their owners' materials. The project does not claim a license to redistribute complete responses. Only short source excerpts and factual hashes/locators are stored in tracked `data/`; complete response bytes and extracted text remain in ignored `.cache/sources/`. Their inclusion in a private local cache does not establish permission to republish them.
+
+Runtime dependencies pinned in `uv.lock`: `z3-solver==4.15.4.0`, `jsonschema==4.25.1`, and their locked transitive dependencies. Lean `leanprover/lean4:v4.36.0` supplies Std. Consult each upstream package for its own license before distribution; the TermsWitness license does not replace those licenses.
+
+The handoff PoC, original design documents, and original research inputs are retained in a private local archive and are not part of this public tree. This repository publishes the independently built root project and its selected, short source excerpts.

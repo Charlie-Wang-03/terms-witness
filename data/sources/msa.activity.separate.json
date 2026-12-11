@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.msa.activity.separate",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 12625,
+    "end": 12646,
+    "span_sha256": "d115ee67589797dd7f30c93759397f3016fa5e6a587ccf3c2200ffb2d0b0a849"
+  },
+  "excerpt": "OneDrive (separately)",
+  "excerpt_sha256": "d115ee67589797dd7f30c93759397f3016fa5e6a587ccf3c2200ffb2d0b0a849",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "primary_agreement"
+}

@@ -1,0 +1,48 @@
+"""Initial formal declaration registry from reviewed model files.
+
+Run after edits; review the diff. Verification later treats the JSON as a
+baseline and does not regenerate it to hide missing declarations.
+"""
+import json
+import re
+from pathlib import Path
+from termswitness.corpus import ROOT, load_versions
+
+
+def main():
+    versions = {v["agreement_id"]: v["id"] for v in load_versions()}
+    specs = [
+        ("apple.trial.deadline", "TermsWitness/Models/Apple/Deadline.lean", "Trial", "apple-media-us", "interpretation.apple.inclusive"),
+        ("microsoft.activity", "TermsWitness/Models/Microsoft/Activity.lean", "Activity", "microsoft-activity-policy", "interpretation.microsoft.activity"),
+        ("microsoft.closure", "TermsWitness/Models/Microsoft/Closure.lean", "Closure", "microsoft-msa-us", "interpretation.microsoft.closure.exclusive"),
+    ]
+    models = []
+    proofs = []
+    for model_id, file, namespace, agreement, interpretation in specs:
+        models.append({"id": model_id, "implementation": "handwritten", "lean_module": file.replace("/", ".").removesuffix(".lean"),
+                       "source_version_id": versions[agreement], "interpretation_ids": [interpretation] + (["interpretation.microsoft.closure.inclusive"] if namespace == "Closure" else []),
+                       "scope": "US English adult personal consumer; scenario-limited", "review_status": "unreviewed"})
+        text = (ROOT / file).read_text(encoding="utf-8")
+        for name in re.findall(r"^theorem\s+(\w+)", text, re.M):
+            proofs.append({"name": f"TermsWitness.{namespace}.{name}", "file": file,
+                           "model_id": model_id, "source_version_id": versions[agreement],
+                           "interpretation_id": interpretation, "proof_artifact_id": "proof." + namespace.lower() + "." + name})
+    file = "TermsWitness/Generated/Witnesses.lean"
+    for name, model_id, agreement, interpretation in [
+        ("trialWitness", "apple.trial.deadline", "apple-media-us", "interpretation.apple.inclusive"),
+        ("activityWitness", "microsoft.activity", "microsoft-activity-policy", "interpretation.microsoft.activity"),
+        ("closureWitness", "microsoft.closure", "microsoft-msa-us", "interpretation.microsoft.closure.exclusive"),
+    ]:
+        proofs.append({"name": "TermsWitness.Generated." + name, "file": file, "model_id": model_id,
+                       "source_version_id": versions[agreement], "interpretation_id": interpretation,
+                       "proof_artifact_id": "proof.witness." + name})
+    for path, payload in [("models/registry.json", {"schema_version": "0.1.0", "models": models}),
+                          ("proofs/registry.json", {"schema_version": "0.1.0", "declarations": proofs})]:
+        target = ROOT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(len(models), "models", len(proofs), "formal declarations")
+
+
+if __name__ == "__main__":
+    main()

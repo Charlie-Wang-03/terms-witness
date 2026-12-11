@@ -1,0 +1,8 @@
+.venv/
+.lake/
+.cache/
+site/
+artifacts/runs/
+reports/release-candidate.json
+__pycache__/
+*.pyc

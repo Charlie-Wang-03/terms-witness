@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.msa.closure.choice",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 14261,
+    "end": 14281,
+    "span_sha256": "6a265425fccb256c50ad5a6070f6e4dc363b013b9382dff19586812625648f5d"
+  },
+  "excerpt": "either 30 or 60 days",
+  "excerpt_sha256": "6a265425fccb256c50ad5a6070f6e4dc363b013b9382dff19586812625648f5d",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "primary_agreement"
+}

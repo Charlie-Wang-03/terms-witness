@@ -1,0 +1,7 @@
+{
+  "kind": "interpretation",
+  "id": "interpretation.apple.inclusive",
+  "summary": "Inclusive at exactly 24 hours for the free-trial timing criterion; strict inequality is a test mutation.",
+  "review_status": "unreviewed",
+  "independent_review": "pending"
+}

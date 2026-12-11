@@ -1,0 +1,19 @@
+{
+  "kind": "exception",
+  "id": "exception.subscription",
+  "model_id": "microsoft.activity",
+  "applies_to_norm_ids": [
+    "norm.microsoft.inactivity"
+  ],
+  "guard": {
+    "op": "field",
+    "name": "activeSubscription",
+    "sort": "bool",
+    "unit": null
+  },
+  "effect": "disable_rule",
+  "basis": "source_exception",
+  "source_reference_ids": [
+    "source.activity.exception.subscription"
+  ]
+}

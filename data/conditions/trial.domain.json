@@ -1,0 +1,41 @@
+{
+  "kind": "condition",
+  "id": "condition.trial.domain",
+  "model_id": "apple.trial.deadline",
+  "result_sort": "bool",
+  "value": {
+    "op": "and",
+    "args": [
+      {
+        "op": "le",
+        "left": {
+          "op": "int",
+          "value": 0,
+          "unit": "seconds"
+        },
+        "right": {
+          "op": "field",
+          "name": "cancel_second",
+          "sort": "int",
+          "unit": "seconds"
+        }
+      },
+      {
+        "op": "le",
+        "left": {
+          "op": "field",
+          "name": "cancel_second",
+          "sort": "int",
+          "unit": "seconds"
+        },
+        "right": {
+          "op": "field",
+          "name": "trial_end_second",
+          "sort": "int",
+          "unit": "seconds"
+        }
+      }
+    ]
+  },
+  "source_reference_ids": []
+}

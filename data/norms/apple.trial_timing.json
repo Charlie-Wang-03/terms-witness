@@ -1,0 +1,20 @@
+{
+  "kind": "norm",
+  "id": "norm.apple.trial_timing",
+  "model_id": "apple.trial.deadline",
+  "modality": "timing_condition",
+  "definition_nature": "timing_criterion",
+  "holder_role": "consumer",
+  "action_id": "cancel_free_trial",
+  "guard_condition_id": "condition.trial.deadline",
+  "exception_ids": [
+    "exception.third_party_billing"
+  ],
+  "clause_ids": [
+    "clause.apple.free_trial.cutoff"
+  ],
+  "overrides_norm_ids": [],
+  "priority_basis": "none",
+  "status": "candidate_unreviewed",
+  "scope": "US adult personal consumer; case-limited"
+}

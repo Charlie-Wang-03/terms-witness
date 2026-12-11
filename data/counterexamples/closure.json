@@ -1,0 +1,19 @@
+{
+  "kind": "counterexample",
+  "id": "counterexample.closure",
+  "query_id": "C_endpoint",
+  "query_sha256": "74ecc45521e45b35f438ae7aa39fa62737635ce5027782131eef276653e29a78",
+  "assignments": {
+    "elapsed": 30,
+    "window": 30
+  },
+  "replay_status": "passed",
+  "lean_witness": "TermsWitness.Generated.closureWitness",
+  "scope": [
+    "US English adult personal account",
+    "user-initiated closure with selected 30 or 60 day window",
+    "elapsed is an exact abstract day coordinate",
+    "login means completed authentication and restoration requirements",
+    "local request IDs invalidate old timers"
+  ]
+}

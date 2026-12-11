@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.msa.closure.retention",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "paraphrase": "Legal retention, return or transfer qualifies the data-consequence passage; it is outside the local closure transition.",
+  "case": "closure",
+  "modeled": false,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.msa.closure.retention"
+}

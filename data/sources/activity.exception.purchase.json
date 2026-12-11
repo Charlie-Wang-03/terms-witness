@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.activity.exception.purchase",
+  "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 1862,
+    "end": 1871,
+    "span_sha256": "a0718ef8e427183fd892d83ae60cc023b92170e300d587d31730c2161f2839fd"
+  },
+  "excerpt": "Purchases",
+  "excerpt_sha256": "a0718ef8e427183fd892d83ae60cc023b92170e300d587d31730c2161f2839fd",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "referenced_policy"
+}

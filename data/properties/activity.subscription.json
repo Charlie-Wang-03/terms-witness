@@ -1,0 +1,11 @@
+{
+  "kind": "verification_property",
+  "id": "property.activity.subscription",
+  "model_id": "microsoft.activity",
+  "interpretation_id": "interpretation.microsoft.activity",
+  "query_id": "B_omitted_exception",
+  "theorem_name": "TermsWitness.Activity.subscription_protection",
+  "property_family": "exception_priority",
+  "origin": "model_or_external_audit",
+  "status": "kernel_checked_model_only"
+}

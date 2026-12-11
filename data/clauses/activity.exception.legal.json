@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.activity.exception.legal",
+  "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "paraphrase": "Legal requirements and other communicated provisions can preserve activity; no legal conclusion is made.",
+  "case": "activity",
+  "modeled": false,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.activity.exception.legal"
+}

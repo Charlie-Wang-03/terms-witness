@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.msa.closure.expiry",
+  "agreement_version_id": "microsoft-msa-us-87c0e478edb2583b",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 14317,
+    "end": 14348,
+    "span_sha256": "0b3a155d72c84a1472b4aca434c6b4cecc7745afd8dcea2086e6e00915bda822"
+  },
+  "excerpt": "After that 30- or 60-day period",
+  "excerpt_sha256": "0b3a155d72c84a1472b4aca434c6b4cecc7745afd8dcea2086e6e00915bda822",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "primary_agreement"
+}

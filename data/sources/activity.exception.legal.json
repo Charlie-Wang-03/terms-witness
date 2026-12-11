@@ -1,0 +1,15 @@
+{
+  "kind": "source_reference",
+  "id": "source.activity.exception.legal",
+  "agreement_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "locator": {
+    "method": "normalized_codepoints",
+    "start": 4173,
+    "end": 4191,
+    "span_sha256": "2b47325b0264b98d4ef6364957e85aa7c9f5571a6d918e7f3791446330fb102c"
+  },
+  "excerpt": "Legal Requirements",
+  "excerpt_sha256": "2b47325b0264b98d4ef6364957e85aa7c9f5571a6d918e7f3791446330fb102c",
+  "redistribution": "short_quote_for_analysis",
+  "source_role": "referenced_policy"
+}

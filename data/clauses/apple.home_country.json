@@ -1,0 +1,14 @@
+{
+  "kind": "clause",
+  "id": "clause.apple.home_country",
+  "agreement_version_id": "apple-media-us-991f0f7cd3050171",
+  "paraphrase": "Service availability depends on the account's Home Country; US page locale is not a conclusion about state law.",
+  "case": "trial",
+  "modeled": false,
+  "interpretation_status": "unreviewed",
+  "independent_review": "pending",
+  "country_version": "US",
+  "language": "en",
+  "adult_personal_consumer": true,
+  "source_reference_id": "source.apple.home_country"
+}

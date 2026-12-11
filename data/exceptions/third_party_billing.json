@@ -1,0 +1,17 @@
+{
+  "kind": "exception",
+  "id": "exception.third_party_billing",
+  "model_id": "apple.trial.deadline",
+  "applies_to_norm_ids": [
+    "norm.apple.trial_timing"
+  ],
+  "guard": {
+    "op": "field",
+    "name": "third_party_billing",
+    "sort": "bool",
+    "unit": null
+  },
+  "effect": "disable_rule",
+  "basis": "scope_exclusion",
+  "source_reference_ids": []
+}

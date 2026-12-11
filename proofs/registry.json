@@ -1,0 +1,213 @@
+{
+  "schema_version": "0.1.0",
+  "declarations": [
+    {
+      "name": "TermsWitness.Trial.exact_boundary",
+      "file": "TermsWitness/Models/Apple/Deadline.lean",
+      "model_id": "apple.trial.deadline",
+      "source_version_id": "apple-media-us-991f0f7cd3050171",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "proof_artifact_id": "proof.trial.exact_boundary"
+    },
+    {
+      "name": "TermsWitness.Trial.strict_mutant_rejected",
+      "file": "TermsWitness/Models/Apple/Deadline.lean",
+      "model_id": "apple.trial.deadline",
+      "source_version_id": "apple-media-us-991f0f7cd3050171",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "proof_artifact_id": "proof.trial.strict_mutant_rejected"
+    },
+    {
+      "name": "TermsWitness.Trial.one_second_late",
+      "file": "TermsWitness/Models/Apple/Deadline.lean",
+      "model_id": "apple.trial.deadline",
+      "source_version_id": "apple-media-us-991f0f7cd3050171",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "proof_artifact_id": "proof.trial.one_second_late"
+    },
+    {
+      "name": "TermsWitness.Trial.earlier_preserves",
+      "file": "TermsWitness/Models/Apple/Deadline.lean",
+      "model_id": "apple.trial.deadline",
+      "source_version_id": "apple-media-us-991f0f7cd3050171",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "proof_artifact_id": "proof.trial.earlier_preserves"
+    },
+    {
+      "name": "TermsWitness.Trial.encoding_mutation_difference",
+      "file": "TermsWitness/Models/Apple/Deadline.lean",
+      "model_id": "apple.trial.deadline",
+      "source_version_id": "apple-media-us-991f0f7cd3050171",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "proof_artifact_id": "proof.trial.encoding_mutation_difference"
+    },
+    {
+      "name": "TermsWitness.Activity.naive_misclassification",
+      "file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "model_id": "microsoft.activity",
+      "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "proof_artifact_id": "proof.activity.naive_misclassification"
+    },
+    {
+      "name": "TermsWitness.Activity.exception_blocks",
+      "file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "model_id": "microsoft.activity",
+      "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "proof_artifact_id": "proof.activity.exception_blocks"
+    },
+    {
+      "name": "TermsWitness.Activity.subscription_protection",
+      "file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "model_id": "microsoft.activity",
+      "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "proof_artifact_id": "proof.activity.subscription_protection"
+    },
+    {
+      "name": "TermsWitness.Activity.ordinary_trigger",
+      "file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "model_id": "microsoft.activity",
+      "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "proof_artifact_id": "proof.activity.ordinary_trigger"
+    },
+    {
+      "name": "TermsWitness.Activity.naive_counterexample",
+      "file": "TermsWitness/Models/Microsoft/Activity.lean",
+      "model_id": "microsoft.activity",
+      "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "proof_artifact_id": "proof.activity.naive_counterexample"
+    },
+    {
+      "name": "TermsWitness.Closure.thirty_days_admissible",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.thirty_days_admissible"
+    },
+    {
+      "name": "TermsWitness.Closure.login_day29",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.login_day29"
+    },
+    {
+      "name": "TermsWitness.Closure.no_login_day29",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.no_login_day29"
+    },
+    {
+      "name": "TermsWitness.Closure.endpoint_exclusive",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.endpoint_exclusive"
+    },
+    {
+      "name": "TermsWitness.Closure.endpoint_inclusive",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.endpoint_inclusive"
+    },
+    {
+      "name": "TermsWitness.Closure.endpoint_sensitive",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.endpoint_sensitive"
+    },
+    {
+      "name": "TermsWitness.Closure.login_inside",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.login_inside"
+    },
+    {
+      "name": "TermsWitness.Closure.closed_absorbing",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.closed_absorbing"
+    },
+    {
+      "name": "TermsWitness.Closure.endpoints_agree_inside",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.endpoints_agree_inside"
+    },
+    {
+      "name": "TermsWitness.Closure.request_starts_thirty",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.request_starts_thirty"
+    },
+    {
+      "name": "TermsWitness.Closure.request_rejects_invalid",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.request_rejects_invalid"
+    },
+    {
+      "name": "TermsWitness.Closure.old_timer_ignored",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.old_timer_ignored"
+    },
+    {
+      "name": "TermsWitness.Closure.wrong_request_ignored",
+      "file": "TermsWitness/Models/Microsoft/Closure.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.closure.wrong_request_ignored"
+    },
+    {
+      "name": "TermsWitness.Generated.trialWitness",
+      "file": "TermsWitness/Generated/Witnesses.lean",
+      "model_id": "apple.trial.deadline",
+      "source_version_id": "apple-media-us-991f0f7cd3050171",
+      "interpretation_id": "interpretation.apple.inclusive",
+      "proof_artifact_id": "proof.witness.trialWitness"
+    },
+    {
+      "name": "TermsWitness.Generated.activityWitness",
+      "file": "TermsWitness/Generated/Witnesses.lean",
+      "model_id": "microsoft.activity",
+      "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "interpretation_id": "interpretation.microsoft.activity",
+      "proof_artifact_id": "proof.witness.activityWitness"
+    },
+    {
+      "name": "TermsWitness.Generated.closureWitness",
+      "file": "TermsWitness/Generated/Witnesses.lean",
+      "model_id": "microsoft.closure",
+      "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
+      "interpretation_id": "interpretation.microsoft.closure.exclusive",
+      "proof_artifact_id": "proof.witness.closureWitness"
+    }
+  ]
+}
