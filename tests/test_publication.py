@@ -30,7 +30,13 @@ class PublicationTests(unittest.TestCase):
 
     def test_bilingual_site_keeps_source_text_and_case_status(self):
         rendered = site.outputs()  # Also checks every generated local link and anchor.
-        self.assertEqual(len([name for name in rendered if name.endswith(".html")]), 20)
+        self.assertEqual(len([name for name in rendered if name.endswith(".html")]), 22)
+        self.assertIn("glossary-grid", rendered["guide.html"])
+        self.assertIn("glossary-grid", rendered["zh-CN/guide.html"])
+        sources = {item["id"]: item for item in records("sources")}
+        clauses = {item["id"]: item for item in records("clauses")}
+        interpretations = {item["id"]: item for item in records("interpretations")}
+        witnesses = {item["id"]: item for item in records("counterexamples")}
         for source in records("sources"):
             excerpt = escape(source["excerpt"], quote=True)
             self.assertIn(excerpt, rendered["sources.html"])
@@ -39,10 +45,21 @@ class PublicationTests(unittest.TestCase):
             slug = finding["id"].rsplit(".", 1)[-1]
             for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
                 detail = rendered[f"{prefix}cases/{slug}.html"]
+                presentation = site.EDITORIAL[language]["cases"][finding["id"]]
+                lead = clauses[presentation["lead_clause_id"]]
+                excerpt = sources[lead["source_reference_id"]]["excerpt"]
                 self.assertIn(f'<html lang="{language}">', detail)
+                self.assertIn(escape(presentation["reader_title"], quote=True), detail)
+                self.assertIn(escape(excerpt, quote=True), detail)
+                self.assertIn("evidence-chain", detail)
                 self.assertIn("technical-details", detail)
                 self.assertIn(finding["dependency_sha256"], detail)
                 self.assertIn(site.label(language, finding["status_axes"]["publication"]), detail)
+                for ident in finding["interpretation_ids"]:
+                    self.assertIn(escape(site.localized(language, "interpretations", interpretations[ident], "summary"), quote=True), detail)
+                for name, value in witnesses[finding["counterexample_id"]]["assignments"].items():
+                    self.assertIn(f"<code>{name}</code>", detail)
+                    self.assertIn(f"<code>{str(value).lower()}</code>", detail)
             self.assertIn(site.COPY["zh-CN"]["cases"][finding["id"]]["scenario"],
                           rendered[f"zh-CN/cases/{slug}.html"])
 

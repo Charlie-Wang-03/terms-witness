@@ -1,0 +1,226 @@
+{
+  "en": {
+    "cases": {
+      "finding.trial": {
+        "reader_title": "Does exactly 24 hours before a free trial ends count?",
+        "card_summary": "A one-second change flips the local timing test. The example checks a model boundary, not a charge or refund.",
+        "hook": "Imagine a qualifying free trial with an end time fixed in the model. A cancellation takes effect exactly 24 hours earlier. Does the selected timing condition include that instant?",
+        "walkthrough": [
+          {"title": "Set a narrow clock", "body": "The example uses abstract integer seconds and assumes that cancellation has already taken effect. It concerns a qualifying subscription free trial before the first paid charge. A submitted request that has not taken effect, third-party billing, and a real account outcome are separate questions."},
+          {"title": "Write the boundary explicitly", "body": "The candidate reading of ‘at least 24 hours’ uses cancellation time plus 86,400 seconds less than or equal to trial end. A deliberately overstrict test mutation replaces the equality with a strict inequality. They agree before the boundary and differ exactly at it."},
+          {"title": "Check both sides", "body": "The registered witness places cancellation at second 0 and trial end at second 86,400. The inclusive timing test accepts that pair; the strict mutation rejects it. Moving cancellation one second later fails the inclusive test. Lean checks these statements about the model."}
+        ],
+        "comparison": {
+          "display": "timeline",
+          "caption": "A timing criterion inside the selected model, not a prediction of a charge or refund.",
+          "headers": ["Effective cancellation", "Inclusive candidate", "Strict test mutation"],
+          "rows": [
+            ["25 hours before end", "Meets criterion", "Meets criterion"],
+            ["Exactly 24 hours before end", "Meets criterion", "Fails criterion"],
+            ["23 h 59 m 59 s before end", "Fails criterion", "Fails criterion"]
+          ],
+          "reading": "The middle row is the entire disagreement. ‘At least’ is modeled with equality included; the strict column is an intentional test mutation, not a second reading of the official passage."
+        },
+        "lead_clause_id": "clause.apple.free_trial.cutoff",
+        "model_reading": "The local Timely rule requires a nonnegative effective cancellation time and cancellation plus 86,400 seconds no later than trial end. The comparison also checks a deliberately strict mutation.",
+        "witness_reading": "The registered candidate fixes cancellation at second 0 and trial end at second 86,400. Python replay passed; Lean checks the equality boundary and the strict-mutation difference."
+      },
+      "finding.activity": {
+        "reader_title": "Can an active subscription change this inactivity result?",
+        "card_summary": "A time-only trigger and an exception-aware trigger reach different results for the selected account inactivity ground.",
+        "hook": "Suppose the general sign-in window applies, the account is unlocked, and an associated subscription is active. A time-only check flags inactivity. What happens when the selected exception is included?",
+        "walkthrough": [
+          {"title": "Keep the account branch fixed", "body": "This example concerns an adult personal Microsoft account that is unlocked and only the selected account-inactivity ground. Locked accounts, Outlook inboxes, OneDrive objects, and other closure grounds are outside this local model."},
+          {"title": "Supply reviewed facts", "body": "The example sets the applicable past-two-years predicate to true, active associated subscription to true, and other reviewed exception to false. The first predicate is a calendar-window judgment, not a count of 730 elapsed days. A missing exception fact remains unknown and cannot be silently entered as false."},
+          {"title": "Compare two questions", "body": "The time-only trigger asks just whether the window predicate holds. The selected model also asks whether the subscription and other reviewed exceptions are absent. For the registered witness, the simple trigger fires and the selected trigger does not. This demonstrates a possible modeling omission, not an observed company action."}
+        ],
+        "comparison": {
+          "display": "branch",
+          "visual_intro": "Selected trigger = window predicate AND no active subscription AND no reviewed other exception",
+          "caption": "Only the selected inactivity trigger; the rows assume other exceptions were reviewed and found absent.",
+          "headers": ["Reviewed facts", "Time-only trigger", "Selected trigger"],
+          "rows": [
+            ["Window predicate true; subscription inactive", "Fires", "Fires"],
+            ["Window predicate true; subscription active", "Fires", "Blocked"],
+            ["Window predicate false; subscription inactive", "Does not fire", "Does not fire"]
+          ],
+          "reading": "The highlighted middle row is the registered counterexample. An unknown subscription or exception status is not equivalent to ‘inactive’ or ‘absent’; it needs separate review."
+        },
+        "lead_clause_id": "clause.activity.exception.subscription",
+        "model_reading": "The selected InactivityTrigger requires the applicable calendar-window predicate, no active associated subscription, and no other reviewed exception. A time-only comparison omits the subscription condition.",
+        "witness_reading": "The registered candidate sets the window predicate and active subscription to true, and other reviewed exceptions to false. Python replay passed; Lean checks that the time-only trigger fires while the selected trigger is blocked."
+      },
+      "finding.closure": {
+        "reader_title": "Does a login at the exact deadline fall inside the window?",
+        "card_summary": "Two candidate endpoint readings agree before the deadline and diverge at it; the text does not settle the timestamp convention.",
+        "hook": "A voluntary closure request selected a 30-day suspension window. In the local state machine, a qualifying login occurs at the exact day-30 coordinate. Is the window still open at that instant?",
+        "walkthrough": [
+          {"title": "Choose one request", "body": "The local state machine starts with a user-initiated closure request and a selected 30- or 60-day window. This example uses 30 days. A request identifier keeps an old timer from affecting a later request; that bookkeeping belongs to the model, not to a claim about a provider’s system."},
+          {"title": "Hold the login fixed", "body": "Assume the account is pending and login means completed authentication and restoration requirements. Elapsed time is an exact abstract day coordinate. The source passage does not specify whether the precise endpoint instant is inside or outside the suspension window."},
+          {"title": "Compare two candidate readings", "body": "The exclusive reading uses elapsed time strictly less than 30; the inclusive reading allows equality. Both restore active status on day 29, but at day 30 the local transitions differ. The registered witness checks that disagreement. Neither branch establishes actual closure behavior or universal finality."}
+        ],
+        "comparison": {
+          "display": "table",
+          "caption": "Local transition from pending with a completed qualifying login and a 30-day window.",
+          "headers": ["Login coordinate", "Exclusive endpoint", "Inclusive endpoint"],
+          "rows": [
+            ["Day 29", "Active", "Active"],
+            ["Exactly day 30", "Closed", "Active"],
+            ["Day 31", "Closed", "Closed"]
+          ],
+          "reading": "The middle row isolates the interpretation choice. ‘Closed’ and ‘Active’ are local model states; the page does not assert a real account’s state at a wall-clock timestamp."
+        },
+        "lead_clause_id": "clause.msa.closure.recovery",
+        "model_reading": "The local InWindow rule has two endpoint parameters: exclusive uses elapsed less than the selected window, inclusive allows equality. The state transition is evaluated under each reading separately.",
+        "witness_reading": "The registered candidate sets elapsed time and the chosen window to 30 abstract days. Python replay passed; Lean checks that a completed qualifying login yields different local states under the two endpoint readings."
+      }
+    },
+    "guide": {
+      "eyebrow": "START HERE",
+      "title": "How to read a checked model result",
+      "lede": "No Lean or solver background is needed to follow the three case notes. Begin with a question, read the assumptions, and use the source trail when you want to inspect how the answer was constructed.",
+      "start_title": "Choose a reading path",
+      "start_paragraphs": [
+        "The case pages ask one narrow question at a time. Their diagrams compare outcomes inside a stated model; they are not accounts of what a company actually did. A short status note separates a checked model statement from an unreviewed source interpretation.",
+        "If you want to check the chain, open the visible path from an official short excerpt through a candidate interpretation and model question to a concrete witness. The source browser holds all 15 selected fragments. The method page explains the full workflow and its limits."
+      ],
+      "worked_title": "One boundary, step by step",
+      "worked_intro": "Use the free-trial timing case as a small example. It asks what the selected model does when an effective cancellation is exactly 24 hours before trial end.",
+      "worked_steps": [
+        {"title": "Read the selected words", "body": "The official English short excerpt uses a minimum lead time before the free trial ends. Its exact wording, version, and text location are shown in the source browser. This is only a small part of the agreement."},
+        {"title": "Make the candidate reading explicit", "body": "The model interprets ‘at least’ as including equality. It represents the timing test with integer seconds: cancellation time plus 86,400 must be no later than trial end. Whether that reading fits all surrounding terms still needs independent review."},
+        {"title": "Search and replay a boundary pair", "body": "The bounded search produces cancellation at second 0 and trial end at second 86,400 as a candidate that distinguishes the inclusive rule from a deliberately strict test mutation. A separate Python evaluator replays the assignments instead of trusting solver output alone."},
+        {"title": "Check the model statement", "body": "Lean checks that the equality pair satisfies the inclusive formula and fails the strict mutation. It also checks that moving cancellation one second later fails the inclusive formula. None of those proofs establishes a real charge, refund, or legal entitlement."}
+      ],
+      "glossary_title": "Seven terms worth knowing",
+      "glossary": [
+        {"term": "Source version", "meaning": "A particular observed official page with its URL, time, and separate raw-response and extracted-text hashes. The public site shows only selected short excerpts."},
+        {"term": "Candidate interpretation", "meaning": "A recorded reading that connects words to a precise model rule. It remains open to independent semantic review; multiple plausible readings can coexist."},
+        {"term": "Model", "meaning": "A deliberately small mathematical representation of selected facts, exceptions, and actions. Facts outside its scope remain outside the answer."},
+        {"term": "SAT witness", "meaning": "A concrete assignment found by a bounded solver that satisfies its encoding. It is a candidate until independently replayed and, where registered, checked in Lean."},
+        {"term": "UNSAT", "meaning": "No assignment exists inside the particular encoded domain and bound. It is not a theorem about every possible situation or the whole agreement."},
+        {"term": "Lean proof", "meaning": "A proof checked by Lean's kernel for a formal statement. It establishes that statement about the model, not that the source was interpreted correctly."},
+        {"term": "Review status", "meaning": "Proof, source interpretation, legal assessment, and permission to publish a company finding are separate decisions. The current case observations are drafts."}
+      ],
+      "limits_title": "Where to stop the inference",
+      "limits_paragraphs": [
+        "The first question is always: which document version, consumer, account or subscription type, event, and exception are represented? A missing fact is unknown; it must not be silently treated as false. The case's assumptions and limitation box define the answer's edge.",
+        "The public technical gate verifies a shareable package. Full response verification needs the private cache. Neither a passing gate nor a Lean theorem supplies independent source-to-model review, legal advice, or permission to assert a company defect."
+      ],
+      "next_title": "Continue with the worked case",
+      "next_body": "The free-trial page shows the three-point timing diagram first, then the source-to-witness path and the detailed identifiers."
+    }
+  },
+  "zh-CN": {
+    "cases": {
+      "finding.trial": {
+        "reader_title": "免费试用结束前恰好 24 小时取消，算及时吗？",
+        "card_summary": "相差一秒，局部时间条件的结果就会变化。此处检查的是模型边界，不涉及实际收费或退款。",
+        "hook": "设想一项符合模型前提的免费试用，结束时刻已经确定。取消恰好在此前 24 小时生效。选定的时间条件是否包含这一刻？",
+        "walkthrough": [
+          {"title": "先限定计时方式", "body": "例子使用抽象的整数秒，并假定取消已经生效；范围仅是首次收费前、符合条件的订阅免费试用。只提交了取消请求却未生效、由第三方计费，或真实帐户最终发生了什么，都需要另行判断。"},
+          {"title": "把边界写清楚", "body": "候选读法把“至少提前 24 小时”写成“取消时刻加 86,400 秒小于或等于试用结束时刻”。故意设得过严的测试变体把等号去掉。两者在更早取消时一致，恰在边界处分歧。"},
+          {"title": "检查边界两侧", "body": "登记的见证令取消时刻为第 0 秒、试用结束为第 86,400 秒。包含等号的条件接受这组值，严格变体拒绝；取消再晚一秒，包含等号的条件也不成立。Lean 检查的是这些模型内命题。"}
+        ],
+        "comparison": {
+          "display": "timeline",
+          "caption": "这里只比较选定模型的时间条件，不预测实际收费或退款。",
+          "headers": ["取消生效时间", "包含等号的候选读法", "严格测试变体"],
+          "rows": [
+            ["结束前 25 小时", "满足条件", "满足条件"],
+            ["恰好提前 24 小时", "满足条件", "不满足条件"],
+            ["提前 23 小时 59 分 59 秒", "不满足条件", "不满足条件"]
+          ],
+          "reading": "只有中间一行出现分歧。“至少”在候选模型中包含等号；严格一列是故意引入的测试变体，不是官方原文的另一种表述。"
+        },
+        "lead_clause_id": "clause.apple.free_trial.cutoff",
+        "model_reading": "局部 Timely 规则要求取消生效时刻非负，且取消时刻加 86,400 秒不得晚于试用结束。对照列另检验了故意设严的测试变体。",
+        "witness_reading": "登记候选值为取消第 0 秒、试用结束第 86,400 秒。Python 重放通过；Lean 检查等号边界与严格变体之间的差异。"
+      },
+      "finding.activity": {
+        "reader_title": "有有效订阅时，帐户仍会因不活动触发关闭吗？",
+        "card_summary": "只看时间窗口与纳入订阅例外的模型，对选定的不活动理由给出不同结果。",
+        "hook": "假设一般登录窗口适用、帐户未锁定，而且关联订阅仍然有效。只看时间的简化检查会标记不活动；加入选定例外后又如何？",
+        "walkthrough": [
+          {"title": "固定帐户分支", "body": "例子只涉及未锁定的成年个人 Microsoft 帐户，以及选定的帐户不活动理由。锁定帐户、Outlook 收件箱、OneDrive 对象和其他关闭理由，都不属于这个局部模型。"},
+          {"title": "提供已审查的事实", "body": "例子设定适用的“两年窗口已过”为真、关联订阅有效、其他已审查例外不存在。前者是日历窗口判断，不等于机械经过 730 天。缺失的例外事实仍为未知，不能悄悄填成不存在。"},
+          {"title": "比较两个触发条件", "body": "简化条件只问时间窗口是否已过；选定模型还问订阅和其他已审查例外是否不存在。登记见证中，简化条件触发，纳入例外后的条件不触发。这揭示建模时可能遗漏的例外，不是对企业实际行为的观察。"}
+        ],
+        "comparison": {
+          "display": "branch",
+          "visual_intro": "选定触发条件＝时间窗口成立 且 无有效订阅 且 无其他已审查例外",
+          "caption": "仅比较选定的不活动触发条件；各行均假定其他例外已经审查并确认不存在。",
+          "headers": ["已审查事实", "只看时间的条件", "纳入例外的条件"],
+          "rows": [
+            ["窗口已过；无有效订阅", "触发", "触发"],
+            ["窗口已过；关联订阅有效", "触发", "不触发"],
+            ["窗口未过；无有效订阅", "不触发", "不触发"]
+          ],
+          "reading": "中间一行是登记的反例。如果订阅或其他例外状态未知，不能把未知直接当成“无效”或“不存在”，必须另行核查。"
+        },
+        "lead_clause_id": "clause.activity.exception.subscription",
+        "model_reading": "选定的 InactivityTrigger 同时要求适用的日历窗口条件成立、无关联有效订阅，且无其他已审查例外。只看时间的对照条件遗漏了订阅判断。",
+        "witness_reading": "登记候选值把时间窗口条件和有效订阅设为真，其他已审查例外设为假。Python 重放通过；Lean 检查只看时间的条件会触发，而选定条件被例外阻断。"
+      },
+      "finding.closure": {
+        "reader_title": "恰在关闭期限到达时登录，还算在窗口内吗？",
+        "card_summary": "两种候选端点解释在期限前一致、在端点处分歧；原文没有确定精确时间戳约定。",
+        "hook": "一次自愿关闭请求选择了 30 天暂停窗口。在局部状态机中，符合条件的登录恰好发生在第 30 天的端点；这一刻窗口仍开放吗？",
+        "walkthrough": [
+          {"title": "选定一次请求", "body": "局部状态机从用户主动关闭请求开始，窗口可选 30 天或 60 天；本例取 30 天。模型使用请求编号，避免旧计时器影响新的请求。这是局部模型的记账方式，不是在描述服务商实际系统。"},
+          {"title": "固定登录事件", "body": "假定帐户处于暂停状态，且“登录”意味着身份验证及恢复要求已经完成。经过时间是精确的抽象天数坐标。原文没有说明那个精确端点时刻应落在暂停窗口内还是外。"},
+          {"title": "并列两种候选解释", "body": "排除端点的读法要求经过时间严格小于 30；包含端点的读法允许等于 30。第 29 天两种读法都恢复活动状态，第 30 天的局部转换则不同。登记见证检查了这个分歧；任何一支都不证明实际关闭行为或普遍的最终状态。"}
+        ],
+        "comparison": {
+          "display": "table",
+          "caption": "在 30 天窗口内，从暂停状态发生一次已完成且符合条件的登录时，局部状态机的转换。",
+          "headers": ["登录的抽象时间", "排除端点", "包含端点"],
+          "rows": [
+            ["第 29 天", "活动", "活动"],
+            ["恰好第 30 天", "关闭", "活动"],
+            ["第 31 天", "关闭", "关闭"]
+          ],
+          "reading": "中间一行单独呈现解释选择。“关闭”和“活动”只是局部模型状态，不是在断言真实帐户于某个钟表时刻的状态。"
+        },
+        "lead_clause_id": "clause.msa.closure.recovery",
+        "model_reading": "局部 InWindow 规则保留两种端点参数：排除端点要求经过时间小于所选窗口，包含端点允许等于；状态转换按两种读法分别求值。",
+        "witness_reading": "登记候选值令经过时间和所选窗口都为抽象的 30 天。Python 重放通过；Lean 检查完成符合条件的登录时，两种端点读法给出不同局部状态。"
+      }
+    },
+    "guide": {
+      "eyebrow": "从这里开始",
+      "title": "怎样读懂一项已检查的模型结果",
+      "lede": "不懂 Lean 或求解器，也可以阅读这三个案例。先看一个具体问题和适用前提；想核查答案如何得来时，再沿来源路径往下走。",
+      "start_title": "选择一条阅读路径",
+      "start_paragraphs": [
+        "每篇案例只问一个小范围问题。图表比较的是明确模型中的结果，不是在叙述企业实际做过什么。页面把模型命题已检查与原文解释尚未独立复核分开标明。",
+        "想核查推导时，可以从官方英文短摘录出发，依次查看候选解释、模型问题和具体见证。来源页收录全部十五段选定片段；方法页介绍完整流程及其边界。"
+      ],
+      "worked_title": "用一个边界例子走完全程",
+      "worked_intro": "以免费试用的时间案例为例：取消已经生效，并且恰好发生在试用结束前二十四小时。选定模型会给出什么结果？",
+      "worked_steps": [
+        {"title": "先读选定原文", "body": "官方英文短摘录规定了试用结束前的最小提前时间。来源页展示其确切措辞、版本和文本位置。这只是一份协议中的一小段。"},
+        {"title": "明确写出候选解释", "body": "模型把“至少”解释为包含等号，使用整数秒表达：取消时刻加 86,400 秒不得晚于试用结束时刻。这种读法是否符合全部上下文，仍需独立语义复核。"},
+        {"title": "搜索并重放边界值", "body": "有界搜索给出取消时刻为第 0 秒、试用结束为第 86,400 秒的一组候选值，用来区分包含等号的规则与故意设严的测试变体。独立 Python 评估器重放这些赋值，而不直接相信求解器输出。"},
+        {"title": "检查模型命题", "body": "Lean 检查这组边界值满足包含等号的公式、但不满足严格变体；取消再晚一秒也不满足前者。这些证明都不确立真实收费、退款或法律权利。"}
+      ],
+      "glossary_title": "先认识七个词",
+      "glossary": [
+        {"term": "来源版本", "meaning": "某次观察到的官方页面，记录网址、时间，以及原始响应和提取文本各自的哈希。公开网站仅展示选定短摘录。"},
+        {"term": "候选解释", "meaning": "把文字连接到精确模型规则的一种已登记读法。它仍待独立语义复核；多种合理读法可以并列保留。"},
+        {"term": "模型", "meaning": "对选定事实、例外和行为作的小范围数学表达。模型范围外的事实不在答案内。"},
+        {"term": "SAT 见证", "meaning": "有界求解器找到的一组满足其编码的具体赋值。它须经独立重放，并在已登记时由 Lean 检查，才能获得相应的技术支持。"},
+        {"term": "UNSAT", "meaning": "在特定编码域和边界内找不到赋值；这不是关于所有情境或整份协议的定理。"},
+        {"term": "Lean 证明", "meaning": "由 Lean 内核检查某个形式命题的证明。它证明模型中的命题，不自动证明原文解释正确。"},
+        {"term": "复核状态", "meaning": "证明、原文解释、法律评估和发布企业发现的许可分别决定。当前案例观察仍是草稿。"}
+      ],
+      "limits_title": "推论应停在哪里",
+      "limits_paragraphs": [
+        "先问清楚：表示的是哪个文件版本、哪类消费者、帐户或订阅、什么事件与例外？缺失事实是未知，不能悄悄视为假。案例的前提清单和限制说明划定答案边界。",
+        "公开技术验收检查可分享的工程包；完整来源核验还需本地私有缓存。验收通过或 Lean 定理都不能代替独立的原文到模型复核、法律意见，或发布企业缺陷结论的批准。"
+      ],
+      "next_title": "接着阅读完整案例",
+      "next_body": "免费试用案例先展示三个时间点的对照，再展示可见的来源到见证路径和详细标识符。"
+    }
+  }
+}
