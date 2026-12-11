@@ -2,6 +2,10 @@
 
 Updated 2026-12-11. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Hosted maintenance publication
+
+Maintenance commit `48551a6` reached remote `main` with matching local, tracking, and remote SHAs. The [push verification run](https://github.com/Charlie-Wang-03/terms-witness/actions/runs/48801939842) passed its no-private-cache gate and skipped Pages deployment as intended. The [manually dispatched run](https://github.com/Charlie-Wang-03/terms-witness/actions/runs/48802127505) passed both verification and Pages deployment for the same commit. All 22 generated HTML pages and two assets returned HTTP 200; the Chinese home page exposed the new localized navigation labels. This is a technical and delivery result, not independent semantic or legal approval of the three draft observations. Later commits require their own remote and hosted checks.
+
 ## Repository-wide maintenance audit
 
 Starting point: clean `main` at `eb3edfc` on 2026-12-11. The user authorized a repository-wide review and local fixes. The baseline public gate passed all 14 steps in `artifacts/runs/clean-20261211T122444124684Z/execution.json`. The audit then fixed canonical reference kind checking, expanded the forbidden Lean construct scan to every project Lean source, rejected stale files in the generated site, completed Chinese navigation labels, and made the WSL helper run the target checkout's own gate, including Git worktrees. Only the three derived finding fingerprints and their canonical/report projections changed in `data/` and `reports/`; source excerpts, model semantics, and review states did not change.
