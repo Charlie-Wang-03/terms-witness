@@ -12,3 +12,15 @@ Reviewed 2026-12-11 for the single-commit public package. This is a file and sco
 | Publication authority | The user explicitly authorized a public repository, push, and GitHub Pages site. That authorization covers this scoped package and the review website, not a positive legal or company-defect claim. |
 
 Before the first push, check the exact initial commit for local paths, credentials, excluded materials, blob sizes, and a single-parentless history. After the push, verify the remote SHA, public visibility, hosted CI, and Pages deployment separately. An offline local gate cannot attest to those later events.
+
+## Bilingual site update — 2026-12-11
+
+This is a fresh boundary review for the authorized website deployment. The candidate changes are the site generator, its new `web/` presentation files, a focused publication test, README, STATUS, and this audit record. No source record, Lean model, proof registry, agreement response, or CI workflow changes in this update.
+
+| Check | Current result |
+|---|---|
+| Public content | The generated site has 20 HTML pages and two local assets. Both languages render the same 15 official English short excerpts from the existing source records; Chinese explanations are separate project-authored, non-official presentation text. The three cases retain draft, unreviewed, and no legal-assessment labels. |
+| Rights and privacy | No code, illustration, logo, or other asset from the lean-cn-law reference project was copied. The staged candidate contains no handoff PoC or design document. Complete third-party responses remain in ignored `.cache/sources/`; generated `site/`, run logs, and browser previews are also ignored. |
+| File and history scan | The precommit candidate had seven changed source/documentation files; this audit adds the eighth. `git rev-list --objects --all` showed no handoff, private cache, generated site, or run artifact path in the existing one-commit history. Pattern scans of the candidate found no local workstation path, private-key marker, or common token prefix; the only `.cache/sources/` occurrence was a README boundary explanation. New files are at most 25 kB. This is a scoped pattern review, not a guarantee about arbitrary secret formats. |
+| Technical gate | `python scripts/clean_gate.py` passed all 14 steps after the final site and test changes; local log: `artifacts/runs/clean-20261211T113920291818Z/execution.json`. This is a public technical check, with the private cache present but unused. CI will rerun the no-private-cache variant after push. |
+| Publication decision | The user explicitly authorized implementation and deployment of this site update. This does not approve the three case observations as company-defect findings or legal conclusions. Verify the exact staged tree, remote SHA, CI, and Pages before reporting deployment complete. |

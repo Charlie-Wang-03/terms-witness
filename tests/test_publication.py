@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from html import escape
 from pathlib import Path
 from unittest.mock import patch
 from termswitness import reporting, site
@@ -26,6 +27,24 @@ class PublicationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=Path.cwd()) as directory, patch.object(reporting, "ROOT", Path(directory)), patch.object(reporting, "outputs", return_value={"reports/implementation.md": "draft"}):
             with self.assertRaises(ValueError):
                 reporting.build(check=True)
+
+    def test_bilingual_site_keeps_source_text_and_case_status(self):
+        rendered = site.outputs()  # Also checks every generated local link and anchor.
+        self.assertEqual(len([name for name in rendered if name.endswith(".html")]), 20)
+        for source in records("sources"):
+            excerpt = escape(source["excerpt"], quote=True)
+            self.assertIn(excerpt, rendered["sources.html"])
+            self.assertIn(excerpt, rendered["zh-CN/sources.html"])
+        for finding in records("findings"):
+            slug = finding["id"].rsplit(".", 1)[-1]
+            for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
+                detail = rendered[f"{prefix}cases/{slug}.html"]
+                self.assertIn(f'<html lang="{language}">', detail)
+                self.assertIn("technical-details", detail)
+                self.assertIn(finding["dependency_sha256"], detail)
+                self.assertIn(site.label(language, finding["status_axes"]["publication"]), detail)
+            self.assertIn(site.COPY["zh-CN"]["cases"][finding["id"]]["scenario"],
+                          rendered[f"zh-CN/cases/{slug}.html"])
 
 
 if __name__ == "__main__":

@@ -4,7 +4,9 @@ TermsWitness turns selected consumer agreement passages into small, inspectable 
 
 ![From selected agreement passages through a structured model, Z3 witness search, Python replay and Lean checking to a review draft.](assets/readme/workflow.svg)
 
-**Explore the [review site](https://charlie-wang-03.github.io/terms-witness/)** · **Run the public check below**
+**Explore the [English review site](https://charlie-wang-03.github.io/terms-witness/)** or its [中文镜像](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · **Run the public check below**
+
+The site offers two reading paths: a plain-language overview with a page for each of the three draft cases, and a technical path through selected source excerpts, candidate interpretations, models, witnesses, and review status. The English and Chinese pages are generated from the same records. Chinese explanations live in `web/locale.json` and are project-authored, non-official interpretations; official English excerpts are not translated or altered. Responsive navigation, a page outline, reading progress, a remembered theme, and a filter for the 15 public fragments use small native CSS and JavaScript files in `web/`.
 
 ## What is in this repository
 
