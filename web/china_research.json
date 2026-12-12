@@ -1,0 +1,102 @@
+{
+  "en": {
+    "ui": {
+      "eyebrow": "CHINA PLATFORM RESEARCH",
+      "title": "Three new terms questions",
+      "lead": "Taobao, WeChat, and Douyin have been examined through selected mainland Chinese agreement clauses and small formal models. These are research drafts awaiting independent source-to-model review.",
+      "draft_title": "Interpretation review pending",
+      "draft_label": "Research draft",
+      "draft_body": "The checks establish results inside the stated models. They do not establish a company defect, a legal violation, or actual platform conduct.",
+      "read_note": "Read the research note",
+      "source_title": "Selected official source",
+      "source_link": "Open official agreement",
+      "excerpts_title": "Short original Chinese excerpts",
+      "excerpts_note": "Quoted text is unchanged. English explanations on this page are project-authored and are not official translations.",
+      "model_title": "What the formal model shows",
+      "open_title": "What remains to check",
+      "model_link": "Read Lean model",
+      "method_link": "Read the reproducible check",
+      "back_link": "All China platform notes",
+      "observed": "Captured",
+      "effective": "Effective",
+      "updated": "Updated",
+      "not_stated": "Not stated on captured page"
+    },
+    "cases": {
+      "taobao": {
+        "service_label": "Taobao · Alibaba",
+        "title": "How far does an account recovery reach?",
+        "summary": "The recovery clause names every Ali platform, including 1688 outside the defined Taobao platform. The decision is optional, while its stated login consequence is cross-platform.",
+        "question": "If the three stated inactivity conditions hold and Taobao exercises its recovery power, can the same account still log in to 1688?",
+        "model": "The Lean witness places 1688 inside the agreement's Ali-platform set and outside its Taobao-platform set. Once recovery is exercised, the modeled account is denied login there. A separate witness keeps an eligible account unrecovered, preserving the difference between a power and a duty.",
+        "open": "Check whether this account is shared with 1688 in practice and how that service's own terms coordinate with the recovery clause. Cross-platform reach may be intentional; the model does not decide whether it is improper."
+      },
+      "wechat": {
+        "service_label": "WeChat · Tencent",
+        "title": "What does “one device” limit?",
+        "summary": "The agreement describes desktop QR login and multiple client versions, then states a single-terminal software license. Two possible scopes differ for a phone and desktop together.",
+        "question": "Does the single-device wording cover the user's total installations, or each separately licensed client version?",
+        "model": "One phone copy plus one desktop copy satisfies a per-version one-device reading and the modeled QR-login setup. It fails a global one-device reading. The model checks the divergence and the impossibility of a QR setup under that global reading.",
+        "open": "Confirm whether the license attaches to a user, a software copy, a client version, or simultaneous use. The model assumes QR desktop login uses a phone client and a desktop client; it does not prove that the agreement is contradictory."
+      },
+      "douyin": {
+        "service_label": "Douyin · ByteDance",
+        "title": "Do nonpublic posts enter the content grant?",
+        "summary": "One clause addresses published content whether public or not. Other clauses grant synchronization and promotional-use rights over published or uploaded content.",
+        "question": "When a post is published without being public, do the synchronization and promotional grants cover it?",
+        "model": "A published, nonpublic item falls inside a broad reading of the grant and outside a public-only reading. The Lean model separately checks that a grant does not mean synchronization or promotion actually occurred.",
+        "open": "Check whether “published” has the same scope across the clauses and how visibility settings and separate rules constrain synchronization or promotion. No actual disclosure of nonpublic content is evidenced here."
+      }
+    }
+  },
+  "zh-CN": {
+    "ui": {
+      "eyebrow": "中国平台条款研究",
+      "title": "三项新的条款问题",
+      "lead": "从淘宝、微信、抖音面向中国大陆用户的协议中选取具体条款，建立小型形式模型。这些研究草稿仍待独立的原文到模型语义复核。",
+      "draft_title": "解释尚待复核",
+      "draft_label": "研究草稿",
+      "draft_body": "检查证明的是所列模型内部的结果，不证明企业条款已确认存在缺陷、违反法律或平台实际采取了某种行为。",
+      "read_note": "阅读研究记录",
+      "source_title": "所选官方来源",
+      "source_link": "打开官方协议",
+      "excerpts_title": "官方中文短引",
+      "excerpts_note": "引文保持原样。页面说明由本项目撰写，不是官方解释。",
+      "model_title": "形式模型证明了什么",
+      "open_title": "还需核对什么",
+      "model_link": "查看 Lean 模型",
+      "method_link": "查看复现检查",
+      "back_link": "全部中国平台研究",
+      "observed": "抓取时间",
+      "effective": "生效日期",
+      "updated": "更新日期",
+      "not_stated": "抓取页面未标注"
+    },
+    "cases": {
+      "taobao": {
+        "service_label": "淘宝 · 阿里巴巴",
+        "title": "账户回收会波及哪些平台？",
+        "summary": "回收条款的后果指向任一阿里平台，其中包括定义上不属于淘宝平台的 1688。是否回收仍是平台权限，不是必然动作。",
+        "question": "三个不活跃条件同时成立且淘宝行使回收权限后，同一账户还能否登录 1688？",
+        "model": "Lean 见证将 1688 放入协议定义的阿里平台集合，同时排除在淘宝平台集合之外。若已行使回收权限，模型中的该账户不能登录 1688。另一个见证表明，符合条件仍可不回收，从而保留“可”与“必须”的区别。",
+        "open": "需核对该账户与 1688 的实际共用方式，以及 1688 自身协议如何协调回收条款。跨平台后果可能是有意设计；模型不能判断其是否不当。"
+      },
+      "wechat": {
+        "service_label": "微信 · 腾讯",
+        "title": "“单一台设备”限制什么？",
+        "summary": "协议一处描述桌面版扫码登录和多个客户端版本，另一处写单一台终端设备上的软件许可。手机与桌面并用时，两种适用范围解释不同。",
+        "question": "单设备文字限制用户的全部安装，还是每种单独许可的客户端版本？",
+        "model": "一份手机客户端加一份桌面客户端满足“每版本一台”的解释及模型中的扫码场景，却不满足“用户合计一台”的解释。模型检查了这个分歧，以及全局单设备解释下扫码场景不可满足。",
+        "open": "需核对许可究竟附着于用户、软件副本、客户端版本，还是同时使用的设备数。模型假设桌面扫码登录涉及手机与桌面两个客户端；它并未证明协议自相矛盾。"
+      },
+      "douyin": {
+        "service_label": "抖音 · 字节跳动",
+        "title": "非公开发布内容是否进入授权范围？",
+        "summary": "一处条款提及发布但不公开的内容，另两处对发布或上传内容约定同步和推广使用授权。",
+        "question": "内容已经发布但没有公开时，同步与推广授权是否涵盖它？",
+        "model": "一个已发布但未公开的内容落入宽范围解释，却不落入仅限公开内容的解释。Lean 模型还单独检查了：获得授权不等于已经实际同步或推广。",
+        "open": "需核对各条款的“发布”是否同一范围，以及可见性设置和专项规则如何限制同步或推广。这里没有非公开内容被实际披露的证据。"
+      }
+    }
+  }
+}

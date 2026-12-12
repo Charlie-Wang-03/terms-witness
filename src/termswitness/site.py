@@ -15,6 +15,9 @@ REPO_URL = "https://github.com/Charlie-Wang-03/terms-witness"
 LOCALES = ("en", "zh-CN")
 COPY = json.loads((ROOT / "web/locale.json").read_text(encoding="utf-8"))
 EDITORIAL = json.loads((ROOT / "web/editorial.json").read_text(encoding="utf-8"))
+CHINA = json.loads((ROOT / "web/china_research.json").read_text(encoding="utf-8"))
+CHINA_EVIDENCE = json.loads((ROOT / "research/china-platforms/evidence.json").read_text(encoding="utf-8"))
+CHINA_ORDER = ("taobao", "wechat", "douyin")
 CASE_ORDER = {"finding.trial": 0, "finding.activity": 1, "finding.closure": 2}
 
 
@@ -83,6 +86,7 @@ def nav_links(locale, path, active):
     items = (
         ("index.html", "nav_home", "home"),
         ("cases.html", "nav_cases", "cases"),
+        ("china-platforms.html", "nav_china", "china"),
         ("guide.html", "nav_guide", "guide"),
         ("sources.html", "nav_sources", "sources"),
         ("method.html", "nav_method", "method"),
@@ -205,6 +209,10 @@ def render_home(locale, path, counts, versions, findings):
         '<section class="editorial-section"><div class="section-head">'
         f'<div><p class="eyebrow">{h(t(locale, "selected_work"))}</p><h2>{h(t(locale, "selected_cases"))}</h2></div>'
         f'<p>{h(t(locale, "selected_cases_note"))}</p></div><div class="case-list">{cases}</div></section>'
+        '<div class="reading-path-callout">'
+        f'<h2>{h(t(locale, "china_home_title"))}</h2><p>{h(t(locale, "china_home_body"))}</p>'
+        f'<a href="{link(path, route(locale, "china-platforms.html"))}">'
+        f'{h(t(locale, "china_home_link"))} →</a></div>'
         '<aside class="boundary-note"><span class="note-rule"></span>'
         f'<div><strong>{h(t(locale, "boundary_title"))}</strong><p>{h(t(locale, "boundary_text"))}</p></div>'
         f'<a href="{link(path, route(locale, "method.html"))}">{h(t(locale, "read_method"))} →</a></aside>'
@@ -596,6 +604,80 @@ def render_contribute(locale, path):
     return page(t(locale, "contribute_title"), body, locale, path, "contribute")
 
 
+def china_path(locale, service):
+    return route(locale, f"china/{service}.html")
+
+
+def china_versions():
+    return {version["service"]: version for version in CHINA_EVIDENCE["source_versions"]}
+
+
+def render_china_index(locale, path):
+    ui = CHINA[locale]["ui"]
+    versions = china_versions()
+    cards = "".join(
+        '<article class="case-row"><div class="row-index">'
+        f'{index:02d}<span class="row-line"></span></div><div class="case-row-main">'
+        f'<div class="row-meta"><span>{h(CHINA[locale]["cases"][service]["service_label"])}</span>'
+        f'<span class="status-badge status-draft">{h(ui["draft_label"])}</span></div>'
+        f'<h3><a href="{link(path, china_path(locale, service))}">'
+        f'{h(CHINA[locale]["cases"][service]["title"])}</a></h3>'
+        f'<p>{h(CHINA[locale]["cases"][service]["summary"])}</p>'
+        f'<div class="row-links"><a href="{link(path, china_path(locale, service))}">'
+        f'{h(ui["read_note"])} →</a>'
+        f'<a href="{safe_url(versions[service]["official_url"])}">{h(ui["source_link"])} ↗</a>'
+        '</div></div></article>'
+        for index, service in enumerate(CHINA_ORDER, 1)
+    )
+    body = (
+        f'<section class="page-intro"><p class="eyebrow">{h(ui["eyebrow"])}</p>'
+        f'<h1>{h(ui["title"])}</h1><p class="lede">{h(ui["lead"])}</p></section>'
+        f'<div class="scope-banner"><strong>{h(ui["draft_title"])}</strong>'
+        f'<p>{h(ui["draft_body"])}</p></div>'
+        f'<div class="case-list case-list-large">{cards}</div>'
+    )
+    return page(ui["title"], body, locale, path, "china")
+
+
+def render_china_detail(locale, path, service):
+    ui = CHINA[locale]["ui"]
+    copy = CHINA[locale]["cases"][service]
+    version = china_versions()[service]
+    passages = [p for p in CHINA_EVIDENCE["passages"]
+                if p["source_version_id"] == version["id"]]
+    excerpts = "".join(
+        f'<li><strong>{h(p["clause"])}</strong> <blockquote lang="zh-CN">'
+        f'{h(p["excerpt"])}</blockquote></li>' for p in passages
+    )
+    dates = "".join(
+        f'<div><dt>{h(ui[label])}</dt><dd>{h(version[field] or ui["not_stated"])}</dd></div>'
+        for label, field in (("observed", "observed_at"), ("effective", "effective_on"),
+                             ("updated", "last_updated_on"))
+    )
+    module = {"taobao": "Taobao", "wechat": "WeChat", "douyin": "Douyin"}[service]
+    model_url = REPO_URL + "/blob/main/research/china-platforms/" + module + ".lean"
+    check_url = REPO_URL + "/blob/main/research/china-platforms/check.py"
+    body = (
+        f'<section class="page-intro"><p class="eyebrow">{h(copy["service_label"])}</p>'
+        f'<h1>{h(copy["title"])}</h1><p class="lede">{h(copy["question"])}</p></section>'
+        f'<div class="scope-banner"><strong>{h(ui["draft_title"])}</strong>'
+        f'<p>{h(ui["draft_body"])}</p></div>'
+        '<div class="article-body narrow-body">'
+        f'<section><h2>{h(ui["source_title"])}</h2>'
+        f'<p><a href="{safe_url(version["official_url"])}">{h(ui["source_link"])} ↗</a></p>'
+        f'<dl class="witness-values">{dates}</dl>'
+        f'<h3>{h(ui["excerpts_title"])}</h3><p>{h(ui["excerpts_note"])}</p>'
+        f'<ul>{excerpts}</ul></section>'
+        f'<section><h2>{h(ui["model_title"])}</h2><p>{h(copy["model"])}</p>'
+        f'<p><a href="{safe_url(model_url)}">{h(ui["model_link"])} ↗</a> · '
+        f'<a href="{safe_url(check_url)}">{h(ui["method_link"])} ↗</a></p></section>'
+        f'<section><h2>{h(ui["open_title"])}</h2><p>{h(copy["open"])}</p>'
+        f'<p><a href="{link(path, route(locale, "china-platforms.html"))}">'
+        f'{h(ui["back_link"])} →</a></p></section></div>'
+    )
+    return page(copy["title"], body, locale, path, "china")
+
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -697,6 +779,25 @@ def validate_presentation(clauses, findings, interpretations, versions):
                 chinese["lead_clause_id"], chinese["comparison"]["display"]):
             raise ValueError("reader case structure differs by language: " + finding["id"])
 
+    if set(CHINA) != set(LOCALES):
+        raise ValueError("China research languages differ")
+    if set(CHINA["en"]["ui"]) != set(CHINA["zh-CN"]["ui"]):
+        raise ValueError("China research interface keys differ")
+    source_versions = china_versions()
+    if set(source_versions) != set(CHINA_ORDER):
+        raise ValueError("China research source coverage differs")
+    for locale in LOCALES:
+        if set(CHINA[locale]["cases"]) != set(CHINA_ORDER):
+            raise ValueError("China research case coverage differs: " + locale)
+        if not all(CHINA[locale]["ui"].values()):
+            raise ValueError("China research interface text missing: " + locale)
+        for service in CHINA_ORDER:
+            if not all(CHINA[locale]["cases"][service].values()):
+                raise ValueError("China research case text missing: " + service)
+            if not any(p["source_version_id"] == source_versions[service]["id"]
+                       for p in CHINA_EVIDENCE["passages"]):
+                raise ValueError("China research excerpt missing: " + service)
+
 
 def outputs():
     validate()
@@ -720,6 +821,7 @@ def outputs():
             ("index.html", lambda path: render_home(locale, path, counts, versions, findings)),
             ("sources.html", lambda path: render_sources(locale, path, counts, versions, clauses, sources)),
             ("cases.html", lambda path: render_cases(locale, path, findings, versions)),
+            ("china-platforms.html", lambda path: render_china_index(locale, path)),
             ("guide.html", lambda path: render_guide(locale, path, findings)),
             ("findings.html", lambda path: render_findings(locale, path, findings)),
             ("method.html", lambda path: render_method(locale, path)),
@@ -732,6 +834,9 @@ def outputs():
             path = case_path(locale, finding)
             result[path] = render_case_detail(locale, path, finding, by_version, by_clause, sources,
                                               interpretations, counterexamples, models)
+        for service in CHINA_ORDER:
+            path = china_path(locale, service)
+            result[path] = render_china_detail(locale, path, service)
     validate_links(result)
     return result
 

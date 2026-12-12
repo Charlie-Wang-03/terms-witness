@@ -1,6 +1,10 @@
 # TermsWitness status
 
-Updated 2026-12-11. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
+Updated 2026-12-12. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
+
+## China research publication candidate (2026-12-12)
+
+The user authorized pushing and deploying the Taobao, WeChat, and Douyin work. The current feature branch adds bilingual research overview and individual notes to the deterministic site generator, keeping the original three registered US cases and their counts distinct. The new pages display the China work as unreviewed research drafts, with official short Chinese excerpts unchanged and project-authored English explanations. They do not assert company defects, legal violations, or actual nonpublic-content disclosure. The China models remain outside the production finding registry. The 30-page local site and all 15 steps of `python scripts/clean_gate.py` passed in `artifacts/runs/clean-20261212T045936573649Z/execution.json`. A fresh pre-public boundary review is recorded in `reports/public-boundary-audit.md`. Current phase: exact staged-tree verification, then authorized push and manual Pages deployment. No remote push or Pages deployment of this candidate has yet occurred.
 
 ## China platform terms research (local draft)
 

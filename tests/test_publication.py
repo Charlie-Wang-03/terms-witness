@@ -38,7 +38,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_bilingual_site_keeps_source_text_and_case_status(self):
         rendered = site.outputs()  # Also checks every generated local link and anchor.
-        self.assertEqual(len([name for name in rendered if name.endswith(".html")]), 22)
+        self.assertEqual(len([name for name in rendered if name.endswith(".html")]), 30)
         self.assertIn("glossary-grid", rendered["guide.html"])
         self.assertIn("glossary-grid", rendered["zh-CN/guide.html"])
         self.assertIn('aria-label="页脚导航"', rendered["zh-CN/index.html"])
@@ -51,6 +51,18 @@ class PublicationTests(unittest.TestCase):
             excerpt = escape(source["excerpt"], quote=True)
             self.assertIn(excerpt, rendered["sources.html"])
             self.assertIn(excerpt, rendered["zh-CN/sources.html"])
+        self.assertIn("china-platforms.html", rendered["index.html"])
+        self.assertIn("china-platforms.html", rendered["zh-CN/index.html"])
+        for service in site.CHINA_ORDER:
+            version = site.china_versions()[service]
+            for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
+                detail = rendered[f"{prefix}china/{service}.html"]
+                self.assertIn(f'<html lang="{language}">', detail)
+                self.assertIn("status-draft", rendered[f"{prefix}china-platforms.html"])
+                self.assertIn(version["official_url"].replace("&", "&amp;"), detail)
+                for passage in site.CHINA_EVIDENCE["passages"]:
+                    if passage["source_version_id"] == version["id"]:
+                        self.assertIn(escape(passage["excerpt"], quote=True), detail)
         for finding in records("findings"):
             slug = finding["id"].rsplit(".", 1)[-1]
             for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
