@@ -2,6 +2,13 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Company and topic publication (2026-12-13)
+
+The user authorized pushing and deploying the bilingual redesign from clean `e8c7fa3` on `codex/company-and-topic-reading`. The release scope is the draft site, with no change to company finding approval, independent interpretation review or legal review. Check publication boundaries, verify locally, fast-forward main, run the manual Pages workflow and compare hosted files and navigation.
+
+- **Local verification.** At the repository root, `python scripts/clean_gate.py` passed all 16 steps including 29 tests in `artifacts/runs/clean-20261213T052637775078Z/execution.json`. The full corpus check passed in `artifacts/runs/release-20261213T052650586757Z/full_corpus.log`. The offline study check with `--full-source` verified 144 references and 42 declarations in `artifacts/runs/phase2-20261213T052657219438Z/execution.json`.
+- **Publication boundary.** Reviewed the 17 commits through the redesign, 182 tracked files, ignored and untracked paths, and all 52 generated pages and three assets against the private cache. No full captures, unexpected private paths, large files or credential-pattern hits were found. The three initial proof attestations were checked and unchanged. Relative to `d0e8ccf`, the public excerpts, source data, models and workflows are unchanged. The new material consists of project-authored analysis, reader examples and presentation changes. Third-party originals remain outside Git and Pages. Only the static site is served. See the audit and delivery receipts under `artifacts/runs/company-topics-20261213/`.
+
 ## Company and topic reading paths (2026-12-13)
 
 Started from clean `d0e8ccf` on main. The user requested a redesign for general readers with separate company studies and cross-company reports. Completed locally on `codex/company-and-topic-reading`. Five company studies follow individual services across their clauses. Three thematic reports compare notification, expiry and payment scenarios. Each study question has one answer location per language. The library indexes the 14 chapters, 17 inline answers and six original cases together. The previous report and case URLs remain available. No underlying model or evidence was changed.
