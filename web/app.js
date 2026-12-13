@@ -84,6 +84,17 @@
     const get = selector => demo.querySelector(selector);
     const display = (selector, value) => { get(selector).textContent = value; };
     function compare() {
+      if (demo.dataset.demo === 'bytedance') {
+        const paths = [];
+        if (get('[data-download]').checked) paths.push(pick('下载提取', 'download'));
+        if (get('[data-remix]').checked) paths.push(pick('合拍复用', 'duet'));
+        display('output', paths.length
+          ? pick('仍有途径可取得或复用配乐，包括' + paths.join('和') + '。',
+                 'The track is still accessible via ' + paths.join(' and ') + '.')
+          : pick('这两条途径都已关闭。既有副本不受设置变化影响。',
+                 'Both routes are closed. Existing copies remain outside these controls.'));
+        return;
+      }
       if (demo.dataset.demo === 'refunds') {
         const beta = Number(get('input').value);
         const early = 120 - beta;

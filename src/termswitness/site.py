@@ -249,20 +249,21 @@ def source_document(locale, path, version, clauses, sources, findings, *, metada
     )
 
 
-def storefront_sources(locale, path):
-    from .reading import STORES
-
+def study_sources(locale, path, section, title, versions):
     zh = locale == "zh-CN"
-    title = "游戏商店协议与政策" if zh else "Game store agreements and policies"
     note = ("以下文件提供官方链接和留存信息。选段位置见条款索引，本站不转载原文。"
             if zh else "Official links and capture details. See the rule index for ranges. No excerpts here.")
-    rows = [source_document(locale, path, v, [], {}, [], metadata_only=True) for v in STORES]
-    return (f'<section id="stores"><h2>{title}</h2><p>{note} '
+    rows = [source_document(locale, path, v, [], {}, [], metadata_only=True) for v in versions]
+    return (f'<section id="{section}"><h2>{title}</h2><p>{note} '
             f'<a href="{link(path, route(locale, "rules.html"))}">{"条款索引" if zh else "Rule index"} →</a></p>'
             f'<div class="source-groups">{"".join(rows)}</div></section>')
 
 
 def render_sources(locale, path, counts, versions, clauses, sources, findings):
+    from .reading import BYTEDANCE, STORES
+
+    platforms = "剪映协议与抖音隐私政策" if locale == "zh-CN" else "Jianying terms and Douyin privacy"
+    stores = "游戏商店协议与政策" if locale == "zh-CN" else "Game store agreements and policies"
     versions = versions + CHINA_EVIDENCE["source_versions"]
     options = "".join(f'<option value="{h(v["id"])}">{h(source_name(locale, v))}</option>' for v in versions)
     groups = "".join(
@@ -271,7 +272,7 @@ def render_sources(locale, path, counts, versions, clauses, sources, findings):
     )
     body = (
         intro(locale, "sources_eyebrow", "sources_title", "sources_lede")
-        + f'<a href="#stores">{"游戏商店协议与政策" if locale == "zh-CN" else "Game store agreements and policies"} ↓</a>'
+        + f'<a href="#bytedance">{platforms} ↓</a> · <a href="#stores">{stores} ↓</a>'
         + '<div class="source-directory">'
         + "".join(
             f'<a href="{link(path, path, source_anchor(v["id"]))}"><span>{i:02d}</span>'
@@ -297,7 +298,8 @@ def render_sources(locale, path, counts, versions, clauses, sources, findings):
         f'</div><p class="filter-hint">{h(t(locale, "search_hint"))}</p></section>'
         f'<div class="source-groups">{groups}</div>'
         f'<p class="empty-state" data-filter-empty hidden>{h(t(locale, "no_matches"))}</p>'
-        + storefront_sources(locale, path)
+        + study_sources(locale, path, "bytedance", platforms, BYTEDANCE)
+        + study_sources(locale, path, "stores", stores, STORES)
     )
     return page(t(locale, "sources_title"), body, locale, path, "sources")
 

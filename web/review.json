@@ -1,5 +1,50 @@
 {
   "tasks": {
+    "Q40": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q41": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q42": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q43": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q44": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q45": {
+      "skill": "reader",
+      "time": "5",
+      "kind": "example"
+    },
+    "Q46": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q47": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q48": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
     "Q33": {
       "skill": "product",
       "time": "30",

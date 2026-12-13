@@ -1,6 +1,11 @@
 {
   "en": {
     "source_names": {
+      "jianying-cn": "Jianying User Agreement",
+      "jianying-privacy-cn": "Jianying Privacy Policy",
+      "jianying-assets-cn": "Jianying Material License",
+      "jianying-membership-cn": "Jianying Membership, Storage and Renewal Terms",
+      "douyin-privacy-cn": "Douyin Privacy Policy",
       "steam-subscriber-us": "Steam Subscriber Agreement",
       "steam-refunds-us": "Steam Refunds",
       "epic-store-refunds-us": "Epic Games Store Refund Policy",
@@ -215,6 +220,11 @@
   },
   "zh-CN": {
     "source_names": {
+      "jianying-cn": "剪映用户服务协议",
+      "jianying-privacy-cn": "剪映隐私政策",
+      "jianying-assets-cn": "剪映素材使用许可协议",
+      "jianying-membership-cn": "剪映系列会员及云盘包服务协议与自动续费规则",
+      "douyin-privacy-cn": "抖音隐私政策",
       "steam-subscriber-us": "Steam 订户协议",
       "steam-refunds-us": "Steam 退款政策",
       "epic-store-refunds-us": "Epic 游戏商城退款政策",

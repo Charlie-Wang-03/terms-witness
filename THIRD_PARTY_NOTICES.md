@@ -6,6 +6,8 @@ The Microsoft Services Agreement, Microsoft account activity policy, Apple Media
 
 Historical agreement comparisons in `research/versions/` use source links, factual metadata, locators and project analysis. The earlier Microsoft PDF and extracted text stay in ignored `.cache/versions/`. Rechecking that file locally uses Poppler's external pdftotext tool, which is not bundled.
 
+Jianying and Douyin agreements and policies belong to their respective rights holders. The [ByteDance product study](research/phase2/bytedance.md) adds original paraphrases and models, official links, version metadata and selection hashes only. Full responses and text extractions remain in private local storage.
+
 Steam, Epic Games and PlayStation agreements, refund policies and supplementary articles belong to their respective owners. The cross-store study publishes independently written summaries and models, links, capture metadata and range digests. Complete responses and extracted text remain in ignored local storage. Two online articles informing the gift example have links only.
 
 Runtime dependencies pinned in `uv.lock`: `z3-solver==4.15.4.0`, `jsonschema==4.25.1`, and their locked transitive dependencies. Lean `leanprover/lean4:v4.36.0` supplies Std. Consult each upstream package for its own license before distribution; the TermsWitness license does not replace those licenses.

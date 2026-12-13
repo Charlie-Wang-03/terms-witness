@@ -758,5 +758,228 @@
       "gap",
       "repair"
     ]
+  },
+  {
+    "id": "Q40",
+    "question": "每个素材都标着可商用，今天就能发广告吗？",
+    "rules": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H06",
+      "H07",
+      "F01",
+      "F05",
+      "F06"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "把固定用途、发布平台和草稿复查结果逐项取交集。付费服务另有书面同意条件，只有其余检查全过、没有另行书面同意时，标记算不算例外才改变答案。",
+    "follow_up": "核对发布当天的素材页、提供方、适用套餐和书面许可。",
+    "model": "DraftScope",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "intersection",
+      "witness",
+      "divergence",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q41",
+    "question": "允许把配乐放进视频，也允许平台把音乐再授权出去吗？",
+    "rules": [
+      "H03",
+      "H05",
+      "H08",
+      "H09",
+      "H11",
+      "U01",
+      "U02",
+      "U03",
+      "D22",
+      "D23"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "对任何组成部分清单，逐项要求转授与这里抽取的 AI 输入权源条件等价。只有缺少转授的部分都能限制在成片内，排除清单才可行。",
+    "follow_up": "核对音乐权利人是否直接给平台授权、地域与用途，以及是否能逐项排除。",
+    "model": "ComponentGrant",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "strict",
+      "missing",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q42",
+    "question": "点了取消，服务器上曾经有过视频吗？",
+    "rules": [
+      "I01",
+      "Y03",
+      "U03",
+      "D23",
+      "F01",
+      "F07"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "在三种终局中，把暂存也计为上传发布与要求发布成功两种读法，恰好在已暂存且取消或失败时分歧。删除义务与实际清除分开。",
+    "follow_up": "查找预加载开关、确认事件和失败后删除说明。无需上传私人视频。",
+    "model": "BeforePublish",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "difference",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q43",
+    "question": "关了下载，能排除配乐被再次使用吗？",
+    "rules": [
+      "I02",
+      "D24",
+      "H05",
+      "H10",
+      "H11",
+      "U04"
+    ],
+    "assessment": "执行边界",
+    "analysis": "只看下载提取和合拍复用两条路径。关闭下载后，剩余条件恰为合拍开放且确实能复用该素材。",
+    "follow_up": "确认合拍结果能否复用这段音轨，区分成片播放、分离音轨与独立许可。",
+    "model": "RemixControls",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "residual",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q44",
+    "question": "协议终止时，别人已下载的副本怎么删？",
+    "rules": [
+      "H12",
+      "H13",
+      "Y01",
+      "Y02",
+      "D24"
+    ],
+    "assessment": "执行边界",
+    "analysis": "对任意副本集合，即时删除方案存在当且仅当每一份目标副本都能立即控制。替代方案要求每份可控或可联系，联系不保证删除。",
+    "follow_up": "核实素材协议是否终止、谁能操作各份副本、是否有回执。会员到期本身不作终止证据。",
+    "model": "CopyRecall",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "criterion",
+      "witness",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q45",
+    "question": "降级后删到刚好不超额，可以再传吗？",
+    "rules": [
+      "F02",
+      "F03",
+      "F04",
+      "Y01"
+    ],
+    "assessment": "排除误报",
+    "analysis": "以离散单位计，容量为正且实际释放量至少是已用量加一减去上限时才有富余，结果最低取零。文件能放下还取决于大小。",
+    "follow_up": "核对实际释放量、套餐容量、文件大小和其他上传限制。",
+    "model": "CloudSpace",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "threshold",
+      "repair",
+      "fileWitness",
+      "retention"
+    ]
+  },
+  {
+    "id": "Q46",
+    "question": "提前五天提醒续费，最终价格也能提前五天知道吗？",
+    "rules": [
+      "F08",
+      "F09",
+      "F11",
+      "F12",
+      "F13"
+    ],
+    "assessment": "时间缺口",
+    "analysis": "模型以连续 120 小时演示五天。提醒恰好提前五天时，新价获知也满五天，当且仅当获知时间不晚于提醒。极端例只剩一小时。",
+    "follow_up": "查提醒里是否锁定实际价格、涨价何时生效、渠道实际扣款日和适用的其他规则。",
+    "model": "PriceNotice",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "deficit",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q47",
+    "question": "退订前授权过，退订后的新扣款也算旧指令吗？",
+    "rules": [
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F14"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "已有授权且退订不晚于本笔指令时，两种存续读法才会分开。这里只检验存续条款，退订后能否新发起还受停止续费规则约束。若最初授权早于新价通知、同刻退订优先、仅具体指令存续，要让窗口内任意时刻退订都能阻止该笔指令存续，发单不得早于窗口终点。",
+    "follow_up": "比对脱敏的退订生效时间、渠道受理时间、重试编号及扣款结果。",
+    "model": "RenewalOrder",
+    "rewrite_checks": [
+      "repair",
+      "orderCutoff"
+    ],
+    "theorems": [
+      "witness",
+      "split",
+      "repair",
+      "delayedDebit",
+      "orderCutoff"
+    ]
+  },
+  {
+    "id": "Q48",
+    "question": "只关一家商户的同步，剪映里其他订单也消失吗？",
+    "rules": [
+      "I03",
+      "Y04"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "至少拒绝一家，且存在来自未拒绝方的原本可见订单，两种隐藏范围才不同。停止展示与删除历史记录分开。",
+    "follow_up": "找同一账号下原可见、来自未拒绝服务方的订单。复核无需提交订单号或截图。",
+    "model": "OrderSync",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "disagreement",
+      "repair"
+    ]
   }
 ]

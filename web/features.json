@@ -1,6 +1,102 @@
 {
   "companies": [
     {
+      "slug": "jianying",
+      "keys": "UYHF",
+      "zh-CN": {
+        "name": "剪映",
+        "title": "一条视频，你能授权到哪一步？",
+        "lead": "从素材库选中配乐，到别人下载成片，每一步都可能需要不同的许可。",
+        "end": "保存一份素材清单，记下权利人、允许的用途、能否转授和发布当天的状态。"
+      },
+      "en": {
+        "name": "Jianying",
+        "title": "How far do your video rights go?",
+        "lead": "Choosing music, posting a clip and allowing a download can each require different rights.",
+        "end": "Record who controls each asset, the permitted uses and downstream rights, and the status at publication."
+      },
+      "steps": [
+        {
+          "qid": "Q40",
+          "zh-CN": {
+            "stage": "选素材",
+            "title": "核对每种素材",
+            "text": "先查最受限制的那一项。"
+          },
+          "en": {
+            "stage": "Choose",
+            "title": "Check every asset",
+            "text": "Find the tightest restriction."
+          }
+        },
+        {
+          "qid": "Q41",
+          "zh-CN": {
+            "stage": "发布时",
+            "title": "看谁还能用",
+            "text": "成片许可可能覆盖不了独立转授。"
+          },
+          "en": {
+            "stage": "Publish",
+            "title": "Trace downstream rights",
+            "text": "A finished video license may leave gaps."
+          }
+        },
+        {
+          "qid": "Q44",
+          "zh-CN": {
+            "stage": "停用后",
+            "title": "追踪已保存的副本",
+            "text": "朋友手里还有一份，谁能删？"
+          },
+          "en": {
+            "stage": "After use",
+            "title": "Locate copies",
+            "text": "Who can remove a friend’s copy?"
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "H03",
+            "zh-CN": {
+              "title": "商用标记",
+              "text": "查用途、地域与特殊提示。"
+            },
+            "en": {
+              "title": "Commercial mark",
+              "text": "Check uses, territory and exceptions."
+            }
+          },
+          {
+            "rid": "U01",
+            "zh-CN": {
+              "title": "AI 输入",
+              "text": "检查他人内容的转授权。"
+            },
+            "en": {
+              "title": "AI input",
+              "text": "Check onward rights to third-party inputs."
+            }
+          },
+          {
+            "rid": "F07",
+            "zh-CN": {
+              "title": "服务所需的许可",
+              "text": "查这次使用是否属于提供服务所必需。"
+            },
+            "en": {
+              "title": "Service license",
+              "text": "Check whether the operation is necessary."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
       "slug": "steam",
       "keys": "VS",
       "zh-CN": {
@@ -545,7 +641,7 @@
     },
     {
       "slug": "douyin",
-      "keys": "D",
+      "keys": "DI",
       "zh-CN": {
         "name": "抖音",
         "title": "一条仅朋友可见的视频，会走多远？",
@@ -737,6 +833,64 @@
     }
   ],
   "reports": [
+    {
+      "slug": "bytedance",
+      "notes": [],
+      "cases": [],
+      "questions": [
+        "Q40",
+        "Q41",
+        "Q42",
+        "Q43",
+        "Q44",
+        "Q45",
+        "Q46",
+        "Q47",
+        "Q48"
+      ],
+      "zh-CN": {
+        "tag": "字节跳动 · 剪映与抖音",
+        "title": "视频是你剪的，配乐也能替别人授权吗？",
+        "lead": "你用剪映做了一条视频，发到抖音。有人想合拍，朋友存了副本。等你想收回这段音乐时，关掉下载还来得及吗？",
+        "opening": "跟着一个创作者，从选素材走到发布、删副本，再看会员到期、续费和订单同步。下文比较字节跳动旗下两款产品面向中国大陆成年个人用户的六份文件。剪映和抖音各有签约主体，使用同一个账号也要分开看。",
+        "closing": "回到那段配乐。发布之前，最有用的记录是一张能逐项说明哪些声音可以随片播放、哪些可以交给别人复用的清单。",
+        "compare": [
+          [
+            "剪映制作",
+            "能用在这一条片子里吗？"
+          ],
+          [
+            "抖音发布",
+            "能把哪些权利交给平台和其他创作者？"
+          ],
+          [
+            "停用之后",
+            "谁能删除已经流出去的副本？"
+          ]
+        ]
+      },
+      "en": {
+        "tag": "ByteDance · Jianying and Douyin",
+        "title": "You edited the video. Can you license the music?",
+        "lead": "You post a Jianying edit on Douyin. A creator wants a duet and a friend saves a copy. Can switching off downloads bring back the song?",
+        "opening": "Follow a creator from editing through sharing and deletion, then examine paid storage, renewal and order settings. We compare six documents for adult individuals in mainland China. Each ByteDance product has its own contracting parties.",
+        "closing": "Before posting, make a list of which tracks may play inside the video and which may also be reused by others.",
+        "compare": [
+          [
+            "Editing",
+            "Can the song be used in this clip?"
+          ],
+          [
+            "Publishing",
+            "Which rights can pass to platforms and creators?"
+          ],
+          [
+            "After use",
+            "Who can delete existing copies?"
+          ]
+        ]
+      }
+    },
     {
       "slug": "refunds",
       "notes": [],
@@ -986,6 +1140,114 @@
     }
   ],
   "stories": {
+    "Q40": {
+      "zh-CN": {
+        "title": "昨天能用的贴纸，今天还能发吗？",
+        "story": [
+          "你用两张标了可商用的贴纸做好探店视频。发布前才发现，一张只许发在指定平台，另一张今天刚下架。",
+          "先看每张贴纸允许的去向。对尚未发表、也没导出到本地或云空间的草稿，发布时还得复查。发现素材下架或更改，就要立即停用这项素材。"
+        ]
+      },
+      "en": {
+        "title": "Yesterday’s sticker disappeared"
+      }
+    },
+    "Q41": {
+      "zh-CN": {
+        "title": "能用这段音乐，能替音乐人授权吗？",
+        "story": [
+          "假设一位音乐人允许你在大陆发布一条带配乐的成片，但没有给你转授音乐的权利。剪映和抖音的发布条款都提到作品的组成部分，还写到多层再许可。",
+          "如果每一层都要覆盖音乐本身，你手里的许可就少了一项。如果音乐只能随片播放，并从转授范围中明确剔除，这个缺口才可能补上。把同一段音乐作为剪映 AI 输入，还要另查转授权。"
+        ]
+      },
+      "en": {
+        "title": "You can use the song. Can you license it onward?"
+      }
+    },
+    "Q42": {
+      "zh-CN": {
+        "title": "还没按发布，视频可能已上传",
+        "story": [
+          "你录好一段视频，最后按了取消。抖音写明开启预加载时会先传到服务器，剪映对创作者写的是可能先传。两边都写了取消或上传失败时立即删除。",
+          "服务器收到过文件，足以触发整套推广许可吗？如果要求真的发出来，取消就不满足条件。即便付费服务需要临时存储，也不能单凭这点推出推广所需的权限。"
+        ]
+      },
+      "en": {
+        "title": "Before you tap publish"
+      }
+    },
+    "Q43": {
+      "zh-CN": {
+        "title": "合拍时，留下的是画面还是原声？",
+        "story": [
+          "假设你关了下载，却允许别人合拍。若合拍会带走可复用的原声，关掉下载仍然留下这条路。",
+          "换一个条件，合拍只保留画面，音乐被静音。这时不能仅凭合拍按钮还亮着，就认定音乐可以被取出。"
+        ]
+      },
+      "en": {
+        "title": "Does a duet keep the sound?"
+      }
+    },
+    "Q44": {
+      "zh-CN": {
+        "title": "本地删光了，朋友手里还有一份",
+        "story": [
+          "假设素材协议已经终止。你删了本地成片，但朋友早前另存了一份，你没法替他删除。就连云端的彻底清除，也可能要等服务端定期执行。",
+          "如果所有副本都算，少一个能立即操作的地方，用户就无法独自完成。若只要求删除能控制的副本，发出远端删除请求仍得有能联系的对象。"
+        ]
+      },
+      "en": {
+        "title": "One copy is out of reach"
+      }
+    },
+    "Q45": {
+      "zh-CN": {
+        "title": "用了 12 格，只剩 10 格额度",
+        "story": [
+          "会员到期，容量从大套餐落回 10 格。你用了 12 格，删掉 2 格，恰好装满。旧超额内容不会因此自动清掉，但要有空位才能继续传。",
+          "多腾 1 格，才有空位。如果下个文件占 2 格，得累计腾出 4 格才放得下。旧文件不自动清理，也没有给出永久保存的承诺。"
+        ]
+      },
+      "en": {
+        "title": "Twelve units used, ten allowed"
+      }
+    },
+    "Q46": {
+      "zh-CN": {
+        "title": "周一提醒，周六扣款，周五才调价",
+        "story": [
+          "周一上午十点，收到续费提醒。周五晚上十点，新价格通知才到，立即生效。周六上午十点，渠道扣款。两次通知都发了，留给你看新价的时间只有十二小时。",
+          "如果想保证五天考虑时间，可以约定在最终价格告知满五天后才扣款。按这个例子，最早要等到下周三晚上十点。"
+        ]
+      },
+      "en": {
+        "title": "Monday reminder, Friday price change"
+      }
+    },
+    "Q47": {
+      "zh-CN": {
+        "title": "先退订，后扣款，要看哪张凭证？",
+        "story": [
+          "你在到期前两天退订，次日看到扣款记录。要先找这笔扣款的指令编号和发起时间。钱晚些才到账，和退订后又发起一笔，是两件事。",
+          "把最初签的连续代扣授权算作旧指令，会把一些后来新发起的交易也包进去。只认退订前已发出的具体指令，结果就不同。要真正留足考虑时间，还要看渠道何时锁定这笔指令。"
+        ]
+      },
+      "en": {
+        "title": "Look for the instruction ID"
+      }
+    },
+    "Q48": {
+      "zh-CN": {
+        "title": "关掉甲的同步，乙的订单呢？",
+        "story": [
+          "你用抖音账号登录剪映，订单来自甲乙两家服务方。抖音允许只拒绝一部分服务方同步。剪映说明拒绝后不再展示订单，却没有在这句话里细分部分拒绝。",
+          "如果按来源处理，甲的订单隐藏，乙不受这次设置影响。如果任一拒绝就全部隐藏，两家的订单都会消失。只看甲，分不出采用了哪种做法。"
+        ]
+      },
+      "en": {
+        "title": "What happens to the other seller?"
+      }
+    },
     "Q33": {
       "zh-CN": {
         "title": "Beta 的第 120 分钟",
@@ -1252,6 +1514,15 @@
     }
   },
   "keywords": {
+    "Q40": "字节跳动 ByteDance 商用 贴纸 下架 草稿 commercial",
+    "Q41": "字节跳动 ByteDance 配乐 转授权 再许可 AI music sublicense",
+    "Q42": "字节跳动 ByteDance 取消 预加载 暂存 删除 preload",
+    "Q43": "字节跳动 ByteDance 下载 合拍 原声 remix duet",
+    "Q44": "字节跳动 ByteDance 副本 存档 小组云 终止 删除 copies",
+    "Q45": "字节跳动 ByteDance 云盘 容量 超额 降级 quota",
+    "Q46": "字节跳动 ByteDance 调价 五天 续费 提醒 price notice",
+    "Q47": "字节跳动 ByteDance 退订 自动续费 扣款 指令 retry cancel",
+    "Q48": "字节跳动 ByteDance 订单 同步 部分拒绝 orders",
     "Q33": "预购 beta 内测 试玩 两小时 游戏 Epic Steam",
     "Q34": "预付 发售 预载 下载 自动 预购 preorder PlayStation Steam Epic",
     "Q35": "礼物 赠送 送礼 收礼 付款人 gift Steam Epic",

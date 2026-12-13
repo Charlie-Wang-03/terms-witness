@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## ByteDance product research (2026-12-13)
+
+Started on `codex/bytedance-rights` from clean `5171fa2`. The user authorized pushing and deploying research drafts, models and verification metadata without public comments.
+
+- **Research.** The [ByteDance study](research/phase2/bytedance.md) compares four Jianying documents and two Douyin documents for mainland adult users. The Douyin agreement matched the existing capture. Five new captures support 38 new rule notes. Nine models add 33 Lean claims including witnesses, alternative readings and proposed changes. In particular, delaying settlement alone need not protect a cancellation window if a payment order can survive cancellation. The study does not establish channel behavior or actual reuse of a track. Next, independently check component exclusions and the earliest binding payment event.
+- **Verification.** At repository root, `python scripts/clean_gate.py` passed all 16 steps including 35 tests in `artifacts/runs/clean-20261213T072904451605Z`. Public and local full source gates passed in `artifacts/runs/release-20261213T072918768050Z`. The offline frozen `research/phase2/check.py --full-source` run in `artifacts/runs/phase2-20261213T072927404535Z` verified 18 captured documents, 204 ranges, the historical comparison and 109 Lean declarations across 31 models. Online-only supplements remain outside capture checks. The studies remain separate from registry totals. Edge checked both languages at 320–1366 px, four reuse settings, proof expansion, search, source and review links.
+- **Publication scope.** Audited 22 prior commits, 205 tracked files, ignored and untracked paths, 79 generated site files and third-party use. No new third-party excerpts, complete captures or sensitive files in the candidate. Hosting checks and local audit records belong in `artifacts/runs/bytedance-20261213/`. Verify the pushed revision and manual Pages run separately. Independent semantic review, legal assessment and approval of formal findings remain pending.
+
 ## Cross-store research (2026-12-13)
 
 Started from clean `d21789e` on `codex/cross-store-research`. The user authorized push and deployment of research drafts, models and verification metadata, with no public comments.

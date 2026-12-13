@@ -760,4 +760,307 @@ theorem repair (a b : Nat) (transfer marked : Bool) :
 
 end BundleTime
 
+/- 剪映与抖音。Each test is local to the stated right, event or restriction. -/
+namespace DraftScope
+
+-- H §§3.2–3.6. Fix one listed mainland commercial use and one destination.
+structure Asset where
+  marked : Bool
+  destination : Bool
+  stopSeen : Bool -- change or withdrawal seen at publication of a qualifying draft
+
+def fits (a : Asset) : Prop := a.marked ∧ a.destination ∧ a.stopSeen = false
+def scope (xs : List Asset) : Prop := ∀ a ∈ xs, fits a
+-- F §§2.3,10.1–2. Company-owned resource, assuming the paid rule applies.
+def paid (xs : List Asset) (written markCounts : Bool) : Prop :=
+  scope xs ∧ (written ∨ markCounts)
+
+theorem intersection (xs ys : List Asset) :
+    scope (xs ++ ys) ↔ scope xs ∧ scope ys := by
+  simp only [scope, List.mem_append]
+  grind
+
+theorem witness :
+    paid [⟨true,true,false⟩] false true ∧
+    ¬ paid [⟨true,true,false⟩] false false ∧
+    ¬ scope [⟨true,true,false⟩,⟨false,true,false⟩] ∧
+    ¬ scope [⟨true,true,true⟩] := by
+  simp [paid, scope, fits]
+
+theorem divergence (xs : List Asset) (written : Bool) :
+    (paid xs written true ∧ ¬ paid xs written false) ↔
+    scope xs ∧ written = false := by simp [paid]; grind
+
+-- A proposed destination-specific receipt supplies the writing for the listed use.
+theorem repair (xs : List Asset) (reading : Bool) :
+    paid xs true reading ↔ scope xs := by simp [paid]
+
+end DraftScope
+
+namespace ComponentGrant
+
+-- For each component, test authority for the exact proposed onward use.
+-- H §5(1) supplies no onward grant. Independent authority must be checked separately.
+structure Part where
+  own : Bool
+  baseUse : Bool
+  independentOnward : Bool
+  embeddedOnly : Bool
+
+def authorized (p : Part) : Prop := p.own ∨ p.baseUse
+def onward (p : Part) : Prop := p.own ∨ (p.baseUse ∧ p.independentOnward)
+def covers (workOnly : Bool) (p : Part) : Prop :=
+  authorized p ∧ (onward p ∨ (workOnly ∧ p.embeddedOnly))
+def publish (parts : List Part) (workOnly : Bool) : Prop :=
+  ∀ p ∈ parts, covers workOnly p
+-- U §6.2, where the input includes each component as an object of the warranty.
+def aiInput (parts : List Part) : Prop := ∀ p ∈ parts, onward p
+
+theorem witness :
+    let music : Part := ⟨false,true,false,true⟩
+    publish [music] true ∧ ¬ publish [music] false ∧ ¬ aiInput [music] ∧
+    aiInput [⟨false,true,true,true⟩] := by
+  simp [publish, covers, authorized, onward, aiInput]
+
+theorem strict (xs : List Part) : publish xs false ↔ aiInput xs := by
+  unfold publish covers aiInput authorized onward
+  grind
+
+theorem missing (xs : List Part) (h : publish xs true) :
+    ¬ publish xs false ↔ ∃ p ∈ xs, p.embeddedOnly = true ∧ ¬ onward p := by
+  rw [strict]
+  unfold aiInput
+  unfold publish covers at h
+  grind
+
+-- Proposed carve-out. Require base use and exclude every uncleared part from
+-- onward grants. Reject the project if the exclusion cannot be honored.
+def carveOut (xs : List Part) (exclude : Part → Prop) : Prop :=
+  ∀ p ∈ xs, authorized p ∧ (exclude p → p.embeddedOnly) ∧ (¬ exclude p → onward p)
+
+theorem repair (xs : List Part) :
+    (∃ exclude, carveOut xs exclude) ↔ publish xs true := by
+  constructor
+  · rintro ⟨exclude, h⟩ p hp
+    obtain ⟨a, e, n⟩ := h p hp
+    exact ⟨a, by by_cases he : exclude p
+                 · exact Or.inr ⟨rfl, e he⟩
+                 · exact Or.inl (n he)⟩
+  · refine fun h => ⟨fun p => ¬ onward p, ?_⟩
+    intro p hp
+    have hh := h p hp
+    unfold covers at hh
+    grind
+
+end ComponentGrant
+
+namespace BeforePublish
+
+-- A completed, cancelled or failed submission. A server copy is an observed fact.
+inductive Outcome where
+  | cancelled | failed | posted
+  deriving DecidableEq
+
+def purgeDue (server : Bool) (o : Outcome) : Prop := server ∧ o ≠ .posted
+def broad (server countTransfer : Bool) (o : Outcome) : Prop :=
+  o = .posted ∨ (server ∧ countTransfer)
+def service (paid uploaded necessary : Bool) : Prop := paid ∧ uploaded ∧ necessary
+
+theorem witness :
+    purgeDue true .cancelled ∧ broad true true .cancelled ∧
+    ¬ broad true false .cancelled ∧ service true true true ∧
+    ¬ service true true false ∧ broad true false .posted := by
+  simp [purgeDue, broad, service]
+
+theorem difference (s : Bool) (o : Outcome) :
+    (broad s true o ∧ ¬ broad s false o) ↔ purgeDue s o := by
+  unfold broad purgeDue
+  grind
+
+theorem repair (s : Bool) (o : Outcome) (h : purgeDue s o) :
+    ¬ broad s false o := by simp [broad, h.2]
+
+end BeforePublish
+
+namespace RemixControls
+
+-- H §5(12),(14). Model only actual paths to material, holding all others closed.
+def exposure (download remix separable reusable : Bool) : Prop :=
+  (download ∧ separable) ∨ (remix ∧ reusable)
+
+theorem witness : exposure false true false true ∧
+    ¬ exposure true true false false ∧ exposure true false true false := by
+  simp [exposure]
+
+theorem residual (r s u : Bool) :
+    exposure false r s u ↔ r = true ∧ u = true := by simp [exposure]
+
+-- Preserve harmless paths, disable only the two paths that expose the asset.
+theorem repair (d r s u : Bool) :
+    ¬ exposure (d && !s) (r && !u) s u := by
+  simp [exposure]
+
+end RemixControls
+
+namespace CopyRecall
+
+-- Universe of relevant copies at termination. Control means unilateral deletion now.
+def feasible (scope control : Nat → Prop) : Prop :=
+  ∃ erase : Nat → Prop, (∀ i, erase i → control i) ∧ (∀ i, scope i → erase i)
+
+theorem criterion (s c : Nat → Prop) : feasible s c ↔ ∀ i, s i → c i := by
+  constructor
+  · rintro ⟨_, allowed, complete⟩ i hi
+    exact allowed i (complete i hi)
+  · exact fun h => ⟨s, h, fun _ hi => hi⟩
+
+theorem witness :
+    ¬ feasible (fun i => i ≤ 1) (fun i => i = 0) ∧
+    feasible (fun i => i ≤ 1) (fun i => i ≤ 1) := by
+  rw [criterion, criterion]
+  exact ⟨fun h => by have := h 1 (by decide); omega, fun _ h => h⟩
+
+-- Request removal of remote copies instead. Even that requires a reachable party.
+theorem repair (s c reachable : Nat → Prop) :
+    (feasible (fun i => s i ∧ c i) c ∧
+      feasible (fun i => s i ∧ ¬ c i) reachable) ↔
+    ∀ i, s i → c i ∨ reachable i := by
+  rw [criterion, criterion]
+  grind
+
+end CopyRecall
+
+namespace CloudSpace
+
+-- F §§4.1.2(5),4.2.2(4). Remaining occupied space after a confirmed release.
+def spare (used cap freed : Nat) : Prop := used - freed < cap
+def needed (used cap : Nat) : Nat := used + 1 - cap
+
+theorem witness : ¬ spare 12 10 2 ∧ spare 12 10 3 ∧ ¬ spare 12 0 12 := by
+  unfold spare
+  decide
+
+theorem threshold (u c n : Nat) (valid : n ≤ u) :
+    spare u c n ↔ 0 < c ∧ needed u c ≤ n := by
+  unfold spare needed
+  omega
+
+-- Require room for the whole incoming object, with no overhead.
+theorem repair (u c n size : Nat) (valid : n ≤ u) (positive : 0 < size) :
+    (spare u c n ∧ u - n + size ≤ c) ↔ size ≤ c ∧ u + size - c ≤ n := by
+  unfold spare
+  omega
+
+theorem fileWitness : spare 12 10 3 ∧ ¬ (12 - 3 + 2 ≤ (10 : Nat)) ∧
+    12 - 4 + 2 ≤ (10 : Nat) := by unfold spare; decide
+
+-- Keep the old excess on downgrade. An unrelated later loss remains possible.
+-- One compatible history disproves the inference to guaranteed permanence.
+theorem retention : ∃ kept : Nat → Prop, kept 0 ∧ ¬ (∀ t, kept t) := by
+  refine ⟨fun t => t = 0, rfl, ?_⟩
+  intro h
+  exact Nat.one_ne_zero (h 1)
+
+end CloudSpace
+
+namespace PriceNotice
+
+-- Hours on one clock, five days represented by 120 h for this scenario.
+def timely (reminder charge : Nat) : Prop := reminder + 120 = charge
+def informed (price charge lead : Nat) : Prop := price + lead ≤ charge
+
+theorem witness : timely 0 120 ∧ informed 119 120 1 ∧
+    ¬ informed 119 120 120 ∧ 120 + 24 = (144 : Nat) := by
+  unfold timely informed
+  decide
+
+theorem deficit (r p t : Nat) (h : timely r t) :
+    ¬ informed p t 120 ↔ r < p := by unfold timely at h; unfold informed; omega
+
+-- First charge respecting both original schedule and five days after the final price.
+theorem repair (p t x : Nat) :
+    max t (p + 120) ≤ x ↔ t ≤ x ∧ informed p x 120 := by
+  unfold informed
+  omega
+
+end PriceNotice
+
+namespace RenewalOrder
+
+-- F appendix §§3,6,7. Scope of survival, not a prediction of settlement.
+def survives (standing : Bool) (mandate order cancel : Nat) : Prop :=
+  mandate < cancel ∧ (standing ∨ order < cancel)
+
+theorem witness :
+    survives true 0 110 100 ∧ ¬ survives false 0 110 100 ∧
+    survives false 0 90 100 ∧ 100 + 24 < (144 : Nat) := by
+  unfold survives
+  decide
+
+theorem split (m o c : Nat) :
+    (survives true m o c ∧ ¬ survives false m o c) ↔ m < c ∧ c ≤ o := by
+  unfold survives
+  grind
+
+-- An individualized instruction must already have been issued. Later settlement
+-- is different from a fresh retry. This tie rule is proposed, not observed.
+theorem repair (m o c settle : Nat) (h : survives false m o c)
+    (later : c ≤ settle) : o < settle ∧ ¬ survives false m settle c := by
+  unfold survives at *
+  grind
+
+-- Join the price clock to the surviving order. We require that cancellation at
+-- ANY instant in the closed window prevents this instruction from surviving.
+def protectedWindow (m o p width : Nat) : Prop :=
+  ∀ c, p ≤ c → c ≤ p + width → ¬ survives false m o c
+
+theorem delayedDebit :
+    PriceNotice.timely 119 239 ∧ PriceNotice.informed 119 239 120 ∧
+    survives false 0 120 121 ∧ ¬ protectedWindow 0 120 119 120 ∧
+    protectedWindow 0 239 119 120 := by
+  unfold PriceNotice.timely PriceNotice.informed protectedWindow survives
+  constructor
+  · decide
+  refine ⟨by decide, by decide, fun h => h 121 (by decide) (by decide) (by decide), ?_⟩
+  intro c _ last old
+  exact (old.2.elim (by decide) (Nat.not_lt.mpr last))
+
+theorem orderCutoff (m p o w : Nat) (active : m < p) :
+    protectedWindow m o p w ↔ p + w ≤ o := by
+  unfold protectedWindow survives
+  constructor
+  · intro h
+    have := h (p + w) (by omega) (by omega)
+    omega
+  · intro h c _ last old
+    exact (old.2.elim (by decide) (Nat.not_lt.mpr (Nat.le_trans last h)))
+
+end RenewalOrder
+
+namespace OrderSync
+
+-- Orders otherwise eligible for display. Map each order to its provider.
+def localHide (deny : Nat → Prop) (provider : Nat → Nat) (i : Nat) : Prop :=
+  deny (provider i)
+def globalHide (deny : Nat → Prop) : Prop := ∃ p, deny p
+
+theorem witness :
+    globalHide (fun p => p = 1) ∧ ¬ localHide (fun p => p = 1) id 2 ∧
+    localHide (fun p => p = 1) id 1 := by simp [globalHide, localHide]
+
+theorem disagreement (d : Nat → Prop) (f : Nat → Nat) :
+    (∃ i, globalHide d ∧ ¬ localHide d f i) ↔
+    (∃ p, d p) ∧ (∃ i, ¬ d (f i)) := by
+  unfold globalHide localHide
+  grind
+
+-- Removing a single additional provider cannot newly suppress unrelated orders.
+theorem repair (d : Nat → Prop) (f : Nat → Nat) (i p : Nat) :
+    (localHide (fun x => d x ∨ x = p) f i ∧ ¬ localHide d f i) ↔
+    f i = p ∧ ¬ d p := by
+  unfold localHide
+  grind
+
+end OrderSync
+
 end TermsWitness.Research.Phase2

@@ -1,6 +1,96 @@
 {
   "en": {
     "questions": {
+      "Q40": {
+        "question": "Does every commercial label clear an ad for release?",
+        "analysis": "Combining lists intersects their scopes. The label interpretation matters only if all other tests pass and separate written consent is absent.",
+        "follow_up": "Check the asset page, provider, paid plan and written consent on the publication date.",
+        "story": [
+          "Two marked stickers are in your sponsored clip. One is limited to selected platforms. The other has just disappeared from the catalog.",
+          "Check the destination for each. Recheck unpublished drafts never exported locally or to cloud storage. Stop using assets found changed or withdrawn.",
+          "Fix a listed mainland use and a qualifying draft. Where the paid rule governs company content, the mark may count as an exception or additional writing may be needed. A written receipt for that use settles only this difference. External use of paid assets needs separate review."
+        ]
+      },
+      "Q41": {
+        "question": "Can you grant the platform rights to the soundtrack?",
+        "analysis": "For any list the strict component test equals the modeled AI rights test. An exclusion list exists exactly under the embedded-only reading.",
+        "follow_up": "Check direct platform licenses, territory, purpose and whether exclusions can be honored.",
+        "story": [
+          "Suppose a musician allows distribution in a finished mainland video but gives you no right to sublicense the track. Both publishing clauses reach components and mention multiple tiers.",
+          "An independent grant over the song would fall short. Keeping it embedded and excluding it from downstream grants could resolve this issue. AI input raises a separate warranty.",
+          "This compares only authority for the specified downstream use. The material license bars relicensing. An independent license needs its own review and cannot silently override that ban. No inference about training or actual downstream use follows."
+        ]
+      },
+      "Q42": {
+        "question": "Could a cancelled video have reached a server?",
+        "analysis": "The readings diverge exactly on preloaded cancellations and failures. A duty to erase is distinct from actual erasure.",
+        "follow_up": "Check the toggle, confirmation event and deletion explanation without uploading personal media.",
+        "story": [
+          "With preloading enabled Douyin describes an advance transfer. Jianying says it may preload creator media. Both specify immediate deletion on cancellation or unsuccessful upload.",
+          "Does temporary receipt trigger promotion rights? A successful-publication test excludes cancellation. Necessary paid storage alone does not establish promotional scope.",
+          "The paired example assumes a transfer actually occurred. Define the broader grant to start at successful publication. Keep necessary service operations separate and preserve failure cleanup."
+        ]
+      },
+      "Q43": {
+        "question": "Does disabling downloads prevent reuse of the track?",
+        "analysis": "After downloads are disabled, exposure requires both an enabled duet and actual reuse through it in this two-route model.",
+        "follow_up": "Check what survives a duet and distinguish playback, extraction and separate licensing.",
+        "story": [
+          "Downloads are off but duets are on. If a duet carries reusable audio, that path remains open.",
+          "Now suppose duets mute the original audio. The button alone cannot establish exposure of the track.",
+          "Guard each route by its actual effect on the protected component. This removes both modeled routes without blocking unrelated uses. Rights restrictions on redistribution still apply."
+        ]
+      },
+      "Q44": {
+        "question": "Can you delete the copy a friend saved?",
+        "analysis": "For an arbitrary scope, immediate unilateral erasure is feasible exactly when all target copies are controlled.",
+        "follow_up": "Verify termination, control and receipts. Membership expiry alone is insufficient.",
+        "story": [
+          "Assume the material agreement ended. A friend has an independent download. Even permanent server cleanup may run only periodically.",
+          "If every copy counts, one inaccessible copy defeats unilateral immediate erasure. Requesting remote removal still requires a contact.",
+          "A replacement duty can require local erasure and remote requests only if each copy is controlled or has a reachable contact. This proves no third-party compliance. The example does not assume permission to share assets."
+        ]
+      },
+      "Q45": {
+        "question": "Can uploads resume at exactly the quota?",
+        "analysis": "With positive capacity the smallest release is usage plus one minus capacity, floored at zero.",
+        "follow_up": "Check confirmed space released, plan, file size and other restrictions.",
+        "story": [
+          "After expiry the limit falls to ten. Releasing two units gets twelve down to ten. Existing excess is protected against automatic cleanup, but there is no spare space yet.",
+          "One more unit creates headroom. A two-unit file takes four released units in total. Protection from automatic cleanup does not guarantee permanent storage.",
+          "Count confirmed releases only. A positive file must also fit within total capacity. Zero capacity can never yield headroom. Passing the arithmetic test does not guarantee upload success."
+        ]
+      },
+      "Q46": {
+        "question": "Does five days’ notice cover the final price?",
+        "analysis": "With an exact 120-hour reminder, full price lead time holds exactly when price notice arrives no later. The witness leaves just one hour.",
+        "follow_up": "Check whether the reminder locks the price, effective time, channel debit date and other applicable rules.",
+        "story": [
+          "A reminder arrives at 10 am Monday. The new price arrives and takes effect at 10 pm Friday. The charge is at 10 am Saturday. That leaves twelve hours.",
+          "Requiring five days from final price notice would move the earliest charge to 10 pm the following Wednesday.",
+          "Use continuous hours for illustration. Assume delivery at dispatch and applicability to this cycle. The later of scheduled debit and price notice plus five days is the earliest repaired debit. This is a proposal, not a statutory deadline."
+        ]
+      },
+      "Q47": {
+        "question": "Does the old mandate cover a new debit after cancellation?",
+        "analysis": "The readings differ exactly when the mandate predates cancellation but this order does not. Survival alone never authorizes a new debit.",
+        "follow_up": "Compare redacted cancellation, acceptance, retry identifiers and settlement times.",
+        "story": [
+          "You cancel two days before expiry and see a debit the next day. Was an earlier order settled late, or was a new order created?",
+          "Treating the initial mandate as the surviving instruction sweeps in some later orders. Requiring a specific pre-cancellation instruction changes the result.",
+          "Limit survival to orders issued strictly before cancellation. A late settlement can still relate to an old order. A fresh retry must pass a new check. With a reminder and new price at hour 119 and debit at 239, an order issued at 120 may survive cancellation at 121. If the mandate predates notice, only individual orders survive and cancellation wins ties, protecting every cancellation in the window requires and suffices to delay the order until the window ends. Actual channel behavior is unknown."
+        ]
+      },
+      "Q48": {
+        "question": "Does refusing one provider hide every order?",
+        "analysis": "The scopes diverge exactly when some provider is refused and an otherwise visible order comes from a nonrefused one.",
+        "follow_up": "Check an unaffected provider under the same account. Share no order IDs or screenshots.",
+        "story": [
+          "Sign into Jianying with Douyin. Orders from two providers are visible. Douyin allows partial refusal. The display clause does not spell out this mixed case.",
+          "Under a provider filter only A is hidden. Under a global switch both disappear. Looking at A alone cannot distinguish the rules.",
+          "Filter by provider. Adding a refusal then suppresses only orders from that newly refused provider. Hiding entries says nothing about deletion, storage or whether an order exists."
+        ]
+      },
       "Q33": {
         "question": "Can two hours of beta testing block a pre-release refund?",
         "analysis": "The tests differ exactly when non-beta time is below 120 minutes but total recorded time reaches 120.",
@@ -307,6 +397,44 @@
       }
     },
     "rules": {
+      "H01": "Each asset in a saved, exported or published design has its own conditions.",
+      "H02": "Unmarked assets default to personal, noncommercial mainland use. Business-linked accounts do not qualify for personal sharing.",
+      "H03": "Marked assets allow listed mainland commercial uses subject to page and membership exceptions. Rights are revocable.",
+      "H04": "Follow each platform limit. Some assets are restricted to Jianying and Douyin.",
+      "H05": "Standalone distribution is barred. Coverage after external editing is uncertain.",
+      "H06": "Mixed designs take the common scope. Any personal asset precludes commercial use.",
+      "H07": "Recheck qualifying unpublished, unexported drafts at publication and stop using assets found changed or removed.",
+      "H08": "Seek necessary rights separately for out-of-scope use. Claims carry separate responsibilities.",
+      "H09": "The ban on sublicensing assets or transferring licensed rights overrides sections 3 and 4.",
+      "H10": "Do not incorporate assets for redistribution or reuse or expose them for extraction.",
+      "H11": "Mobile asset downloads and external use or editing of paid assets are among the restrictions.",
+      "H12": "Account termination for breach or abuse entails loss of specified rights and immediate removal duties.",
+      "H13": "End use and immediately destroy or delete assets, covered designs, copies and archives. Confirm in writing on request.",
+      "U01": "AI inputs require ownership or authority including onward grants. Platform rights in outputs remain reserved.",
+      "U02": "Users warrant originality or proper authorization for components.",
+      "U03": "Worldwide, multilayer licensing terms extend to components and uses including promotion and research.",
+      "U04": "Features can enable reuse or downloading subject to other users’ rights.",
+      "Y01": "Personal cloud backup follows user action. Permanent deletion runs periodically after selection.",
+      "Y02": "Invited members can download or delete shared content. Recovery ends at periodic server purge.",
+      "Y03": "Creator media may be preloaded unless disabled. Cancellation or failure requires immediate deletion.",
+      "Y04": "After refusal, order display in a Douyin-linked session stops. The extent of partial refusal needs checking.",
+      "I01": "With preloading enabled, recorded media go to the server before confirmation and must be deleted immediately on cancellation or failure.",
+      "I02": "Preloading can be disabled. Download and duet controls are separate.",
+      "I03": "Users can refuse order synchronization for all or some providers.",
+      "F01": "Paid terms control conflicts with the three named Jianying documents. Otherwise those documents supplement them.",
+      "F02": "Without storage expansion, returning to free capacity preserves existing excess from automatic cleanup and blocks uploads until space is spare.",
+      "F03": "Expiry without repurchase or downgrade reduces capacity. No automatic excess cleanup. Uploads require spare space.",
+      "F04": "On specified suspension or termination events, the provider need not guarantee data retention in general.",
+      "F05": "Commercial use of the specified service or company IP requires prior written consent unless otherwise provided.",
+      "F06": "Check the provider of each member benefit. Both company and creator assets are limited by applicable usage rules.",
+      "F07": "A royalty-free license for uploads is tied to what service delivery requires.",
+      "F08": "For continuous subscriptions the appendix prevails in conflicts with the main paid terms.",
+      "F09": "Delegated payments follow channel timing, potentially a day early.",
+      "F10": "Retries may continue for a period after expiry. Success extends service. Force majeure has a separate deferral rule.",
+      "F11": "Remind the user of renewal five days before the charge date.",
+      "F12": "Notify price changes effective at adjustment or on the announced date. Users may cancel in time.",
+      "F13": "Cancellation before expiry ends the term then, subject to possible prior successful payment in the final day on some channels.",
+      "F14": "Previously authorized instructions survive and resulting charges are stated to be nonrefundable. Their scope needs clarification.",
       "S01": "Ordinary games use a two-week purchase window and less than two hours played.",
       "S02": "Requests outside the usual rules may still be considered.",
       "S03": "The fourteen days start at release. Early and advance play count toward two hours, except beta testing.",
@@ -502,6 +630,44 @@
   },
   "zh-CN": {
     "rules": {
+      "H01": "导出、存储或发布设计作品时，作品中的每项素材各有许可，使用仍受约束。",
+      "H02": "未特别标记且无另行说明时，默认限大陆个人非商业用途，个人分享不含商事主体关联账号。",
+      "H03": "有商业标记且页面和会员条款无特殊说明时，在大陆可按列明范围商用，许可可撤销。",
+      "H04": "页面限制发布平台时，按单项提示选择去向，部分素材仅限剪映、抖音。",
+      "H05": "单独处理素材时，不得单独分发素材，站外修改后的许可也无保证。",
+      "H06": "同一设计混用素材时，取共同允许用途，含个人素材即不得商用。",
+      "H07": "发布符合定义的未发表且未导出草稿时，复查素材状态，发现更改或下架须立即停用。",
+      "H08": "超出用途或期限时，另向权利人取得必要许可，相关索赔另有责任安排。",
+      "H09": "即便已获第 3、4 条许可，不得转授素材或转移本协议所给权利。",
+      "H10": "设计使素材被再分发、复用或可提取时，不得这样合并或提供素材。",
+      "H11": "提供电子素材或站外处理付费素材时，限制使素材可在移动端下载等用途，禁止站外使用或编辑付费素材。",
+      "H12": "因违约或滥用而被终止账号时，涉及相关权利丧失，须立即删除素材和含素材作品。",
+      "H13": "素材协议终止后，立即停用并销毁或删除素材、相关作品、副本和存档，按要求书面确认。",
+      "U01": "提交 AI 输入时，须自有知识产权或得到含转授权的许可，输出中的平台权益仍保留。",
+      "U02": "上传发布内容时，对各组成部分保证原创或有合法授权。",
+      "U03": "用户上传发布时，广泛许可涉及各组成部分，含全球多层再许可及推广研究等使用。",
+      "U04": "相关创作或传播功能开放时，可按功能复用、下载等，仍须尊重用户权益。",
+      "Y01": "用户使用个人云空间时，按操作备份，用户选删后服务端定期彻底删除。",
+      "Y02": "通过邀请加入小组云后，成员能下载或删除共享内容，服务端定期清除后无法恢复。",
+      "Y03": "创作者确认发布音视频前，可能预加载，可关闭，取消或上传失败则立即删除相关音视频。",
+      "Y04": "抖音授权登录剪映并在抖音拒绝订单同步时，停止展示订单，部分拒绝的影响范围待核。",
+      "I01": "拍摄发布音视频且未关闭预加载时，确认前会临时加载至服务器，取消或上传失败则立即删除。",
+      "I02": "管理预加载与作品权限时，可关预加载，作品下载和合拍范围分别设置。",
+      "I03": "管理订单中心时，可拒绝全部或部分第三方同步订单。",
+      "F01": "付费条款与所列三份剪映规则冲突时，付费条款优先，未约定事项由原规则补充。",
+      "F02": "到期回普通账号且无云盘包扩容时，恢复免费容量，旧超额内容不自动清理，无富余则不能续传。",
+      "F03": "云盘包到期不续购或降级时，容量回落，旧超额部分不自动清理，须有富余才能继续上传。",
+      "F04": "付费服务发生所列中止或终止情形时，有权保留相关数据，但无一般保证留存义务。",
+      "F05": "商业使用所述软件服务或公司享有知识产权的内容时，协议另有约定除外，须事先书面同意。",
+      "F06": "使用公司或创作者提供的会员内容时，区分权利人，不能超出对应使用规则。",
+      "F07": "使用支持上传的功能上传内容时，免费使用许可受提供服务所必要的范围限制。",
+      "F08": "附录与会员主协议冲突时，自动续费附录优先。",
+      "F09": "开通连续订阅临近到期时，可委托代扣，部分渠道依实际时间，例如提前一天。",
+      "F10": "未退订且渠道规则允许时，到期后一段时间内可重试，成功才延长，另有不可抗力顺延。",
+      "F11": "扣费日期前五日，提示将发生续费扣款。",
+      "F12": "调整续订价格时，通知调价，可按调整时或通知的生效日执行，用户可按期退订。",
+      "F13": "周期届满前退订时，当期届满终止，部分渠道最后一天可能已成功扣下期费用并延期。",
+      "F14": "退订前已经授权的指令，仍有效，渠道据此扣款不退，需区分指令范围。",
       "S01": "普通游戏，购买后两周内且游玩不足两小时，进入常规退款范围。",
       "S02": "常规条件不满足，仍可申请，平台会查看，不保证批准。",
       "S03": "发售前购买，十四天从发售开始，抢先或提前游玩计时，Beta 测试除外。",

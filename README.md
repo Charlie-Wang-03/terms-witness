@@ -22,7 +22,9 @@ The question library searches the study and the six original cases together. In-
 
 **[没玩满两小时，为什么还退不了？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/refunds.html)** · [Digital refunds](https://charlie-wang-03.github.io/terms-witness/reports/refunds.html). Compare Steam, Epic Games and PlayStation on beta time, preloading, bundles, gifts, subscriptions, wallet deposits and expiring refund credit. The [study notes](research/phase2/stores.md) link seven captured documents and distinguish two additional online sources for the gift example.
 
-The [first six documents](research/phase2/README.md) and the store study feed four thematic reports. The site presents 39 questions, including 22 modeled scenarios, and 191 rule notes separately from the six original cases. These studies have their own evidence checks and remain outside the registry and coverage totals below.
+**[视频是你剪的，配乐也能替别人授权吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/bytedance.html)** · [ByteDance products](https://charlie-wang-03.github.io/terms-witness/reports/bytedance.html). The [study](research/phase2/bytedance.md) follows an edit from Jianying to Douyin and tests component licensing, preloading, reuse, deletion, storage, renewal and order settings across six mainland Chinese documents.
+
+The [first six documents](research/phase2/README.md) and subsequent studies feed five thematic reports. The site presents 48 questions, including 31 modeled scenarios, and 229 rule notes separately from the six original cases. These studies have their own evidence checks and remain outside the registry and coverage totals below.
 
 The [generated report](reports/implementation.md) and `uv run tw coverage` give combined totals and separate counts for the formal registry and [China platform research](research/china-platforms/README.md). A case can share sources and models with other cases. Shared versions and declarations count once within their collection. Coverage describes selected passages only. China drafts remain outside the approved findings list.
 

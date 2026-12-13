@@ -19,6 +19,7 @@ COMPANIES = FEATURES["companies"]
 REPORTS = FEATURES["reports"]
 DATA = json.loads(read(STUDY / "rules.json"))
 STORES = json.loads(read(STUDY / "store-versions.json"))
+BYTEDANCE = json.loads(read(STUDY / "bytedance-versions.json"))
 RULES = {r["id"]: r for r in DATA["rules"]}
 QUESTIONS = {q["id"]: q for q in json.loads(read(STUDY / "questions.json"))}
 SECTIONS = {qid: r for r in REPORTS for qid in r["questions"]}
@@ -28,13 +29,17 @@ SUPPORT = {
 }
 # Keep the original Chinese narrative, including its limits, alongside the translations.
 CHAPTERS = dict(re.findall(r"^### [^\n]+（(Q\d+)）\n(.*?)(?=^##|\Z)",
-                           read(STUDY / "README.md") + "\n" + read(STUDY / "stores.md"), re.M | re.S))
+                           "\n".join(read(STUDY / name) for name in
+                                     ("README.md", "stores.md", "bytedance.md")), re.M | re.S))
 PROOF_TEXT = read(STUDY / "Interactions.lean")
 LEAN = dict(re.findall(r"^namespace (\w+)\n(.*?)^end \1$",
                        PROOF_TEXT, re.M | re.S))
 for name, proof in LEAN.items():
     if "belowTwoHours" in proof:
         LEAN[name] = re.search(r"^def belowTwoHours .*", PROOF_TEXT, re.M)[0] + "\n" + proof
+    if "PriceNotice." in proof:
+        clocks = LEAN["PriceNotice"].split("theorem witness")[0]
+        LEAN[name] = "namespace PriceNotice\n" + clocks + "end PriceNotice\n\n" + proof
 
 
 def chinese_story(qid):
@@ -69,7 +74,8 @@ class Reader:
             k: (site.CHINA[locale]["cases"][k]["title"], site.china_path(locale, k),
                 c["source_version_id"]) for k, c in site.CHINA_CASES.items()
         })
-        versions = {v["id"]: v for v in load_versions() + site.CHINA_EVIDENCE["source_versions"] + STORES}
+        versions = {v["id"]: v for v in load_versions() + site.CHINA_EVIDENCE["source_versions"]
+                    + STORES + BYTEDANCE}
         self.versions = {k: versions[vid] for k, vid in DATA["version_ids"].items()}
         self.copy = QUESTIONS if locale == "zh-CN" else BOOK["en"]["questions"]
 
@@ -91,6 +97,10 @@ class Reader:
         article = RULES[rid]["article"]
         if self.locale == "en":
             article = article.translate(str.maketrans("一二三四七（）", "12347()"))
+            for cn, en in (("续费附录", "Renewal appendix"), ("导语", "opening"),
+                           ("末段", "last paragraph"), ("发布前", "before posting"),
+                           ("相关设置", "controls")):
+                article = article.replace(cn, en)
         return h(article)
 
     def company_for(self, key):
@@ -349,6 +359,14 @@ class Reader:
 
     def exercise(self, slug):
         say = self.say
+        if slug == "bytedance":
+            return f"""<aside class="experiment" hidden data-demo="bytedance">
+            <h2>{say("关掉下载，配乐还能被拿走吗？", "Downloads off. Can someone still reuse the music?")}</h2>
+            <p>{say("假设下载能取出音乐，合拍能复用原声，其他途径都已关闭。试着改变两项设置。", "Suppose a download exposes the track and a duet reuses the audio. Assume no other routes. Change the two settings.")}</p>
+            <label><input type="checkbox" data-download> {say("允许下载", "Allow downloads")}</label>
+            <label><input type="checkbox" data-remix checked> {say("允许合拍", "Allow duets")}</label>
+            <output aria-live="polite"></output>
+            <a href="#Q43">{say("如果合拍只保留画面呢？", "What if duets omit the audio?")} →</a></aside>"""
         if slug == "refunds":
             return f"""<aside class="experiment" hidden data-demo="refunds">
             <h2>{say("同样玩了两小时，有多少算测试？", "Two hours played. How much was beta testing?")}</h2>

@@ -23,8 +23,15 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_rules(data, full, stores):
+def check_rules(data, full, stores, bytedance):
     versions = {v["id"]: v for v in load_versions() + china.load()["source_versions"]}
+    cdn = "lf9-cdn-tos.draftstatic.com"
+    targets = {"lv.ulikecam.com": cdn, cdn: cdn, "www.douyin.com": "www.douyin.com",
+               "sf1-cdn-tos.douyinstatic.com": "sf1-cdn-tos.douyinstatic.com"}
+    for v in bytedance:
+        entry, final = (urlsplit(v[k]) for k in ("official_url", "retrieval_url"))
+        require(entry.scheme == final.scheme == "https" and targets.get(entry.netloc) == final.netloc
+                and v["country_version"] == "CN" and v["language"] == "zh-CN", v["id"] + " scope")
     for v in stores:
         vid = v["id"]
         url = urlsplit(v["official_url"])
@@ -32,6 +39,8 @@ def check_rules(data, full, stores):
                 {"store.steampowered.com", "legal.epicgames.com", "www.playstation.com"}
                 and v["retrieval_url"] == v["official_url"]
                 and v["country_version"] == "US" and v["language"] == "en", vid + " scope")
+    for v in stores + bytedance:
+        vid = v["id"]
         require(vid not in versions and vid in data["version_ids"].values()
                 and re.fullmatch("[a-z0-9-]+", vid)
                 and vid == v["agreement_id"] + "-" + v["raw_sha256"][:16]
@@ -133,10 +142,11 @@ def main():
     try:
         inputs = {f: (HERE / f).read_bytes() for f in
                   ("rules.json", "questions.json", "Interactions.lean", "check.py",
-                   "store-versions.json", "stores.md")}
+                   "store-versions.json", "stores.md", "bytedance-versions.json", "bytedance.md")}
         log["inputs"] = {k: digest(v) for k, v in inputs.items()}
         rules, log["sources"] = check_rules(json.loads(inputs["rules.json"]), args.full_source,
-                                            json.loads(inputs["store-versions.json"]))
+                                            json.loads(inputs["store-versions.json"]),
+                                            json.loads(inputs["bytedance-versions.json"]))
         questions = json.loads(inputs["questions.json"])
         log["online_only"] = {q["id"]: q["supplements"] for q in questions if q.get("supplements")}
         lean = inputs["Interactions.lean"].decode().replace("\r\n", "\n")
