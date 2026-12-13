@@ -2,6 +2,10 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Evidence-aware inference and a second transfer trial (2026-12-13)
+
+Started at clean local 088cd7a. Local-only work on consistent witnesses, typed semantics and clause links. Preserve the prior frozen engine. Calibration infer-20261213T143015904952Z reproduced all four first-pass baselines and checked 382 additional claims across three readings. Five synthetic tests passed. The program rejected the inconsistent arbitration and visibility witnesses under their stated assumptions. New sources unopened at freeze. No publication authorized.
+
 ## Cross-company holdout (2026-12-13)
 
 Started from clean local main 90caaf1. Local study only. The [report](research/holdout/README.md) and [reproduction notes](research/holdout/reproduce.md) distinguish automatic output from review. The protocol and 251 source fingerprints were fixed in 636a71a before agreement inspection. Sources and models were committed in 2150fe3, the runner in b44efa1, and the initial output digests in f1d4be8 before adjudication. No prior research target or expected pair was supplied. The researcher knew the engine and encoded both languages. This is a machine holdout, with no independent human review.

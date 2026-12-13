@@ -1,0 +1,44 @@
+{
+  "parent": "088cd7a70181ca494e246b0e24b329000933cb54",
+  "engine": {
+    "research/holdout/extract.py": "9baa45abc38026358279357990ab788641d271b670e9059b8ce98621a6e51c28",
+    "research/holdout/first.json": "6e9049d06bf1f093ccb2ec2f4f25dac5a19437445ae387631ce569231686a9d4",
+    "research/holdout/lock.json": "9cd0a482d396a358c4e798cac375f05cc0e41f7b43ed6a80c722793422b06009",
+    "research/holdout/model.py": "1a16c4d3c8eb53b4041079ecd1bcac1885b355878bd71c03ac1ae12a09653ece",
+    "research/holdout/review.py": "30353d46ffe4d41977b5f5dc6489731e4314e35152f4aca783d3ac4b2ff223d7",
+    "research/holdout/trial.py": "375ac84a189b6a237072caab488e1abd0106a00a1a9d2c3a4a1cd71d3b112883",
+    "research/inference/binding.py": "8911371e4215b8cd52abda5f762cce6fd43ee3f71dc206e1686a02a4fdc64aa7",
+    "research/inference/calibration.json": "60a41cad9bf54c370179d3c6a539ab808c90f7fd7fe9b7f9ff477a166042fdff",
+    "research/inference/certificates.py": "dbe16683d48727b11251f910ad34f806c1436ce8006373cac4d6aa165e394a74",
+    "research/inference/Evidence.lean": "f3403d270b829bc54fb563bf48646dd275c7066f42e299a7d97cd647fbf8906f",
+    "research/inference/infer.py": "5e27a3e2b67fb53f52c4a5d306c8b56f66b8ed0208b96a108a669a115a8fbe7e",
+    "research/inference/run.py": "ce730ebb4efd5a648a8adee2da5c09241fa1646bb960d33fe1da8d01ecc82c98"
+  },
+  "protocol": "420aeee539933d80626cb077c9cdcff505b31ae1d428f1a89263eb9d5abc9745",
+  "calibration": {
+    "Aj": {
+      "input": "1eedfcbd12dd8a5733ced8b404615a8121544b134f02d8c1dc1c0c82749554e8",
+      "mapping": "d906fa8273fe4722d6f2343544a8ce24aaf1e65d6440c791153707f7c000e2a2",
+      "proof": "95c8dff68927eb5b39cfb24f913f53baa51821d993f178ddb42d5138249ca1f9",
+      "result": "6f21f82d4b1bd3e5f4540c161701dde6447d4f50864dc0649a75cb205cd3fcf5"
+    },
+    "Bm": {
+      "input": "6a86926012133b7afb73049a37fde37ebf26480f26da44d9a4e4e5f1775ebd50",
+      "mapping": "7fe67323ddaf39f35ffe7329c5e4df065931caa0aaf8569652fd2df051ab043b",
+      "proof": "b81e88eec7859ab57569bb26b79b52743641c104bed216f986cfbd0e5ccdcb36",
+      "result": "9ca19d20ba3f63f766b20a264314777a3cc6e0d7b95d38bf1ebefa992717db6d"
+    },
+    "D": {
+      "input": "3915b0d24934a6982c763eb9d96db392a254ec9aa917f797c01051091657a8e5",
+      "mapping": "ef298ce596ab5ae18401629b6bbbd56b504309943e295473db0a79f11fb4dd00",
+      "proof": "ca93791f26a8b059b62f79e64dccd421a633f62a09d21feb40e2221516467cd9",
+      "result": "6ddac02283bd9d5e9a019ee0187ae23159286c723bea28fbca4e47a997524689"
+    },
+    "G": {
+      "input": "52245ae26ba66501a99adf568503ea50fe42f5c1333f7cc66472c24bbec4ca4d",
+      "mapping": "da1a40bb4be51ad9c33fe5b7cfa83fc2a3ddbc1e89adf083873a6a73589a56b6",
+      "proof": "180af035d2acf9798cfb075e880ff17be219427eb8778b22378ca80de7ca447a",
+      "result": "61cdc207b839cb849c733541f7a6ee90dfb1ace69cd7bc410f8070f3c1cdabb3"
+    }
+  }
+}
