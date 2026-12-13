@@ -2,10 +2,10 @@ import copy
 import json
 import unittest
 from jsonschema import Draft202012Validator, FormatChecker
-from termswitness.canonical import DIRECTORIES, build
-from termswitness.corpus import ROOT
-from termswitness.validation import check_priority, check_canonical_business, records, validate
-from termswitness.ir import infer
+from lean4terms.canonical import DIRECTORIES, build
+from lean4terms.corpus import ROOT
+from lean4terms.validation import check_priority, check_canonical_business, records, validate
+from lean4terms.ir import infer
 
 
 class ValidationTests(unittest.TestCase):

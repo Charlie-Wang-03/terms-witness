@@ -1,0 +1,250 @@
+{
+  "Q01": {
+    "analysis": "Alibaba/Inbox",
+    "question": "淘宝回收账户后，仅发站内信能完成终止通知吗？"
+  },
+  "Q02": {
+    "analysis": "Alibaba/Refusal",
+    "question": "生效日才停用，能拒绝新条款又终止旧协议吗？"
+  },
+  "Q03": {
+    "analysis": "Alibaba/Orders",
+    "question": "已经关闭退款的订单，在协议终止后会被要求继续履行吗？"
+  },
+  "Q04": {
+    "analysis": "Tencent/Backup",
+    "question": "微信许可的一个软件备份是否还要另取书面许可？"
+  },
+  "Q05": {
+    "analysis": "Tencent/Chats",
+    "question": "软件备份能保证重装后聊天记录可恢复吗？"
+  },
+  "Q06": {
+    "analysis": "ByteDance/Reminder",
+    "question": "抖音发了不活跃提示但用户没有收到，能否直接收回？"
+  },
+  "Q07": {
+    "analysis": "ByteDance/Audience",
+    "question": "同步到关联版本后，原来被排除的观众能看到内容吗？"
+  },
+  "Q08": {
+    "analysis": "Apple/Rental",
+    "question": "Apple 租片在第 30 天才开始，仍有完整 48 小时吗？"
+  },
+  "Q09": {
+    "analysis": "Apple/Family",
+    "question": "家庭组织者付款后，成员退出时组织者能保留访问吗？"
+  },
+  "Q10": {
+    "analysis": "Apple/Devices",
+    "question": "同步设备数量不限是否推翻十台登录上限？"
+  },
+  "Q11": {
+    "analysis": "Microsoft/Locked",
+    "question": "微软账号锁定超过两年，购买或余额保护还生效吗？"
+  },
+  "Q12": {
+    "analysis": "Microsoft/Annual",
+    "question": "只登录 Outlook.com 没登录 OneDrive，会影响邮箱吗？"
+  },
+  "Q13": {
+    "analysis": "Microsoft/Expiry",
+    "question": "微软订阅到期时，两年期限从上次登录还是到期日起算？"
+  },
+  "Q14": {
+    "analysis": "Alibaba/MembershipRecovery",
+    "question": "淘宝回收会员名就不能用手机登录吗？"
+  },
+  "Q15": {
+    "analysis": "Platforms/LoginPerimeter",
+    "question": "登录同一公司另一款产品都会阻止回收吗？"
+  },
+  "Q16": {
+    "analysis": "Alibaba/DisputeTiming",
+    "question": "另寻解决途径一定暂停调处决定吗？"
+  },
+  "Q17": {
+    "analysis": "Platforms/RetentionEffects",
+    "question": "用户拿不到资料能推断平台已删除吗？"
+  },
+  "Q18": {
+    "analysis": "Platforms/AccountTransfer",
+    "question": "微信辅助注册能推导出可转让账号吗？"
+  },
+  "Q19": {
+    "analysis": "Tencent/ThirdPartyDeletion",
+    "question": "微信停服时永久删除是可选还是强制？"
+  },
+  "Q20": {
+    "analysis": "Tencent/LegacyAccess",
+    "question": "扫码依赖旧手机，旧版本失效是否保证替代入口？"
+  },
+  "Q21": {
+    "analysis": "ByteDance/DownstreamRights",
+    "question": "平台允许合拍是否涵盖第三方商业转用？"
+  },
+  "Q22": {
+    "analysis": "ByteDance/LicenseSurvival",
+    "question": "注销是否同时撤回已给出的内容再许可？"
+  },
+  "Q23": {
+    "analysis": "ByteDance/ReviewEvidence",
+    "question": "没有主动发现侵权就等于违反投诉处理承诺吗？"
+  },
+  "Q24": {
+    "analysis": "Platforms/LinkedMeasures",
+    "question": "一个产品处罚能否自动扩展到全部关联产品？"
+  },
+  "Q25": {
+    "analysis": "Apple/Availability",
+    "question": "已购买内容都能在新设备重下吗？"
+  },
+  "Q26": {
+    "analysis": "Apple/SubscriptionOverlap",
+    "question": "订组合包或扣费失败会暂停原试用吗？"
+  },
+  "Q27": {
+    "analysis": "Microsoft/BalanceExceptions",
+    "question": "礼品卡和认证被排除后，还能保活吗？"
+  },
+  "Q28": {
+    "analysis": "Microsoft/GuardianConsent",
+    "question": "微软账号保持开放就一定活跃吗？"
+  },
+  "Q29": {
+    "analysis": "Microsoft/DisplayLag",
+    "question": "状态页显示即将失活能排除最近的保活事件吗？"
+  },
+  "Q30": {
+    "analysis": "Microsoft/ClosureGrounds",
+    "question": "所有微软账号关闭都能靠重新登录撤回吗？"
+  },
+  "Q31": {
+    "analysis": "Microsoft/Quota",
+    "question": "微软存储超额让 Outlook.com 停收邮件时，发到这个邮箱的整改通知能否触发进一步处置？"
+  },
+  "Q32": {
+    "analysis": "Microsoft/Rewards",
+    "question": "同一年兑换 60 万微软积分，一定超额吗？"
+  },
+  "Q33": {
+    "analysis": "Storefronts/BetaTime",
+    "question": "预购游戏测试了两小时，发售前还能退吗？"
+  },
+  "Q34": {
+    "analysis": "Storefronts/Preorder",
+    "question": "提前十三天付款，发售后还剩十四天吗？"
+  },
+  "Q35": {
+    "analysis": "Storefronts/GiftRoute",
+    "question": "送出的游戏想退，谁能发起，钱回到谁那里？"
+  },
+  "Q36": {
+    "analysis": "Storefronts/Renewal",
+    "question": "试用转付费后第一天取消，能拿回钱吗？"
+  },
+  "Q37": {
+    "analysis": "Storefronts/Wallet",
+    "question": "写着余额不退，刚充值也绝对不能申请吗？"
+  },
+  "Q38": {
+    "analysis": "Storefronts/Reprice",
+    "question": "游戏降价后退了再买，退回的奖励金还能用吗？"
+  },
+  "Q39": {
+    "analysis": "Storefronts/BundleTime",
+    "question": "组合包里每款都没玩够两小时，可以整包退吗？"
+  },
+  "Q40": {
+    "analysis": "ByteDance/DraftScope",
+    "question": "每个素材都标着可商用，今天就能发广告吗？"
+  },
+  "Q41": {
+    "analysis": "ByteDance/ComponentGrant",
+    "question": "允许把配乐放进视频，也允许平台把音乐再授权出去吗？"
+  },
+  "Q42": {
+    "analysis": "ByteDance/BeforePublish",
+    "question": "点了取消，服务器上曾经有过视频吗？"
+  },
+  "Q43": {
+    "analysis": "ByteDance/RemixControls",
+    "question": "关了下载，能排除配乐被再次使用吗？"
+  },
+  "Q44": {
+    "analysis": "ByteDance/CopyRecall",
+    "question": "协议终止时，别人已下载的副本怎么删？"
+  },
+  "Q45": {
+    "analysis": "ByteDance/CloudSpace",
+    "question": "降级后删到刚好不超额，可以再传吗？"
+  },
+  "Q46": {
+    "analysis": "ByteDance/PriceNotice",
+    "question": "提前五天提醒续费，最终价格也能提前五天知道吗？"
+  },
+  "Q47": {
+    "analysis": "ByteDance/RenewalOrder",
+    "question": "退订前授权过，退订后的新扣款也算旧指令吗？"
+  },
+  "Q48": {
+    "analysis": "ByteDance/OrderSync",
+    "question": "只关一家商户的同步，剪映里其他订单也消失吗？"
+  },
+  "Q49": {
+    "analysis": "ByteDance/CloudLink",
+    "question": "关闭火山引擎，豆包也会一起注销吗？"
+  },
+  "Q50": {
+    "analysis": "ByteDance/QuietBill",
+    "question": "静默期不能登录，迟到的账单怎么付？"
+  },
+  "Q51": {
+    "analysis": "ByteDance/ExitBalance",
+    "question": "注销没通过，剩下的代金券还在吗？"
+  },
+  "Q52": {
+    "analysis": "ByteDance/LoginScope",
+    "question": "飞书与豆包共用登录，聊天也会互通吗？"
+  },
+  "Q53": {
+    "analysis": "ByteDance/GuestHistory",
+    "question": "头条里的豆包，登录后能找回游客对话吗？"
+  },
+  "Q54": {
+    "analysis": "ByteDance/MemoryLag",
+    "question": "删掉聊天，豆包还会记得偏好吗？"
+  },
+  "Q55": {
+    "analysis": "ByteDance/MixedReply",
+    "question": "关掉图片训练，图文混合回复听哪个开关？"
+  },
+  "Q56": {
+    "analysis": "ByteDance/ScreenScope",
+    "question": "关了豆包的画面优化，PICO 还要单独设置吗？"
+  },
+  "Q57": {
+    "analysis": "ByteDance/EmbeddedOutput",
+    "question": "头条内生成的豆包文案，可以拿去做广告吗？"
+  },
+  "Q58": {
+    "analysis": "ByteDance/DestinationScope",
+    "question": "素材只限剪映和抖音，能走西瓜分发吗？"
+  },
+  "Q59": {
+    "analysis": "ByteDance/PartnerRoute",
+    "question": "同一条一分钟视频，换个发布入口有差别吗？"
+  },
+  "Q60": {
+    "analysis": "ByteDance/RemovalPower",
+    "question": "在一个平台删除视频，其他地方会一起消失吗？"
+  },
+  "Q61": {
+    "analysis": "ByteDance/FriendPaths",
+    "question": "拒绝同步抖音好友，怎么还在头条看见熟人？"
+  },
+  "Q62": {
+    "analysis": "ByteDance/InputRights",
+    "question": "豆包能接收的配乐，剪映 AI 也一定能用吗？"
+  }
+}

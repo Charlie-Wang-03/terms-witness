@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-close-cn-f6167630e8d8d455",
+  "agreement_id": "volcengine-close-cn",
+  "official_url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-account-cancellation-agreement?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-account-cancellation-agreement?lang=zh",
+  "observed_at": "2026-12-13T15:41:56.7737654+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2022-11-15",
+  "date_evidence": "Page footer identifies last update only. No separate publication or effective date identified.",
+  "raw_sha256": "f6167630e8d8d45574d649a687e28046d67039e80f709adcc2ba7c2135be7ecc",
+  "normalized_sha256": "b4558375967f61fd09e3d5f0fb6e8e602e34eea94da03acab637061610821834",
+  "raw_bytes": 162551,
+  "normalized_bytes": 9493,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

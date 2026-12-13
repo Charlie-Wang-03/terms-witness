@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "3-8-c6e7734382",
+    "id": "Z01",
+    "article": "3.8",
+    "modality": "授权",
+    "actor": "今日头条",
+    "when": "跨公司或关联方产品传播时",
+    "effect": "授权自动同步发布，因生态、安全或风控必要有权同步修改删除等操作",
+    "start": 3602,
+    "end": 3827,
+    "span_sha256": "c6e7734382f5b8b1d4b7757a4fdb29f227f9f313ef1626e463c68893ad40249e"
+  },
+  {
+    "clause": "3-10-e9fefd99da",
+    "id": "Z02",
+    "article": "3.10",
+    "modality": "后果",
+    "actor": "今日头条",
+    "when": "成功注销后",
+    "effect": "记录不可恢复，账号内信息删除或匿名化，保留法定例外",
+    "start": 4099,
+    "end": 4367,
+    "span_sha256": "e9fefd99da08be0ced8dffaa19c15d913ac3bd9ffb8aaa52cad59bae6930be5e"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "3-C-a44f459cb1",
+    "id": "V01",
+    "article": "3.C",
+    "modality": "保留例外",
+    "actor": "Valve",
+    "when": "钱包充值",
+    "effect": "不退不转的一般规则明确保留第 3.I 条",
+    "start": 21461,
+    "end": 21557,
+    "span_sha256": "a44f459cb181123340e3bc264fab09267373239f5d5ed5949fe22b35f731fb9c"
+  },
+  {
+    "clause": "3-I-94bd155a28",
+    "id": "V02",
+    "article": "3.I",
+    "modality": "引用",
+    "actor": "玩家",
+    "when": "按退款政策申请",
+    "effect": "退款请求适用另列政策，法定权利另计",
+    "start": 26117,
+    "end": 26370,
+    "span_sha256": "94bd155a28fe57880c1871a43f2d91c5e4eeb5eeeea503ea69f681b10018c7dd"
+  },
+  {
+    "clause": "9-B-1639f0bb04",
+    "id": "V03",
+    "article": "9.B",
+    "modality": "限制",
+    "actor": "订户",
+    "when": "停用或要求终止访问",
+    "effect": "停用、销户或请求终止本身不产生退款资格",
+    "start": 44526,
+    "end": 44731,
+    "span_sha256": "1639f0bb04ec3202195ebcea94c00352718d3b0d52aff676236ba4f4558bafd5"
+  }
+]

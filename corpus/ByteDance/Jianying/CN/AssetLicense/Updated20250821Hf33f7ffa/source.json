@@ -1,0 +1,20 @@
+{
+  "id": "jianying-assets-cn-f33f7ffa70f05537",
+  "agreement_id": "jianying-assets-cn",
+  "official_url": "https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html",
+  "retrieval_url": "https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html",
+  "observed_at": "2026-12-13T15:12:53.8669573+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2025-08-21",
+  "date_evidence": "Header gives the update date. Separate publication and effective dates unidentified.",
+  "raw_sha256": "f33f7ffa70f05537a03f8ecef29376f741902a31eddf0781d5d008d547502372",
+  "normalized_sha256": "99721723da2687c50f095368dc626e60db8928161bda7a3a6b3b0164e6455c41",
+  "raw_bytes": 36478,
+  "normalized_bytes": 24237,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

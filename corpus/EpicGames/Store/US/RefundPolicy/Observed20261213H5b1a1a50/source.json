@@ -1,0 +1,20 @@
+{
+  "id": "epic-store-refunds-us-5b1a1a509a892c8f",
+  "agreement_id": "epic-store-refunds-us",
+  "official_url": "https://legal.epicgames.com/store/refund-policy?lang=en-US",
+  "retrieval_url": "https://legal.epicgames.com/store/refund-policy?lang=en-US",
+  "observed_at": "2026-12-13T14:45:59.9722843+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No revision date identified. No universal effective date established. Publication date not identified.",
+  "raw_sha256": "5b1a1a509a892c8f941fd3bf19d3c81547423c93755d1fd54fdc69a8fc6fe4ad",
+  "normalized_sha256": "f57bc0898fb7420462b535e88d8e2ae335a74cafdbf31ed6307dbbff68cbeeac",
+  "raw_bytes": 68745,
+  "normalized_bytes": 6664,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

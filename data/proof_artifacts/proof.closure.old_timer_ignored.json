@@ -1,18 +1,18 @@
 {
   "kind": "proof_artifact",
   "id": "proof.closure.old_timer_ignored",
-  "theorem_name": "TermsWitness.Closure.old_timer_ignored",
-  "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
+  "theorem_name": "Lean4Terms.Closure.old_timer_ignored",
+  "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
   "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
   "interpretation_id": "interpretation.microsoft.closure.exclusive",
   "tool": "Lean 4.36.0",
-  "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+  "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
   "result": "kernel_checked",
   "observed_axioms": [
     "propext"
   ],
-  "source_sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
-  "execution_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
-  "execution_log": "artifacts/attestations/execution.json",
+  "source_sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
+  "execution_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
+  "execution_log": "artifacts/attestations/Lean4Terms/execution.json",
   "semantic_review": "pending"
 }

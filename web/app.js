@@ -23,7 +23,7 @@
   const themeOrder = ['system', 'light', 'dark'];
   let theme = 'system';
   try {
-    const saved = localStorage.getItem('termswitness-theme');
+    const saved = localStorage.getItem('lean4terms-theme') || localStorage.getItem('termswitness-theme');
     if (themeOrder.includes(saved)) theme = saved;
   } catch (_) { /* Storage may be unavailable. */ }
   function applyTheme() {
@@ -37,7 +37,7 @@
   applyTheme();
   for (const button of themeButtons) button.addEventListener('click', () => {
     theme = themeOrder[(themeOrder.indexOf(theme) + 1) % themeOrder.length];
-    try { localStorage.setItem('termswitness-theme', theme); } catch (_) { /* Local preference only. */ }
+    try { localStorage.setItem('lean4terms-theme', theme); } catch (_) { /* Local preference only. */ }
     applyTheme();
   });
 

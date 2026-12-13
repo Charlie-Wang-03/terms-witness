@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc">
-  <title id="title">TermsWitness verification path</title>
+  <title id="title">Lean4Terms verification path</title>
   <desc id="desc">Selected terms pass through explicit modeling, witness search, independent replay, and Lean checking before a draft review.</desc>
   <rect width="1200" height="260" rx="20" fill="#f6f5f1"/>
   <text x="54" y="53" fill="#23313a" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2">TERMSWITNESS / CHECK PATH</text>

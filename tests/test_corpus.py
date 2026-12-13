@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from termswitness import corpus
+from lean4terms import corpus
 
 
 class CorpusTests(unittest.TestCase):

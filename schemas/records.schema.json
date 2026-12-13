@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://termswitness.example/schemas/records.schema.json",
-  "title": "TermsWitness Records v0.1.0 — Design Starting Point",
+  "title": "Lean4Terms Records v0.1.0 — Design Starting Point",
   "description": "Shape validation only. A separate business validator checks unique IDs, foreign keys, source fidelity, AST typing/units, precedence and dependency cycles, registry bindings, evidence freshness and publication requirements. The .example namespace is reserved documentation, not a deployed website.",
   "type": "object",
   "properties": {

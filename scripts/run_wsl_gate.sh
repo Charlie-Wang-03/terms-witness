@@ -6,7 +6,10 @@ if [[ $# -ne 1 ]]; then
   exit 2
 fi
 checkout=$(realpath "$1")
-lean_bin="${XDG_DATA_HOME:-$HOME/.local/share}/termswitness/lean-4.36.0-linux/bin"
+lean_bin="${XDG_DATA_HOME:-$HOME/.local/share}/lean4terms/lean-4.36.0-linux/bin"
+if [[ ! -x "$lean_bin/lean" ]]; then
+  lean_bin="${XDG_DATA_HOME:-$HOME/.local/share}/termswitness/lean-4.36.0-linux/bin"
+fi
 export PATH="$lean_bin:$HOME/.local/bin:$PATH"
 
 test -e "$checkout/.git"

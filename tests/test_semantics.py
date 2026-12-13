@@ -1,6 +1,6 @@
 import unittest
-from termswitness.evaluate import trial_timely, inactivity_trigger, request_close, closure_tick
-from termswitness.ir import Truth, conjunction, disjunction, negate, infer, evaluate
+from lean4terms.evaluate import trial_timely, inactivity_trigger, request_close, closure_tick
+from lean4terms.ir import Truth, conjunction, disjunction, negate, infer, evaluate
 
 
 class SemanticsTests(unittest.TestCase):

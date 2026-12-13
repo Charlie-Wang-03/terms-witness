@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "FAQ-1-97ab9bb011",
+    "id": "MI01",
+    "article": "FAQ 1",
+    "modality": "说明",
+    "actor": "豆包",
+    "when": "形成记忆时",
+    "effect": "历史提炼有刷新周期，明确指令可实时更新记录",
+    "start": 227,
+    "end": 655,
+    "span_sha256": "97ab9bb011275b459d9be3abc11b0e84dd9ce073fc9c6ef32b6578832da5b930"
+  },
+  {
+    "clause": "FAQ-4-1-e3581d5a9f",
+    "id": "MI02",
+    "article": "FAQ 4(1)",
+    "modality": "效果",
+    "actor": "豆包",
+    "when": "关闭记忆后",
+    "effect": "停止参考及更新，重新开启可能参考旧项，连接器访问另管",
+    "start": 1054,
+    "end": 1205,
+    "span_sha256": "e3581d5a9f53fecc455bddee33cfa5983db6f8d096830c7fe2f92a2157f146b5"
+  },
+  {
+    "clause": "FAQ-4-2-03d50305a7",
+    "id": "MI03",
+    "article": "FAQ 4(2)",
+    "modality": "效果",
+    "actor": "豆包",
+    "when": "用户删除聊天或记忆时",
+    "effect": "两者分开，停止引用有延迟，开关开启时仍可新建记忆",
+    "start": 1206,
+    "end": 1449,
+    "span_sha256": "03d50305a7cd2290cfaffe751ffcb5723f33af788455ff8f6406f8c1c2c76d06"
+  }
+]

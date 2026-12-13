@@ -1,0 +1,98 @@
+[
+  {
+    "clause": "Games-and-game-add-ons-dc68726a04",
+    "id": "C01",
+    "article": "Games and game add-ons",
+    "modality": "条件",
+    "actor": "玩家",
+    "when": "普通数字游戏",
+    "effect": "十四天内且未开始下载或串流，故障另计",
+    "start": 706,
+    "end": 1019,
+    "span_sha256": "dc68726a049e03e275fed2adf88644715bcc01cb5c011c8e6e2dda6b54ca3b05"
+  },
+  {
+    "clause": "Pre-orders-3327263bd6",
+    "id": "C02",
+    "article": "Pre-orders",
+    "modality": "期限",
+    "actor": "玩家",
+    "when": "主产品未开始下载或串流",
+    "effect": "提前超过十四天付款限发售前，提前不超过十四天从付款算十四天",
+    "start": 2115,
+    "end": 2627,
+    "span_sha256": "3327263bd6296720062408bd04ba8436fd80065fec8a7ec08bb91a7512e6bd52"
+  },
+  {
+    "clause": "Pre-orders-ac35a6e562",
+    "id": "C03",
+    "article": "Pre-orders",
+    "modality": "排除",
+    "actor": "玩家",
+    "when": "开始预载、下载或串流主体",
+    "effect": "主产品开始下载或串流排除常规退款，故障另计。注意自动预载，附赠内容和主体分开判断",
+    "start": 2628,
+    "end": 3169,
+    "span_sha256": "ac35a6e562c8f8b502ad7f1333a41e382c1f8859f71b8a13bfa549ce1bb7b9f4"
+  },
+  {
+    "clause": "Promotional-bundles-bdcc66900f",
+    "id": "C04",
+    "article": "Promotional bundles",
+    "modality": "条件",
+    "actor": "玩家",
+    "when": "数字促销组合包",
+    "effect": "十四天内，任一部分已开始下载或串流即不适用常规退款，故障另计",
+    "start": 3358,
+    "end": 3756,
+    "span_sha256": "bdcc66900f3cf365d88ae9eac66b1ba4158abe45fe0db87a258864682d736dcf"
+  },
+  {
+    "clause": "Subscription-services-a5ba3e2e25",
+    "id": "C05",
+    "article": "Subscription services",
+    "modality": "请求",
+    "actor": "订户",
+    "when": "首次订阅",
+    "effect": "初始交易十四天内可申请，使用后可能按比例扣减",
+    "start": 3862,
+    "end": 4355,
+    "span_sha256": "a5ba3e2e25f116433531288b83233801ed922eef8917ffcb75bd2788367add7e"
+  },
+  {
+    "clause": "Subscription-services-5be9c49663",
+    "id": "C06",
+    "article": "Subscription services",
+    "modality": "计时",
+    "actor": "订户",
+    "when": "试用转付费",
+    "effect": "十四天从接受试用订单开始，试用占用期限",
+    "start": 4356,
+    "end": 4775,
+    "span_sha256": "5be9c49663da35b72fc919a189ae2b73321f3568aba3fba976976c808a7e30cc"
+  },
+  {
+    "clause": "Subscription-services-a3b272e20a",
+    "id": "C07",
+    "article": "Subscription services",
+    "modality": "续费",
+    "actor": "订户",
+    "when": "关闭未来扣款",
+    "effect": "持续到下次付款到期，此操作本身不退已付款",
+    "start": 4776,
+    "end": 5364,
+    "span_sha256": "a3b272e20a656908230beba8c5551eda79189c51bdde311f8097b42c1942048d"
+  },
+  {
+    "clause": "Wallet-top-ups-c84da6f43f",
+    "id": "C08",
+    "article": "Wallet top ups",
+    "modality": "限制",
+    "actor": "玩家",
+    "when": "钱包充值",
+    "effect": "不能取消充值，充值款不退",
+    "start": 5850,
+    "end": 5963,
+    "span_sha256": "c84da6f43ff7e31555a4c0e411ffc79ed02f6ecfed172a4b1fdd013efed7c8e6"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "id": "epic-terms-us-06899ba638435d18",
+  "agreement_id": "epic-terms-us",
+  "official_url": "https://legal.epicgames.com/epicgames/tos?lang=en-US",
+  "retrieval_url": "https://legal.epicgames.com/epicgames/tos?lang=en-US",
+  "observed_at": "2026-12-13T14:47:33.0942122+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": "2026-09-10",
+  "last_updated_on": "2026-09-10",
+  "date_evidence": "Update date from page label. Effective date from separate label. Publication date not identified.",
+  "raw_sha256": "06899ba638435d1881e621b66400b32e7753d3ad7785a21da76712a16d58147d",
+  "normalized_sha256": "21ae59004056fddff4c6f26de3808ee7fa86be35f1ae4caa7ed482579c0d749b",
+  "raw_bytes": 435117,
+  "normalized_bytes": 83587,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "scope_exclusion"
+}

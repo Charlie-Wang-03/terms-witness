@@ -1,0 +1,21 @@
+{
+  "id": "toutiao-privacy-cn-5eefc4923b5e2266",
+  "agreement_id": "toutiao-privacy-cn",
+  "official_url": "https://www.toutiao.com/privacy_protection/",
+  "retrieval_url": "https://www.toutiao.com/privacy_protection/",
+  "observed_at": "2026-12-13T07:40:11.644Z",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-10-21",
+  "last_updated_on": "2026-10-14",
+  "date_evidence": "Header identifies update and effective dates only.",
+  "raw_sha256": "5eefc4923b5e2266d29e37ebe7793c8acb87f0e13add9ec94a2599a6f7a50f88",
+  "normalized_sha256": "2b58db4b0c78bd53d101ca35d2dc37e0df8c14c283e35ee33d25c6626896330d",
+  "raw_bytes": 309663,
+  "normalized_bytes": 62905,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy",
+  "capture_note": "Public Edge response. Transient wid query omitted from retrieval URL."
+}

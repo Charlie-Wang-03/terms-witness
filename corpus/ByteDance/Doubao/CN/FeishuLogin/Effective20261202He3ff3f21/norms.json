@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "Scope-bf9d10ab31",
+    "id": "DB01",
+    "article": "Scope",
+    "modality": "范围",
+    "actor": "个人用户",
+    "when": "使用豆包飞书账号服务时",
+    "effect": "适用列表含豆包、飞书、TRAE、扣子、PICO 非企业应用、火山引擎和豆包输入法等",
+    "start": 54,
+    "end": 343,
+    "span_sha256": "bf9d10ab31667e2bbbd210196c994f3a041d825b8acc7f6dc75957f05710a246"
+  },
+  {
+    "clause": "1-4-a-b-c63a492e95",
+    "id": "DB02",
+    "article": "1.4 a–b",
+    "modality": "默认",
+    "actor": "各产品",
+    "when": "共用个人账号时",
+    "effect": "基本资料可能共享，产品使用信息默认不同步，另查同意、关联必要、账号必要和法定例外",
+    "start": 3338,
+    "end": 3669,
+    "span_sha256": "c63a492e952af912cc4fc7ecd4245e9ad9e78634b958a0019d7792fae2ea1544"
+  },
+  {
+    "clause": "1-4-c-f484d41e3e",
+    "id": "DB03",
+    "article": "1.4 c",
+    "modality": "流程",
+    "actor": "账号服务",
+    "when": "同设备同浏览器在体系内网页端登录时",
+    "effect": "登录状态可跨所述网页端延续",
+    "start": 3670,
+    "end": 3783,
+    "span_sha256": "f484d41e3ed5baaf140fe0d2cef1c6d26aff77e215d63ffc552a3df1cd970dd2"
+  },
+  {
+    "clause": "5-3-0c67f8fce6",
+    "id": "DB04",
+    "article": "5.3",
+    "modality": "后果",
+    "actor": "账号服务",
+    "when": "完成个人账号注销后",
+    "effect": "停止服务并删除或匿名化，法定留存须隔离且不用作日常业务",
+    "start": 8569,
+    "end": 8759,
+    "span_sha256": "0c67f8fce60994b2ee6638ea94ae8f7920b9a72bae47f4e6f87ae3f7cde902cd"
+  }
+]

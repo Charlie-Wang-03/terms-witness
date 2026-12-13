@@ -1,6 +1,6 @@
-name = "TermsWitness"
+name = "Lean4Terms"
 version = "0.1.0"
-defaultTargets = ["TermsWitness"]
+defaultTargets = ["Lean4Terms"]
 
 [[lean_lib]]
-name = "TermsWitness"
+name = "Lean4Terms"

@@ -1,0 +1,62 @@
+[
+  {
+    "clause": "FAQ-1-3-e4a8abc2ab",
+    "id": "VD01",
+    "article": "FAQ 1–3",
+    "modality": "限制",
+    "actor": "火山引擎",
+    "when": "个人首次用豆包登录火山引擎时",
+    "effect": "新建一对一关联主账号，不能并入旧普通账号，也不支持换绑",
+    "start": 1962,
+    "end": 2316,
+    "span_sha256": "e4a8abc2abe7c3beb88c71e237d4dcc44e74b471212bf0061a7110d278c6017a"
+  },
+  {
+    "clause": "FAQ-4-e5e18865d0",
+    "id": "VD02",
+    "article": "FAQ 4",
+    "modality": "流程",
+    "actor": "个人用户",
+    "when": "单独关闭关联云服务时",
+    "effect": "静默期为 45 天，完全关闭后才可经豆包新建关联，原豆包仍可用",
+    "start": 2317,
+    "end": 2563,
+    "span_sha256": "e5e18865d0c623cf58bad4afa03210f8c947d8bb36ad417c9a6302b20bbab35c"
+  },
+  {
+    "clause": "FAQ-10-1c84590962",
+    "id": "VD03",
+    "article": "FAQ 10",
+    "modality": "流程",
+    "actor": "豆包与火山引擎",
+    "when": "从豆包发起注销时",
+    "effect": "关联云账号随之进入流程，仍有资源或欠费等须先处理",
+    "start": 3220,
+    "end": 3370,
+    "span_sha256": "1c84590962c7dd21033cc2a9052403605efc60c3487c8f5e2957d36406e9d20d"
+  },
+  {
+    "clause": "III-d4ac9d538b",
+    "id": "VD04",
+    "article": "III",
+    "modality": "限制",
+    "actor": "关联主账号",
+    "when": "通过豆包创建的主账号登录时",
+    "effect": "只支持豆包登录，普通账号另有多种入口",
+    "start": 878,
+    "end": 1169,
+    "span_sha256": "d4ac9d538b14a1140606bc754a990a2931fdf96392263d94e664d6ca3d9aa766"
+  },
+  {
+    "clause": "FAQ-11-dbec6c127e",
+    "id": "VD05",
+    "article": "FAQ 11",
+    "modality": "流程",
+    "actor": "火山引擎",
+    "when": "豆包账号被封禁时",
+    "effect": "关联登录态退出，说明指向豆包申诉，申诉成功可恢复登录",
+    "start": 3371,
+    "end": 3473,
+    "span_sha256": "dbec6c127e0c2abe30dc35e29a527eb5bc43bf22ba5370c520d7b99bf4792b24"
+  }
+]

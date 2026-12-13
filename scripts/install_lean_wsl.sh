@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-tool_cache="${XDG_CACHE_HOME:-$HOME/.cache}/termswitness-tools"
-install_parent="${XDG_DATA_HOME:-$HOME/.local/share}/termswitness"
+tool_cache="${XDG_CACHE_HOME:-$HOME/.cache}/lean4terms-tools"
+install_parent="${XDG_DATA_HOME:-$HOME/.local/share}/lean4terms"
 target="$install_parent/lean-4.36.0-linux"
 archive="$tool_cache/lean-4.36.0-linux.zip"
 expected=92a996be487b48e1c2f2985be6b150490475c94d02f5a5e26665a9dab780902a

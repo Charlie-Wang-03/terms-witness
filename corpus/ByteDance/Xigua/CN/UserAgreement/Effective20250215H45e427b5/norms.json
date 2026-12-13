@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "3-7-ecd4c7cef3",
+    "id": "X01",
+    "article": "3.7",
+    "modality": "默认",
+    "actor": "西瓜视频",
+    "when": "无特殊说明的关联版本之间",
+    "effect": "账号通用并同步发布，遇不一致看关联版本的约定",
+    "start": 3064,
+    "end": 3258,
+    "span_sha256": "ecd4c7cef31a5a95a4cd09b1976e8a0c00ce1132c56b0217fce6cb207856831b"
+  },
+  {
+    "clause": "3-9-89a091cdb6",
+    "id": "X02",
+    "article": "3.9",
+    "modality": "授权",
+    "actor": "西瓜视频",
+    "when": "使用西瓜账号发布时",
+    "effect": "授权自动同步，点名头条系列及悟空浏览器，可为全部或部分内容",
+    "start": 3376,
+    "end": 3595,
+    "span_sha256": "89a091cdb68dd20c8202800add166ebd4f37ed016cc7c61a83242cb3386fec63"
+  }
+]

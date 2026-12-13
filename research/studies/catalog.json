@@ -1,0 +1,138 @@
+{
+  "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c": {
+    "version_id": "apple-media-us-991f0f7cd3050171",
+    "alias": "A"
+  },
+  "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c": {
+    "version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
+    "alias": "P"
+  },
+  "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478": {
+    "version_id": "microsoft-msa-us-87c0e478edb2583b",
+    "alias": "M"
+  },
+  "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e": {
+    "version_id": "taobao-cn-a381792eb5d0cab2",
+    "alias": "T"
+  },
+  "Tencent/WeChat/CN/License/Observed20261211H1c2f271f": {
+    "version_id": "wechat-cn-1c2f271f23ae9484",
+    "alias": "W"
+  },
+  "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1": {
+    "version_id": "douyin-cn-12e8d0a130a2dae1",
+    "alias": "D"
+  },
+  "Valve/Steam/US/SubscriberAgreement/Updated20260910H726b71a6": {
+    "version_id": "steam-subscriber-us-726b71a6d3d7f86b",
+    "alias": "V"
+  },
+  "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06": {
+    "version_id": "steam-refunds-us-e5e19d067474f95e",
+    "alias": "S"
+  },
+  "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50": {
+    "version_id": "epic-store-refunds-us-5b1a1a509a892c8f",
+    "alias": "E"
+  },
+  "EpicGames/Store/US/License/Updated20250115H1c48fdb5": {
+    "version_id": "epic-store-eula-us-1c48fdb592fc8959",
+    "alias": "L"
+  },
+  "EpicGames/Account/US/Terms/Effective20260910H06899ba6": {
+    "version_id": "epic-terms-us-06899ba638435d18",
+    "alias": "K"
+  },
+  "Sony/PlayStation/US/Terms/Observed20261213H113492b6": {
+    "version_id": "playstation-terms-us-113492b64d4bfec6",
+    "alias": "N"
+  },
+  "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9": {
+    "version_id": "playstation-cancellation-us-4ce8a8f9c5488f74",
+    "alias": "C"
+  },
+  "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae": {
+    "version_id": "jianying-cn-5fe246aee0255861",
+    "alias": "U"
+  },
+  "ByteDance/Jianying/CN/PrivacyPolicy/Effective20261106Hf42121fb": {
+    "version_id": "jianying-privacy-cn-f42121fb326f143d",
+    "alias": "Y"
+  },
+  "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa": {
+    "version_id": "jianying-assets-cn-f33f7ffa70f05537",
+    "alias": "H"
+  },
+  "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc": {
+    "version_id": "jianying-membership-cn-f0025edc93636c55",
+    "alias": "F"
+  },
+  "ByteDance/Douyin/CN/PrivacyPolicy/Effective20260918H8610cfc4": {
+    "version_id": "douyin-privacy-cn-8610cfc4a6297fec",
+    "alias": "I"
+  },
+  "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703": {
+    "version_id": "volcengine-doubao-cn-542c1703613a2b36",
+    "alias": "VD"
+  },
+  "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630": {
+    "version_id": "volcengine-close-cn-f6167630e8d8d455",
+    "alias": "VE"
+  },
+  "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47": {
+    "version_id": "volcengine-faq-cn-36a2fd472f2d7fff",
+    "alias": "VC"
+  },
+  "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f": {
+    "version_id": "doubao-cn-4741956f094e94ca",
+    "alias": "B"
+  },
+  "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503": {
+    "version_id": "doubao-privacy-cn-807f250345396e7c",
+    "alias": "G"
+  },
+  "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21": {
+    "version_id": "doubao-feishu-cn-e3ff3f21b1e1b9cb",
+    "alias": "DB"
+  },
+  "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3": {
+    "version_id": "doubao-close-cn-8daea1c3361eea65",
+    "alias": "AC"
+  },
+  "ByteDance/Doubao/CN/Memory/Observed20261213H45ee59ce": {
+    "version_id": "doubao-memory-cn-45ee59cebfebfa96",
+    "alias": "MI"
+  },
+  "ByteDance/Doubao/CN/Training/Observed20261213H135525f4": {
+    "version_id": "doubao-training-cn-135525f4fcfcd333",
+    "alias": "MT"
+  },
+  "ByteDance/PICO/CN/Environment/Observed20261213H88b48767": {
+    "version_id": "pico-environment-cn-88b48767e73f08fe",
+    "alias": "PE"
+  },
+  "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4": {
+    "version_id": "toutiao-cn-25eb4da4a229f1e1",
+    "alias": "Z"
+  },
+  "ByteDance/Toutiao/CN/PrivacyPolicy/Effective20261021H5eefc492": {
+    "version_id": "toutiao-privacy-cn-5eefc4923b5e2266",
+    "alias": "ZP"
+  },
+  "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76": {
+    "version_id": "toutiao-doubao-cn-45d85a76d4fc8fd3",
+    "alias": "AT"
+  },
+  "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5": {
+    "version_id": "xigua-cn-45e427b553967c4e",
+    "alias": "X"
+  },
+  "ByteDance/Xigua/CN/PrivacyPolicy/Effective20260813H7abd1410": {
+    "version_id": "xigua-privacy-cn-7abd1410e333b400",
+    "alias": "XP"
+  },
+  "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592": {
+    "version_id": "xigua-partner-cn-0b462592cfed4dbc",
+    "alias": "O"
+  }
+}

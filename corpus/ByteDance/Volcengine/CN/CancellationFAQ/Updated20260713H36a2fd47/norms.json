@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "FAQ-4-64288caf7d",
+    "id": "VC01",
+    "article": "FAQ · 4",
+    "modality": "流程",
+    "actor": "火山引擎",
+    "when": "进入 45 天静默期后",
+    "effect": "不可登录或新购，既往消费延迟出账仍可致欠费和注销失败",
+    "start": 1214,
+    "end": 1463,
+    "span_sha256": "64288caf7d584056028d5cc87fb1a04b31440f6dfa2803f2d6e75e75b34c36ed"
+  },
+  {
+    "clause": "FAQ-5-d6a262666c",
+    "id": "VC02",
+    "article": "FAQ · 5",
+    "modality": "说明",
+    "actor": "用户",
+    "when": "旧账号仍在静默期时",
+    "effect": "一般注册另有途径，受手机号与实名数量等限制",
+    "start": 1464,
+    "end": 1702,
+    "span_sha256": "d6a262666cb2729aa44b60befee1cf3f31b8852a42e8f49008b132156f34cafd"
+  },
+  {
+    "clause": "FAQ-6-183182ebaf",
+    "id": "VC03",
+    "article": "FAQ · 6",
+    "modality": "流程",
+    "actor": "用户",
+    "when": "因延迟出账欠费导致注销失败时",
+    "effect": "需重新登录、清偿后再申请",
+    "start": 1703,
+    "end": 1778,
+    "span_sha256": "183182ebaf609f0d577af69d3d8f03afd907f2535389db1feac0d6550b47b17a"
+  }
+]

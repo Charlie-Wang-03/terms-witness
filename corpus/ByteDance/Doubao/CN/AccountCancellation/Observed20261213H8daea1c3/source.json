@@ -1,0 +1,20 @@
+{
+  "id": "doubao-close-cn-8daea1c3361eea65",
+  "agreement_id": "doubao-close-cn",
+  "official_url": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/zhuxiao.html",
+  "retrieval_url": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/zhuxiao.html",
+  "observed_at": "2026-12-13T15:40:54.1701432+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No publication, effective or update date identified in this document.",
+  "raw_sha256": "8daea1c3361eea6548a26502d02f1f2c3351653eed0be080cc6b79b8f7ba6bc5",
+  "normalized_sha256": "22dcf1744869fc3184d1c23d0310db08ceec9676a7921452490deb17ff6de3b6",
+  "raw_bytes": 7680,
+  "normalized_bytes": 3734,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

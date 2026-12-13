@@ -5,7 +5,7 @@ import json
 import unittest
 from unittest.mock import patch
 
-from termswitness import china, coverage, reporting, site, validation
+from lean4terms import china, coverage, reporting, site, validation
 
 
 class ExpansionTests(unittest.TestCase):

@@ -1,0 +1,20 @@
+{
+  "id": "doubao-memory-cn-45ee59cebfebfa96",
+  "agreement_id": "doubao-memory-cn",
+  "official_url": "https://www.doubao.com/legal/memory_faq",
+  "retrieval_url": "https://www.doubao.com/legal/memory_faq",
+  "observed_at": "2026-12-13T15:40:53.7034083+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No publication, effective or update date identified in this document.",
+  "raw_sha256": "45ee59cebfebfa96b6e3b97cb2f2261ed9eb827e82a16343c049405e494687b3",
+  "normalized_sha256": "002d9c4113ca0f97c07d4b68fd1fdd3c52ee6c0ee05280c03e834b64f785466c",
+  "raw_bytes": 8832,
+  "normalized_bytes": 4538,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

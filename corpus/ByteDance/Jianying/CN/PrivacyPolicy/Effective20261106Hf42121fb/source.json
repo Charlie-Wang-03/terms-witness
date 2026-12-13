@@ -1,0 +1,20 @@
+{
+  "id": "jianying-privacy-cn-f42121fb326f143d",
+  "agreement_id": "jianying-privacy-cn",
+  "official_url": "https://lv.ulikecam.com/clause/policy/pro",
+  "retrieval_url": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/jianying_privacy_policy.html",
+  "observed_at": "2026-12-13T15:12:53.6537983+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-11-06",
+  "last_updated_on": "2026-10-30",
+  "date_evidence": "Header gives the update and effective dates. Publication date unidentified.",
+  "raw_sha256": "f42121fb326f143de5b62c2e46bc52fc4a8f162a5a30467570b51de9ed1de49b",
+  "normalized_sha256": "007c30bbaa832af68705a9d96cf744bc9e76301db6fcb5a025b215b89e5c3e06",
+  "raw_bytes": 80671,
+  "normalized_bytes": 58396,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

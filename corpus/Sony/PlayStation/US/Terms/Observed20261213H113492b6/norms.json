@@ -1,0 +1,74 @@
+[
+  {
+    "clause": "7-3-3f59ed0566",
+    "id": "N01",
+    "article": "7.3",
+    "modality": "限制",
+    "actor": "PlayStation",
+    "when": "钱包充值",
+    "effect": "除法律要求外不退不转",
+    "start": 18149,
+    "end": 18268,
+    "span_sha256": "3f59ed0566c8aa198de034166c9cd0cb032be69908e8a6b19365fb471c9586fc"
+  },
+  {
+    "clause": "8-5-44ef57e812",
+    "id": "N02",
+    "article": "8.5",
+    "modality": "例外",
+    "actor": "PlayStation",
+    "when": "商店购买",
+    "effect": "一般不退，明确保留协议及现行取消政策例外",
+    "start": 21118,
+    "end": 21379,
+    "span_sha256": "44ef57e812fd75b1cff943bb82df58380a599ed2b70b9cf9f9696210d63dcb38"
+  },
+  {
+    "clause": "8-6-fe51b967e1",
+    "id": "N03",
+    "article": "8.6",
+    "modality": "扣款",
+    "actor": "PlayStation",
+    "when": "预购或组合包",
+    "effect": "下单时收费，部分产品可能到发售才可用",
+    "start": 21380,
+    "end": 21681,
+    "span_sha256": "fe51b967e1cb56c8c68d9dc5ae384a241933718999837cc10aa5192352efbcf1"
+  },
+  {
+    "clause": "8-9-4817798a00",
+    "id": "N04",
+    "article": "8.9",
+    "modality": "限制",
+    "actor": "PlayStation",
+    "when": "购后价格下降",
+    "effect": "降价本身不给退款资格，另符取消政策的除外",
+    "start": 23017,
+    "end": 23390,
+    "span_sha256": "4817798a00422b71a2b9028b21ed793c5a1f7c46faf2ead3e4d6c659270ff758"
+  },
+  {
+    "clause": "8-11-429e82b291",
+    "id": "N05",
+    "article": "8.11",
+    "modality": "访问",
+    "actor": "PlayStation",
+    "when": "取消订阅",
+    "effect": "取消后原则上不可访问，平台许可除外",
+    "start": 24030,
+    "end": 24813,
+    "span_sha256": "429e82b29131b5b89aa6df2bc492c6ccc9d5487ef847b83f0f5a056ab962d013"
+  },
+  {
+    "clause": "8-12-15e74d7366",
+    "id": "N06",
+    "article": "8.12",
+    "modality": "扣款",
+    "actor": "PlayStation",
+    "when": "试用期满",
+    "effect": "未另约定时转付费，避免扣款须提前取消",
+    "start": 25361,
+    "end": 25634,
+    "span_sha256": "15e74d7366f13c2b57136eed2909b3cc31175fa0786626fb9a717aa9910449a4"
+  }
+]

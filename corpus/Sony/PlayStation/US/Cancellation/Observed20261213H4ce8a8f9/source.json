@@ -1,0 +1,20 @@
+{
+  "id": "playstation-cancellation-us-4ce8a8f9c5488f74",
+  "agreement_id": "playstation-cancellation-us",
+  "official_url": "https://www.playstation.com/en-us/legal/playstation-store-cancellation-policy/",
+  "retrieval_url": "https://www.playstation.com/en-us/legal/playstation-store-cancellation-policy/",
+  "observed_at": "2026-12-13T14:46:04.3246321+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No revision date identified. No universal effective date established. Publication date not identified.",
+  "raw_sha256": "4ce8a8f9c5488f74bc4d22c2b1efe73c4a5b9a02dc792f2574ecfe843bfa74c6",
+  "normalized_sha256": "4b40fd57d8ef68f45e61a6b7adec66db1da5dec1880413ac942d74ca29f10897",
+  "raw_bytes": 142763,
+  "normalized_bytes": 12854,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

@@ -1,0 +1,26 @@
+'Lean4Terms.Trial.exact_boundary' does not depend on any axioms
+'Lean4Terms.Trial.strict_mutant_rejected' does not depend on any axioms
+'Lean4Terms.Trial.one_second_late' does not depend on any axioms
+'Lean4Terms.Trial.earlier_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lean4Terms.Trial.encoding_mutation_difference' does not depend on any axioms
+'Lean4Terms.Activity.naive_misclassification' does not depend on any axioms
+'Lean4Terms.Activity.exception_blocks' does not depend on any axioms
+'Lean4Terms.Activity.subscription_protection' depends on axioms: [propext]
+'Lean4Terms.Activity.ordinary_trigger' does not depend on any axioms
+'Lean4Terms.Activity.naive_counterexample' does not depend on any axioms
+'Lean4Terms.Closure.thirty_days_admissible' does not depend on any axioms
+'Lean4Terms.Closure.login_day29' does not depend on any axioms
+'Lean4Terms.Closure.no_login_day29' does not depend on any axioms
+'Lean4Terms.Closure.endpoint_exclusive' does not depend on any axioms
+'Lean4Terms.Closure.endpoint_inclusive' does not depend on any axioms
+'Lean4Terms.Closure.endpoint_sensitive' does not depend on any axioms
+'Lean4Terms.Closure.login_inside' depends on axioms: [propext]
+'Lean4Terms.Closure.closed_absorbing' does not depend on any axioms
+'Lean4Terms.Closure.endpoints_agree_inside' depends on axioms: [propext, Quot.sound]
+'Lean4Terms.Closure.request_starts_thirty' depends on axioms: [propext]
+'Lean4Terms.Closure.request_rejects_invalid' depends on axioms: [propext]
+'Lean4Terms.Closure.old_timer_ignored' depends on axioms: [propext]
+'Lean4Terms.Closure.wrong_request_ignored' depends on axioms: [propext]
+'Lean4Terms.Generated.trialWitness' does not depend on any axioms
+'Lean4Terms.Generated.activityWitness' does not depend on any axioms
+'Lean4Terms.Generated.closureWitness' does not depend on any axioms

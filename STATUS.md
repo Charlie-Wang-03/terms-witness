@@ -1,6 +1,18 @@
-# TermsWitness status
+# Lean4Terms status
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
+
+## Lean4Terms research organization (2026-12-13)
+
+Started from clean dabc4e5 on codex/lean4terms-organization. Local work only.
+The local command is lean4terms. The proof graph, version metadata and publication selections are separate.
+The previous command was removed. The existing repository URL and published page paths are unchanged.
+
+- Public technical checks passed in the working tree (clean-20261213T083448942368Z) and in an index export without private sources (clean-20261213T083449792122Z). Both ran the offline gate after dependency installation. The local suite passed 39 tests. Lean 4.36.0 checked 26 registry, 9 China and 159 study declarations with their respective axiom audits.
+- Full local capture checks passed for the six original versions and for the study catalog of 34 versions, including those six (studies-20261213T083516771855Z). The study checked 283 rules at 258 distinct ranges, plus the Microsoft historical comparison. Selected passages do not provide complete agreement coverage.
+- Compared with dabc4e5, the 157 prior thematic declarations, source metadata, rule ranges, reader records and decision history were retained. The additional two declarations compose Volcengine relinking and delayed billing under explicit assumptions, without a reader entry. The old execution attestations remain available. No semantic review was upgraded.
+- The local bilingual build retained 92 HTML paths, 1,284 IDs and internal links. Edge checks covered four widths. Distribution archives and tracked changes were inspected for private content.
+- Pending independent source-to-model review, including whether the linked-account completion predicate is appropriate. No finding approval, remote rename, push or deployment. Source links to reorganized files on the remote will only resolve after a separate publication.
 
 ## ByteDance product matrix (2026-12-13)
 

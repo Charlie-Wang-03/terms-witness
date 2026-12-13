@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "Scope-211dcf44e9",
+    "id": "AC01",
+    "article": "Scope",
+    "modality": "限制",
+    "actor": "用户",
+    "when": "注销豆包飞书账号后",
+    "effect": "该凭证不能再登录体系内产品，同号再注册不恢复原内容，另有已授权第三方信息例外",
+    "start": 67,
+    "end": 368,
+    "span_sha256": "211dcf44e9992d88a0f52ac27918fce8f40c28838d06ebe757c91b023e8c3a3f"
+  },
+  {
+    "clause": "2-9cbe8a6dfe",
+    "id": "AC02",
+    "article": "2",
+    "modality": "条件",
+    "actor": "用户",
+    "when": "申请注销共享账号时",
+    "effect": "要求财产结清，另写注销完成时放弃此前取得的利益",
+    "start": 619,
+    "end": 815,
+    "span_sha256": "9cbe8a6dfe074768476b4c944bc069b9ecfb672f767bedeab4e1722cdb7cdcc5"
+  },
+  {
+    "clause": "4-26a8d4332d",
+    "id": "AC03",
+    "article": "4",
+    "modality": "流程",
+    "actor": "用户",
+    "when": "另用抖音等第三方授权登录时",
+    "effect": "第三方本身的注销由该平台处理",
+    "start": 892,
+    "end": 950,
+    "span_sha256": "26a8d4332dedb83d2d2abd04bf7adc0114ce990476afcc1301a06678c38b0f5a"
+  }
+]

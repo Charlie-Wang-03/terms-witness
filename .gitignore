@@ -1,6 +1,7 @@
 .venv/
 .lake/
 .cache/
+.private/
 site/
 artifacts/runs/
 reports/release-candidate.json

@@ -9,7 +9,7 @@
     "otherException": false
   },
   "replay_status": "passed",
-  "lean_witness": "TermsWitness.Generated.activityWitness",
+  "lean_witness": "Lean4Terms.Generated.activityWitness",
   "scope": [
     "US English adult personal Microsoft account",
     "unlocked account and only the selected inactivity trigger",

@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "1-4-2-a-b-f6bba4da43",
+    "id": "ZP01",
+    "article": "1.4.2 a–b",
+    "modality": "条件",
+    "actor": "今日头条",
+    "when": "通过抖音朋友列表推荐时",
+    "effect": "抖音登录且双方同意，别人上传的通讯录另有可能路径",
+    "start": 6046,
+    "end": 6246,
+    "span_sha256": "f6bba4da43593aa9ec3fcfbc1fb8657af5d450380a151cebee4455a14a98fcea"
+  },
+  {
+    "clause": "1-4-2-c-63e2f8b926",
+    "id": "ZP02",
+    "article": "1.4.2 c",
+    "modality": "可能",
+    "actor": "今日头条",
+    "when": "使用其他关系线索时",
+    "effect": "也可基于授权关系、公开资料或互动推荐",
+    "start": 6247,
+    "end": 6357,
+    "span_sha256": "63e2f8b926904877ec8491fe86798125480d03247048f418de43fcc9af11cdcf"
+  }
+]

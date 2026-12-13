@@ -1,0 +1,20 @@
+{
+  "id": "toutiao-doubao-cn-45d85a76d4fc8fd3",
+  "agreement_id": "toutiao-doubao-cn",
+  "official_url": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/DoubaoinToutiao.html",
+  "retrieval_url": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/DoubaoinToutiao.html",
+  "observed_at": "2026-12-13T15:40:54.2901624+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No publication, effective or update date identified in this document.",
+  "raw_sha256": "45d85a76d4fc8fd3c0f920cb0b49ee759cdcd8e4b4620a925e143e03dee25426",
+  "normalized_sha256": "76836591a8757d71d652a24bd2bc02984a60583f46ed16b51f0df82b1aa793e2",
+  "raw_bytes": 9827,
+  "normalized_bytes": 5373,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

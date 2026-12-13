@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "6-2-0cc1799ae0",
+    "id": "U01",
+    "article": "6.2",
+    "modality": "保证",
+    "actor": "用户",
+    "when": "提交 AI 输入时",
+    "effect": "须自有知识产权或得到含转授权的许可，输出中的平台权益仍保留",
+    "start": 6864,
+    "end": 7231,
+    "span_sha256": "0cc1799ae090f74cf665b6cc82ddba0e6beed839a86cd45f0938182e8dfe6f17"
+  },
+  {
+    "clause": "11-2-17c6152f43",
+    "id": "U02",
+    "article": "11.2",
+    "modality": "保证",
+    "actor": "用户",
+    "when": "上传发布内容时",
+    "effect": "对各组成部分保证原创或有合法授权",
+    "start": 10680,
+    "end": 10806,
+    "span_sha256": "17c6152f433d9d98fafe9e66a1751dea9c468c1bf1b188a4b290da856aed65dc"
+  },
+  {
+    "clause": "11-3-f635b46416",
+    "id": "U03",
+    "article": "11.3",
+    "modality": "许可",
+    "actor": "剪映运营方",
+    "when": "用户上传发布时",
+    "effect": "广泛许可涉及各组成部分，含全球多层再许可及推广研究等使用",
+    "start": 10807,
+    "end": 11188,
+    "span_sha256": "f635b4641647862650ec5482891c84a157bc264ce3df56c88288924ceaecf20b"
+  },
+  {
+    "clause": "11-5-4ac3261d37",
+    "id": "U04",
+    "article": "11.5",
+    "modality": "功能",
+    "actor": "其他用户",
+    "when": "相关创作或传播功能开放时",
+    "effect": "可按功能复用、下载等，仍须尊重用户权益",
+    "start": 11308,
+    "end": 11488,
+    "span_sha256": "4ac3261d37d77ead7dce9837329ed26b2d6062d734f715503a4df5625f18d21d"
+  }
+]

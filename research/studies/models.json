@@ -1,0 +1,665 @@
+{
+  "Alibaba/Inbox": {
+    "module": "Lean4Terms.Analysis.Alibaba.Inbox",
+    "interpretations": [
+      "Alibaba/Inbox"
+    ],
+    "theorems": [
+      "witness",
+      "repaired",
+      "fallback"
+    ],
+    "rewrite_checks": [
+      "repaired",
+      "fallback"
+    ]
+  },
+  "Alibaba/Refusal": {
+    "module": "Lean4Terms.Analysis.Alibaba.Refusal",
+    "interpretations": [
+      "Alibaba/Refusal"
+    ],
+    "theorems": [
+      "witness",
+      "difference",
+      "limits"
+    ],
+    "rewrite_checks": [
+      "limits"
+    ]
+  },
+  "Alibaba/Orders": {
+    "module": "Lean4Terms.Analysis.Alibaba.Orders",
+    "interpretations": [
+      "Alibaba/Orders"
+    ],
+    "theorems": [
+      "witness",
+      "narrow"
+    ],
+    "rewrite_checks": [
+      "narrow"
+    ]
+  },
+  "Tencent/Backup": {
+    "module": "Lean4Terms.Analysis.Tencent.Backup",
+    "interpretations": [
+      "Tencent/Backup"
+    ],
+    "theorems": [
+      "witness",
+      "exactChange"
+    ],
+    "rewrite_checks": [
+      "exactChange"
+    ]
+  },
+  "Tencent/Chats": {
+    "module": "Lean4Terms.Analysis.Tencent.Chats",
+    "interpretations": [
+      "Tencent/Chats"
+    ],
+    "theorems": [
+      "witness",
+      "independent",
+      "noReturn"
+    ]
+  },
+  "ByteDance/Reminder": {
+    "module": "Lean4Terms.Analysis.ByteDance.Reminder",
+    "interpretations": [
+      "ByteDance/Reminder"
+    ],
+    "theorems": [
+      "witness",
+      "safe"
+    ],
+    "rewrite_checks": [
+      "safe"
+    ]
+  },
+  "ByteDance/Audience": {
+    "module": "Lean4Terms.Analysis.ByteDance.Audience",
+    "interpretations": [
+      "ByteDance/Audience"
+    ],
+    "theorems": [
+      "witness",
+      "blocked",
+      "noExpansion",
+      "consentLimit"
+    ],
+    "rewrite_checks": [
+      "blocked",
+      "noExpansion",
+      "consentLimit"
+    ]
+  },
+  "Apple/Rental": {
+    "module": "Lean4Terms.Analysis.Apple.Rental",
+    "interpretations": [
+      "Apple/Rental"
+    ],
+    "theorems": [
+      "witness",
+      "disagreement",
+      "fullWindow"
+    ]
+  },
+  "Apple/Family": {
+    "module": "Lean4Terms.Analysis.Apple.Family",
+    "interpretations": [
+      "Apple/Family"
+    ],
+    "theorems": [
+      "witness",
+      "receiptBoundary",
+      "completeWarning"
+    ],
+    "rewrite_checks": [
+      "completeWarning"
+    ]
+  },
+  "Apple/Devices": {
+    "module": "Lean4Terms.Analysis.Apple.Devices",
+    "interpretations": [
+      "Apple/Devices"
+    ],
+    "theorems": [
+      "witness",
+      "unboundedSync",
+      "allSigned"
+    ]
+  },
+  "Microsoft/Locked": {
+    "module": "Lean4Terms.Analysis.Microsoft.Locked",
+    "interpretations": [
+      "Microsoft/Locked"
+    ],
+    "theorems": [
+      "witness",
+      "collision",
+      "conflictRegion",
+      "purchaseProtected"
+    ],
+    "rewrite_checks": [
+      "conflictRegion",
+      "purchaseProtected"
+    ]
+  },
+  "Microsoft/Annual": {
+    "module": "Lean4Terms.Analysis.Microsoft.Annual",
+    "interpretations": [
+      "Microsoft/Annual"
+    ],
+    "theorems": [
+      "witness",
+      "difference",
+      "sameWhenAligned"
+    ],
+    "rewrite_checks": [
+      "difference",
+      "sameWhenAligned"
+    ]
+  },
+  "Microsoft/Expiry": {
+    "module": "Lean4Terms.Analysis.Microsoft.Expiry",
+    "interpretations": [
+      "Microsoft/Expiry"
+    ],
+    "theorems": [
+      "witness",
+      "difference",
+      "subsequentLogin",
+      "grace",
+      "deadlineAndWindow",
+      "windowExamples"
+    ],
+    "rewrite_checks": [
+      "grace",
+      "subsequentLogin",
+      "deadlineAndWindow"
+    ]
+  },
+  "Microsoft/Quota": {
+    "module": "Lean4Terms.Analysis.Microsoft.Quota",
+    "interpretations": [
+      "Microsoft/Quota"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "Microsoft/Rewards": {
+    "module": "Lean4Terms.Analysis.Microsoft.Rewards",
+    "interpretations": [
+      "Microsoft/Rewards"
+    ],
+    "theorems": [
+      "witness",
+      "preserved",
+      "divergence",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "Storefronts/BetaTime": {
+    "module": "Lean4Terms.Analysis.Storefronts.BetaTime",
+    "interpretations": [
+      "Storefronts/BetaTime"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "inclusion",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "Storefronts/Preorder": {
+    "module": "Lean4Terms.Analysis.Storefronts.Preorder",
+    "interpretations": [
+      "Storefronts/Preorder"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "preload",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "Storefronts/GiftRoute": {
+    "module": "Lean4Terms.Analysis.Storefronts.GiftRoute",
+    "interpretations": [
+      "Storefronts/GiftRoute"
+    ],
+    "theorems": [
+      "witness",
+      "tension",
+      "separateChannels",
+      "expanded",
+      "repair",
+      "routes"
+    ],
+    "rewrite_checks": [
+      "repair",
+      "expanded"
+    ]
+  },
+  "Storefronts/Renewal": {
+    "module": "Lean4Terms.Analysis.Storefronts.Renewal",
+    "interpretations": [
+      "Storefronts/Renewal"
+    ],
+    "theorems": [
+      "witness",
+      "lostWindow",
+      "opposite",
+      "repair",
+      "cutoff"
+    ],
+    "rewrite_checks": [
+      "repair",
+      "cutoff"
+    ]
+  },
+  "Storefronts/Wallet": {
+    "module": "Lean4Terms.Analysis.Storefronts.Wallet",
+    "interpretations": [
+      "Storefronts/Wallet"
+    ],
+    "theorems": [
+      "witness",
+      "wrongObject",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "Storefronts/Reprice": {
+    "module": "Lean4Terms.Analysis.Storefronts.Reprice",
+    "interpretations": [
+      "Storefronts/Reprice"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "Storefronts/BundleTime": {
+    "module": "Lean4Terms.Analysis.Storefronts.BundleTime",
+    "interpretations": [
+      "Storefronts/BundleTime"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/DraftScope": {
+    "module": "Lean4Terms.Analysis.ByteDance.DraftScope",
+    "interpretations": [
+      "ByteDance/DraftScope"
+    ],
+    "theorems": [
+      "intersection",
+      "witness",
+      "divergence",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/ComponentGrant": {
+    "module": "Lean4Terms.Analysis.ByteDance.ComponentGrant",
+    "interpretations": [
+      "ByteDance/ComponentGrant"
+    ],
+    "theorems": [
+      "witness",
+      "strict",
+      "missing",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/BeforePublish": {
+    "module": "Lean4Terms.Analysis.ByteDance.BeforePublish",
+    "interpretations": [
+      "ByteDance/BeforePublish"
+    ],
+    "theorems": [
+      "witness",
+      "difference",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/RemixControls": {
+    "module": "Lean4Terms.Analysis.ByteDance.RemixControls",
+    "interpretations": [
+      "ByteDance/RemixControls"
+    ],
+    "theorems": [
+      "witness",
+      "residual",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/CopyRecall": {
+    "module": "Lean4Terms.Analysis.ByteDance.CopyRecall",
+    "interpretations": [
+      "ByteDance/CopyRecall"
+    ],
+    "theorems": [
+      "criterion",
+      "witness",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/CloudSpace": {
+    "module": "Lean4Terms.Analysis.ByteDance.CloudSpace",
+    "interpretations": [
+      "ByteDance/CloudSpace"
+    ],
+    "theorems": [
+      "witness",
+      "threshold",
+      "repair",
+      "fileWitness",
+      "retention"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/PriceNotice": {
+    "module": "Lean4Terms.Analysis.ByteDance.PriceNotice",
+    "interpretations": [
+      "ByteDance/PriceNotice"
+    ],
+    "theorems": [
+      "witness",
+      "deficit",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/RenewalOrder": {
+    "module": "Lean4Terms.Analysis.ByteDance.RenewalOrder",
+    "interpretations": [
+      "ByteDance/RenewalOrder"
+    ],
+    "theorems": [
+      "witness",
+      "split",
+      "repair",
+      "delayedDebit",
+      "orderCutoff"
+    ],
+    "rewrite_checks": [
+      "repair",
+      "orderCutoff"
+    ]
+  },
+  "ByteDance/OrderSync": {
+    "module": "Lean4Terms.Analysis.ByteDance.OrderSync",
+    "interpretations": [
+      "ByteDance/OrderSync"
+    ],
+    "theorems": [
+      "witness",
+      "disagreement",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/CloudLink": {
+    "module": "Lean4Terms.Analysis.ByteDance.CloudLink",
+    "interpretations": [
+      "ByteDance/CloudLink"
+    ],
+    "theorems": [
+      "witness",
+      "asymmetric",
+      "reopening",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/QuietBill": {
+    "module": "Lean4Terms.Analysis.ByteDance.QuietBill",
+    "interpretations": [
+      "ByteDance/QuietBill"
+    ],
+    "theorems": [
+      "witness",
+      "stuck",
+      "repair",
+      "dependency",
+      "lostIdentity"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/ExitBalance": {
+    "module": "Lean4Terms.Analysis.ByteDance.ExitBalance",
+    "interpretations": [
+      "ByteDance/ExitBalance"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair",
+      "preflight"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/LoginScope": {
+    "module": "Lean4Terms.Analysis.ByteDance.LoginScope",
+    "interpretations": [
+      "ByteDance/LoginScope"
+    ],
+    "theorems": [
+      "witness",
+      "independent",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/GuestHistory": {
+    "module": "Lean4Terms.Analysis.ByteDance.GuestHistory",
+    "interpretations": [
+      "ByteDance/GuestHistory"
+    ],
+    "theorems": [
+      "witness",
+      "overlap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/MemoryLag": {
+    "module": "Lean4Terms.Analysis.ByteDance.MemoryLag",
+    "interpretations": [
+      "ByteDance/MemoryLag"
+    ],
+    "theorems": [
+      "witness",
+      "noUniformBound",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/MixedReply": {
+    "module": "Lean4Terms.Analysis.ByteDance.MixedReply",
+    "interpretations": [
+      "ByteDance/MixedReply"
+    ],
+    "theorems": [
+      "witness",
+      "split",
+      "repair",
+      "exception"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/ScreenScope": {
+    "module": "Lean4Terms.Analysis.ByteDance.ScreenScope",
+    "interpretations": [
+      "ByteDance/ScreenScope"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/EmbeddedOutput": {
+    "module": "Lean4Terms.Analysis.ByteDance.EmbeddedOutput",
+    "interpretations": [
+      "ByteDance/EmbeddedOutput"
+    ],
+    "theorems": [
+      "witness",
+      "originGap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/DestinationScope": {
+    "module": "Lean4Terms.Analysis.ByteDance.DestinationScope",
+    "interpretations": [
+      "ByteDance/DestinationScope"
+    ],
+    "theorems": [
+      "witness",
+      "robust",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/PartnerRoute": {
+    "module": "Lean4Terms.Analysis.ByteDance.PartnerRoute",
+    "interpretations": [
+      "ByteDance/PartnerRoute"
+    ],
+    "theorems": [
+      "witness",
+      "boundary",
+      "repair",
+      "optOut"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/RemovalPower": {
+    "module": "Lean4Terms.Analysis.ByteDance.RemovalPower",
+    "interpretations": [
+      "ByteDance/RemovalPower"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/FriendPaths": {
+    "module": "Lean4Terms.Analysis.ByteDance.FriendPaths",
+    "interpretations": [
+      "ByteDance/FriendPaths"
+    ],
+    "theorems": [
+      "witness",
+      "identifiable",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/InputRights": {
+    "module": "Lean4Terms.Analysis.ByteDance.InputRights",
+    "interpretations": [
+      "ByteDance/InputRights"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/DelayedBillRelinking": {
+    "module": "Lean4Terms.Analysis.ByteDance.DelayedBillRelinking",
+    "interpretations": [
+      "ByteDance/DelayedBillRelinking"
+    ],
+    "theorems": [
+      "witness",
+      "elapsedInsufficient"
+    ]
+  }
+}

@@ -7,7 +7,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from termswitness.corpus import ROOT, load_versions
+from lean4terms.corpus import ROOT, load_versions
 
 
 def main(*, replace_reviewed_data=False):
@@ -15,9 +15,9 @@ def main(*, replace_reviewed_data=False):
         raise SystemExit("historical bootstrap: pass --replace-reviewed-data to rewrite registries")
     versions = {v["agreement_id"]: v["id"] for v in load_versions()}
     specs = [
-        ("apple.trial.deadline", "TermsWitness/Models/Apple/Deadline.lean", "Trial", "apple-media-us", "interpretation.apple.inclusive"),
-        ("microsoft.activity", "TermsWitness/Models/Microsoft/Activity.lean", "Activity", "microsoft-activity-policy", "interpretation.microsoft.activity"),
-        ("microsoft.closure", "TermsWitness/Models/Microsoft/Closure.lean", "Closure", "microsoft-msa-us", "interpretation.microsoft.closure.exclusive"),
+        ("apple.trial.deadline", "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean", "Trial", "apple-media-us", "interpretation.apple.inclusive"),
+        ("microsoft.activity", "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean", "Activity", "microsoft-activity-policy", "interpretation.microsoft.activity"),
+        ("microsoft.closure", "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean", "Closure", "microsoft-msa-us", "interpretation.microsoft.closure.exclusive"),
     ]
     models = []
     proofs = []
@@ -27,16 +27,16 @@ def main(*, replace_reviewed_data=False):
                        "scope": "US English adult personal consumer; scenario-limited", "review_status": "unreviewed"})
         text = (ROOT / file).read_text(encoding="utf-8")
         for name in re.findall(r"^theorem\s+(\w+)", text, re.M):
-            proofs.append({"name": f"TermsWitness.{namespace}.{name}", "file": file,
+            proofs.append({"name": f"Lean4Terms.{namespace}.{name}", "file": file,
                            "model_id": model_id, "source_version_id": versions[agreement],
                            "interpretation_id": interpretation, "proof_artifact_id": "proof." + namespace.lower() + "." + name})
-    file = "TermsWitness/Generated/Witnesses.lean"
+    file = "Lean4Terms/Generated/Witnesses.lean"
     for name, model_id, agreement, interpretation in [
         ("trialWitness", "apple.trial.deadline", "apple-media-us", "interpretation.apple.inclusive"),
         ("activityWitness", "microsoft.activity", "microsoft-activity-policy", "interpretation.microsoft.activity"),
         ("closureWitness", "microsoft.closure", "microsoft-msa-us", "interpretation.microsoft.closure.exclusive"),
     ]:
-        proofs.append({"name": "TermsWitness.Generated." + name, "file": file, "model_id": model_id,
+        proofs.append({"name": "Lean4Terms.Generated." + name, "file": file, "model_id": model_id,
                        "source_version_id": versions[agreement], "interpretation_id": interpretation,
                        "proof_artifact_id": "proof.witness." + name})
     for path, payload in [("models/registry.json", {"schema_version": "0.1.0", "models": models}),

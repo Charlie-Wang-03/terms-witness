@@ -54,16 +54,16 @@
     "proofs/registry.json",
     "models/registry.json",
     "smt/results.json",
-    "src/termswitness/search.py",
-    "src/termswitness/verify.py",
-    "src/termswitness/evaluate.py",
-    "src/termswitness/generate.py",
-    "src/termswitness/ir.py",
-    "src/termswitness/validation.py",
-    "src/termswitness/canonical.py",
+    "src/lean4terms/search.py",
+    "src/lean4terms/verify.py",
+    "src/lean4terms/evaluate.py",
+    "src/lean4terms/generate.py",
+    "src/lean4terms/ir.py",
+    "src/lean4terms/validation.py",
+    "src/lean4terms/canonical.py",
     "scripts/seed_observations.py",
-    "TermsWitness/Generated/Witnesses.lean",
-    "TermsWitness/Models/Microsoft/Closure.lean",
+    "Lean4Terms/Generated/Witnesses.lean",
+    "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
     "data/versions/microsoft-msa-us-87c0e478edb2583b.json",
     "data/conditions/activity.domain.json",
     "data/conditions/activity.trigger.json",
@@ -95,7 +95,7 @@
     "data/agreements/microsoft-msa-us.json",
     "data/counterexamples/closure.json"
   ],
-  "dependency_sha256": "2a6bf6c4dd9096977688d97509ef53a081df7ef531895340b0f730ab5a85c51f",
+  "dependency_sha256": "02bee1b96f40b4bb230a9093d36a0140cd57a659220736e2ee5f260c824a5850",
   "status_axes": {
     "proof": "kernel_checked",
     "semantic": "unreviewed",
@@ -104,7 +104,7 @@
   },
   "actual_company_defect_claim": false,
   "reproduce": [
-    "uv run tw search --all --check",
-    "uv run tw verify --all"
+    "uv run lean4terms search --all --check",
+    "uv run lean4terms verify --all"
   ]
 }

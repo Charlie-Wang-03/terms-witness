@@ -1,0 +1,600 @@
+{
+  "Alibaba/Inbox": {
+    "interpretations": [
+      "Alibaba/Inbox"
+    ],
+    "models": [
+      "Alibaba/Inbox"
+    ],
+    "assessment": "程序缺口",
+    "follow_up": "核实回收后站内投递是否成功、有无强制外部副本与免登录入口。"
+  },
+  "Alibaba/Refusal": {
+    "interpretations": [
+      "Alibaba/Refusal"
+    ],
+    "models": [
+      "Alibaba/Refusal"
+    ],
+    "assessment": "期限分歧",
+    "follow_up": "核实生效时刻、停用认定及其他退出途径。"
+  },
+  "Alibaba/Orders": {
+    "interpretations": [
+      "Alibaba/Orders"
+    ],
+    "models": [
+      "Alibaba/Orders"
+    ],
+    "assessment": "范围分歧",
+    "follow_up": "核对补充规则能否重开订单，及相对方请求的有效对象。"
+  },
+  "Tencent/Backup": {
+    "interpretations": [
+      "Tencent/Backup"
+    ],
+    "models": [
+      "Tencent/Backup"
+    ],
+    "assessment": "例外分歧",
+    "follow_up": "核实书面许可定义、复制时点与知识产权条款的适用对象。"
+  },
+  "Tencent/Chats": {
+    "interpretations": [
+      "Tencent/Chats"
+    ],
+    "models": [
+      "Tencent/Chats"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "检查独立导出、导入能力与具体保留政策。"
+  },
+  "ByteDance/Reminder": {
+    "interpretations": [
+      "ByteDance/Reminder"
+    ],
+    "models": [
+      "ByteDance/Reminder"
+    ],
+    "assessment": "程序缺口",
+    "follow_up": "核实送达凭证、等待期限及另有违规事由时的处理。"
+  },
+  "ByteDance/Audience": {
+    "interpretations": [
+      "ByteDance/Audience"
+    ],
+    "models": [
+      "ByteDance/Audience"
+    ],
+    "assessment": "范围分歧",
+    "follow_up": "核对目标产品的特别规则、账号映射及重新授权记录。"
+  },
+  "Apple/Rental": {
+    "interpretations": [
+      "Apple/Rental"
+    ],
+    "models": [
+      "Apple/Rental"
+    ],
+    "assessment": "外部说明消歧",
+    "follow_up": "对照适用设备、时区以及实际到期时间显示。"
+  },
+  "Apple/Family": {
+    "interpretations": [
+      "Apple/Family"
+    ],
+    "models": [
+      "Apple/Family"
+    ],
+    "assessment": "权利不对称",
+    "follow_up": "核实是否另有购买、独立许可或成员自己的支付方式。"
+  },
+  "Apple/Devices": {
+    "interpretations": [
+      "Apple/Devices"
+    ],
+    "models": [
+      "Apple/Devices"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "核对具体内容是否要求同步设备持续登录。"
+  },
+  "Microsoft/Locked": {
+    "interpretations": [
+      "Microsoft/Locked"
+    ],
+    "models": [
+      "Microsoft/Locked"
+    ],
+    "assessment": "例外分歧",
+    "follow_up": "核实锁定定义、例外能否共存、关闭归因与余额处理。"
+  },
+  "Microsoft/Annual": {
+    "interpretations": [
+      "Microsoft/Annual"
+    ],
+    "models": [
+      "Microsoft/Annual"
+    ],
+    "assessment": "范围分歧",
+    "follow_up": "核实两项服务关闭粒度、单独条款和有效登录事件。"
+  },
+  "Microsoft/Expiry": {
+    "interpretations": [
+      "Microsoft/Expiry"
+    ],
+    "models": [
+      "Microsoft/Expiry"
+    ],
+    "assessment": "期限分歧",
+    "follow_up": "索取到期提示中的明确截止日及更长要约条款。"
+  },
+  "Alibaba/MembershipRecovery": {
+    "interpretations": [
+      "Alibaba/MembershipRecovery"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "区分通知里被回收的对象。"
+  },
+  "Platforms/LoginPerimeter": {
+    "interpretations": [
+      "Platforms/LoginPerimeter"
+    ],
+    "models": [],
+    "assessment": "比较线索",
+    "follow_up": "只在各自协议内核实账号标识与活动事件。"
+  },
+  "Alibaba/DisputeTiming": {
+    "interpretations": [
+      "Alibaba/DisputeTiming"
+    ],
+    "models": [],
+    "assessment": "时点差异",
+    "follow_up": "核实决定时间和终局决定是否已取得。"
+  },
+  "Platforms/RetentionEffects": {
+    "interpretations": [
+      "Platforms/RetentionEffects"
+    ],
+    "models": [],
+    "assessment": "比较线索",
+    "follow_up": "分别检查例外和数据处理记录。"
+  },
+  "Platforms/AccountTransfer": {
+    "interpretations": [
+      "Platforms/AccountTransfer"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "核对申请人和最终使用人。"
+  },
+  "Tencent/ThirdPartyDeletion": {
+    "interpretations": [
+      "Tencent/ThirdPartyDeletion"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "核对停用的是用户、平台还是第三方服务。"
+  },
+  "Tencent/LegacyAccess": {
+    "interpretations": [
+      "Tencent/LegacyAccess"
+    ],
+    "models": [],
+    "assessment": "待补证",
+    "follow_up": "查版本支持与账号迁移指引。"
+  },
+  "ByteDance/DownstreamRights": {
+    "interpretations": [
+      "ByteDance/DownstreamRights"
+    ],
+    "models": [],
+    "assessment": "待补证",
+    "follow_up": "索取功能规则、授权对象和是否书面许可。"
+  },
+  "ByteDance/LicenseSurvival": {
+    "interpretations": [
+      "ByteDance/LicenseSurvival"
+    ],
+    "models": [],
+    "assessment": "待补证",
+    "follow_up": "核对注销须知和再许可期限。"
+  },
+  "ByteDance/ReviewEvidence": {
+    "interpretations": [
+      "ByteDance/ReviewEvidence"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "查证投诉材料、时间和处理渠道。"
+  },
+  "Platforms/LinkedMeasures": {
+    "interpretations": [
+      "Platforms/LinkedMeasures"
+    ],
+    "models": [],
+    "assessment": "比较线索",
+    "follow_up": "核对被处置产品、触发事由和适用版本。"
+  },
+  "Apple/Availability": {
+    "interpretations": [
+      "Apple/Availability"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "核对交易种类、供应状态与设备账号。"
+  },
+  "Apple/SubscriptionOverlap": {
+    "interpretations": [
+      "Apple/SubscriptionOverlap"
+    ],
+    "models": [],
+    "assessment": "待补证",
+    "follow_up": "检查各订阅实际结束时间和取消记录。"
+  },
+  "Microsoft/BalanceExceptions": {
+    "interpretations": [
+      "Microsoft/BalanceExceptions"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "查清是购买、入账、余额清零还是取得认证。"
+  },
+  "Microsoft/GuardianConsent": {
+    "interpretations": [
+      "Microsoft/GuardianConsent"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "核实同意关系、关联账号状态和终止事件。"
+  },
+  "Microsoft/DisplayLag": {
+    "interpretations": [
+      "Microsoft/DisplayLag"
+    ],
+    "models": [],
+    "assessment": "待补证",
+    "follow_up": "比对活动时间、页面更新时间和实际决定依据。"
+  },
+  "Microsoft/ClosureGrounds": {
+    "interpretations": [
+      "Microsoft/ClosureGrounds"
+    ],
+    "models": [],
+    "assessment": "排除误报",
+    "follow_up": "核对关闭原因、暂停类型和关闭时间。"
+  },
+  "Microsoft/Quota": {
+    "interpretations": [
+      "Microsoft/Quota"
+    ],
+    "models": [
+      "Microsoft/Quota"
+    ],
+    "assessment": "程序缺口",
+    "follow_up": "核实超额前通知、服务邮件豁免、备用渠道回执以及未响应定义。"
+  },
+  "Microsoft/Rewards": {
+    "interpretations": [
+      "Microsoft/Rewards"
+    ],
+    "models": [
+      "Microsoft/Rewards"
+    ],
+    "assessment": "版本差异",
+    "follow_up": "核实兑换对象归类、是否获准提高限额，以及换版当年已经用掉的积分如何计入。"
+  },
+  "Storefronts/BetaTime": {
+    "interpretations": [
+      "Storefronts/BetaTime"
+    ],
+    "models": [
+      "Storefronts/BetaTime"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "确认测试版本和预购商品是否共用记录，查自助可退标签在测试后是否保留。"
+  },
+  "Storefronts/Preorder": {
+    "interpretations": [
+      "Storefronts/Preorder"
+    ],
+    "models": [
+      "Storefronts/Preorder"
+    ],
+    "assessment": "期限缺口",
+    "follow_up": "确认付款和正式发售时间、主产品预载记录、故障例外以及平台采用的日界线。"
+  },
+  "Storefronts/GiftRoute": {
+    "interpretations": [
+      "Storefronts/GiftRoute"
+    ],
+    "models": [
+      "Storefronts/GiftRoute"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "核对超期是否视同拒收、下架是否走独立流程，以及原支付渠道可用且未同意改道时实际怎样退款。"
+  },
+  "Storefronts/Renewal": {
+    "interpretations": [
+      "Storefronts/Renewal"
+    ],
+    "models": [
+      "Storefronts/Renewal"
+    ],
+    "assessment": "期限与访问",
+    "follow_up": "核实按钮是停止未来付款、终止访问还是另行申请退款，检查试用订单时间和权益使用。"
+  },
+  "Storefronts/Wallet": {
+    "interpretations": [
+      "Storefronts/Wallet"
+    ],
+    "models": [
+      "Storefronts/Wallet"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "核对充值渠道、该笔资金是否动用、商品标签和当地适用的强制例外。"
+  },
+  "Storefronts/Reprice": {
+    "interpretations": [
+      "Storefronts/Reprice"
+    ],
+    "models": [
+      "Storefronts/Reprice"
+    ],
+    "assessment": "执行空白",
+    "follow_up": "查退回奖励的实际有效期、自动延期承诺、退款到账时促销是否继续，以及混合支付如何拆分。"
+  },
+  "Storefronts/BundleTime": {
+    "interpretations": [
+      "Storefronts/BundleTime"
+    ],
+    "models": [
+      "Storefronts/BundleTime"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "确认是否整包申请、已转移项目、可退标记、不可退消耗品和故障例外。"
+  },
+  "ByteDance/DraftScope": {
+    "interpretations": [
+      "ByteDance/DraftScope"
+    ],
+    "models": [
+      "ByteDance/DraftScope"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "核对发布当天的素材页、提供方、适用套餐和书面许可。"
+  },
+  "ByteDance/ComponentGrant": {
+    "interpretations": [
+      "ByteDance/ComponentGrant"
+    ],
+    "models": [
+      "ByteDance/ComponentGrant"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "核对音乐权利人是否直接给平台授权、地域与用途，以及是否能逐项排除。"
+  },
+  "ByteDance/BeforePublish": {
+    "interpretations": [
+      "ByteDance/BeforePublish"
+    ],
+    "models": [
+      "ByteDance/BeforePublish"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "查找预加载开关、确认事件和失败后删除说明。无需上传私人视频。"
+  },
+  "ByteDance/RemixControls": {
+    "interpretations": [
+      "ByteDance/RemixControls"
+    ],
+    "models": [
+      "ByteDance/RemixControls"
+    ],
+    "assessment": "执行边界",
+    "follow_up": "确认合拍结果能否复用这段音轨，区分成片播放、分离音轨与独立许可。"
+  },
+  "ByteDance/CopyRecall": {
+    "interpretations": [
+      "ByteDance/CopyRecall"
+    ],
+    "models": [
+      "ByteDance/CopyRecall"
+    ],
+    "assessment": "执行边界",
+    "follow_up": "核实素材协议是否终止、谁能操作各份副本、是否有回执。会员到期本身不作终止证据。"
+  },
+  "ByteDance/CloudSpace": {
+    "interpretations": [
+      "ByteDance/CloudSpace"
+    ],
+    "models": [
+      "ByteDance/CloudSpace"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "核对实际释放量、套餐容量、文件大小和其他上传限制。"
+  },
+  "ByteDance/PriceNotice": {
+    "interpretations": [
+      "ByteDance/PriceNotice"
+    ],
+    "models": [
+      "ByteDance/PriceNotice"
+    ],
+    "assessment": "时间缺口",
+    "follow_up": "查提醒里是否锁定实际价格、涨价何时生效、渠道实际扣款日和适用的其他规则。"
+  },
+  "ByteDance/RenewalOrder": {
+    "interpretations": [
+      "ByteDance/RenewalOrder"
+    ],
+    "models": [
+      "ByteDance/RenewalOrder"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "比对脱敏的退订生效时间、渠道受理时间、重试编号及扣款结果。"
+  },
+  "ByteDance/OrderSync": {
+    "interpretations": [
+      "ByteDance/OrderSync"
+    ],
+    "models": [
+      "ByteDance/OrderSync"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "找同一账号下原可见、来自未拒绝服务方的订单。复核无需提交订单号或截图。"
+  },
+  "ByteDance/CloudLink": {
+    "interpretations": [
+      "ByteDance/CloudLink"
+    ],
+    "models": [
+      "ByteDance/CloudLink"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "分清普通账号和关联主账号，核对静默期结束后的完成通知。"
+  },
+  "ByteDance/QuietBill": {
+    "interpretations": [
+      "ByteDance/QuietBill"
+    ],
+    "models": [
+      "ByteDance/QuietBill"
+    ],
+    "assessment": "执行边界",
+    "follow_up": "查失败通知是否说明解锁时间、原登录身份状态及替代缴费入口。"
+  },
+  "ByteDance/ExitBalance": {
+    "interpretations": [
+      "ByteDance/ExitBalance"
+    ],
+    "models": [
+      "ByteDance/ExitBalance"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "核实未用权益会不会阻止提交，驳回时能否恢复，以及是否另有书面安排。"
+  },
+  "ByteDance/LoginScope": {
+    "interpretations": [
+      "ByteDance/LoginScope"
+    ],
+    "models": [
+      "ByteDance/LoginScope"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "确认使用个人身份还是组织身份，以及具体关联功能获得的授权。"
+  },
+  "ByteDance/GuestHistory": {
+    "interpretations": [
+      "ByteDance/GuestHistory"
+    ],
+    "models": [
+      "ByteDance/GuestHistory"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "查绑定提示是否分清设备游客和头条虚拟身份，以及升级是否改变了记录范围。"
+  },
+  "ByteDance/MemoryLag": {
+    "interpretations": [
+      "ByteDance/MemoryLag"
+    ],
+    "models": [
+      "ByteDance/MemoryLag"
+    ],
+    "assessment": "时间缺口",
+    "follow_up": "查操作回执区分条目更新、停止引用和再次学习的方式。"
+  },
+  "ByteDance/MixedReply": {
+    "interpretations": [
+      "ByteDance/MixedReply"
+    ],
+    "models": [
+      "ByteDance/MixedReply"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "核对多模态回复如何归类，反馈是否只包含相关片段。"
+  },
+  "ByteDance/ScreenScope": {
+    "interpretations": [
+      "ByteDance/ScreenScope"
+    ],
+    "models": [
+      "ByteDance/ScreenScope"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "查同一身份下的开关是否联动、画面类别及旧数据说明。"
+  },
+  "ByteDance/EmbeddedOutput": {
+    "interpretations": [
+      "ByteDance/EmbeddedOutput"
+    ],
+    "models": [
+      "ByteDance/EmbeddedOutput"
+    ],
+    "assessment": "适用边界",
+    "follow_up": "保留生成入口和适用版本，查是否有单独商业许可。"
+  },
+  "ByteDance/DestinationScope": {
+    "interpretations": [
+      "ByteDance/DestinationScope"
+    ],
+    "models": [
+      "ByteDance/DestinationScope"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "查素材页的具体限制、候选去向以及发布前能否排除某个目的地。"
+  },
+  "ByteDance/PartnerRoute": {
+    "interpretations": [
+      "ByteDance/PartnerRoute"
+    ],
+    "models": [
+      "ByteDance/PartnerRoute"
+    ],
+    "assessment": "适用边界",
+    "follow_up": "先核实该计划、入口和账号是否仍适用这份说明，再看实际签署规则。"
+  },
+  "ByteDance/RemovalPower": {
+    "interpretations": [
+      "ByteDance/RemovalPower"
+    ],
+    "models": [
+      "ByteDance/RemovalPower"
+    ],
+    "assessment": "执行边界",
+    "follow_up": "查各站点的作品标识、删除状态和完成时间，区分隐藏、下线与后台清除。"
+  },
+  "ByteDance/FriendPaths": {
+    "interpretations": [
+      "ByteDance/FriendPaths"
+    ],
+    "models": [
+      "ByteDance/FriendPaths"
+    ],
+    "assessment": "排除误报",
+    "follow_up": "查推荐理由和授权范围，勿提交真实联系人或通讯录。"
+  },
+  "ByteDance/InputRights": {
+    "interpretations": [
+      "ByteDance/InputRights"
+    ],
+    "models": [
+      "ByteDance/InputRights"
+    ],
+    "assessment": "解释敏感",
+    "follow_up": "查原曲是否仍在输入中、授权是否涵盖工具处理、上传发布与后续转授。"
+  },
+  "ByteDance/DelayedBillRelinking": {
+    "interpretations": [
+      "ByteDance/DelayedBillRelinking"
+    ],
+    "models": [
+      "ByteDance/CloudLink",
+      "ByteDance/QuietBill",
+      "ByteDance/DelayedBillRelinking"
+    ],
+    "assessment": "在上述解释下，满 45 天仍不足以推出满足重新关联的两个条件。",
+    "follow_up": "核对真实结算时点及关闭完成的认定。未验证实际行为。"
+  }
+}

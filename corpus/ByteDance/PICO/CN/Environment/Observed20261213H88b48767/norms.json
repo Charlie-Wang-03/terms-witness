@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "III-3-27da9ca7ff",
+    "id": "PE01",
+    "article": "III · 3",
+    "modality": "控制权",
+    "actor": "用户",
+    "when": "管理 PICO 环境画面训练时",
+    "effect": "设备有训练设置，画面须经安全处理，不建立持续身份记忆",
+    "start": 1090,
+    "end": 1286,
+    "span_sha256": "27da9ca7fffa04f27a28948546dc8389485d4f6b459ce400ffd1557e056b3478"
+  },
+  {
+    "clause": "III-4-1d75601d25",
+    "id": "PE02",
+    "article": "III · 4",
+    "modality": "效果",
+    "actor": "PICO 豆包助手",
+    "when": "关闭环境理解时",
+    "effect": "停止新截取，下次启动需主动开启",
+    "start": 1287,
+    "end": 1436,
+    "span_sha256": "1d75601d25bd67cc49545b87e5a8da168ccc5462fafcbc83691b8c309692071f"
+  }
+]

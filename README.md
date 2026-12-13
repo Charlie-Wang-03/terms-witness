@@ -1,4 +1,10 @@
-# TermsWitness · 条款见证
+# Lean4Terms · Lean for Terms of World Enterprises
+
+从企业协议的具体版本出发，把适用条件、例外、权限与时间关系写进 Lean 4。研究者可以组合多个产品的规则，检验某个结论是否总能推出，或构造一个让结论失效的输入。公众读本展示其中一部分结果。
+
+[版本目录](research/studies/catalog.json) · [证据与模型指南](research/studies/README.md) · [企业规则](Lean4Terms/Corporations) · [分析与证明](Lean4Terms/Analysis)
+
+以火山引擎为例，`uv run lean4terms lookup ByteDance/Volcengine` 反查相关分析。`uv run lean4terms lookup VC01` 从延迟出账的规则追到具体定理。检查边界条件时，可以直接运行 `lake build Lean4Terms.Analysis.ByteDance.DelayedBillRelinking`。
 
 **[参与共建](https://charlie-wang-03.github.io/terms-witness/zh-CN/contribute.html)** · [试三题](https://charlie-wang-03.github.io/terms-witness/zh-CN/review.html#round) · [Review a question](https://charlie-wang-03.github.io/terms-witness/review.html) · [Open tasks](https://github.com/Charlie-Wang-03/terms-witness/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) · [Discuss](https://github.com/Charlie-Wang-03/terms-witness/discussions)
 
@@ -6,7 +12,7 @@
 
 [研究进展](https://charlie-wang-03.github.io/terms-witness/zh-CN/progress.html) · [修订记录](https://charlie-wang-03.github.io/terms-witness/zh-CN/changes.html) · [独立复核指南](https://charlie-wang-03.github.io/terms-witness/zh-CN/review-guide.html) · [Progress](https://charlie-wang-03.github.io/terms-witness/progress.html) · [Decision log](https://charlie-wang-03.github.io/terms-witness/changes.html) · [Review guide](https://charlie-wang-03.github.io/terms-witness/review-guide.html)
 
-TermsWitness turns selected consumer agreement passages into small, inspectable models. It connects source excerpts to Z3 searches, independent witness replay, Lean proofs, and a static review site.
+Lean4Terms formalizes versioned enterprise agreements and checks what follows when their rules interact. It connects source excerpts to Z3 searches, independent witness replay, Lean proofs, and a static review site.
 
 ![From selected agreement passages through a structured model, Z3 witness search, Python replay and Lean checking to a review draft.](assets/readme/workflow.svg)
 
@@ -20,15 +26,15 @@ The question library searches the study and the six original cases together. In-
 
 **[微软协议换版试算](https://charlie-wang-03.github.io/terms-witness/zh-CN/versions.html)** · [Compare the 2025 and 2026 editions](https://charlie-wang-03.github.io/terms-witness/versions.html). Try the same redemptions against two annual limits. The [comparison notes](research/versions/README.md) explain how to trace an affected question or screen a later local snapshot.
 
-**[没玩满两小时，为什么还退不了？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/refunds.html)** · [Digital refunds](https://charlie-wang-03.github.io/terms-witness/reports/refunds.html). Compare Steam, Epic Games and PlayStation on beta time, preloading, bundles, gifts, subscriptions, wallet deposits and expiring refund credit. The [study notes](research/phase2/stores.md) link seven captured documents and distinguish two additional online sources for the gift example.
+**[没玩满两小时，为什么还退不了？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/refunds.html)** · [Digital refunds](https://charlie-wang-03.github.io/terms-witness/reports/refunds.html). Compare Steam, Epic Games and PlayStation on beta time, preloading, bundles, gifts, subscriptions, wallet deposits and expiring refund credit. The [study notes](research/publications/stores.md) link seven captured documents and distinguish two additional online sources for the gift example.
 
-**[视频是你剪的，配乐也能替别人授权吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/bytedance.html)** · [ByteDance products](https://charlie-wang-03.github.io/terms-witness/reports/bytedance.html). The [study](research/phase2/bytedance.md) follows an edit from Jianying to Douyin and tests component licensing, preloading, reuse, deletion, storage, renewal and order settings across six mainland Chinese documents.
+**[视频是你剪的，配乐也能替别人授权吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/bytedance.html)** · [ByteDance products](https://charlie-wang-03.github.io/terms-witness/reports/bytedance.html). The [study](research/publications/bytedance.md) follows an edit from Jianying to Douyin and tests component licensing, preloading, reuse, deletion, storage, renewal and order settings across six mainland Chinese documents.
 
-**[关掉火山引擎，豆包还在吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/accounts.html)** · [Accounts and data](https://charlie-wang-03.github.io/terms-witness/reports/accounts.html) · **[同一条视频，换个入口就能商用吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/syndication.html)** · [Creation and distribution](https://charlie-wang-03.github.io/terms-witness/reports/syndication.html). The [product matrix](research/phase2/matrix.md) traces personal accounts, AI settings and rights across Volcengine, Doubao, Toutiao, Xigua, Douyin and Jianying. It distinguishes account-level evidence from product-specific terms.
+**[关掉火山引擎，豆包还在吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/accounts.html)** · [Accounts and data](https://charlie-wang-03.github.io/terms-witness/reports/accounts.html) · **[同一条视频，换个入口就能商用吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/syndication.html)** · [Creation and distribution](https://charlie-wang-03.github.io/terms-witness/reports/syndication.html). The [product matrix](research/publications/matrix.md) traces personal accounts, AI settings and rights across Volcengine, Doubao, Toutiao, Xigua, Douyin and Jianying. It distinguishes account-level evidence from product-specific terms.
 
-The [first six documents](research/phase2/README.md) and subsequent studies feed seven thematic reports. The site presents 62 questions, including 45 modeled scenarios, and 283 rule notes separately from the six original cases. These studies have their own evidence checks and remain outside the registry and coverage totals below.
+The [first six documents](research/publications/README.md) and subsequent studies feed seven thematic reports. The site presents 62 questions, including 45 modeled scenarios, and 283 rule notes separately from the six original cases. These studies have their own evidence checks and remain outside the registry and coverage totals below.
 
-The [generated report](reports/implementation.md) and `uv run tw coverage` give combined totals and separate counts for the formal registry and [China platform research](research/china-platforms/README.md). A case can share sources and models with other cases. Shared versions and declarations count once within their collection. Coverage describes selected passages only. China drafts remain outside the approved findings list.
+The [generated report](reports/implementation.md) and `uv run lean4terms coverage` give combined totals and separate counts for the formal registry and [China platform research](research/china-platforms/README.md). A case can share sources and models with other cases. Shared versions and declarations count once within their collection. Coverage describes selected passages only. China drafts remain outside the approved findings list.
 
 The US cases examine a free-trial deadline, an inactivity exception for an active subscription and competing readings of a voluntary-closure deadline. The China cases examine Taobao account recovery, WeChat device licensing and the scope of Douyin's grant for nonpublic posts. These **research drafts** await independent review of the interpretation. They establish no company violation.
 
@@ -43,9 +49,9 @@ python scripts/clean_gate.py --require-no-private-cache
 
 This is the same public acceptance entry point used by CI. After the initial dependency install, it runs offline, checks source metadata and structured records, regenerates and compares baselines, runs Z3 and Lean checks, builds the report and site, runs tests, and writes step logs under ignored `artifacts/runs/`.
 
-For a local checkout containing the ignored full-response cache, run `python scripts/clean_gate.py` and `uv run tw corpus verify --mode full`. The latter checks both collections against local captures. The public check works without that cache. The local release summary records cache availability separately.
+For a local checkout containing the ignored full-response cache, run `python scripts/clean_gate.py` and `uv run lean4terms corpus verify --mode full`. The latter checks both collections against local captures. The public check works without that cache. The local release summary records cache availability separately.
 
-For the thematic reports, run `uv run --frozen --offline python research/phase2/check.py` to audit mapped proofs and evidence links. Adding `--full-source` checks the thirteen primary captures plus the archived Microsoft PDF using the [local extraction procedure](research/versions/README.md). Supplementary links without captures are outside that check.
+For the thematic reports, run `uv run --frozen --offline python research/studies/check.py` to audit mapped proofs and evidence links. Adding `--full-source` checks the thirteen primary captures plus the archived Microsoft PDF using the [local extraction procedure](research/versions/README.md). Supplementary links without captures are outside that check.
 
 ## How to read the result
 

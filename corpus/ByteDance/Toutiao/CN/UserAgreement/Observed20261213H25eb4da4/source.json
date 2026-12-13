@@ -1,0 +1,21 @@
+{
+  "id": "toutiao-cn-25eb4da4a229f1e1",
+  "agreement_id": "toutiao-cn",
+  "official_url": "https://www.toutiao.com/user_agreement/",
+  "retrieval_url": "https://www.toutiao.com/user_agreement/",
+  "observed_at": "2026-12-13T07:40:11.597Z",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No publication, effective or update date identified in this document.",
+  "raw_sha256": "25eb4da4a229f1e1567da5a14f37149d4fce1c5fc7a055b2282142e4fabca106",
+  "normalized_sha256": "9bea2ab2e2458da979ef2b845bc81e1c10af9a5d22f089ce0256eb50719dfba9",
+  "raw_bytes": 192262,
+  "normalized_bytes": 39829,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement",
+  "capture_note": "Public Edge response. Transient wid query omitted from retrieval URL."
+}

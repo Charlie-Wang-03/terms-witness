@@ -4,7 +4,7 @@
     {
       "id": "apple.trial.deadline",
       "implementation": "handwritten",
-      "lean_module": "TermsWitness.Models.Apple.Deadline",
+      "lean_module": "Lean4Terms.Corporations.Apple.MediaServices.US.Terms.Updated20260914H991f0f7c.Deadline",
       "source_version_id": "apple-media-us-991f0f7cd3050171",
       "interpretation_ids": [
         "interpretation.apple.inclusive"
@@ -35,7 +35,7 @@
     {
       "id": "microsoft.activity",
       "implementation": "handwritten",
-      "lean_module": "TermsWitness.Models.Microsoft.Activity",
+      "lean_module": "Lean4Terms.Corporations.Microsoft.Account.US.ActivityPolicy.Effective20190830Hc9f0d74c.Activity",
       "source_version_id": "microsoft-activity-policy-c9f0d74c96f3faf3",
       "interpretation_ids": [
         "interpretation.microsoft.activity"
@@ -67,7 +67,7 @@
     {
       "id": "microsoft.closure",
       "implementation": "handwritten",
-      "lean_module": "TermsWitness.Models.Microsoft.Closure",
+      "lean_module": "Lean4Terms.Corporations.Microsoft.Account.US.ServicesAgreement.Effective20260930H87c0e478.Closure",
       "source_version_id": "microsoft-msa-us-87c0e478edb2583b",
       "interpretation_ids": [
         "interpretation.microsoft.closure.exclusive",

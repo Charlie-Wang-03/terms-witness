@@ -1,0 +1,20 @@
+{
+  "id": "jianying-cn-5fe246aee0255861",
+  "agreement_id": "jianying-cn",
+  "official_url": "https://lv.ulikecam.com/clause/agreement/pro",
+  "retrieval_url": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/a48be925-676a-49ce-9789-eaadba6bf363.html",
+  "observed_at": "2026-12-13T15:12:53.3935644+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2025-08-29",
+  "date_evidence": "Header gives the update date. Separate publication and effective dates unidentified.",
+  "raw_sha256": "5fe246aee02558617d335a1353c123c3942bbebc8c6f43a4df81e82e9b235f7d",
+  "normalized_sha256": "cd9a454834290177f28958cc9a44fd5ee180eba4ae49be5542a48d7adf4312b2",
+  "raw_bytes": 59735,
+  "normalized_bytes": 43662,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

@@ -8,7 +8,7 @@
     "ending": 86400
   },
   "replay_status": "passed",
-  "lean_witness": "TermsWitness.Generated.trialWitness",
+  "lean_witness": "Lean4Terms.Generated.trialWitness",
   "scope": [
     "US English adult personal consumer",
     "Apple Media Services subscription free trial before first paid charge",

@@ -2,7 +2,7 @@ import contextlib
 import io
 import unittest
 from unittest.mock import patch
-from termswitness import cli
+from lean4terms import cli
 
 
 class CliTests(unittest.TestCase):

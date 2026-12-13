@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-doubao-cn-542c1703613a2b36",
+  "agreement_id": "volcengine-doubao-cn",
+  "official_url": "https://docs.volcengine.com/docs/account-related/understand-doubao-account?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/account-related/understand-doubao-account?lang=zh",
+  "observed_at": "2026-12-13T15:42:15.2874964+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-10-22",
+  "date_evidence": "Page footer identifies last update only. No separate publication or effective date identified.",
+  "raw_sha256": "542c1703613a2b36ec8cd87288f5156d1ebe23547c5a7961f5eeec715d9943c4",
+  "normalized_sha256": "6fc1c2adb46e7c5b68719aa6a112ea3a2fefe6730d38446b2bc6c6a77bfea141",
+  "raw_bytes": 250654,
+  "normalized_bytes": 9613,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "steam-subscriber-us-726b71a6d3d7f86b",
+  "agreement_id": "steam-subscriber-us",
+  "official_url": "https://store.steampowered.com/subscriber_agreement/?l=english&cc=us",
+  "retrieval_url": "https://store.steampowered.com/subscriber_agreement/?l=english&cc=us",
+  "observed_at": "2026-12-13T14:45:56.8509955+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-09-10",
+  "date_evidence": "Update date from page label. No universal effective date established. Publication date not identified.",
+  "raw_sha256": "726b71a6d3d7f86b60a561ede2cd7ca6d7fddc46c42d70dbbd4d4234b44f0123",
+  "normalized_sha256": "5be513b1a72f4a6974a7f7c3aef055c7144ddfa7a42f6d2bd0a410e02c803373",
+  "raw_bytes": 84506,
+  "normalized_bytes": 49458,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

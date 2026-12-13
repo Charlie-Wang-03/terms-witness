@@ -2,8 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-from termswitness.corpus import ROOT, load_versions, digest
-from termswitness.evidence import fingerprint
+from lean4terms.corpus import ROOT, load_versions, digest
+from lean4terms.evidence import fingerprint
 
 
 def write(directory, name, payload):
@@ -18,25 +18,25 @@ def main(*, replace_reviewed_data=False):
     versions = {v["agreement_id"]: v["id"] for v in load_versions()}
     cases = [
         {"id": "trial", "title": "Apple free trial equality boundary", "agreement": "apple-media-us", "model": "apple.trial.deadline",
-         "model_file": "TermsWitness/Models/Apple/Deadline.lean", "interpretations": ["interpretation.apple.inclusive"],
+         "model_file": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean", "interpretations": ["interpretation.apple.inclusive"],
          "clauses": ["apple.free_trial.cutoff", "apple.free_trial.type", "apple.home_country"],
          "assumptions": ["US English adult personal consumer", "Apple Media Services subscription free trial before first paid charge", "cancel is an effective event, measured in integer seconds from trial start"],
          "scenario": "A cancellation effective exactly 24 hours before the trial ends satisfies the inclusive timing criterion. A deliberately strict implementation mutation rejects equality.",
-         "observation_type": "model_issue", "taxonomy": ["F4"], "query": "A_boundary", "lean_witness": "TermsWitness.Generated.trialWitness",
+         "observation_type": "model_issue", "taxonomy": ["F4"], "query": "A_boundary", "lean_witness": "Lean4Terms.Generated.trialWitness",
          "limitation": "No refund, actual charge, or late cancellation entitlement is inferred."},
         {"id": "activity", "title": "Microsoft subscription exception in inactivity model", "agreement": "microsoft-activity-policy", "model": "microsoft.activity",
-         "model_file": "TermsWitness/Models/Microsoft/Activity.lean", "interpretations": ["interpretation.microsoft.activity"],
+         "model_file": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean", "interpretations": ["interpretation.microsoft.activity"],
          "clauses": ["msa.activity.base", "msa.activity.longer", "msa.activity.separate", "activity.exception.subscription", "activity.exception.purchase", "activity.locked.branch", "activity.exception.legal"],
          "assumptions": ["US English adult personal Microsoft account", "unlocked account and only the selected inactivity trigger", "pastTwoYears is a reviewed applicable calendar-window predicate, not 730 elapsed days", "otherException=false means reviewed absence; missing facts remain unknown"],
          "scenario": "With an active associated Microsoft subscription, a naive elapsed-window-only trigger misclassifies the selected inactivity closure ground.",
-         "observation_type": "model_issue", "taxonomy": ["F3"], "query": "B_omitted_exception", "lean_witness": "TermsWitness.Generated.activityWitness",
+         "observation_type": "model_issue", "taxonomy": ["F3"], "query": "B_omitted_exception", "lean_witness": "Lean4Terms.Generated.activityWitness",
          "limitation": "Other closure grounds and separate Outlook or OneDrive rules are outside this model."},
         {"id": "closure", "title": "Microsoft voluntary closure endpoint sensitivity", "agreement": "microsoft-msa-us", "model": "microsoft.closure",
-         "model_file": "TermsWitness/Models/Microsoft/Closure.lean", "interpretations": ["interpretation.microsoft.closure.exclusive", "interpretation.microsoft.closure.inclusive"],
+         "model_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean", "interpretations": ["interpretation.microsoft.closure.exclusive", "interpretation.microsoft.closure.inclusive"],
          "clauses": ["msa.closure.request", "msa.closure.choice", "msa.closure.recovery", "msa.closure.expiry", "msa.closure.retention"],
          "assumptions": ["US English adult personal account", "user-initiated closure with selected 30 or 60 day window", "elapsed is an exact abstract day coordinate", "login means completed authentication and restoration requirements", "local request IDs invalidate old timers"],
          "scenario": "At the exact selected deadline, exclusive and inclusive suspension-window interpretations yield different local transition results.",
-         "observation_type": "interpretation_sensitivity", "taxonomy": ["F2"], "query": "C_endpoint", "lean_witness": "TermsWitness.Generated.closureWitness",
+         "observation_type": "interpretation_sensitivity", "taxonomy": ["F2"], "query": "C_endpoint", "lean_witness": "Lean4Terms.Generated.closureWitness",
          "limitation": "The text does not settle timestamp endpoint convention; this is no claim of actual closure behavior or universal account finality."},
     ]
     explanations = {
@@ -57,7 +57,7 @@ def main(*, replace_reviewed_data=False):
     execution = json.loads(runs[-1].read_text(encoding="utf-8"))
     if execution["status"] != "passed" or set(execution["axioms"]) != {p["name"] for p in proof}:
         raise ValueError("formal audit unavailable")
-    attestation = ROOT / "artifacts/attestations"
+    attestation = ROOT / "artifacts/attestations/Lean4Terms"
     attestation.mkdir(parents=True, exist_ok=True)
     for name in ("execution.json", "build.log", "axioms.log"):
         (attestation / name).write_bytes((runs[-1].parent / name).read_bytes())
@@ -66,11 +66,11 @@ def main(*, replace_reviewed_data=False):
         artifact = {"kind": "proof_artifact", "id": p["proof_artifact_id"], "theorem_name": p["name"],
                     "source_file": path, "source_version_id": p["source_version_id"],
                     "interpretation_id": p["interpretation_id"], "tool": "Lean 4.36.0",
-                    "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+                    "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
                     "result": "kernel_checked", "observed_axioms": execution["axioms"][p["name"]],
                     "source_sha256": digest((ROOT / path).read_bytes()),
                     "execution_sha256": digest((attestation / "execution.json").read_bytes()),
-                    "execution_log": "artifacts/attestations/execution.json",
+                    "execution_log": "artifacts/attestations/Lean4Terms/execution.json",
                     "semantic_review": "pending"}
         write("proof_artifacts", artifact["id"], artifact)
     for case in cases:
@@ -80,11 +80,11 @@ def main(*, replace_reviewed_data=False):
             raise ValueError("missing SAT query " + c)
         relevant = [p for p in proof if p["model_id"] == case["model"]]
         paths = ["uv.lock", "lean-toolchain", "proofs/registry.json", "models/registry.json", "smt/results.json",
-                 "src/termswitness/search.py", "src/termswitness/verify.py", "src/termswitness/evaluate.py",
-                 "src/termswitness/generate.py", "src/termswitness/ir.py", "src/termswitness/validation.py",
-                 "src/termswitness/canonical.py",
+                 "src/lean4terms/search.py", "src/lean4terms/verify.py", "src/lean4terms/evaluate.py",
+                 "src/lean4terms/generate.py", "src/lean4terms/ir.py", "src/lean4terms/validation.py",
+                 "src/lean4terms/canonical.py",
                  "scripts/seed_observations.py",
-                 "TermsWitness/Generated/Witnesses.lean", case["model_file"],
+                 "Lean4Terms/Generated/Witnesses.lean", case["model_file"],
                  "data/versions/" + versions[case["agreement"]] + ".json"]
         for directory in ("conditions", "exceptions", "norms", "properties", "jurisdictions"):
             paths.extend(str(p.relative_to(ROOT)).replace("\\", "/") for p in (ROOT / "data" / directory).glob("*.json"))
@@ -109,7 +109,7 @@ def main(*, replace_reviewed_data=False):
                    "status_axes": {"proof": "kernel_checked", "semantic": "unreviewed",
                                    "legal": "not_assessed", "publication": "draft"},
                    "actual_company_defect_claim": False,
-                   "reproduce": ["uv run tw search --all --check", "uv run tw verify --all"]}
+                   "reproduce": ["uv run lean4terms search --all --check", "uv run lean4terms verify --all"]}
         write("findings", c, finding)
         write("reviews", c, {"kind": "review_record", "id": "review." + c,
                               "subjects": [finding["id"]] + case["interpretations"],

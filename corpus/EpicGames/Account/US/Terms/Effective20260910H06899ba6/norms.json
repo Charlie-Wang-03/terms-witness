@@ -1,0 +1,14 @@
+[
+  {
+    "clause": "Scope-287d2738f9",
+    "id": "K01",
+    "article": "Scope",
+    "modality": "排除",
+    "actor": "Epic",
+    "when": "判断适用文件",
+    "effect": "通用条款明示排除 Epic 游戏商城",
+    "start": 4002,
+    "end": 4207,
+    "span_sha256": "287d2738f922480d64477b95250cd445b2e5b23ee5ec70012f82838ae3faba1e"
+  }
+]

@@ -1470,22 +1470,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.activity.exception_blocks",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Activity.lean",
-          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+          "sha256": "f13a0a8977508ef2e0333051d5660728bfd30985ffefe7fbdff38020ef2a1f65",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.activity",
         "registry_path": "models/registry.json"
@@ -1493,7 +1493,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.activity.subscription"
       ],
@@ -1501,9 +1501,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Activity.exception_blocks",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Activity.exception_blocks",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1512,22 +1512,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.activity.naive_counterexample",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Activity.lean",
-          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+          "sha256": "f13a0a8977508ef2e0333051d5660728bfd30985ffefe7fbdff38020ef2a1f65",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.activity",
         "registry_path": "models/registry.json"
@@ -1535,7 +1535,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.activity.subscription"
       ],
@@ -1543,9 +1543,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Activity.naive_counterexample",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Activity.naive_counterexample",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1554,22 +1554,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.activity.naive_misclassification",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Activity.lean",
-          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+          "sha256": "f13a0a8977508ef2e0333051d5660728bfd30985ffefe7fbdff38020ef2a1f65",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.activity",
         "registry_path": "models/registry.json"
@@ -1577,7 +1577,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.activity.subscription"
       ],
@@ -1585,9 +1585,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Activity.naive_misclassification",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Activity.naive_misclassification",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1596,22 +1596,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.activity.ordinary_trigger",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Activity.lean",
-          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+          "sha256": "f13a0a8977508ef2e0333051d5660728bfd30985ffefe7fbdff38020ef2a1f65",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.activity",
         "registry_path": "models/registry.json"
@@ -1619,7 +1619,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.activity.subscription"
       ],
@@ -1627,9 +1627,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Activity.ordinary_trigger",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Activity.ordinary_trigger",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1638,22 +1638,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.activity.subscription_protection",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Activity.lean",
-          "sha256": "be24d7ff80fcf3b4a95892be4f56692d4efb05afdb422e1ebcd5816669438b41",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+          "sha256": "f13a0a8977508ef2e0333051d5660728bfd30985ffefe7fbdff38020ef2a1f65",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.activity",
         "registry_path": "models/registry.json"
@@ -1663,7 +1663,7 @@
         "propext"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.activity.subscription"
       ],
@@ -1671,9 +1671,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Activity.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Activity.subscription_protection",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Activity.subscription_protection",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1682,22 +1682,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.closed_absorbing",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -1705,7 +1705,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -1713,9 +1713,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.closed_absorbing",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.closed_absorbing",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1724,22 +1724,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.endpoint_exclusive",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -1747,7 +1747,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -1755,9 +1755,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.endpoint_exclusive",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.endpoint_exclusive",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1766,22 +1766,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.endpoint_inclusive",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -1789,7 +1789,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -1797,9 +1797,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.endpoint_inclusive",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.endpoint_inclusive",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1808,22 +1808,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.endpoint_sensitive",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -1831,7 +1831,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -1839,9 +1839,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.endpoint_sensitive",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.endpoint_sensitive",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1850,22 +1850,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.endpoints_agree_inside",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -1876,7 +1876,7 @@
         "Quot.sound"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -1884,9 +1884,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.endpoints_agree_inside",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.endpoints_agree_inside",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1895,22 +1895,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.login_day29",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -1918,7 +1918,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -1926,9 +1926,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.login_day29",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.login_day29",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1937,22 +1937,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.login_inside",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -1962,7 +1962,7 @@
         "propext"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -1970,9 +1970,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.login_inside",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.login_inside",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -1981,22 +1981,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.no_login_day29",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -2004,7 +2004,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -2012,9 +2012,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.no_login_day29",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.no_login_day29",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2023,22 +2023,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.old_timer_ignored",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -2048,7 +2048,7 @@
         "propext"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -2056,9 +2056,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.old_timer_ignored",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.old_timer_ignored",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2067,22 +2067,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.request_rejects_invalid",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -2092,7 +2092,7 @@
         "propext"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -2100,9 +2100,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.request_rejects_invalid",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.request_rejects_invalid",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2111,22 +2111,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.request_starts_thirty",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -2136,7 +2136,7 @@
         "propext"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -2144,9 +2144,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.request_starts_thirty",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.request_starts_thirty",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2155,22 +2155,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.thirty_days_admissible",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -2178,7 +2178,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -2186,9 +2186,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.thirty_days_admissible",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.thirty_days_admissible",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2197,22 +2197,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.closure.wrong_request_ignored",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Microsoft/Closure.lean",
-          "sha256": "496607c60e010b85c93b0f803f24524fe57fd961737a3861d1205d2a1d5953b8",
+          "path": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+          "sha256": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -2222,7 +2222,7 @@
         "propext"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -2230,9 +2230,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Microsoft/Closure.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Closure.wrong_request_ignored",
+      "source_file": "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Closure.wrong_request_ignored",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2241,22 +2241,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.trial.earlier_preserves",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Apple/Deadline.lean",
-          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "path": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+          "sha256": "1daf89630a574d61f17d75b09020f2ca5288e58063774d83506ff2c6d7763a93",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "apple.trial.deadline",
         "registry_path": "models/registry.json"
@@ -2268,7 +2268,7 @@
         "Quot.sound"
       ],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.trial.boundary"
       ],
@@ -2276,9 +2276,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Trial.earlier_preserves",
+      "source_file": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Trial.earlier_preserves",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2287,22 +2287,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.trial.encoding_mutation_difference",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Apple/Deadline.lean",
-          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "path": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+          "sha256": "1daf89630a574d61f17d75b09020f2ca5288e58063774d83506ff2c6d7763a93",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "apple.trial.deadline",
         "registry_path": "models/registry.json"
@@ -2310,7 +2310,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.trial.boundary"
       ],
@@ -2318,9 +2318,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Trial.encoding_mutation_difference",
+      "source_file": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Trial.encoding_mutation_difference",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2329,22 +2329,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.trial.exact_boundary",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Apple/Deadline.lean",
-          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "path": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+          "sha256": "1daf89630a574d61f17d75b09020f2ca5288e58063774d83506ff2c6d7763a93",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "apple.trial.deadline",
         "registry_path": "models/registry.json"
@@ -2352,7 +2352,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.trial.boundary"
       ],
@@ -2360,9 +2360,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Trial.exact_boundary",
+      "source_file": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Trial.exact_boundary",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2371,22 +2371,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.trial.one_second_late",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Apple/Deadline.lean",
-          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "path": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+          "sha256": "1daf89630a574d61f17d75b09020f2ca5288e58063774d83506ff2c6d7763a93",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "apple.trial.deadline",
         "registry_path": "models/registry.json"
@@ -2394,7 +2394,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.trial.boundary"
       ],
@@ -2402,9 +2402,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Trial.one_second_late",
+      "source_file": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Trial.one_second_late",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2413,22 +2413,22 @@
     {
       "artifact_kind": "lean_theorem",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.trial.strict_mutant_rejected",
       "input_digests": [
         {
-          "path": "TermsWitness/Models/Apple/Deadline.lean",
-          "sha256": "1f73f9add011462cc9f623b7a5d2ea9faf9c4b0d6ac9de1c3f2202d5ed945b23",
+          "path": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+          "sha256": "1daf89630a574d61f17d75b09020f2ca5288e58063774d83506ff2c6d7763a93",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "apple.trial.deadline",
         "registry_path": "models/registry.json"
@@ -2436,7 +2436,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.trial.boundary"
       ],
@@ -2444,9 +2444,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Trial.strict_mutant_rejected",
+      "source_file": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Trial.strict_mutant_rejected",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2455,24 +2455,24 @@
     {
       "artifact_kind": "lean_witness_replay",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [
         "counterexample.activity"
       ],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.witness.activity_witness",
       "input_digests": [
         {
-          "path": "TermsWitness/Generated/Witnesses.lean",
-          "sha256": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+          "path": "Lean4Terms/Generated/Witnesses.lean",
+          "sha256": "80afe4e37f9691692b5ea60c03e0d2342e88313a6cd670c6180146ae6ffa434a",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.activity",
         "registry_path": "models/registry.json"
@@ -2480,7 +2480,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.activity.subscription"
       ],
@@ -2488,9 +2488,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Generated/Witnesses.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Generated.activityWitness",
+      "source_file": "Lean4Terms/Generated/Witnesses.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Generated.activityWitness",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2499,24 +2499,24 @@
     {
       "artifact_kind": "lean_witness_replay",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [
         "counterexample.closure"
       ],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.witness.closure_witness",
       "input_digests": [
         {
-          "path": "TermsWitness/Generated/Witnesses.lean",
-          "sha256": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+          "path": "Lean4Terms/Generated/Witnesses.lean",
+          "sha256": "80afe4e37f9691692b5ea60c03e0d2342e88313a6cd670c6180146ae6ffa434a",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "microsoft.closure",
         "registry_path": "models/registry.json"
@@ -2524,7 +2524,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.closure.endpoint"
       ],
@@ -2532,9 +2532,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Generated/Witnesses.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Generated.closureWitness",
+      "source_file": "Lean4Terms/Generated/Witnesses.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Generated.closureWitness",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -2543,24 +2543,24 @@
     {
       "artifact_kind": "lean_witness_replay",
       "axiom_audit_status": "passed",
-      "command": "lake build && lake env lean TermsWitness/AxiomAudit.lean",
+      "command": "lake build && lake env lean Lean4Terms/AxiomAudit.lean",
       "counterexample_ids": [
         "counterexample.trial"
       ],
       "execution_run_ids": [
-        "run.lean.26cf741f336e22b9"
+        "run.lean.f92f4385e5769eb5"
       ],
-      "finished_at": "2026-12-11T10:42:51.266068+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
       "id": "proof.witness.trial_witness",
       "input_digests": [
         {
-          "path": "TermsWitness/Generated/Witnesses.lean",
-          "sha256": "3dea8889fc39f41eca1ff9c6cc0e887bd2f8372ce1d34a13ced5a241f3a0fad0",
+          "path": "Lean4Terms/Generated/Witnesses.lean",
+          "sha256": "80afe4e37f9691692b5ea60c03e0d2342e88313a6cd670c6180146ae6ffa434a",
           "status": "known"
         }
       ],
       "kind": "proof_artifact",
-      "log_path": "artifacts/attestations/execution.json",
+      "log_path": "artifacts/attestations/Lean4Terms/execution.json",
       "model_ref": {
         "model_id": "apple.trial.deadline",
         "registry_path": "models/registry.json"
@@ -2568,7 +2568,7 @@
       "notes": "Actual local execution attestation; semantic review pending.",
       "observed_axioms": [],
       "observed_sorry_count": 0,
-      "output_sha256": "26cf741f336e22b92786b035c17fca6d276076815e37d137a648c71112292f64",
+      "output_sha256": "f92f4385e5769eb5359bcd2ec43dc6998f195802e25e766d85abeecb500e6124",
       "property_ids": [
         "property.trial.boundary"
       ],
@@ -2576,9 +2576,9 @@
       "result": "passed",
       "schema_version": "0.1.0",
       "solver_result": "not_applicable",
-      "source_file": "TermsWitness/Generated/Witnesses.lean",
-      "started_at": "2026-12-11T10:42:48.573173+00:00",
-      "theorem_name": "TermsWitness.Generated.trialWitness",
+      "source_file": "Lean4Terms/Generated/Witnesses.lean",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "theorem_name": "Lean4Terms.Generated.trialWitness",
       "tool": {
         "name": "lean",
         "version": "4.36.0"
@@ -3054,7 +3054,7 @@
       "assumption_ids": [],
       "claim_expr": null,
       "domain_description": "US English adult personal consumer; scenario-limited",
-      "formal_statement": "TermsWitness.Activity.subscription_protection (see proof registry and Lean source)",
+      "formal_statement": "Lean4Terms.Activity.subscription_protection (see proof registry and Lean source)",
       "id": "property.activity.subscription",
       "interpretation_ids": [
         "interpretation.microsoft.activity"
@@ -3105,7 +3105,7 @@
       "assumption_ids": [],
       "claim_expr": null,
       "domain_description": "US English adult personal consumer; scenario-limited",
-      "formal_statement": "TermsWitness.Closure.endpoint_sensitive (see proof registry and Lean source)",
+      "formal_statement": "Lean4Terms.Closure.endpoint_sensitive (see proof registry and Lean source)",
       "id": "property.closure.endpoint",
       "interpretation_ids": [
         "interpretation.microsoft.closure.exclusive"
@@ -3160,7 +3160,7 @@
       "assumption_ids": [],
       "claim_expr": null,
       "domain_description": "US English adult personal consumer; scenario-limited",
-      "formal_statement": "TermsWitness.Trial.exact_boundary (see proof registry and Lean source)",
+      "formal_statement": "Lean4Terms.Trial.exact_boundary (see proof registry and Lean source)",
       "id": "property.trial.boundary",
       "interpretation_ids": [
         "interpretation.apple.inclusive"

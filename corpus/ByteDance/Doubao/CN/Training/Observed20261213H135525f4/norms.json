@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "FAQ-1-2-fde4b5d17b",
+    "id": "MT01",
+    "article": "FAQ 1–2",
+    "modality": "控制权",
+    "actor": "个人用户",
+    "when": "按类型退出优化时",
+    "effect": "设置适用于整个豆包账号，列举应用、电脑和网页端",
+    "start": 193,
+    "end": 435,
+    "span_sha256": "fde4b5d17bbea63a65fa0c35c544e2a558c6be78a98a6187e700d011ed1ef96d"
+  },
+  {
+    "clause": "FAQ-4-fd48bd8f89",
+    "id": "MT02",
+    "article": "FAQ 4",
+    "modality": "分类",
+    "actor": "豆包",
+    "when": "划分优化开关范围时",
+    "effect": "文本对话与上传素材两类都涵盖相应回复，另列声音和共享画面",
+    "start": 609,
+    "end": 869,
+    "span_sha256": "fd48bd8f89c3208da987a79336d36c6de51e6a59430f56223c2e27f4e418573a"
+  },
+  {
+    "clause": "FAQ-5-6-39f96603a7",
+    "id": "MT03",
+    "article": "FAQ 5–6",
+    "modality": "限制",
+    "actor": "豆包",
+    "when": "关闭后产生内容或未登录使用时",
+    "effect": "关闭类别排除后续普通内容，主动反馈举报有关内容有例外，未登录数据不用于优化",
+    "start": 870,
+    "end": 1073,
+    "span_sha256": "39f96603a767eb1be818ad34fd50d55c9420f847eb1ff1b1bbbf82241b209b73"
+  }
+]

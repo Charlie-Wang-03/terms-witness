@@ -1,0 +1,21 @@
+{
+  "id": "playstation-terms-us-113492b64d4bfec6",
+  "agreement_id": "playstation-terms-us",
+  "official_url": "https://www.playstation.com/en-us/legal/terms-of-service/",
+  "retrieval_url": "https://www.playstation.com/en-us/legal/terms-of-service/",
+  "observed_at": "2026-12-13T14:46:06.6665316+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "last_updated_month": "2026-04",
+  "date_evidence": "Revision month only, day unspecified. No universal effective date established. Publication date not identified.",
+  "raw_sha256": "113492b64d4bfec6df16d5656e33a17366a78e1a6a115ab5a89f6cb9d3bfb966",
+  "normalized_sha256": "53f8269d6e3c86517d2abff14b4c27b7a303e890fdb00c59ca62f1c4c1db1bde",
+  "raw_bytes": 213236,
+  "normalized_bytes": 64420,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

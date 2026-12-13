@@ -1,0 +1,20 @@
+{
+  "id": "douyin-privacy-cn-8610cfc4a6297fec",
+  "agreement_id": "douyin-privacy-cn",
+  "official_url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_privacy.html?id=6773901168964798477&ug_source=360",
+  "retrieval_url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_privacy.html?id=6773901168964798477&ug_source=360",
+  "observed_at": "2026-12-13T15:12:09.0311815+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-09-18",
+  "last_updated_on": "2026-09-11",
+  "date_evidence": "Header gives the update and effective dates. Publication date unidentified.",
+  "raw_sha256": "8610cfc4a6297feca1e53288f7804036d579370201d50ac8989bb0a0e33c5c8f",
+  "normalized_sha256": "dfd1191214aea4b5c8e0d7a725c065baf618613838e64c0d165b7eed5b5b556e",
+  "raw_bytes": 90129,
+  "normalized_bytes": 78491,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

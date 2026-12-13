@@ -1,0 +1,74 @@
+[
+  {
+    "clause": "1-1-552440199b",
+    "id": "G01",
+    "article": "1.1",
+    "modality": "范围",
+    "actor": "豆包",
+    "when": "绑定抖音并请求关联服务时",
+    "effect": "可基于关键词返回个性化结果，说明区分搜索结果与抖音行为记录、偏好",
+    "start": 1079,
+    "end": 1607,
+    "span_sha256": "552440199b13dffab8118f873aab1f73d4970717e4c18527578a75fb37b077fe"
+  },
+  {
+    "clause": "1-2-7-719155bbf8",
+    "id": "G02",
+    "article": "1.2.7",
+    "modality": "功能",
+    "actor": "豆包",
+    "when": "启用记忆时",
+    "effect": "可提炼对话细节辅助回复，可用开关和指令管理",
+    "start": 3008,
+    "end": 3190,
+    "span_sha256": "719155bbf8f64d09f92680a62d3d8b24bb22842008d149ecfd6788fd04590d57"
+  },
+  {
+    "clause": "6-2-5be94a972c",
+    "id": "G03",
+    "article": "6.2",
+    "modality": "控制权",
+    "actor": "用户",
+    "when": "管理个人信息时",
+    "effect": "提供对话历史删除入口",
+    "start": 18349,
+    "end": 18578,
+    "span_sha256": "5be94a972cd6ef818af6f197c2bbcfef89e3ccca49e1569311a885e35894eb6b"
+  },
+  {
+    "clause": "1-11-105ef522f9",
+    "id": "G04",
+    "article": "1.11",
+    "modality": "条件",
+    "actor": "豆包",
+    "when": "个人版优化和训练时",
+    "effect": "要求加密、严格去标识化且不可重新识别，区分主动反馈和一般内容",
+    "start": 11563,
+    "end": 11938,
+    "span_sha256": "105ef522f907dd53d542bd6331ea3163abf8f6cb9117755795e5e4fd48bfe9ca"
+  },
+  {
+    "clause": "1-10-2-95e4e21cfd",
+    "id": "G05",
+    "article": "1.10.2",
+    "modality": "功能",
+    "actor": "PICO 豆包助手",
+    "when": "开启环境理解时",
+    "effect": "可按模式截取共享画面，关闭后停止截取与理解",
+    "start": 10400,
+    "end": 10734,
+    "span_sha256": "95e4e21cfd7537b9ef9e1f08d16e4f90a906737b016fe57a401fd1903c160827"
+  },
+  {
+    "clause": "8-3-f9acbe3ab4",
+    "id": "G06",
+    "article": "8.3",
+    "modality": "优先规则",
+    "actor": "豆包",
+    "when": "在头条内使用豆包时",
+    "effect": "个人信息处理先看专项说明，空缺再看一般隐私政策",
+    "start": 20015,
+    "end": 20115,
+    "span_sha256": "f9acbe3ab4b7ef5e75f2f0cc70a8c4a64e32ddf6b6eaa31ea627476bbc5f0378"
+  }
+]

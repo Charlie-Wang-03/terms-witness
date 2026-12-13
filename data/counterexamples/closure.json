@@ -8,7 +8,7 @@
     "window": 30
   },
   "replay_status": "passed",
-  "lean_witness": "TermsWitness.Generated.closureWitness",
+  "lean_witness": "Lean4Terms.Generated.closureWitness",
   "scope": [
     "US English adult personal account",
     "user-initiated closure with selected 30 or 60 day window",

@@ -1,4 +1,4 @@
-# 参与条款见证 · Contributing
+# 参与 Lean4Terms · Contributing
 
 ## 第一次参加
 
@@ -30,12 +30,12 @@ Use [Discussions](https://github.com/Charlie-Wang-03/terms-witness/discussions) 
 
 ## 提交代码与数据 · Code and data
 
-使用 Python 3.12、uv 和 Lean 4.36.0。在干净副本中安装依赖并运行下述公开验收。只改权威材料，重新生成派生文件；无需提交私有原文。修改网站时运行 `uv run tw site build` 并检查两种语言。提交 PR 时附上实际检查结果和未验证部分。
+使用 Python 3.12、uv 和 Lean 4.36.0。在干净副本中安装依赖并运行下述公开验收。只改权威材料，重新生成派生文件；无需提交私有原文。修改网站时运行 `uv run lean4terms site build` 并检查两种语言。提交 PR 时附上实际检查结果和未验证部分。
 
-TermsWitness accepts corrections to sources, structured interpretations, models, proofs, tests, and documentation. Please keep each change tied to a specific agreement version and a reproducible check.
+Lean4Terms accepts corrections to sources, structured interpretations, models, proofs, tests, and documentation. Please keep each change tied to a specific agreement version and a reproducible check.
 
 1. Read [README.md](README.md), [STATUS.md](STATUS.md), and [AGENTS.md](AGENTS.md). Confirm your working tree before editing.
-2. Change the authoritative source in `data/`, `TermsWitness/Models/`, or `TermsWitness/Core/`. Regenerate derived records and artifacts with the project scripts; do not hand-edit generated Lean declarations, SMT results, or report indexes.
+2. Start from a version in [the research catalog](research/studies/README.md). Edit the corresponding evidence and handwritten Lean modules. Regenerate derived records and artifacts with the project scripts; do not hand-edit generated Lean declarations, SMT results, or report indexes.
    The historical `build_registry.py`, `seed_ir.py`, and `seed_observations.py` scripts can replace reviewed records and require `--replace-reviewed-data`; they are not routine regeneration commands.
 3. Record the source URL, observation time, applicable product and jurisdiction, exact excerpt locator, assumptions, exceptions, and any unknown facts. Keep raw responses in the ignored `.cache/sources/` directory.
 4. For a model change, include a satisfiable domain example and relevant boundary or negative case. Treat Z3 SAT as a candidate until Python replay and Lean checking pass. Check actual Lean axiom dependencies.
@@ -47,13 +47,13 @@ Proof validity, source interpretation, legal assessment, and permission to publi
 
 Start with a specific question and the clauses that could change the answer. The initial cases are examples. The checks follow identifiers and evidence links as collections grow.
 
-- **US registry.** Record the official domain in `data/companies/` and the reviewed URL and scope in `data/agreements/`. Review each capture's dates independently. Bind the model's `domain_condition_id` and `domain_witness` in `models/registry.json`. Register its Lean declarations, audit, property and evidence. Add executable search, independent replay and Lean checks for new queries. Use `uv run tw generate` to refresh derived records. Recheck affected evidence before updating its fingerprint.
-- **China research.** In `research/china-platforms/evidence.json`, give each question its own case ID and link its version, passage IDs, Lean module and query IDs. Cases may reuse a version or module. Check new official hosts in `src/termswitness/china.py` and add new searches and replay rules in `research/china-platforms/check.py`. Keep the module's theorem audits alongside the proofs.
+- **US registry.** Record the official domain in `data/companies/` and the reviewed URL and scope in `data/agreements/`. Review each capture's dates independently. Bind the model's `domain_condition_id` and `domain_witness` in `models/registry.json`. Register its Lean declarations, audit, property and evidence. Add executable search, independent replay and Lean checks for new queries. Use `uv run lean4terms generate` to refresh derived records. Recheck affected evidence before updating its fingerprint.
+- **China research.** In `research/china-platforms/evidence.json`, give each question its own case ID and link its version, passage IDs, Lean module and query IDs. Cases may reuse a version or module. Check new official hosts in `src/lean4terms/china.py` and add new searches and replay rules in `research/china-platforms/check.py`. Keep the module's theorem audits alongside the proofs.
 - **Bilingual pages.** Add source names and translations in `web/locale.json`. Use `web/editorial.json` for registry articles and `web/china_research.json` for China research. Use as many explanatory steps as needed. A comparison is optional. When present, give each row one cell per header and optionally select a zero-based `highlight_row`. Check the generated case and source links in both languages.
 
-- **Company studies and thematic reports.** The question and rule links come from `research/phase2/`. Keep the full Chinese research notes under their question headings in its README. Use `web/features.json` for company journeys, clause comparisons, topic assignments and reader stories. Map each question to one report, either as an in-depth section or a related short note. Company studies reference those same IDs. Keep translations and bilingual rule summaries in `web/study.json`. After `uv run tw site build`, check both languages from the company and topic directories. The generated pages in `site/` are local outputs.
+- **Company studies and thematic reports.** Only select a study for the reader after recording its evidence and analysis. Use `research/publications/index.json` for that selection. Keep the full Chinese research notes under their question headings in its README. Use `web/features.json` for company journeys, clause comparisons, topic assignments and reader stories. Map each published question to one report, either as an in-depth section or a related short note. Company studies reference those same IDs. Keep translations and bilingual rule summaries in `web/study.json`. After `uv run lean4terms site build`, check both languages from the company and topic directories. The generated pages in `site/` are local outputs.
 
-The common gate checks the original collections and the thematic study. `uv run tw coverage` reports combined counts for the two original collections, per-collection counts under `by_collection` and registry-specific evidence under `registry_details`. Only reviewed, explicitly approved company claims qualify for the approved findings page.
+The common gate checks the original collections and the thematic study. `uv run lean4terms coverage` reports combined counts for the two original collections, per-collection counts under `by_collection` and registry-specific evidence under `registry_details`. Only reviewed, explicitly approved company claims qualify for the approved findings page.
 
 ## Maintaining the review queue
 
@@ -65,18 +65,18 @@ For an accepted contribution with explicit site consent, add a record to `credit
 
 1. 先搜问题编号、协议版本和同义说法。将重复线索链接到原帖，保留各自来源与不同解释。优先核对有具体反例的意见以及付款、账号访问问题。对照[复核指南](https://charlie-wang-03.github.io/terms-witness/zh-CN/review-guide.html)，确认人审者未参与原分析，已说明利益关系和工具使用。存在影响独立性的关系，保留线索并另请无关人员复核。
 2. 逐条核实官方版本、定义、适用对象、例外、期限和模型前提。记录一个可成立的例子与一个改变判断的对照。保存原作者和异议方的不同理由。意见不完整时向原帖询问，材料不足就维持待复核。匿名转述须经同意，私下回复或不能公开核对的材料不直接计入公开独立人审。
-3. 在 `research/phase2/reviews.json` 按时间追加决定，保留旧记录。写明此前提交和原文行、版本、对应规则和实际复验的命题。两种语言均记录原判断、证据、影响、复验结果和决定理由。原稿由 `base` 与 `previous` 定位。已核实的新材料改变模型或解释时，请复核人再确认修改后的内容。不要把旧意见迁到新输入上。
+3. 在 `research/publications/reviews.json` 按时间追加决定，保留旧记录。写明此前提交和原文行、版本、对应规则和实际复验的命题。两种语言均记录原判断、证据、影响、复验结果和决定理由。原稿由 `base` 与 `previous` 定位。已核实的新材料改变模型或解释时，请复核人再确认修改后的内容。不要把旧意见迁到新输入上。
 4. 运行专题核对及公开验收。改写只关联实际检验该改写的命题，不能凭存在证明就记入。涉及登记案例时，另按原登记流程处理。公开后回到原帖，给出依据、结果、修订记录和正文链接，说明哪些条件仍未确定，邀请异议。署名另征同意。
 
 ## Recording an independent opinion
 
 An independent reviewer compares the official version with definitions, scope, exceptions, timing and assumptions. Verify authorship, interests, assistance and permission to publish. Resolve duplicates by linking threads, keep dissent, check counterexamples, and reply with evidence, the decision and a link to the revised or retained reading. Keep private messages outside Git.
 
-Append dated decisions in `research/phase2/reviews.json`. Use `editorial` for project checks. Only use `independent` after human verification. Record bilingual `opinion` and `interests` summaries and a `review` object with the original GitHub issue comment `permalink`, the reviewed `inputs` digest, and explicit attestations `human`, `not_author`, `interests_checked`, `source_checked`, `public_consent`. A link alone cannot establish independence. Keep the public summary free of personal details. Record the specific version IDs and the earlier file with its GitHub line range. Check the exact revision the reviewer examined before computing its digest.
+Append dated decisions in `research/publications/reviews.json`. Use `editorial` for project checks. Only use `independent` after human verification. Record bilingual `opinion` and `interests` summaries and a `review` object with the original GitHub issue comment `permalink`, the reviewed `inputs` digest, and explicit attestations `human`, `not_author`, `interests_checked`, `source_checked`, `public_consent`. A link alone cannot establish independence. Keep the public summary free of personal details. Record the specific version IDs and the earlier file with its GitHub line range. Check the exact revision the reviewer examined before computing its digest.
 
 ```sh
-uv run python -c "from termswitness.reviews import fingerprint, versions; print(versions('Q13'), fingerprint('Q13'))"
-uv run python research/phase2/check.py
+uv run python -c "from lean4terms.reviews import fingerprint, versions; print(versions('Q13'), fingerprint('Q13'))"
+uv run python research/studies/check.py
 ```
 
 Use `investigate` for ongoing work and `dispute` to preserve unresolved disagreements. Only independent `revise` or `retain` decisions matching the current evidence count as completed. Changes to the versions or reviewed inputs prompt a recheck. Never refresh a digest to make an earlier review appear current. Editorial decisions remain pending for human review. Neither a closed thread nor a study decision approves a company claim or a legal conclusion.

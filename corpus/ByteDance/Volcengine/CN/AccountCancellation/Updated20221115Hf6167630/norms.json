@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "II-3dc7df97c9",
+    "id": "VE01",
+    "article": "II",
+    "modality": "条件",
+    "actor": "申请人",
+    "when": "申请注销云账号时",
+    "effect": "按系统指引核查全部条件，保留另行达成一致的情形",
+    "start": 1361,
+    "end": 1609,
+    "span_sha256": "3dc7df97c90878333752c8cea234a56da9d57b3d7fb847e7a7db7f6245b5f3da"
+  },
+  {
+    "clause": "II-Balance-64f3365511",
+    "id": "VE02",
+    "article": "II · Balance",
+    "modality": "条件",
+    "actor": "申请人",
+    "when": "仍有未用权益时",
+    "effect": "清算条件要求无余额等，带权益发起又有视为放弃的后果",
+    "start": 1610,
+    "end": 1799,
+    "span_sha256": "64f3365511ce4f31e61fa1a2589d760bc07d01c3b04b0c4ce026402127b7506d"
+  },
+  {
+    "clause": "II-Rejection-7e38248aa2",
+    "id": "VE03",
+    "article": "II · Rejection",
+    "modality": "流程",
+    "actor": "火山引擎",
+    "when": "核查不满足条件时",
+    "effect": "驳回并通知，处理后须重提",
+    "start": 2107,
+    "end": 2252,
+    "span_sha256": "7e38248aa26c38333635d80a3a9a04f1b77cd8fc7549ea9c545fb0dc064bf3b6"
+  },
+  {
+    "clause": "II-Quiet-period-1c19d51d27",
+    "id": "VE04",
+    "article": "II · Quiet period",
+    "modality": "限制",
+    "actor": "火山引擎",
+    "when": "注销静默期间",
+    "effect": "限制继续使用和数据找回，遇投诉等有权终止流程",
+    "start": 2253,
+    "end": 2639,
+    "span_sha256": "1c19d51d277ccad1021db9e97cf18dfe7b48f1fb0644de32dd27c0d58fffdd9e"
+  }
+]

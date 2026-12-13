@@ -1,10 +1,10 @@
-# TermsWitness：Agent 工程指令
+# Lean4Terms：Agent 工程指令
 
 本文件约束本仓库内所有 Agent 工作。用户在当前会话中的明确指令优先。当前状态以 `STATUS.md` 与根工程运行日志为准。
 
 ## 研究优先
 
-TermsWitness 系统研究企业用户协议、软件许可、隐私政策及关联规则。优先阅读原文、形式化具体规则、寻找并排除反例、验证改写方案、撰写公众能读懂的研究。重点关注规则冲突、解释歧义、权利不对称和执行空白。排除误报也是成果，不设漏洞数量目标。
+Lean4Terms 系统研究企业用户协议、软件许可、隐私政策及关联规则。优先阅读原文、形式化具体规则、寻找并排除反例、验证改写方案、撰写公众能读懂的研究。重点关注规则冲突、解释歧义、权利不对称和执行空白。排除误报也是成果，不设漏洞数量目标。
 
 首批 MVP 已结束。后续工作按当前授权的研究问题推进。仅当研究扩展、证据可靠性或内容交付有具体需要时才改工程、增加测试或依赖。避免无关维护和重复登记。公众页面先写场景、依据、结论和限制，复现细节供按需查阅。
 
@@ -17,7 +17,7 @@ TermsWitness 系统研究企业用户协议、软件许可、隐私政策及关�
 
 ## 2. 已确定的技术与范围
 
-- 仓库建议名 `terms-witness`，Lean 命名空间 `TermsWitness`，CLI `tw`。
+- 现有远端仓库 `terms-witness`，Lean 命名空间 `Lean4Terms`，CLI `lean4terms`。
 - 优先开发环境：WSL2 Ubuntu；不在 Windows 与 WSL 间共享 `.venv`、`.lake` 或工具链缓存。
 - Lean `leanprover/lean4:v4.36.0`，仅用该版本随附的 Std，不引入 Mathlib。
 - Python 3.12，`uv` 管理；`z3-solver==4.15.4.0`、`jsonschema==4.25.1`；传递依赖由 `uv.lock` 锁定。
@@ -50,10 +50,10 @@ TermsWitness 系统研究企业用户协议、软件许可、隐私政策及关�
 
 ## 5. 修改范围与生成文件
 
-- 人工事实来源：`data/` 中经审查的数据、`TermsWitness/Models/` 和 `TermsWitness/Core/` 中手写语义。
-- `TermsWitness/Generated/`、生成的报告/页面索引和 SMT 输出只由确定性生成器改写，不手工修补。
+- 人工事实来源：`data/` 中经审查的数据、`corpus/` 与 `research/studies/` 中的研究记录、`Lean4Terms/` 四层中的手写语义。
+- `Lean4Terms/Generated/`、生成的报告/页面索引和 SMT 输出只由确定性生成器改写，不手工修补。
 - 生成器默认只把已审查 IR 变成声明、参数、来源映射和见证；不从自由文本推断法律含义。
-- 正式模型置于 `TermsWitness/Models/`，按 `models/registry.json`、`proofs/registry.json` 与 `TermsWitness/AxiomAudit.lean` 对应核验。中国平台专题从 `research/china-platforms/evidence.json` 关联短引、案例与手写模型，由同目录的 `check.py` 核验。两组共同浏览、分组核算，专题不会自动升级为正式发现。
+- 正式企业模型置于 `Lean4Terms/Corporations/`，按 `models/registry.json`、`proofs/registry.json` 与 `Lean4Terms/AxiomAudit.lean` 对应核验。中国平台专题从 `research/china-platforms/evidence.json` 关联短引、案例与手写模型，由同目录的 `check.py` 核验。组合分析由 `research/studies/check.py` 核对证据与定理。各组共同浏览、分组核算，专题不会自动升级为正式发现。
 - 按记录关系、来源和证明覆盖验证完整性。不得用当前条目总数、页面数、行列数或固定文章步数作为扩展上限。新增研究需要相应的真实模型、证据与检查，展示层不得自行补造结论。
 - `schemas/`、proof registry 与数据变更要同步验证；同一事实只保留一个权威字段，其他产物派生。
 

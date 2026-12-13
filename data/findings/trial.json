@@ -41,16 +41,16 @@
     "proofs/registry.json",
     "models/registry.json",
     "smt/results.json",
-    "src/termswitness/search.py",
-    "src/termswitness/verify.py",
-    "src/termswitness/evaluate.py",
-    "src/termswitness/generate.py",
-    "src/termswitness/ir.py",
-    "src/termswitness/validation.py",
-    "src/termswitness/canonical.py",
+    "src/lean4terms/search.py",
+    "src/lean4terms/verify.py",
+    "src/lean4terms/evaluate.py",
+    "src/lean4terms/generate.py",
+    "src/lean4terms/ir.py",
+    "src/lean4terms/validation.py",
+    "src/lean4terms/canonical.py",
     "scripts/seed_observations.py",
-    "TermsWitness/Generated/Witnesses.lean",
-    "TermsWitness/Models/Apple/Deadline.lean",
+    "Lean4Terms/Generated/Witnesses.lean",
+    "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
     "data/versions/apple-media-us-991f0f7cd3050171.json",
     "data/conditions/activity.domain.json",
     "data/conditions/activity.trigger.json",
@@ -77,7 +77,7 @@
     "data/agreements/apple-media-us.json",
     "data/counterexamples/trial.json"
   ],
-  "dependency_sha256": "a3d6f1e9969ffe6f0138d8a8222c86e96012296b535461f5caed3f62e8e2afa2",
+  "dependency_sha256": "d079a47b886a95338d29724f57c1a1bcb41e5165375e248741c0a443917f9336",
   "status_axes": {
     "proof": "kernel_checked",
     "semantic": "unreviewed",
@@ -86,7 +86,7 @@
   },
   "actual_company_defect_claim": false,
   "reproduce": [
-    "uv run tw search --all --check",
-    "uv run tw verify --all"
+    "uv run lean4terms search --all --check",
+    "uv run lean4terms verify --all"
   ]
 }

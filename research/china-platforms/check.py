@@ -13,8 +13,8 @@ import z3
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from termswitness import china  # noqa: E402
-from termswitness.corpus import digest  # noqa: E402
+from lean4terms import china  # noqa: E402
+from lean4terms.corpus import digest  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -83,7 +83,7 @@ def check_models() -> list[dict]:
 def check_lean(run_dir: Path, record: dict) -> dict:
     dependencies = {}
     for module in china.modules(record):
-        path = HERE / (module + ".lean")
+        path = ROOT / china.MODULES[module]
         names = china.theorem_names(module)
         proc = subprocess.run(["lake", "env", "lean", path.relative_to(ROOT).as_posix()],
                               cwd=ROOT, text=True, encoding="utf-8", errors="replace",
@@ -96,7 +96,7 @@ def check_lean(run_dir: Path, record: dict) -> dict:
             raise RuntimeError(f"Lean {module} failed: {run_dir / (module + '.log')}")
         found = {}
         for name, _, listed in re.findall(
-            r"'TermsWitness\.Research\." + module +
+            r"'Lean4Terms\.Research\." + module +
             r"\.(\w+)' (does not depend on any axioms|depends on axioms: \[([^]]*)\])",
             proc.stdout):
             found[name] = [] if not listed else [x.strip() for x in listed.split(",")]
@@ -105,7 +105,7 @@ def check_lean(run_dir: Path, record: dict) -> dict:
         for name, axioms in found.items():
             if not set(axioms) <= ALLOWED_AXIOMS:
                 raise ValueError("unapproved Lean dependency: " + name)
-            dependencies[f"TermsWitness.Research.{module}.{name}"] = axioms
+            dependencies[f"Lean4Terms.Research.{module}.{name}"] = axioms
     return dependencies
 
 

@@ -1,0 +1,14 @@
+[
+  {
+    "clause": "3-1-3-4-ed198e65ba",
+    "id": "XP01",
+    "article": "3.1.3–4",
+    "modality": "控制权",
+    "actor": "用户",
+    "when": "管理作品时",
+    "effect": "第三方数据同步授权与本端作品可见性各有入口",
+    "start": 16298,
+    "end": 16516,
+    "span_sha256": "ed198e65babc1de1c1da5a5a79cde3f8c225f16aeac96601a127436ee2ca301b"
+  }
+]

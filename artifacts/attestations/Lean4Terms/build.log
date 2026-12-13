@@ -1,0 +1,15 @@
+ℹ [140/152] Replayed Lean4Terms.Corporations.Alibaba.Taobao.CN.ServiceAgreement.Effective20250902Ha381792e.Taobao
+info: Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Taobao.lean:58:0: 'Lean4Terms.Research.Taobao.eligible_without_recovery' does not depend on any axioms
+info: Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Taobao.lean:59:0: 'Lean4Terms.Research.Taobao.cross_platform_effect' does not depend on any axioms
+info: Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Taobao.lean:60:0: 'Lean4Terms.Research.Taobao.ineligible_decision_rejected' does not depend on any axioms
+ℹ [142/152] Replayed Lean4Terms.Corporations.Tencent.WeChat.CN.License.Observed20261211H1c2f271f.WeChat
+info: Lean4Terms/Corporations/Tencent/WeChat/CN/License/Observed20261211H1c2f271f/WeChat.lean:42:0: 'Lean4Terms.Research.WeChat.scope_sensitive_witness' does not depend on any axioms
+info: Lean4Terms/Corporations/Tencent/WeChat/CN/License/Observed20261211H1c2f271f/WeChat.lean:43:0: 'Lean4Terms.Research.WeChat.one_device_agreement' does not depend on any axioms
+info: Lean4Terms/Corporations/Tencent/WeChat/CN/License/Observed20261211H1c2f271f/WeChat.lean:44:0: 'Lean4Terms.Research.WeChat.no_global_qr' depends on axioms: [propext, Quot.sound]
+ℹ [144/152] Replayed Lean4Terms.Corporations.ByteDance.Douyin.CN.UserAgreement.Effective20260220H12e8d0a1.Douyin
+info: Lean4Terms/Corporations/ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/Douyin.lean:46:0: 'Lean4Terms.Research.Douyin.nonpublic_scope_divergence' does not depend on any axioms
+info: Lean4Terms/Corporations/ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/Douyin.lean:47:0: 'Lean4Terms.Research.Douyin.grant_does_not_force_use' does not depend on any axioms
+info: Lean4Terms/Corporations/ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/Douyin.lean:48:0: 'Lean4Terms.Research.Douyin.public_scope_agreement' does not depend on any axioms
+✔ [146/152] Built Lean4Terms.Generated.Witnesses (798ms)
+✔ [148/152] Built Lean4Terms.Generated.SourceMap (835ms)
+Build completed successfully (152 jobs).

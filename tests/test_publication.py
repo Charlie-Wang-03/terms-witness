@@ -4,11 +4,11 @@ import unittest
 from html import escape
 from pathlib import Path
 from unittest.mock import patch
-from termswitness import reporting, site
-from termswitness import community, reading, reviews
-from termswitness.coverage import calculate
-from termswitness.evidence import state
-from termswitness.validation import records
+from lean4terms import reporting, site
+from lean4terms import community, reading, reviews
+from lean4terms.coverage import calculate
+from lean4terms.evidence import state
+from lean4terms.validation import records
 
 
 class PublicationTests(unittest.TestCase):

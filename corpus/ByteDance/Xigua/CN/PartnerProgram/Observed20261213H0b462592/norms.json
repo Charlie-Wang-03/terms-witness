@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "FAQ-4-5-37245cf7f1",
+    "id": "O01",
+    "article": "FAQ 4–5",
+    "modality": "条件",
+    "actor": "创作者",
+    "when": "按该说明计算申请任务时",
+    "effect": "要看入口、横屏、达一分钟、声明原创与公开可见，完成后自动送审",
+    "start": 470,
+    "end": 707,
+    "span_sha256": "37245cf7f1a37b5a1ea62b414350dc887d01bb329232d628f16a84ef1ecab580"
+  },
+  {
+    "clause": "FAQ-7-0fef8e3530",
+    "id": "O02",
+    "article": "FAQ 7",
+    "modality": "条件",
+    "actor": "创作者",
+    "when": "按该说明判断已加入者收益条件时",
+    "effect": "限定创作入口、抖音版本及同步条件、原创横屏和时长，排除头条端及抖音创作平台等",
+    "start": 935,
+    "end": 1148,
+    "span_sha256": "0fef8e3530dc35f8d7d03aa37c41197616ddd80e7fd889beb32fb197f30b203e"
+  },
+  {
+    "clause": "FAQ-11-d36adbce2f",
+    "id": "O03",
+    "article": "FAQ 11",
+    "modality": "选择权",
+    "actor": "创作者",
+    "when": "通过列明入口发布时",
+    "effect": "说明涉及三端分发，取消向抖音同步会失去该端创作收益",
+    "start": 1717,
+    "end": 1906,
+    "span_sha256": "d36adbce2fcdebd4df400b98d0bbc549c4ccb4952401e83a6f711c7dfdf1737e"
+  },
+  {
+    "clause": "FAQ-13-14-1fea3e05fe",
+    "id": "O04",
+    "article": "FAQ 13–14",
+    "modality": "效果",
+    "actor": "创作者",
+    "when": "抖音副本被隐藏或删除后",
+    "effect": "抖音后续播放与该端创作收益受影响，另两端资格不因此丧失，金额另计",
+    "start": 1978,
+    "end": 2178,
+    "span_sha256": "1fea3e05fe1feb89756876d52f7fd9794d690b8a8773f5b5ddd011d84ad24f7e"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "xigua-partner-cn-0b462592cfed4dbc",
+  "agreement_id": "xigua-partner-cn",
+  "official_url": "https://studio.ixigua.com/handbook",
+  "retrieval_url": "https://studio.ixigua.com/handbook",
+  "observed_at": "2026-12-13T07:41:12.464Z",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No publication, effective or update date identified in this document.",
+  "raw_sha256": "220e16c7d52d2e2e91e872b17e1a75e7865350477fe0a0505e9145d5d8cad5f2",
+  "normalized_sha256": "3b29f62991a472c6848d031f864d0f1f875e9a30fde907a4f633c6e3b0e0c9a7",
+  "raw_bytes": 14544,
+  "normalized_bytes": 6541,
+  "normalizer": "rendered_htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance",
+  "rendered_sha256": "0b462592cfed4dbc703cf49a8ff6651c15b85a1e17584a64ed0253e79f00a1e6",
+  "rendered_bytes": 28163,
+  "capture_note": "Public Edge session. Main document response and rendered HTML are separate inputs. Extraction uses the latter."
+}

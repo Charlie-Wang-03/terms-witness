@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from termswitness.corpus import ROOT, digest, load_versions
+from lean4terms.corpus import ROOT, digest, load_versions
 
 # id, agreement, short source anchor, authored interpretation, case, modeled
 ENTRIES = [

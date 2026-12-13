@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from termswitness import generate
+from lean4terms import generate
 
 
 class GenerationTests(unittest.TestCase):
@@ -11,7 +11,7 @@ class GenerationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate.generate(check=True)
             generate.generate()
-            target = Path(directory) / "TermsWitness/Generated/SourceMap.lean"
+            target = Path(directory) / "Lean4Terms/Generated/SourceMap.lean"
             target.write_text("tampered", encoding="utf-8")
             with self.assertRaises(ValueError):
                 generate.generate(check=True)

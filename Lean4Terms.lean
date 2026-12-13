@@ -1,0 +1,10 @@
+import Lean4Terms.Foundations.Semantics
+import Lean4Terms.Corporations.Apple.MediaServices.US.Terms.Updated20260914H991f0f7c.Deadline
+import Lean4Terms.Corporations.Microsoft.Account.US.ActivityPolicy.Effective20190830Hc9f0d74c.Activity
+import Lean4Terms.Corporations.Microsoft.Account.US.ServicesAgreement.Effective20260930H87c0e478.Closure
+import Lean4Terms.Generated.Witnesses
+import Lean4Terms.Generated.SourceMap
+import Lean4Terms.Analysis
+import Lean4Terms.Corporations.Alibaba.Taobao.CN.ServiceAgreement.Effective20250902Ha381792e.Taobao
+import Lean4Terms.Corporations.Tencent.WeChat.CN.License.Observed20261211H1c2f271f.WeChat
+import Lean4Terms.Corporations.ByteDance.Douyin.CN.UserAgreement.Effective20260220H12e8d0a1.Douyin

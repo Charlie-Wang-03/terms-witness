@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from termswitness import search
+from lean4terms import search
 
 
 class SearchTests(unittest.TestCase):

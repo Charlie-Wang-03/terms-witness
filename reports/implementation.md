@@ -1,4 +1,4 @@
-# TermsWitness local implementation report
+# Lean4Terms local implementation report
 
 This local draft covers selected US and mainland China consumer terms. Each case retains its own scope and review status.
 
@@ -65,9 +65,9 @@ Assumptions:
 
 Limit: Other closure grounds and separate Outlook or OneDrive rules are outside this model.
 Proof/semantic/legal/publication: {'proof': 'kernel_checked', 'semantic': 'unreviewed', 'legal': 'not_assessed', 'publication': 'draft'}
-Evidence fingerprint: `3dd6c81883404d3916a66d12a4e0519e0107ae09411c6fe4cae06f4032901c58`
+Evidence fingerprint: `9fcfacc29c122995de927c2021b10a892c04e269c54a0c1549d21568867ec4f8`
 
-Reproduce: `uv run tw search --all --check` and `uv run tw verify --all`.
+Reproduce: `uv run lean4terms search --all --check` and `uv run lean4terms verify --all`.
 
 ### Microsoft voluntary closure endpoint sensitivity
 
@@ -83,9 +83,9 @@ Assumptions:
 
 Limit: The text does not settle timestamp endpoint convention; this is no claim of actual closure behavior or universal account finality.
 Proof/semantic/legal/publication: {'proof': 'kernel_checked', 'semantic': 'unreviewed', 'legal': 'not_assessed', 'publication': 'draft'}
-Evidence fingerprint: `2a6bf6c4dd9096977688d97509ef53a081df7ef531895340b0f730ab5a85c51f`
+Evidence fingerprint: `02bee1b96f40b4bb230a9093d36a0140cd57a659220736e2ee5f260c824a5850`
 
-Reproduce: `uv run tw search --all --check` and `uv run tw verify --all`.
+Reproduce: `uv run lean4terms search --all --check` and `uv run lean4terms verify --all`.
 
 ### Apple free trial equality boundary
 
@@ -99,9 +99,9 @@ Assumptions:
 
 Limit: No refund, actual charge, or late cancellation entitlement is inferred.
 Proof/semantic/legal/publication: {'proof': 'kernel_checked', 'semantic': 'unreviewed', 'legal': 'not_assessed', 'publication': 'draft'}
-Evidence fingerprint: `a3d6f1e9969ffe6f0138d8a8222c86e96012296b535461f5caed3f62e8e2afa2`
+Evidence fingerprint: `d079a47b886a95338d29724f57c1a1bcb41e5165375e248741c0a443917f9336`
 
-Reproduce: `uv run tw search --all --check` and `uv run tw verify --all`.
+Reproduce: `uv run lean4terms search --all --check` and `uv run lean4terms verify --all`.
 
 ## Mainland China research drafts
 
@@ -111,7 +111,7 @@ The Lean witness places 1688 inside the agreement's Ali-platform set and outside
 
 Check whether this account is shared with 1688 in practice and how that service's own terms coordinate with the recovery clause. Cross-platform reach may be intentional; the model does not decide whether it is improper.
 
-Source `taobao-cn-a381792eb5d0cab2` · [Lean model](../research/china-platforms/Taobao.lean)
+Source `taobao-cn-a381792eb5d0cab2` · [Lean model](../Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Taobao.lean)
 
 ### What does “one device” limit?
 
@@ -119,7 +119,7 @@ One phone copy plus one desktop copy satisfies a per-version one-device reading 
 
 Confirm whether the license attaches to a user, a software copy, a client version, or simultaneous use. The model assumes QR desktop login uses a phone client and a desktop client; it does not prove that the agreement is contradictory.
 
-Source `wechat-cn-1c2f271f23ae9484` · [Lean model](../research/china-platforms/WeChat.lean)
+Source `wechat-cn-1c2f271f23ae9484` · [Lean model](../Lean4Terms/Corporations/Tencent/WeChat/CN/License/Observed20261211H1c2f271f/WeChat.lean)
 
 ### Do nonpublic posts enter the content grant?
 
@@ -127,7 +127,7 @@ A published, nonpublic item falls inside a broad reading of the grant and outsid
 
 Check whether “published” has the same scope across the clauses and how visibility settings and separate rules constrain synchronization or promotion. No actual disclosure of nonpublic content is evidenced here.
 
-Source `douyin-cn-12e8d0a130a2dae1` · [Lean model](../research/china-platforms/Douyin.lean)
+Source `douyin-cn-12e8d0a130a2dae1` · [Lean model](../Lean4Terms/Corporations/ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/Douyin.lean)
 
 ## Verification scope
 

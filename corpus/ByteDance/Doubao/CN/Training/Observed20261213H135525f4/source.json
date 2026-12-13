@@ -1,0 +1,20 @@
+{
+  "id": "doubao-training-cn-135525f4fcfcd333",
+  "agreement_id": "doubao-training-cn",
+  "official_url": "https://www.doubao.com/legal/model_training_faq",
+  "retrieval_url": "https://www.doubao.com/legal/model_training_faq",
+  "observed_at": "2026-12-13T15:40:53.9448999+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No publication, effective or update date identified in this document.",
+  "raw_sha256": "135525f4fcfcd333e9fed7094c21fb22244924166ffe96f1e53f190ed905702f",
+  "normalized_sha256": "00441773be9bfa71d7e0fa3e2a2c3914f8a78a999f0b64b20420feaa388a078e",
+  "raw_bytes": 8024,
+  "normalized_bytes": 3296,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

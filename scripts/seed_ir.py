@@ -1,7 +1,7 @@
 """Historical bootstrap for bounded typed IR records; overwrites on explicit request."""
 import argparse
 import json
-from termswitness.corpus import ROOT, load_versions
+from lean4terms.corpus import ROOT, load_versions
 
 
 def put(directory, name, record):
@@ -63,9 +63,9 @@ def main(*, replace_reviewed_data=False):
                             "clause_ids": clause_ids, "overrides_norm_ids": [], "priority_basis": "none",
                             "status": "candidate_unreviewed", "scope": "US adult personal consumer; case-limited"})
     props = [
-        ("trial.boundary", "apple.trial.deadline", "interpretation.apple.inclusive", "A_boundary", "TermsWitness.Trial.exact_boundary", "synthetic_mutation_negative_control"),
-        ("activity.subscription", "microsoft.activity", "interpretation.microsoft.activity", "B_omitted_exception", "TermsWitness.Activity.subscription_protection", "exception_priority"),
-        ("closure.endpoint", "microsoft.closure", "interpretation.microsoft.closure.exclusive", "C_endpoint", "TermsWitness.Closure.endpoint_sensitive", "interpretation_comparison"),
+        ("trial.boundary", "apple.trial.deadline", "interpretation.apple.inclusive", "A_boundary", "Lean4Terms.Trial.exact_boundary", "synthetic_mutation_negative_control"),
+        ("activity.subscription", "microsoft.activity", "interpretation.microsoft.activity", "B_omitted_exception", "Lean4Terms.Activity.subscription_protection", "exception_priority"),
+        ("closure.endpoint", "microsoft.closure", "interpretation.microsoft.closure.exclusive", "C_endpoint", "Lean4Terms.Closure.endpoint_sensitive", "interpretation_comparison"),
     ]
     for name, model, interpretation, query, theorem, family in props:
         put("properties", name, {"kind": "verification_property", "id": "property." + name,

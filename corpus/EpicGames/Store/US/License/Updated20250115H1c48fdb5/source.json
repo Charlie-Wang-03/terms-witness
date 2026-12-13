@@ -1,0 +1,20 @@
+{
+  "id": "epic-store-eula-us-1c48fdb592fc8959",
+  "agreement_id": "epic-store-eula-us",
+  "official_url": "https://legal.epicgames.com/store/eula?lang=en-US",
+  "retrieval_url": "https://legal.epicgames.com/store/eula?lang=en-US",
+  "observed_at": "2026-12-13T14:46:02.6333088+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2025-01-15",
+  "date_evidence": "Update date from page label. No universal effective date established. Publication date not identified.",
+  "raw_sha256": "1c48fdb592fc895988c69c4e4447e3c54aeedbfc24247462bde98176b245ea7f",
+  "normalized_sha256": "0e61aa0b7417e4300ac3a514b95c952913cfc143afa0305839f23e8b999041ce",
+  "raw_bytes": 267768,
+  "normalized_bytes": 52563,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "9-f341f3776e",
+    "id": "L01",
+    "article": "9",
+    "modality": "一般限制",
+    "actor": "Epic",
+    "when": "支付与协议终止",
+    "effect": "一般不退，保留协议明示及法律要求的例外",
+    "start": 16652,
+    "end": 16860,
+    "span_sha256": "f341f3776e259216676b761af1282be8bec76b1aea7c24e67b3773305747de9f"
+  },
+  {
+    "clause": "11-2-1e110a0095",
+    "id": "L02",
+    "article": "11.2",
+    "modality": "期限",
+    "actor": "Epic",
+    "when": "未使用的奖励金",
+    "effect": "未另说明时自赚取后二十五个月到期，用户另存的款项不过期",
+    "start": 20416,
+    "end": 20632,
+    "span_sha256": "1e110a0095df5d46784fa0766c4d23c7438d7cf5db85b5654dbd392ab9c7d132"
+  },
+  {
+    "clause": "11-2-e55e875429",
+    "id": "L03",
+    "article": "11.2",
+    "modality": "返还",
+    "actor": "Epic",
+    "when": "奖励付款商品已获退款",
+    "effect": "款项回到奖励账户，延长到期日由平台决定",
+    "start": 21405,
+    "end": 21679,
+    "span_sha256": "e55e8754298f86a103a57c6ea9af2aa24754d468fa7620e4e6d0419038d5659e"
+  },
+  {
+    "clause": "11-2-2864e27df6",
+    "id": "L04",
+    "article": "11.2",
+    "modality": "限制",
+    "actor": "用户",
+    "when": "因购买赚得的奖励",
+    "effect": "另有十四天限制，须与用旧奖励支付商品区分",
+    "start": 21680,
+    "end": 21854,
+    "span_sha256": "2864e27df636efb90702710d3d4878c8fb1a04b79053aeb1d317586432443731"
+  }
+]

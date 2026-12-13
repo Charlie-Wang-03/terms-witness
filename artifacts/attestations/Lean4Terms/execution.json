@@ -1,0 +1,161 @@
+{
+  "status": "passed",
+  "declarations": 26,
+  "axioms": {
+    "Lean4Terms.Trial.exact_boundary": [],
+    "Lean4Terms.Trial.strict_mutant_rejected": [],
+    "Lean4Terms.Trial.one_second_late": [],
+    "Lean4Terms.Trial.earlier_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Lean4Terms.Trial.encoding_mutation_difference": [],
+    "Lean4Terms.Activity.naive_misclassification": [],
+    "Lean4Terms.Activity.exception_blocks": [],
+    "Lean4Terms.Activity.subscription_protection": [
+      "propext"
+    ],
+    "Lean4Terms.Activity.ordinary_trigger": [],
+    "Lean4Terms.Activity.naive_counterexample": [],
+    "Lean4Terms.Closure.thirty_days_admissible": [],
+    "Lean4Terms.Closure.login_day29": [],
+    "Lean4Terms.Closure.no_login_day29": [],
+    "Lean4Terms.Closure.endpoint_exclusive": [],
+    "Lean4Terms.Closure.endpoint_inclusive": [],
+    "Lean4Terms.Closure.endpoint_sensitive": [],
+    "Lean4Terms.Closure.login_inside": [
+      "propext"
+    ],
+    "Lean4Terms.Closure.closed_absorbing": [],
+    "Lean4Terms.Closure.endpoints_agree_inside": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Lean4Terms.Closure.request_starts_thirty": [
+      "propext"
+    ],
+    "Lean4Terms.Closure.request_rejects_invalid": [
+      "propext"
+    ],
+    "Lean4Terms.Closure.old_timer_ignored": [
+      "propext"
+    ],
+    "Lean4Terms.Closure.wrong_request_ignored": [
+      "propext"
+    ],
+    "Lean4Terms.Generated.trialWitness": [],
+    "Lean4Terms.Generated.activityWitness": [],
+    "Lean4Terms.Generated.closureWitness": []
+  },
+  "commands": [
+    {
+      "step": "build",
+      "argv": [
+        "lake",
+        "build"
+      ],
+      "cwd": ".",
+      "started_at": "2026-12-13T08:27:54.569249+00:00",
+      "finished_at": "2026-12-13T08:27:55.559977+00:00",
+      "exit_code": 0,
+      "log_sha256": "cf90da071b7d14514abd413928f8842dfb4c1e2dec8a84952b076bf054d78b1e"
+    },
+    {
+      "step": "axioms",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "Lean4Terms/AxiomAudit.lean"
+      ],
+      "cwd": ".",
+      "started_at": "2026-12-13T08:27:55.560983+00:00",
+      "finished_at": "2026-12-13T08:27:56.420826+00:00",
+      "exit_code": 0,
+      "log_sha256": "f587847e739c57d7ea0337cfaf20bdfafe5304efd372d36b9bc45a0b253d1e9c"
+    }
+  ],
+  "input_sha256": {
+    "Lean4Terms.lean": "4bb8eb04c0293cb8f7d888307aa5c093b00a1b1a20280c13d92038e1dd5309e2",
+    "Lean4Terms/Analysis.lean": "2d509168ced7b94714bd03bb1d5b85e5c13da4d405000024c18807273a4b279f",
+    "Lean4Terms/Analysis/Alibaba/Inbox.lean": "040419b8229d7795845ad49161e9aadec719219516ae7ea3174dd495dedd08d8",
+    "Lean4Terms/Analysis/Alibaba/Orders.lean": "f3fd70c9a3f73e62816483a60b17fd1731483d5e423aa8be1fa28d348af4c118",
+    "Lean4Terms/Analysis/Alibaba/Refusal.lean": "52f99b1df825d8a9b37fc34d35db07f212844288b190dadac61db317bdad19b4",
+    "Lean4Terms/Analysis/Apple/Devices.lean": "289565b9e8f84cfeb638c64179999e957adbea5f161c093b89861e6a8891eb13",
+    "Lean4Terms/Analysis/Apple/Family.lean": "055250c5a8367ebd3063b124238df68c617ee5ab55875883b3e5902d637bb96d",
+    "Lean4Terms/Analysis/Apple/Rental.lean": "eba14c5e68e96c2afe8fa7c1d7577caf598ca56eb36bdcb64b4876e6022fece6",
+    "Lean4Terms/Analysis/ByteDance/Audience.lean": "f188583dd21339190f080935b6f519ffd572495bbaa40691758428dbc4a843f5",
+    "Lean4Terms/Analysis/ByteDance/BeforePublish.lean": "7604c6e58f337ad488c9694b2c100499fc72ba40e539539be7e00a133eabbc05",
+    "Lean4Terms/Analysis/ByteDance/CloudLink.lean": "5b98ab15cf666dcaf48520617ac1f25e6149c4b8de86514011e3f71927e4b5ce",
+    "Lean4Terms/Analysis/ByteDance/CloudSpace.lean": "6000f6d17d48269a8db598aef99f6b627f81fbd0ad9bf6c0ce008caac284c90d",
+    "Lean4Terms/Analysis/ByteDance/ComponentGrant.lean": "0bc31afd252168f83511a8858730ef12c14d6f81f7cb2be72fc1b39ae875e0ec",
+    "Lean4Terms/Analysis/ByteDance/CopyRecall.lean": "5a05aa4fe8a08cf5455eca16c0fdfbe273230895a17d509245ddc279154cf82f",
+    "Lean4Terms/Analysis/ByteDance/DelayedBillRelinking.lean": "0b225c9c2a9832b2c05fa1f408f8ae8617dbf4e3b0ada090b17c8d856fc8f417",
+    "Lean4Terms/Analysis/ByteDance/DestinationScope.lean": "c496b03dceb971a30267403dfbf99569a25d8226ea02bae0bc6616df117cfaa8",
+    "Lean4Terms/Analysis/ByteDance/DraftScope.lean": "9e364c593ae6310b507f2da7f6c91ca2ec51475b19f07feb99155951c7dd9a66",
+    "Lean4Terms/Analysis/ByteDance/EmbeddedOutput.lean": "9030a342a2107d79817b02de86915447954204fe0c70e9b81a599f0706074ff8",
+    "Lean4Terms/Analysis/ByteDance/ExitBalance.lean": "4103c8808d23a5b9d2754efa85a131436698a91a98105e5c7bc48ff7d592845b",
+    "Lean4Terms/Analysis/ByteDance/FriendPaths.lean": "d99c7f78ce2f5a33abae3824fc9ed97a2e248c3273edc61ffb63dc1282107441",
+    "Lean4Terms/Analysis/ByteDance/GuestHistory.lean": "5b8e8a4ed01b0d0abe5b0ca50f756b143243758d8ccfb8f41c46b0b0dd6197f3",
+    "Lean4Terms/Analysis/ByteDance/InputRights.lean": "65b4747173e39f21184003666eae025619838bc3ed714564484cabc7b1dfa9fd",
+    "Lean4Terms/Analysis/ByteDance/LoginScope.lean": "9cc73d14868e89d516292f821b388ebb68c704a2a5cb24fa39ab16445a21681e",
+    "Lean4Terms/Analysis/ByteDance/MemoryLag.lean": "519d9fe7dd9dfd0b494312c0f1769557dc2e7f38729b2d8c0bf8b30c70dd39c3",
+    "Lean4Terms/Analysis/ByteDance/MixedReply.lean": "999bcf8a40c28180698284da771ae2f65d176432d2fbc7256d6720847c889903",
+    "Lean4Terms/Analysis/ByteDance/OrderSync.lean": "f1f3145a5d9b80ae783081b63cfc8ae6fb6d3666a65e3d352fcc1de4a28373bb",
+    "Lean4Terms/Analysis/ByteDance/PartnerRoute.lean": "3a3498fa384b8b5c81b570dd44fccf9693daee3c012b69e7ddf2681c055b2e25",
+    "Lean4Terms/Analysis/ByteDance/PriceNotice.lean": "88efe9834b57ce4fb9d55bd35c65493cce15b02b3b64ecf28b1aac53fa02ebee",
+    "Lean4Terms/Analysis/ByteDance/QuietBill.lean": "2a478eac31211c2703ee92cf0be97c19cfdf0fcaed623d51e50ce7dd7aae15b8",
+    "Lean4Terms/Analysis/ByteDance/Reminder.lean": "186939bd9b8a83205b35025755bebb020ee4cf83ff3945d13a416ffe544dc00b",
+    "Lean4Terms/Analysis/ByteDance/RemixControls.lean": "36b0c6ca18572483064bb992047edfe13f3575e282bf0a40c2431b101b4a7937",
+    "Lean4Terms/Analysis/ByteDance/RemovalPower.lean": "03c25c3935e2447448581cda16da4db2c050c054b04c2aec730a207d7041b491",
+    "Lean4Terms/Analysis/ByteDance/RenewalOrder.lean": "7c8c176a594bff77cd8a77f269b126f6af43d960f7dd95d528e78409e4d90f6e",
+    "Lean4Terms/Analysis/ByteDance/ScreenScope.lean": "aa0b33952ad918ea091deffb9866534bcc5d2756319537b8d37fa69f63524c8e",
+    "Lean4Terms/Analysis/Microsoft/Annual.lean": "34c89f9b5cb339515146ab6e4cffe1567637b325c0eccf3d8bfd6adadd6645da",
+    "Lean4Terms/Analysis/Microsoft/Expiry.lean": "b88016e4cdfe870aab9af06d67e01b55774ba1d17472ba29c637a544d16d0feb",
+    "Lean4Terms/Analysis/Microsoft/Locked.lean": "cee722dcb82724ff10f4a75c635bc7685054ca6945141731027c5dfe94af3359",
+    "Lean4Terms/Analysis/Microsoft/Quota.lean": "ee7b532a12645c46a965dc2d6b098faba1f321267516ff650a2d338d863bb2f1",
+    "Lean4Terms/Analysis/Microsoft/Rewards.lean": "514f1ea23e8ffa3af8ea93bc1c9ae3845afb2a98352b6a31b61d86b5e37e538c",
+    "Lean4Terms/Analysis/Storefronts/BetaTime.lean": "917645368bdae14139598ab9f3a4783e46e4a834f3ffb094ce1a9628ce9f4585",
+    "Lean4Terms/Analysis/Storefronts/BundleTime.lean": "678bae49470163a565c2749502495796ab5df0996b54914c6673238d3abb7834",
+    "Lean4Terms/Analysis/Storefronts/GiftRoute.lean": "ae2eb8eb5f81018a1ca5a240e8a6edb99c745e29566e64f3f0c4ffd7b47e5fa6",
+    "Lean4Terms/Analysis/Storefronts/Preorder.lean": "c7386b056a47d4ff51c73e1bc2f90dc275f32ee064d6fa778f67ae0caac0e052",
+    "Lean4Terms/Analysis/Storefronts/Renewal.lean": "f956f57e86c75f91273700e9761f42cad4ecc98dc5bbf3f268e957dc24c48017",
+    "Lean4Terms/Analysis/Storefronts/Reprice.lean": "ce506d5b75ea2266f30f88df01ff7fc4b47485075a6e5d937afbd389a83abb39",
+    "Lean4Terms/Analysis/Storefronts/Wallet.lean": "3c8088c82a1f3c3022a24ac84f7f5d666cbb682387312ecbc645b6527082d489",
+    "Lean4Terms/Analysis/Tencent/Backup.lean": "52e8756ed19443bd05b0fb59553aa67887461d30fc7b622d01d62145b709674e",
+    "Lean4Terms/Analysis/Tencent/Chats.lean": "44cf7fce07b8a94e235c59dfd3a32e1ea4a8212573b94b67ee52831181a166ed",
+    "Lean4Terms/AxiomAudit.lean": "77dae5c441e88bf63cb7a4df08dd8b94d32efe11580d032831398e731039aa2d",
+    "Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Inbox.lean": "a6dfacaa3a7a98c93e9fbb476a7e9bc67f8447a1b351e3b5a62da0ff4c48d9c1",
+    "Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Orders.lean": "1cc93ad5da2ad69fcd7347e60aee0de3a8a020a92d91cfe61598f5eaf0f891b3",
+    "Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Refusal.lean": "12e658f4ba8cb13f0f4fda668f97f00544a031b9a58cc7b5baf4852f6f3a4b87",
+    "Lean4Terms/Corporations/Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/Taobao.lean": "563fc92398a92e2fe20889230c983fc71e85ac25e8301e94f892913911edd2cd",
+    "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean": "1daf89630a574d61f17d75b09020f2ca5288e58063774d83506ff2c6d7763a93",
+    "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Devices.lean": "84e05950886fd8f4bf56d2090cec013d2ec9fdf80a2fd0ac8c802b70aba7edad",
+    "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Family.lean": "14dfb71ef6b3b9da7422e9c02784af6fb180b15ce0c547cffefd1019c5916ca2",
+    "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Rental.lean": "55953e6e66c5d48541982f22bd00c4d68959382d145c80e68b63a40c378002c9",
+    "Lean4Terms/Corporations/ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/Audience.lean": "7062af0f7090fc6736a785097b2cb12fdc35b4064ee04d50b5db1d4c3de4576e",
+    "Lean4Terms/Corporations/ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/Douyin.lean": "01490892ddd3189fa4d7dc18fb7c3e6b1d6af109c31392218a74b66a9624da19",
+    "Lean4Terms/Corporations/ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/Reminder.lean": "283898b5d4a14c3cbf8825caa9c7c61f821be43299598ca1a2644b05614090a5",
+    "Lean4Terms/Corporations/ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/PriceNotice.lean": "83bd90be37841e3244632952846cc90c0f34bc860737acd266401e99cae81dce",
+    "Lean4Terms/Corporations/ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/RenewalOrder.lean": "5a4d72aa44f7d188789c17fcf027f25082d6950d50c4e8c42e4c9471fdc17a56",
+    "Lean4Terms/Corporations/ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/ExitBalance.lean": "be646c4eb1f91cb3b0c5de32eff8491f1bd6654b4838dd6bd153f5f5509e764c",
+    "Lean4Terms/Corporations/ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/QuietBill.lean": "e5b5f52cd07557424eba7819a552a7de67827654d4a72e6192a2bf9e4ba728e7",
+    "Lean4Terms/Corporations/ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/CloudLink.lean": "75eeb7e999e1f1b48fb49ef56b5e6cf6ac7c81d0b04904e4596b00f02aea6a59",
+    "Lean4Terms/Corporations/Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity.lean": "f13a0a8977508ef2e0333051d5660728bfd30985ffefe7fbdff38020ef2a1f65",
+    "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Closure.lean": "855e679721ef19c0095e8b4ad0e23cae18c2e58008f443856ca5a08f4a97cd99",
+    "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Quota.lean": "893e67e4f66b6bf4e078670b28454d0c8a1810c262d9082df20fe4ec6d52b8cc",
+    "Lean4Terms/Corporations/Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/Rewards.lean": "6619f4ab66581653fd1883f5a9f5e89b7766d4429ed064717fe4148e82af469c",
+    "Lean4Terms/Corporations/Tencent/WeChat/CN/License/Observed20261211H1c2f271f/Backup.lean": "53e841630102d5717816799373acc8ad3d45c31878cb5760357c6af43d85bffd",
+    "Lean4Terms/Corporations/Tencent/WeChat/CN/License/Observed20261211H1c2f271f/Chats.lean": "ee3b01e710868c8befd300338c2c01444b130379af58513fc8859d4afabe716a",
+    "Lean4Terms/Corporations/Tencent/WeChat/CN/License/Observed20261211H1c2f271f/WeChat.lean": "c0041feee403de859adfa496b8659ba94f6fbc763bdc8305d5943aacc680bf0f",
+    "Lean4Terms/Domains/Refunds/Playtime.lean": "082a0c6801d83403f9ab493edab32bb81316bd64a17e6e6c62a56297b233e008",
+    "Lean4Terms/Foundations/Semantics.lean": "b807a7a266b3852300a0a013dd13cdf5779ac37763df567f66f751b540443dec",
+    "Lean4Terms/Generated/SourceMap.lean": "6426879f4ac5bb313a8f545b346042b438c30d5384bd782a1d592e2070b08833",
+    "Lean4Terms/Generated/Witnesses.lean": "80afe4e37f9691692b5ea60c03e0d2342e88313a6cd670c6180146ae6ffa434a",
+    "proofs/registry.json": "49499113cba3442faead7f227a8438baf5ccaeca19300615fd876b50df2cc7df",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "scope": "model-level kernel results; independent semantic review pending",
+  "public_log_path_policy": "checkout path replaced with <checkout>; unmodified output is retained in ignored *.raw.log"
+}

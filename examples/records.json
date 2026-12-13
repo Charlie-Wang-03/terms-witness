@@ -553,14 +553,14 @@
           "sha256": null
         },
         {
-          "path": "TermsWitness/Models/Apple/Deadline.lean",
+          "path": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
           "status": "pending",
           "sha256": null
         }
       ],
-      "source_file": "TermsWitness/Models/Apple/Deadline.lean",
-      "theorem_name": "TermsWitness.Apple.Deadline.strictMutationRejected",
-      "command": "lake build TermsWitness.Models.Apple.Deadline",
+      "source_file": "Lean4Terms/Corporations/Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/Deadline.lean",
+      "theorem_name": "Lean4Terms.Apple.Deadline.strictMutationRejected",
+      "command": "lake build Lean4Terms.Corporations.Apple.MediaServices.US.Terms.Updated20260914H991f0f7c.Deadline",
       "result": "pending",
       "solver_result": "not_applicable",
       "execution_run_ids": [],

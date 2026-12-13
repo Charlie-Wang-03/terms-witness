@@ -1,0 +1,62 @@
+[
+  {
+    "clause": "2-2-3-a595467061",
+    "id": "B01",
+    "article": "2.2.3",
+    "modality": "责任",
+    "actor": "用户",
+    "when": "依赖独立端输出时",
+    "effect": "承担相应风险，包括商业用途风险",
+    "start": 1257,
+    "end": 1397,
+    "span_sha256": "a595467061d2daef84d16d2b1087c0dc869c132a89da8588494fde388a523245"
+  },
+  {
+    "clause": "6-4-a33520c206",
+    "id": "B02",
+    "article": "6.4",
+    "modality": "义务",
+    "actor": "用户",
+    "when": "发布或传播生成信息时",
+    "effect": "显著标示或提示，不得误导性改动已有标识",
+    "start": 8010,
+    "end": 8318,
+    "span_sha256": "a33520c206e2988ef9ca04f5e9fc6820d4b76dd6c9fb324938469f7637d56588"
+  },
+  {
+    "clause": "9-1-ad91b5c4eb",
+    "id": "B03",
+    "article": "9.1",
+    "modality": "范围",
+    "actor": "豆包",
+    "when": "生成输出时",
+    "effect": "公司不主张输出所有权，既有平台权益保留",
+    "start": 9355,
+    "end": 9570,
+    "span_sha256": "ad91b5c4eb7877a1d26aad2a5514cf981fd4dcbe55b86a2b5a30125e85b70942"
+  },
+  {
+    "clause": "9-2-7206f41bcd",
+    "id": "B04",
+    "article": "9.2",
+    "modality": "许可",
+    "actor": "豆包及关联方",
+    "when": "个人用户上传发布内容时",
+    "effect": "条款含可转让及再许可的使用授权",
+    "start": 9571,
+    "end": 9768,
+    "span_sha256": "7206f41bcdbc264b863a53d5036e72783f4f24ef372ce79448b9779c00e8f2d1"
+  },
+  {
+    "clause": "9-3-3b846aaedf",
+    "id": "B05",
+    "article": "9.3",
+    "modality": "保证",
+    "actor": "用户",
+    "when": "提交输入时",
+    "effect": "须自有知识产权或合法获授权且不侵权",
+    "start": 9769,
+    "end": 9881,
+    "span_sha256": "3b846aaedfbfae782a380643e2294a921acdceebc483d3538027567e663f65d4"
+  }
+]

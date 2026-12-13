@@ -2,7 +2,7 @@ from copy import deepcopy
 import unittest
 from unittest.mock import patch
 
-from termswitness import history, reviews
+from lean4terms import history, reviews
 
 
 class EditionTests(unittest.TestCase):
@@ -10,13 +10,13 @@ class EditionTests(unittest.TestCase):
         result = history.check()
         self.assertEqual(result["changes"]["M04"], "layout")
         self.assertEqual(result["changes"]["M24"], "edited")
-        self.assertEqual(set(result["recheck"]), {"Q32"})
-        self.assertIn("repair", result["recheck"]["Q32"]["rewrites"])
+        self.assertEqual(set(result["recheck"]), {"Microsoft/Rewards"})
+        self.assertIn("repair", result["recheck"]["Microsoft/Rewards"]["rewrites"])
         self.assertEqual(reviews.status("Q32"), "stale")
         self.assertIn(history.PAIR["archive"]["id"], reviews.versions("Q32"))
         self.assertNotIn(history.PAIR["archive"]["id"], reviews.versions("Q13"))
-        self.assertEqual(set(history.impact({"P08"})), {"Q13"})
-        self.assertNotIn("Q32", history.impact({"P07", "M19"}))
+        self.assertEqual(set(history.impact({"P08"})), {"Microsoft/Expiry"})
+        self.assertNotIn("Microsoft/Rewards", history.impact({"P07", "M19"}))
 
     def test_bad_join_or_incomplete_replay(self):
         for key, value in [("language", "zh"), ("effective_on", "2027-09-30")]:
@@ -25,7 +25,7 @@ class EditionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 history.check(pair=pair)
         pair = deepcopy(history.PAIR)
-        pair["replay"]["Q32"]["checks"].remove("repair")
+        pair["replay"]["Microsoft/Rewards"]["checks"].remove("repair")
         with self.assertRaisesRegex(ValueError, "replay"):
             history.check(pair=pair)
 
@@ -44,6 +44,6 @@ class EditionTests(unittest.TestCase):
                 patch.object(history.Path, "read_bytes") as read:
             for text in (b"one one", b"two"):
                 read.return_value = text
-                self.assertEqual(set(history.scan("P", "fixture")["inspect"]), {"Q13"})
+                self.assertEqual(set(history.scan("P", "fixture")["inspect"]), {"Microsoft/Expiry"})
             read.return_value = b"<p>new</p> one"
             self.assertEqual(history.scan("P", "fixture")["aligned"], {"P08": [4, 7]})

@@ -228,7 +228,7 @@
     ]
   },
   "replay": {
-    "Q32": {
+    "Microsoft/Rewards": {
       "rule": "M24",
       "old_test": "oldCap",
       "new_test": "splitCap",

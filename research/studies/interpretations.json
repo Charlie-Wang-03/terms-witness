@@ -1,0 +1,682 @@
+{
+  "Alibaba/Inbox": {
+    "norms": [
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-2-8e4a5f6438/T05",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-2-8e4a5f6438/T06",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/8-1-4af9f6af0e/T18",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/8-1-4af9f6af0e/T19",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/8-2-d7d0e6f211/T20",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/9-1-四-b414dbab99/T23"
+    ],
+    "reading": "若回收后仍能投递且没有其他读取路径，发送成功可以与不可读并存。"
+  },
+  "Alibaba/Refusal": {
+    "norms": [
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/七-202623fd76/T15",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/七-202623fd76/T16",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/七-202623fd76/T17",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/9-1-二-11971a06f9/T22",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/9-1-一-20e6aebd3e/T27",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/9-1-三-e761127a3f/T28"
+    ],
+    "reading": "已提前明拒时，按日计算只有生效日停用会分开两种效果。"
+  },
+  "Alibaba/Orders": {
+    "norms": [
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/4-2-2bca023828/T09",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/4-2-2bca023828/T10",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/4-2-2bca023828/T11",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/9-2-991ef3d822/T26"
+    ],
+    "reading": "只有把历史订单全数纳入且不排除已解除订单，才出现重复履行压力。"
+  },
+  "Tencent/Backup": {
+    "norms": [
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-3-1-30576f38a1/W04",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-3-2-7292d9bde4/W05",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-3-2-7292d9bde4/W06",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-3-3-1091784d45/W07",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/8-2-1-4-4fc0a92ec6/W21",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/9-2-1144124fea/W22"
+    ],
+    "reading": "若一般复制限制要求额外文件，合规备份同时落入许可和禁止。把明示授权计入即可化解该交集。"
+  },
+  "Tencent/Chats": {
+    "norms": [
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-3-2-7292d9bde4/W05",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/4-4-2b4be046a0/W08",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-2-4-2-5497ae39e4/W15",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-2-4-2-5497ae39e4/W16",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-2-4-3-208e38b573/W17",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-2-4-3-208e38b573/W18"
+    ],
+    "reading": "软件副本和数据导出是不同对象。服务器仍有数据也不推出用户能取回。"
+  },
+  "ByteDance/Reminder": {
+    "norms": [
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-12-2848f0bdbd/D13",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-12-2848f0bdbd/D14",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-12-2848f0bdbd/D15",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-12-2848f0bdbd/D16",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/4-7-306e6aa05d/D18",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/15-2-f6b63d168c/D27"
+    ],
+    "reading": "已发与已收使程序条件分离，收到后允许多久补救也未量化。"
+  },
+  "ByteDance/Audience": {
+    "norms": [
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-7-555e00f64e/D05",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-7-555e00f64e/D06",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-8-818a00920c/D07",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-9-473ed8f6ff/D08",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/4-1-ccc7074541/D17",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23"
+    ],
+    "reading": "同步、同步授权与展示权限是三个条件。把两端可见范围取交集可防无授权扩张。"
+  },
+  "Apple/Rental": {
+    "norms": [
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-Sales-and-Rentals-a49a374000/A06",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-Sales-and-Rentals-a49a374000/A07",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-Sales-and-Rentals-a49a374000/A08"
+    ],
+    "reading": "只在最后 48 小时开播并跨越总期限时出现分歧，官方使用指南支持按首次开播另计。"
+  },
+  "Apple/Family": {
+    "norms": [
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/M-Purchase-Sharing-73de995376/A20",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/M-Purchase-Sharing-c5118d8ce4/A21",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/M-Purchase-Sharing-adf1e9a154/A22",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/M-Family-Member-changes-6da2002da7/A23",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/M-Family-Sharing-Rules-3606f1f9d7/A24"
+    ],
+    "reading": "余额抵扣后由组织者付款，不保证获得独立访问资格。"
+  },
+  "Apple/Devices": {
+    "norms": [
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-All-Services-7800cd0fce/A03",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-All-Services-4b0d47f106/A04",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-Sales-and-Rentals-a49a374000/A05",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-Apple-Music-df1a042117/A10"
+    ],
+    "reading": "同步与同时登录不必是同一个集合，只有额外的登录要求才能把两种计数绑定。"
+  },
+  "Microsoft/Locked": {
+    "norms": [
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-e0a46d4563/M04",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-533b685b05/M05",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-iv-2-8be58e3a97/M12",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-b-iv-7f3da9d0b0/M15",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Opening-272b73d166/P01",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity-policy-ca4c0dcacb/P03",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity-policy-8afa459ec5/P04",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Purchases-4086d59cbc/P06",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Account-Balance-3cd4174b68/P11",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Legal-Requirements-710154aef7/P15"
+    ],
+    "reading": "锁定优先与例外优先只在长锁、仍受保护且未另行保留时改变关闭结果。"
+  },
+  "Microsoft/Annual": {
+    "norms": [
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-e0a46d4563/M04",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-533b685b05/M05",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-9cc7618ca2/M06",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-9cc7618ca2/M07",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/14-12cf2c5fd6/M17",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Subscriptions-7dc8f387e2/P07"
+    ],
+    "reading": "分别检查和一起关闭只对已登录的那一项产生不同预测，主账号保活无法消歧。"
+  },
+  "Microsoft/Expiry": {
+    "norms": [
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-e0a46d4563/M04",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-533b685b05/M05",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity-policy-ca4c0dcacb/P03",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Subscriptions-7dc8f387e2/P07",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Subscriptions-64f6d6cd93/P08"
+    ],
+    "reading": "第 24 月与第 60 月相隔 36 个月。到第 36 月订阅结束时，前一种算法已无剩余时间，后一种还剩 24 个月。到期后重新登录可消除分歧。"
+  },
+  "Alibaba/MembershipRecovery": {
+    "norms": [
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-2-8e4a5f6438/T05",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-2-8e4a5f6438/T06",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-3-1-1f0d2a55c8/T07"
+    ],
+    "reading": "会员名回收明确保留其他登录方式，账户回收效果不可套用。"
+  },
+  "Platforms/LoginPerimeter": {
+    "norms": [
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/一-1906c3e73a/T01",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-2-8e4a5f6438/T05",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-1-5-a10618c2d4/W13",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-1-6-d6d7a4904d/W14",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-12-2848f0bdbd/D13"
+    ],
+    "reading": "淘宝看同一账户的阿里平台范围，微信指该账号，抖音另有登录并使用条件。"
+  },
+  "Alibaba/DisputeTiming": {
+    "norms": [
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/4-4-9e755be499/T12",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/4-4-9e755be499/T13"
+    ],
+    "reading": "作出决定之前的中止和作出之后的先履行有不同时间前提。"
+  },
+  "Platforms/RetentionEffects": {
+    "norms": [
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/9-2-f3239de998/T24",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/9-2-801c1b448e/T25",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-11-1f804e5b07/D11",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-11-1f804e5b07/D12",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-iv-2-e6b9213252/M13"
+    ],
+    "reading": "保留权、无披露义务、匿名化和解除关联可产生相同用户体验。"
+  },
+  "Platforms/AccountTransfer": {
+    "norms": [
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-1-1-886d983b7f/W11",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-1-2-1d08932468/W12",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-2-510a9264cc/T03",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/3-2-29d0aeae70/T04",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-4-352e4440c3/D04"
+    ],
+    "reading": "注册新号和转让既有账号不同，淘宝的转让例外也不能跨协议引用。"
+  },
+  "Tencent/ThirdPartyDeletion": {
+    "norms": [
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-2-4-3-208e38b573/W17",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-2-4-3-208e38b573/W18",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-4-4-c4497b9bee/W19",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/7-4-4-c4497b9bee/W20"
+    ],
+    "reading": "腾讯的删除权和腾讯要求第三方删除数据的义务主体不同。"
+  },
+  "Tencent/LegacyAccess": {
+    "norms": [
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-2-1-d3f37f3e88/W02",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-2-2-a59ce24918/W03",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/2-3-1-30576f38a1/W04",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/5-2-9dd19ded6d/W09",
+      "Tencent/WeChat/CN/License/Observed20261211H1c2f271f/5-3-80dde397ed/W10"
+    ],
+    "reading": "登录步骤并未承诺旧版本持续可用，替代路径未知。"
+  },
+  "ByteDance/DownstreamRights": {
+    "norms": [
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/5-3-7-86de55f16e/D19",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-2-4c19344f7c/D22",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-5-a16d3d7e98/D24"
+    ],
+    "reading": "功能内复用、平台再许可与第三方商业授权链不同。"
+  },
+  "ByteDance/LicenseSurvival": {
+    "norms": [
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-11-1f804e5b07/D10",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-11-1f804e5b07/D11",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-11-1f804e5b07/D12",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/8-5-5812e04279/D21",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23"
+    ],
+    "reading": "个人信息授权和作品授权不同，账号内处理未回答全部下游许可问题。"
+  },
+  "ByteDance/ReviewEvidence": {
+    "norms": [
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/4-7-306e6aa05d/D18",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/6-2-49fe6a9a65/D20",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/14-4-6ee5d0ea3e/D25"
+    ],
+    "reading": "一般审核权与收到特定证据后的处理路径不同。"
+  },
+  "Platforms/LinkedMeasures": {
+    "norms": [
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-7-555e00f64e/D05",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-7-555e00f64e/D06",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-10-3676fe8c76/D09",
+      "Alibaba/Taobao/CN/ServiceAgreement/Effective20250902Ha381792e/6-4-f887022465/T14"
+    ],
+    "reading": "两平台的关联措施均有范围和条件，不能直接推导必然联动。"
+  },
+  "Apple/Availability": {
+    "norms": [
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-Sales-and-Rentals-3e6ac18af7/A09",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/F-Apple-Arcade-232adf13b5/A11",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/H-48eb4e29b1/A12",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/H-36ce64d8f5/A13",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/O-In-App-Purchases-03e0df642a/A25"
+    ],
+    "reading": "一般可用性受下架、到期和消耗型项目限制，Arcade 还依赖订阅。"
+  },
+  "Apple/SubscriptionOverlap": {
+    "norms": [
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/I-137be3a56d/A14",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/I-8f8564802b/A15",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/I-b87ffade47/A16",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/I-528eb3e31a/A17",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/I-5acec66956/A18",
+      "Apple/MediaServices/US/Terms/Updated20260914H991f0f7c/I-e3d32a1047/A19"
+    ],
+    "reading": "组合包不暂停原试用，扣费失败且未取消仍有未收款责任，两者都不推出延期。"
+  },
+  "Microsoft/BalanceExceptions": {
+    "norms": [
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Purchases-4086d59cbc/P06",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Certifications-5030468e6c/P10",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Account-Balance-3cd4174b68/P11",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Account-Balance-b9ef23bc45/P12"
+    ],
+    "reading": "购买例外排除它们，实际入账未用余额或取得认证另有保护。"
+  },
+  "Microsoft/GuardianConsent": {
+    "norms": [
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity-policy-e99352861d/P02",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity-policy-ca4c0dcacb/P03",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Family-Accounts-62d0024018/P14",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Legal-Requirements-710154aef7/P15",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-533b685b05/M05"
+    ],
+    "reading": "若不活跃的成人账号为仍活跃的未成年人账号提供了同意，政策明确保护成人账号免于仅因不活跃而关闭。孩子账号关闭或转为普通账号时，要重新判断。账号仍开放不能证明它活跃。"
+  },
+  "Microsoft/DisplayLag": {
+    "norms": [
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-e0a46d4563/M04",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Subscriptions-7dc8f387e2/P07",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Accounts-Payable-3707b7e77f/P13",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Current-Activity-Status-5b3a14e434/P16"
+    ],
+    "reading": "显示可滞后三十天，不能推断后台也同样滞后。"
+  },
+  "Microsoft/ClosureGrounds": {
+    "norms": [
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-ii-d0470b9fcd/M08",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-iv-1-4086217231/M09",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-iv-1-f6cfee0baa/M10",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-iv-1-4bbb1a4a7d/M11",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-a-iv-2-8be58e3a97/M12",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-b-iv-7f3da9d0b0/M15",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity-policy-8afa459ec5/P04",
+      "Microsoft/Account/US/ActivityPolicy/Effective20190830Hc9f0d74c/Activity-policy-75c209b2a1/P05"
+    ],
+    "reading": "主动申请的暂停窗口不能推给风控、违约或不活跃关闭。"
+  },
+  "Microsoft/Quota": {
+    "norms": [
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-e-f1c26c508c/M19",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/4-e-602ab5de99/M20",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/14-k-i-cf2077ba9c/M21",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/14-k-iii-3167b6d971/M22",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/14-k-iii-be311627b8/M23"
+    ],
+    "reading": "若把 OneDrive 的未响应解释为发出即可，受限邮箱是唯一投递路径时可出现未收到却满足处置条件。Outlook.com 的后续处置明确要求收到。"
+  },
+  "Microsoft/Rewards": {
+    "norms": [
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/14-m-ix-311dcf8828/M24",
+      "Microsoft/Account/US/ServicesAgreement/Effective20260930H87c0e478/14-m-ix-2496326824/M25"
+    ],
+    "reading": "在两档分别累计且没有提额的读法下，旧版总额超限而新版未超限，恰好发生在总计超过 55 万、自营不超过 155 万且授权第三方不超过 55 万时。"
+  },
+  "Storefronts/BetaTime": {
+    "norms": [
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Where-Refunds-Apply-918589f999/S01",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Steam-Refunds-b6967ad572/S02",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Titles-Purchased-Prior-to-Release-25cd3e4028/S03",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Abuse-427f6d17f5/S10",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Purchases-Made-Outside-of-Steam-VAC-Bans-4e6d4f449f/S11",
+      "Valve/Steam/US/SubscriberAgreement/Updated20260910H726b71a6/3-I-94bd155a28/V02",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Policy-coverage-3a5b4e3de0/E01",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Refund-types-05b877c194/E02",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Eligibility-PC-Mac-c2a8920616/E03",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Eligibility-exclusions-f1c6829156/E04",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/PC-Mac-pre-purchases-25774e42f9/E05",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Early-access-or-beta-78c1da9cf8/E06",
+      "EpicGames/Account/US/Terms/Effective20260910H06899ba6/Scope-287d2738f9/K01"
+    ],
+    "reading": "只比较时长，差异恰在其他计时不足 120 分钟、加上测试却达到 120 分钟时。"
+  },
+  "Storefronts/Preorder": {
+    "norms": [
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Titles-Purchased-Prior-to-Release-25cd3e4028/S03",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Titles-Purchased-Prior-to-Release-5965d30e05/S04",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Eligibility-PC-Mac-c2a8920616/E03",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-5-44ef57e812/N02",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-6-fe51b967e1/N03",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Pre-orders-3327263bd6/C02",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Pre-orders-ac35a6e562/C03"
+    ],
+    "reading": "即使按对付款起算最宽、对发售起算最严的端点，发售不到 336 小时且付款已过 336 小时，两个期限仍分开。"
+  },
+  "Storefronts/GiftRoute": {
+    "norms": [
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Where-Refunds-Apply-918589f999/S01",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Refunds-on-Gifts-e571a1e41a/S09",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Refund-types-05b877c194/E02",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Gifts-252154b80a/E09",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Refund-method-aa7fb9e409/E12"
+    ],
+    "reading": "到期未领或接受前下架，既未拒收也不满足重复拥有条件时，若自动退给送礼人一定等于自动原路退回，政策与帮助说明无法同时满足。区分接收人和渠道可消除这个逻辑矛盾。",
+    "supplements": [
+      {
+        "url": "https://store.epicgames.com/news/gifting-now-available-on-egs",
+        "section": "How Gifting Works",
+        "checked_on": "2026-12-13",
+        "symbol": "explained",
+        "scope": "ownership"
+      },
+      {
+        "url": "https://www.epicgames.com/help/c-32735058/c-36403860/epic-games-store-a26291732",
+        "section": "Gift refund exceptions",
+        "checked_on": "2026-12-13",
+        "symbol": "explained",
+        "scope": "expiry and delisting"
+      }
+    ]
+  },
+  "Storefronts/Renewal": {
+    "norms": [
+      "Valve/Steam/US/SubscriberAgreement/Updated20260910H726b71a6/3-I-94bd155a28/V02",
+      "Valve/Steam/US/SubscriberAgreement/Updated20260910H726b71a6/9-B-1639f0bb04/V03",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Renewable-Subscriptions-f550d26631/S06",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Renewable-Subscriptions-6bdf4d0511/S07",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-5-44ef57e812/N02",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-11-429e82b291/N05",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-12-15e74d7366/N06",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Subscription-services-a5ba3e2e25/C05",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Subscription-services-5be9c49663/C06",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Subscription-services-a3b272e20a/C07"
+    ],
+    "reading": "试用时长会缩短付费后的剩余窗口。对于 Steam，在 48 小时以内也须检查游戏与会员权益使用。"
+  },
+  "Storefronts/Wallet": {
+    "norms": [
+      "Valve/Steam/US/SubscriberAgreement/Updated20260910H726b71a6/3-C-a44f459cb1/V01",
+      "Valve/Steam/US/SubscriberAgreement/Updated20260910H726b71a6/3-I-94bd155a28/V02",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Steam-Wallet-Refunds-a1ec6f4b41/S05",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Epic-account-balance-17a6b48cc5/E10",
+      "EpicGames/Store/US/License/Updated20250115H1c48fdb5/9-f341f3776e/L01",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/7-3-3f59ed0566/N01",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-5-44ef57e812/N02",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Wallet-top-ups-c84da6f43f/C08"
+    ],
+    "reading": "把充值限制直接复制到商品，会漏掉商品符合条件而充值本身不符合的全部情形。"
+  },
+  "Storefronts/Reprice": {
+    "norms": [
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Where-Refunds-Apply-918589f999/S01",
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Abuse-427f6d17f5/S10",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Eligibility-PC-Mac-c2a8920616/E03",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Sale-2d07961afb/E08",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Epic-Rewards-6a49275c79/E11",
+      "EpicGames/Store/US/License/Updated20250115H1c48fdb5/11-2-1e110a0095/L02",
+      "EpicGames/Store/US/License/Updated20250115H1c48fdb5/11-2-e55e875429/L03",
+      "EpicGames/Store/US/License/Updated20250115H1c48fdb5/11-2-2864e27df6/L04",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-5-44ef57e812/N02",
+      "Sony/PlayStation/US/Terms/Observed20261213H113492b6/8-9-4817798a00/N04",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Games-and-game-add-ons-dc68726a04/C01"
+    ],
+    "reading": "在全额奖励支付、价格确有下降的模型中，重购仍需补款恰在新价大于零、旧奖励过期且没有有效延期时。"
+  },
+  "Storefronts/BundleTime": {
+    "norms": [
+      "Valve/Steam/US/RefundPolicy/Updated20240423He5e19d06/Refunds-on-Bundles-a27df999d3/S08",
+      "EpicGames/Store/US/RefundPolicy/Observed20261213H5b1a1a50/Pre-purchased-bundles-abd304d1d6/E07",
+      "Sony/PlayStation/US/Cancellation/Observed20261213H4ce8a8f9/Promotional-bundles-bdcc66900f/C04"
+    ],
+    "reading": "分开计算会漏掉两项都不足 120 分钟但总和至少 120 分钟的组合。"
+  },
+  "ByteDance/DraftScope": {
+    "norms": [
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-1-c3588c7991/H01",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-2-1-e34b737a3c/H02",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-2-2-a0ed496889/H03",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-3-5513e48325/H04",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-5-a8ffa3f177/H06",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-6-b77bcf8f28/H07",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/2-3-1e6dd2d7b5/F01",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/10-1-902dc02806/F05",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/10-2-70b5e978c4/F06"
+    ],
+    "reading": "把固定用途、发布平台和草稿复查结果逐项取交集。付费服务另有书面同意条件，只有其余检查全过、没有另行书面同意时，标记算不算例外才改变答案。"
+  },
+  "ByteDance/ComponentGrant": {
+    "norms": [
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-2-2-a0ed496889/H03",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-4-5cb12a35b4/H05",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-7-087e56b3d3/H08",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-导语-1-39521cbabb/H09",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-14-15-3c8086e444/H11",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/6-2-0cc1799ae0/U01",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/11-2-17c6152f43/U02",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/11-3-f635b46416/U03",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-2-4c19344f7c/D22",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23"
+    ],
+    "reading": "对任何组成部分清单，逐项要求转授与这里抽取的 AI 输入权源条件等价。只有缺少转授的部分都能限制在成片内，排除清单才可行。"
+  },
+  "ByteDance/BeforePublish": {
+    "norms": [
+      "ByteDance/Douyin/CN/PrivacyPolicy/Effective20260918H8610cfc4/1-3-1-发布前-df76ff0916/I01",
+      "ByteDance/Jianying/CN/PrivacyPolicy/Effective20261106Hf42121fb/1-7-2-d8db880da6/Y03",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/11-3-f635b46416/U03",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/2-3-1e6dd2d7b5/F01",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/10-4-ff47dc6482/F07"
+    ],
+    "reading": "在三种终局中，把暂存也计为上传发布与要求发布成功两种读法，恰好在已暂存且取消或失败时分歧。删除义务与实际清除分开。"
+  },
+  "ByteDance/RemixControls": {
+    "norms": [
+      "ByteDance/Douyin/CN/PrivacyPolicy/Effective20260918H8610cfc4/3-1-4-2-相关设置-53fc1edb4b/I02",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-5-a16d3d7e98/D24",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-4-5cb12a35b4/H05",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-12-8b6f68187e/H10",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-14-15-3c8086e444/H11",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/11-5-4ac3261d37/U04"
+    ],
+    "reading": "只看下载提取和合拍复用两条路径。关闭下载后，剩余条件恰为合拍开放且确实能复用该素材。"
+  },
+  "ByteDance/CopyRecall": {
+    "norms": [
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/7-3-0dccd061f0/H12",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/7-4-3493214ab6/H13",
+      "ByteDance/Jianying/CN/PrivacyPolicy/Effective20261106Hf42121fb/1-6-1-1-3-74ad111057/Y01",
+      "ByteDance/Jianying/CN/PrivacyPolicy/Effective20261106Hf42121fb/1-6-2-8a2cff6083/Y02",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-5-a16d3d7e98/D24"
+    ],
+    "reading": "对任意副本集合，即时删除方案存在当且仅当每一份目标副本都能立即控制。替代方案要求每份可控或可联系，联系不保证删除。"
+  },
+  "ByteDance/CloudSpace": {
+    "norms": [
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/4-1-2-5-d95c3c2b97/F02",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/4-2-2-4-21e97befd4/F03",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/8-1-8-3-3-d4256604fd/F04",
+      "ByteDance/Jianying/CN/PrivacyPolicy/Effective20261106Hf42121fb/1-6-1-1-3-74ad111057/Y01"
+    ],
+    "reading": "以离散单位计，容量为正且实际释放量至少是已用量加一减去上限时才有富余，结果最低取零。文件能放下还取决于大小。"
+  },
+  "ByteDance/PriceNotice": {
+    "norms": [
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-导语-1b6e456574/F08",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-1-38e5baa94a/F09",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-4-1823ba2a19/F11",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-5-e2c2ef74ea/F12",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-6-47081b06cd/F13"
+    ],
+    "reading": "模型以连续 120 小时演示五天。提醒恰好提前五天时，新价获知也满五天，当且仅当获知时间不晚于提醒。极端例只剩一小时。"
+  },
+  "ByteDance/RenewalOrder": {
+    "norms": [
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-导语-1b6e456574/F08",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-1-38e5baa94a/F09",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-3-2-4-e121a43469/F10",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-4-1823ba2a19/F11",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-5-e2c2ef74ea/F12",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-6-47081b06cd/F13",
+      "ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/续费附录-7-末段-0e62089a8d/F14"
+    ],
+    "reading": "已有授权且退订不晚于本笔指令时，两种存续读法才会分开。这里只检验存续条款，退订后能否新发起还受停止续费规则约束。若最初授权早于新价通知、同刻退订优先、仅具体指令存续，要让窗口内任意时刻退订都能阻止该笔指令存续，发单不得早于窗口终点。"
+  },
+  "ByteDance/OrderSync": {
+    "norms": [
+      "ByteDance/Douyin/CN/PrivacyPolicy/Effective20260918H8610cfc4/1-6-5-345d8ca762/I03",
+      "ByteDance/Jianying/CN/PrivacyPolicy/Effective20261106Hf42121fb/1-10-4-b357fa5387/Y04"
+    ],
+    "reading": "至少拒绝一家，且存在来自未拒绝方的原本可见订单，两种隐藏范围才不同。停止展示与删除历史记录分开。"
+  },
+  "ByteDance/CloudLink": {
+    "norms": [
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-1-3-e4a8abc2ab/VD01",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-4-e5e18865d0/VD02",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-10-1c84590962/VD03",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-5-d6a262666c/VC02",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/Scope-bf9d10ab31/DB01",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/Scope-211dcf44e9/AC01"
+    ],
+    "reading": "当个人账号仍有效时，两种成功完成后的结果不同。普通旧账号保持独立，注销申请不等于注销完成。"
+  },
+  "ByteDance/QuietBill": {
+    "norms": [
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-6-183182ebaf/VC03",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Quiet-period-1c19d51d27/VE04",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/III-d4ac9d538b/VD04",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-11-dbec6c127e/VD05",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-10-1c84590962/VD03"
+    ],
+    "reading": "固定暂停状态且没有外部干预时，能重新提交当且仅当云端恢复登录且豆包身份可用，或另有清偿渠道。"
+  },
+  "ByteDance/ExitBalance": {
+    "norms": [
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-3dc7df97c9/VE01",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Balance-64f3365511/VE02",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Rejection-7e38248aa2/VE03",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/2-9cbe8a6dfe/AC02"
+    ],
+    "reading": "按发起前检查、发起即放弃的读法，尚有权益且实际发起、没有另行约定时，两项条件会相遇。"
+  },
+  "ByteDance/LoginScope": {
+    "norms": [
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/Scope-bf9d10ab31/DB01",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/1-4-a-b-c63a492e95/DB02",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/1-4-c-f484d41e3e/DB03",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/5-3-0c67f8fce6/DB04",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/Scope-211dcf44e9/AC01",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/4-26a8d4332d/AC03",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-1-552440199b/G01"
+    ],
+    "reading": "同一登录条件与不同内容范围可以同时成立。脱离默认规则也不证明已经传输。"
+  },
+  "ByteDance/GuestHistory": {
+    "norms": [
+      "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76/1-ID-5eb3e7260d/AT01",
+      "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76/1-Link-627b280f5e/AT02",
+      "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76/1-Guest-3ec1730eb0/AT03",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/8-3-f9acbe3ab4/G06",
+      "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4/3-10-e9fefd99da/Z02"
+    ],
+    "reading": "若指同一历史且同步意味着能找回，宽读仅在设备游客这一类产生冲突。限定为头条虚拟身份可消除这一冲突。"
+  },
+  "ByteDance/MemoryLag": {
+    "norms": [
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-2-7-719155bbf8/G02",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/6-2-5be94a972c/G03",
+      "ByteDance/Doubao/CN/Memory/Observed20261213H45ee59ce/FAQ-1-97ab9bb011/MI01",
+      "ByteDance/Doubao/CN/Memory/Observed20261213H45ee59ce/FAQ-4-1-e3581d5a9f/MI02",
+      "ByteDance/Doubao/CN/Memory/Observed20261213H45ee59ce/FAQ-4-2-03d50305a7/MI03"
+    ],
+    "reading": "每条记录最终停止被引用，与所有记录都有同一个已知完成期限，是两个不同命题。"
+  },
+  "ByteDance/MixedReply": {
+    "norms": [
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-1-2-fde4b5d17b/MT01",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-4-fd48bd8f89/MT02",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-5-6-39f96603a7/MT03",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-11-105ef522f9/G04",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/9-2-7206f41bcd/B04"
+    ],
+    "reading": "对任意非空来源清单，两种排除方法只在同时含已关闭与未关闭来源时分歧。"
+  },
+  "ByteDance/ScreenScope": {
+    "norms": [
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-10-2-95e4e21cfd/G05",
+      "ByteDance/PICO/CN/Environment/Observed20261213H88b48767/III-3-27da9ca7ff/PE01",
+      "ByteDance/PICO/CN/Environment/Observed20261213H88b48767/III-4-1d75601d25/PE02",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-1-2-fde4b5d17b/MT01",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-4-fd48bd8f89/MT02",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-5-6-39f96603a7/MT03"
+    ],
+    "reading": "已截取且处理前提满足时，设备单独判断与双重同意只在设备开、账号关时分开。"
+  },
+  "ByteDance/EmbeddedOutput": {
+    "norms": [
+      "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76/2-Use-55b2889842/AT04",
+      "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76/2-Priority-17922a3afb/AT05",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/2-2-3-a595467061/B01",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/6-4-a33520c206/B02",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/9-1-ad91b5c4eb/B03",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/8-3-f9acbe3ab4/G06"
+    ],
+    "reading": "只看列明的三项障碍，其他两项都满足时，商业用途才让生成入口改变结果。"
+  },
+  "ByteDance/DestinationScope": {
+    "norms": [
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-3-5513e48325/H04",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-5-a8ffa3f177/H06",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-7-087e56b3d3/H08",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-14-15-3c8086e444/H11",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/3-7-ecd4c7cef3/X01",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/3-9-89a091cdb6/X02",
+      "ByteDance/Xigua/CN/PrivacyPolicy/Effective20260813H7abd1410/3-1-3-4-ed198e65ba/XP01",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-11-d36adbce2f/O03"
+    ],
+    "reading": "对每一种可能分发都安全，当且仅当全部候选去向都在许可内。没有推定每条作品都会被同步。"
+  },
+  "ByteDance/PartnerRoute": {
+    "norms": [
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-4-5-37245cf7f1/O01",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-7-0fef8e3530/O02",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-11-d36adbce2f/O03",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-13-14-1fea3e05fe/O04",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/3-9-89a091cdb6/X02",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-9-473ed8f6ff/D08"
+    ],
+    "reading": "区分申请任务、已加入后必要条件和抖音端后续收益。第 59 秒和第 60 秒可得不同结果。"
+  },
+  "ByteDance/RemovalPower": {
+    "norms": [
+      "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4/3-8-c6e7734382/Z01",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/3-9-89a091cdb6/X02",
+      "ByteDance/Xigua/CN/PrivacyPolicy/Effective20260813H7abd1410/3-1-3-4-ed198e65ba/XP01",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-13-14-1fea3e05fe/O04",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/3-9-473ed8f6ff/D08"
+    ],
+    "reading": "只给出可选择的同步权力时，只要有一份外发副本，就存在未全删的模型。若逐站回执真实且齐全，才足以排除这个反例。"
+  },
+  "ByteDance/FriendPaths": {
+    "norms": [
+      "ByteDance/Toutiao/CN/PrivacyPolicy/Effective20261021H5eefc492/1-4-2-a-b-f6bba4da43/ZP01",
+      "ByteDance/Toutiao/CN/PrivacyPolicy/Effective20261021H5eefc492/1-4-2-c-63e2f8b926/ZP02",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-1-552440199b/G01"
+    ],
+    "reading": "若双方同意路径不成立，模型里出现同一结果就必须另有来源。实际来源未知，不能据此断定平台遵守或违反规则。"
+  },
+  "ByteDance/InputRights": {
+    "norms": [
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/9-1-ad91b5c4eb/B03",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/9-2-7206f41bcd/B04",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/9-3-3b846aaedf/B05",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/6-2-0cc1799ae0/U01",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-导语-1-39521cbabb/H09",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-2-4c19344f7c/D22",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23"
+    ],
+    "reading": "固定同一组件且基础许可有效时，第二道检查失败恰因至少一项既非自有又缺转授权。这只是对输入保证的比较。"
+  },
+  "ByteDance/DelayedBillRelinking": {
+    "norms": [
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-4-e5e18865d0/VD02",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01"
+    ],
+    "reading": "同一关联账号、同一次注销。将关闭完成解释为到达 closed，延迟出账导致欠费的分支按失败处理。未纳入重提和人工干预。"
+  }
+}

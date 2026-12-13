@@ -1,0 +1,62 @@
+[
+  {
+    "clause": "1-ID-5eb3e7260d",
+    "id": "AT01",
+    "article": "1 · ID",
+    "modality": "流程",
+    "actor": "头条内豆包",
+    "when": "登录头条首次使用时",
+    "effect": "建立虚拟身份，头条注销后其对话不可找回",
+    "start": 248,
+    "end": 469,
+    "span_sha256": "5eb3e7260d4d983c1265cb72d852b0942b0e61da973be5e5546d064ccb0ace35"
+  },
+  {
+    "clause": "1-Link-627b280f5e",
+    "id": "AT02",
+    "article": "1 · Link",
+    "modality": "流程",
+    "actor": "头条内豆包",
+    "when": "授权绑定独立豆包时",
+    "effect": "描述未登录记录同步与跨端查看，可退出解绑，效果可能随升级变化",
+    "start": 470,
+    "end": 712,
+    "span_sha256": "627b280f5e5cb10ddf90404d93b96d254aa3d5e5fe9dadf16fea1b2f54804eaf"
+  },
+  {
+    "clause": "1-Guest-3ec1730eb0",
+    "id": "AT03",
+    "article": "1 · Guest",
+    "modality": "限制",
+    "actor": "头条内豆包",
+    "when": "未登录头条使用时",
+    "effect": "记录临时关联设备，登录头条、换设备或卸载后不可找回",
+    "start": 713,
+    "end": 801,
+    "span_sha256": "3ec1730eb0de2657c44ab534a2568d2c36c4866ac8a5defa27a10f69f4a1fa93"
+  },
+  {
+    "clause": "2-Use-55b2889842",
+    "id": "AT04",
+    "article": "2 · Use",
+    "modality": "禁止",
+    "actor": "用户",
+    "when": "使用头条内豆包输出时",
+    "effect": "限于参考，排除商业使用等用途",
+    "start": 802,
+    "end": 939,
+    "span_sha256": "55b288984207b11eae953383f3bc8b8013f500259277ced8ec2c371bd2947bea"
+  },
+  {
+    "clause": "2-Priority-17922a3afb",
+    "id": "AT05",
+    "article": "2 · Priority",
+    "modality": "义务",
+    "actor": "用户",
+    "when": "传播生成内容或专项与一般规则不一致时",
+    "effect": "传播要显著提示并保留既有标识，专项规定优先",
+    "start": 1044,
+    "end": 1516,
+    "span_sha256": "17922a3afb9c90bfcdb38b403b2ec4763bf9fce95d408570f0cdc502d4bfc76c"
+  }
+]

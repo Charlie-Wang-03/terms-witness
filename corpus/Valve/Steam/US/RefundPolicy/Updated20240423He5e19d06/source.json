@@ -1,0 +1,20 @@
+{
+  "id": "steam-refunds-us-e5e19d067474f95e",
+  "agreement_id": "steam-refunds-us",
+  "official_url": "https://store.steampowered.com/steam_refunds/?l=english&cc=us",
+  "retrieval_url": "https://store.steampowered.com/steam_refunds/?l=english&cc=us",
+  "observed_at": "2026-12-13T14:45:54.5088853+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2024-04-23",
+  "date_evidence": "Update date from page label. No universal effective date established. Publication date not identified.",
+  "raw_sha256": "e5e19d067474f95efbe1a42222edb5209f432623e0bdd7f23f527beec7017794",
+  "normalized_sha256": "01d0602b91eb21bf6a5c039c00a89281b39db11b7de76c65c939eb030becbbbc",
+  "raw_bytes": 36339,
+  "normalized_bytes": 7626,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}
