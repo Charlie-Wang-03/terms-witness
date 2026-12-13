@@ -1,0 +1,105 @@
+{
+  "documents": {
+    "H": {
+      "version": "jianying-assets-cn-f33f7ffa70f05537",
+      "spans": {
+        "H@362": "716afcdeea0ecfd60923cb3a268450acea795f8ee2e416efe025ae1a3756ad55",
+        "H@1283": "ef11033d0949f6428c26a6287612f6761780ad9c5a847bc3684afcbbd5acb704",
+        "H01": "c3588c799116e790841200f90aef7313b8239a00c2244291cae74161fe609a04",
+        "H02": "e34b737a3c9fb2b4fe10d804fd09727dbf808131a185696f0988908c7a760782",
+        "H03": "a0ed4968898ac83d3139c2eead47bcb0c0f904263a75dc1a7d576fa427f9b761",
+        "H04": "5513e48325c53ee45f5420477001b33717bf009fb80a67372c7045642bac5f3b",
+        "H07": "b77bcf8f282632721ccc3e83fb1820f1aa3d0b957ee631577d0b890077a193be",
+        "H08": "087e56b3d37fde2be89cb9c5c96a5c9bced12690f7a11e7414a108f81a10189a",
+        "H@8321": "abeea36fd342341dc8586b4da1094388972a055684c0346c17b290441ed7b29b",
+        "H06": "a8ffa3f177ee3aef117ed612027eadbb3bf32b35bca716a19f5e18ee8098b0e5",
+        "H@4016": "ba12692310688114ec452a46f5cf8696e9f6e2fccf66144f64f32ba21a774c0d",
+        "H@5200": "cb6e3327d30f432e56f386f98ff469338363b45c303bfa3850441fa63bef7bf5",
+        "H11": "3c8086e4440e8731909190e0a2273434babdf015c22e2e08100ae2e0cf356c82"
+      }
+    },
+    "F": {
+      "version": "jianying-membership-cn-f0025edc93636c55",
+      "spans": {
+        "F@1137": "d738b55cb152cccf6652d24fe48b66015d44e625ccdfbb3e7b3f6eed806f4a0a",
+        "F01": "1e6dd2d7b5fe6b28d57e12d84e771f2c93578758d5bede090d9eff1f29544683",
+        "F05": "902dc02806427fcff7292ea77cc2147fe057ea42bf991474624e315a8c2fc10d",
+        "F06": "70b5e978c454daba689a3d6fed59d42a338ca35612388720a3088f541cc0d542"
+      }
+    },
+    "E": {
+      "version": "epic-store-refunds-us-5b1a1a509a892c8f",
+      "spans": {
+        "E01": "3a5b4e3de04b1655f595208e7460c4e74e2b1e9c7fac03e2eb3f3a6a72628d7e",
+        "E02": "05b877c1945c09b223ac98a473cae2666fb33ff1bf172f5a6b941d411e3e296e",
+        "E03": "c2a8920616c1d8ecd6f0aad8a30774d0b1ccee2671f3013fe669cf5c54874a1d",
+        "E@2320": "1aace571e839cdd329e314adf1f880fed7a02a7687707cfc487b8f1f47be3900",
+        "E04": "f1c68291561c6ea01361109684620a327d44b997bd727f1ee5b335f3f6dbf196",
+        "E09": "252154b80a1873c9f005ea510a2f5dd5597151625ca8bd182e9db5e535a8ab99"
+      }
+    },
+    "L": {
+      "version": "epic-store-eula-us-1c48fdb592fc8959",
+      "spans": {
+        "L@2702": "51d118cf4e7acec4dc2d22fcf4669d985d062701b49995df1106b1ae3fbaf383",
+        "L@16959": "786e00d74e8799bc8ea1a15065a967ea6deec80de84e5ce2c33d4eb8fec667ed",
+        "L@50324": "c37e3a0c7b3918d6b229683158e7f04b616d8440175d0832524a03ceed508a8a",
+        "L01": "f341f3776e259216676b761af1282be8bec76b1aea7c24e67b3773305747de9f"
+      }
+    },
+    "K": {
+      "version": "epic-terms-us-06899ba638435d18",
+      "spans": {
+        "K01": "287d2738f922480d64477b95250cd445b2e5b23ee5ec70012f82838ae3faba1e"
+      }
+    }
+  },
+  "models": {
+    "Jianying": {
+      "scope": [
+        "H@362",
+        "H@1283",
+        "F@1137",
+        "H01",
+        "H02"
+      ],
+      "licenseGate": [
+        "H03",
+        "H04",
+        "H07",
+        "H08"
+      ],
+      "vote": [
+        "H@8321",
+        "F01"
+      ],
+      "book": [
+        "H06",
+        "H@4016",
+        "H@5200",
+        "H11",
+        "F05",
+        "F06"
+      ]
+    },
+    "Epic": {
+      "scope": [
+        "L@2702",
+        "K01",
+        "L@16959",
+        "L@50324"
+      ],
+      "eligible": [
+        "E01",
+        "E02",
+        "E03",
+        "E@2320",
+        "E04",
+        "E09"
+      ],
+      "excluded": [
+        "L01"
+      ]
+    }
+  }
+}
