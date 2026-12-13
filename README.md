@@ -10,6 +10,8 @@ Start with the [beginner guide](https://charlie-wang-03.github.io/terms-witness/
 
 ## What is in this repository
 
+**[六份协议交叉研究 · 中文研究稿](research/phase2/README.md)** examines notice after loss of access, competing inactivity rules, software backups, shared purchases and other questions across the same six versions. This separate study tests proposed wording in Lean. Its candidate rules and proofs are outside the site and registry totals below.
+
 The [generated report](reports/implementation.md) and `uv run tw coverage` give combined totals and separate counts for the formal registry and [China platform research](research/china-platforms/README.md). A case can share sources and models with other cases. Shared versions and declarations count once within their collection. Coverage describes selected passages only. China drafts remain outside the approved findings list.
 
 The US cases examine a free-trial deadline, an inactivity exception for an active subscription and competing readings of a voluntary-closure deadline. The China cases examine Taobao account recovery, WeChat device licensing and the scope of Douyin's grant for nonpublic posts. These **research drafts** await independent review of the interpretation. They establish no company violation.

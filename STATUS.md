@@ -2,6 +2,16 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Six-agreement study, phase 2 (2026-12-13)
+
+Started from clean `ffeadff` on `codex/research-expansion`. Work is local on `codex/six-agreement-study`. The user authorized cross-clause analysis of the existing six snapshots, candidate rules and questions, formal models, counterexamples and proposed wording tests. No publication or external submission is in scope. The initial full check matched the six captures and 27 prior excerpts.
+
+Completed locally. The [Chinese study](research/phase2/README.md) maps 144 candidate rules to 119 distinct, sometimes overlapping source ranges. Of 31 questions, 14 have hand-written Lean models and 17 have textual screening only. The most useful follow-ups concern termination notices after Taobao account recovery, Microsoft storage notifications sent to a suspended mailbox, and protection during long account locks. Each depends on assumptions the text alone cannot settle. The draft tests wording changes and records alternative readings and false positives. It is separate from the site, original proof registry and existing China collection.
+
+- **Public technical check.** From the root, `python scripts/clean_gate.py` passed 16 steps including 28 tests, site generation and the new study check. See `artifacts/runs/clean-20261213T042834891297Z/execution.json`. This local Windows run used Python 3.12.10, uv 0.12.6 and Lean 4.36.0. The private cache was present. The new public step checked links and actual axiom dependencies without reading private sources. No hosted CI or cache-free checkout was run.
+- **Full source checks.** The existing 6 captures and 27 earlier excerpts matched in `artifacts/runs/release-20261213T042848052644Z/full_corpus.log`. Separately, `uv run --frozen --offline python research/phase2/check.py --full-source` matched the six raw and normalized hashes and all 144 rule locators. All 42 study declarations compiled and their reported dependencies were within the approved set. See `artifacts/runs/phase2-20261213T042854398941Z/execution.json` and the adjacent Lean log. uv warned about the local SSL certificate directory during the offline run.
+- **Review and publication.** Independent semantic review, any necessary legal review and publication approval remain pending. Next, verify actual alternate notification paths, treatment of locked accounts with active exceptions and the timing of subscription expiry. No private source text was added to the study and no remote changes were made.
+
 ## Research expansion, phase 1 (2026-12-13)
 
 Started from clean main at `865b330` on local branch `codex/research-expansion`. The user authorized removing fixed research and layout limits, revising project guidance and unifying bilingual browsing and counts. Phase 1 is complete locally. No new substantive case, push or deployment was in scope.
