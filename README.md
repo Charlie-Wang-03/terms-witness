@@ -14,6 +14,8 @@
 
 [跨企业盲测：四份新协议里，机器找到了什么？](research/holdout/README.md) · 拆解百度与 Dropbox 的三个候选，说明哔哩哔哩与 Google 零命中的原因和限制。
 
+[排除一个例子后，结论还站得住吗？](research/reasoning/README.md) · 穷举删除许可的替代理由，检验错价通知、授权排他性与条款优先级。
+
 [第二轮盲测 · 一条例外能免掉另一处义务吗？](research/transfer/README.md) · 对照美团、拼多多、Facebook 与 Amazon 的协议，查看跨段推导、失效见证和解盲后的追加证明。
 
 [从协议自动推导例外、账目、期限与授权边界](research/studies/derivation.md) · `uv run lean4terms discover --derive` 从八份协议中搜索条款组合，生成 Lean 证明，检查哪些结论会随前提改变。

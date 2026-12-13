@@ -2,6 +2,16 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Alternative witnesses, scoped mappings and license conflicts (2026-12-13)
+
+Starting from clean local main 6bcd97b. Local research only on the four existing transfer agreements. Preserve both frozen engines and trial records. The [research report](research/reasoning/README.md) covers finite alternative search, directional mappings with evidence, and scoped exclusivity and precedence. With the same 665 source rules, the new search rechecks 209 old questions, omits one unsupported reverse path and revisits a formerly excluded gate pair. Of 1,807 positive subsets, 696 satisfy the predicates (308 inclusion-minimal). The Facebook deletion example has 31 supporting combinations, five minimal. Under the additional common-boundary assumption, zero remain. All 16 scoped paths have negative controls. Five license groups, one modifier comparison and eight priority studies have source-linked Lean checks. No additional company or public write.
+
+From repository root, Python 3.12.10 and Lean 4.36.0. Earlier development runs reason-20261213T150228331438Z and reason-20261213T150634120115Z failed on missing decidable equality instances. Using the vocabulary's Boolean comparisons and deriving equality for the new decision type resolved them. The single-command replay, python research/reasoning/runner.py, ran 15:11:08–15:12:42 UTC. In artifacts/runs, infer-20261213T151109095313Z matched the frozen fingerprints and reason-20261213T151108948608Z exited 0. All four generated Lean files and result JSON files matched reason-20261213T150910873888Z byte for byte. See execution.json for proof dependencies and checks.json for four private snapshot re-extractions and 6 new plus 5 earlier inference tests, all exit 0.
+
+After normalizing the trailing blank line in Rights.lean, reason-20261213T151438427622Z checked the final code against the same fresh baseline (exit 0, matching result hashes and dependency audits).
+
+Separately, python scripts/clean_gate.py passed at clean-20261213T150722652960Z including 66 tests. The local release check release-20261213T151110558143Z passed full checks for the original six corpus versions. Formal checks do not establish the scope of preserved copies, actual external terms, or independent semantic and legal review. Next, seek review of those interpretations. Publication approval remains pending.
+
 ## Evidence-aware inference and a second transfer trial (2026-12-13)
 
 Started at clean local 088cd7a. Local-only work on consistent witnesses, typed semantics and clause links. Preserve the prior frozen engine. Calibration infer-20261213T143015904952Z reproduced all four first-pass baselines and checked 382 additional claims across three readings. Five synthetic tests passed. The program rejected the inconsistent arbitration and visibility witnesses under their stated assumptions. New sources unopened at freeze. No publication authorized.
