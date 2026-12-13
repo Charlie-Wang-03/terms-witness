@@ -3,7 +3,7 @@ from copy import deepcopy
 import unittest
 from unittest.mock import patch
 
-from lean4terms import agreements, inventory, studies
+from lean4terms import agreements, benchmark, inventory, studies
 
 
 class AgreementTests(unittest.TestCase):
@@ -49,3 +49,29 @@ class AgreementTests(unittest.TestCase):
         self.assertTrue(clause["selections"])
         self.assertTrue(by_number["12.2"]["targeted_properties"])
         self.assertFalse(by_number["12.2"]["selections"])
+
+    def test_deferred_guard_batch(self):
+        out = {"tables": [{"active": [[0]], "proof": "GuardBatch0"}, {"status": "budget"},
+                          {"active": [[1]], "proof": "GuardBatch1"}]}
+        src = "theorem GuardBatch1 : [verify slice0 [] hits0, verify slice2 [] hits2].all id = true"
+        with self.assertRaisesRegex(ValueError, "Incomplete verification"):
+            benchmark.bind_batches(out, src.replace("verify slice0", "absent"), {"GuardBatch1"})
+        with self.assertRaisesRegex(ValueError, "Duplicate verification"):
+            benchmark.bind_batches(out, src.replace("slice2", "slice0"), {"GuardBatch1"})
+        changes = benchmark.bind_batches(out, src, {"GuardBatch1"})
+        self.assertEqual(changes, {0: ["GuardBatch0", "GuardBatch1"]})
+        self.assertNotIn("proof", out["tables"][1])
+
+    def test_fixed_cohorts_and_locators(self):
+        base, _, _ = benchmark.select("baseline")
+        added, sample, baseline = benchmark.select("transfer")
+        self.assertTrue(set(base).isdisjoint(added))
+        records = inventory.load_all()
+        for key in added:
+            locators = [r["locator"] for r in inventory.entries(records[key], {})
+                        if r["kind"] not in inventory.LAYOUT]
+            self.assertEqual(len(locators), len(set(locators)))
+        with self.assertRaisesRegex(ValueError, "Benchmark engine drift"):
+            benchmark.verify({"engine": {}}, sample, baseline)
+        with self.assertRaisesRegex(ValueError, "Jianying/Membership"):
+            agreements.inspect("Jianying")

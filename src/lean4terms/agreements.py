@@ -9,6 +9,7 @@ from .corpus import ROOT, digest
 from .studies import load, module_path, require
 
 REGISTRY = load(inventory.HOME / "agreements.json")
+COMBINATIONS = load(inventory.HOME / "combinations.json")
 
 
 def namespace(key):
@@ -37,6 +38,15 @@ def structure():
                 set(names) == row["proofs"].keys(), "Agreement registry " + key)
         audited.add(module_path(proof).relative_to(ROOT).as_posix())
     require(len(audited) == len(REGISTRY), "Duplicate agreement proof module")
+    for module, claims in COMBINATIONS.items():
+        file = module_path(module)
+        names = re.findall(r"^theorem (\w+)", file.read_text(encoding="utf-8"), re.M)
+        require(module.startswith("Lean4Terms.Analysis.") and claims and
+                len(names) == len(claims) and set(names) == claims.keys(), "Combination registry")
+        for links in claims.values():
+            keys = {x.split(".")[0] for x in links}
+            require(len(keys) >= 2 and keys <= REGISTRY.keys(), "Missing editions in " + module)
+        audited.add(file.relative_to(ROOT).as_posix())
     return audited
 
 
@@ -117,6 +127,8 @@ def reconcile(key, doc, record):
         name, module = declarations[i]
         direct = [REGISTRY[key]["module"] + "." + p for p, deps in REGISTRY[key]["proofs"].items()
                   if name in deps]
+        direct.extend(module + "." + p for module, claims in COMBINATIONS.items()
+                      for p, deps in claims.items() if key + "." + name in deps)
         c.update(symbol=ns + "." + name, file=module_path(module).relative_to(ROOT).as_posix(),
                  targeted_properties=direct, end=j, sha256=h, topic=read[3], question=read[4], scope_hint=read[2],
                  selections=[rid for rid, lo, hi, _ in spans if lo < j and i < hi])
@@ -147,7 +159,7 @@ def extract(key, record, folder=None, log=None):
 def audit(folder):
     structure()
     log = {}
-    modules = [r["module"] for r in REGISTRY.values()]
+    modules = [r["module"] for r in REGISTRY.values()] + list(COMBINATIONS)
     invoke(["lake", "build", "Lean4Terms.Analysis", *modules], folder=folder,
            name="agreement-build", log=log)
     records = inventory.load_all()
@@ -163,6 +175,12 @@ def audit(folder):
         for model, deps in item["adapters"].items():
             prior[studies.MODELS[model]["module"] + ".witness"] = {ns + d for d in deps}
 
+    combined = {}
+    for module, claims in COMBINATIONS.items():
+        for prop, deps in claims.items():
+            combined[module + "." + prop] = {
+                namespace(k) + "." + d for k, d in (x.split(".") for x in deps)}
+    expected.update(combined)
     source = "import Lean\nimport Lean4Terms.Analysis\n"
     source += "".join(f"import {m}\n" for m in modules) + REACH
     names = sorted({**expected, **prior})
@@ -174,6 +192,9 @@ def audit(folder):
     axioms = audit_axioms(raw, set(names))
     reach = studies.unique(json.loads(s) for s in raw.splitlines() if s.startswith("["))
     require(set(names) == reach.keys(), "Missing agreement dependency data")
+    for name, deps in combined.items():
+        linked = {sym for sym in reach[name] if re.search(r"\.(art\w+|paragraph_\d+)$", sym)}
+        require(linked == deps, "Unmapped combined dependency " + name)
     for key, row in REGISTRY.items():
         ns = namespace(key) + "."
         for prop, direct in row["proofs"].items():
@@ -190,9 +211,13 @@ def audit(folder):
 
 
 def inspect(reference, locator=None, force=None):
+    def label(k):
+        _, _, _, product, _, name, _ = namespace(k).split(".")
+        return product + "/" + name
+
     matches = [k for k in REGISTRY if reference in
-               (k, namespace(k).split(".")[3], namespace(k), studies.SOURCES[k])]
-    require(len(matches) == 1, "Choose " + ", ".join(REGISTRY))
+               (k, label(k).split("/")[0], label(k), namespace(k), studies.SOURCES[k])]
+    require(len(matches) == 1, "Choose " + ", ".join(f"{k} ({label(k)})" for k in matches or REGISTRY))
     key, = matches
     invoke(["lake", "build", namespace(key) + ".Agreement"])
     doc = extract(key, inventory.load_all()[key])

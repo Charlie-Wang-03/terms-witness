@@ -1,0 +1,44 @@
+{
+  "Lean4Terms.Analysis.ByteDance.ServiceBoundaries": {
+    "assetAndWork": [
+      "H.art5_1",
+      "U.art11_3"
+    ],
+    "silenceBoundary": [
+      "VP.art5_1",
+      "VE.paragraph_2322",
+      "VE.paragraph_1571"
+    ],
+    "silenceCases": [
+      "VP.art5_1",
+      "VE.paragraph_2322",
+      "VE.paragraph_1571"
+    ],
+    "settlementBalance": [
+      "VP.art3_4_2",
+      "VP.art3_8",
+      "VE.paragraph_1610"
+    ],
+    "balanceCases": [
+      "VP.art3_4_2",
+      "VP.art3_8",
+      "VE.paragraph_1610"
+    ],
+    "erasureWindow": [
+      "VP.art12_7",
+      "VE.paragraph_2386"
+    ],
+    "deletionCases": [
+      "VP.art12_7",
+      "VE.paragraph_2386"
+    ],
+    "samePurge": [
+      "VP.art12_7",
+      "VE.paragraph_2386"
+    ],
+    "lateWindow": [
+      "VP.art12_7",
+      "VE.paragraph_2386"
+    ]
+  }
+}

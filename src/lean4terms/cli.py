@@ -38,7 +38,7 @@ def main(argv=None):
     semantics = sub.add_parser("semantics", help="replay semantic comparisons in Lean")
     semantics.add_argument("case", nargs="?", help="rules, account, renewal, funds, grant or erasure")
     agreement = sub.add_parser("agreement", help="inspect a standalone Lean agreement")
-    agreement.add_argument("reference", help="edition alias, product, namespace or version")
+    agreement.add_argument("reference", help="alias, product/agreement, namespace or version")
     agreement.add_argument("--clause", help="source number or @offset")
     agreement.add_argument("--force", help="filter e.g. duty, claim, permission, ban, power, priority")
     inv = sub.add_parser("inventory", help="inspect retained editions and intersect source ranges")
@@ -51,6 +51,8 @@ def main(argv=None):
     inv.add_argument("--reader", action="store_true", help="write a private offline reader to .cache")
     inv.add_argument("--markdown", action="store_true", help="print the metadata-only review sheet")
     discover = sub.add_parser("discover", help="search independent Lean agreement objects")
+    discover.add_argument("--cohort", choices=("baseline", "transfer"),
+                          help="rebuild a fixed sample using the benchmark engine")
     discover.add_argument("--replay", metavar="RESULTS", help="verify a previous results.json")
     analyze = sub.add_parser("analyze", help="search typed rulebooks and verify finite certificates in Lean")
     analyze.add_argument("--check", action="store_true", help="print the summary and local artifact path")
@@ -110,8 +112,13 @@ def main(argv=None):
     if args.command in ("discover", "analyze"):
         from . import analyzers, probes
         try:
-            result = (probes.run(args.replay) if args.command == "discover" else
-                      analyzers.run(args.check, args.replay))
+            if args.command == "analyze":
+                result = analyzers.run(args.check, args.replay)
+            elif args.cohort:
+                from . import benchmark
+                result = benchmark.run(args.cohort, args.replay)
+            else:
+                result = probes.run(args.replay)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         except (ValueError, KeyError, OSError) as exc:

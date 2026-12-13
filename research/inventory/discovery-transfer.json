@@ -1,0 +1,13 @@
+{
+  "versions": [
+    "jianying-cn-5fe246aee0255861",
+    "jianying-assets-cn-f33f7ffa70f05537",
+    "jianying-membership-cn-f0025edc93636c55",
+    "volcengine-terms-cn-a1335441f8fafb50",
+    "volcengine-products-and-services-cn-e3912308f8722e7a",
+    "volcengine-close-cn-f6167630e8d8d455"
+  ],
+  "input": "85b84f55b037aaab9f3d1b891a9fa4840200c322dbe16fbf0b2d4060af7876df",
+  "results": "88a56b496ddfe50d2c392c502bf5a6876c38847712ed20f9f6437c6f1d1bce26",
+  "certificate": "d8fcd32ec5ace779ced90c97c7cca1f06abd07be8771178a0f0b477b98037191"
+}

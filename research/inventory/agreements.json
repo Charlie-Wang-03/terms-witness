@@ -141,5 +141,171 @@
         "syncBasis"
       ]
     }
+  },
+  "U": {
+    "module": "Lean4Terms.Analysis.ByteDance.JianyingAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "uploadBoundary": [
+        "art11_2",
+        "art11_3"
+      ],
+      "distinctUpstream": [
+        "art6_2",
+        "art6_3",
+        "art11_2",
+        "art11_3"
+      ],
+      "closureAndCopies": [
+        "art3_8",
+        "art3_10"
+      ]
+    },
+    "adapters": {}
+  },
+  "H": {
+    "module": "Lean4Terms.Analysis.ByteDance.JianyingAssetLicense",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "independentBits": [
+        "art1_6",
+        "paragraph_42",
+        "art2_2"
+      ],
+      "linkedAssent": [
+        "art1_6",
+        "paragraph_42",
+        "art2_2"
+      ],
+      "consistentUse": [
+        "art1_6",
+        "paragraph_42",
+        "art2_2"
+      ],
+      "mixedWork": [
+        "art3_2_2",
+        "art3_5",
+        "art5_1"
+      ]
+    },
+    "adapters": {}
+  },
+  "F": {
+    "module": "Lean4Terms.Analysis.ByteDance.JianyingMembership",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "exceptionBoundary": [
+        "art6_5",
+        "art8_3_2",
+        "paragraph_17790"
+      ],
+      "noAutomaticRefund": [
+        "art6_5",
+        "art8_3_2",
+        "paragraph_17790",
+        "art5_4_8304"
+      ],
+      "paidButDissenting": [
+        "art1_3",
+        "art6_3"
+      ],
+      "noPurgeIsNotPreservation": [
+        "art4_1_2_5",
+        "art4_2_2_4",
+        "art8_3_3"
+      ],
+      "chargeAlreadyMade": [
+        "artAppendix6",
+        "paragraph_17790"
+      ],
+      "transferBoundary": [
+        "art5_4_8304",
+        "art6_2"
+      ],
+      "residualPower": [
+        "art5_4_8304",
+        "art6_2",
+        "art6_5_2",
+        "art6_5"
+      ],
+      "preserveOtherGrounds": [
+        "art5_4_8304",
+        "art6_2",
+        "art6_5_2",
+        "art6_5"
+      ]
+    },
+    "adapters": {}
+  },
+  "VT": {
+    "module": "Lean4Terms.Analysis.ByteDance.VolcengineTerms",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "operationsWithoutLending": [
+        "art1_2_2",
+        "art1_2_3"
+      ],
+      "noImplicitPurge": [
+        "art1_4_3",
+        "art1_4_2",
+        "art1_5_1"
+      ],
+      "purposeBoundary": [
+        "art2_6"
+      ]
+    },
+    "adapters": {}
+  },
+  "VP": {
+    "module": "Lean4Terms.Analysis.ByteDance.VolcengineProductsAndServices",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "shortfall": [
+        "art3_4_2"
+      ],
+      "postingAndSurvival": [
+        "art3_4_2",
+        "art3_8",
+        "art12_4"
+      ],
+      "specialRetention": [
+        "art12_7",
+        "art6_6"
+      ]
+    },
+    "adapters": {}
+  },
+  "VE": {
+    "module": "Lean4Terms.Analysis.ByteDance.VolcengineAccountCancellation",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "waiverDoesNotClearAccount": [
+        "paragraph_1610",
+        "paragraph_1800"
+      ],
+      "initiationIsNotApproval": [
+        "paragraph_1425",
+        "paragraph_1610",
+        "paragraph_2107"
+      ],
+      "authorityExceptionIsLocal": [
+        "paragraph_2386",
+        "paragraph_2819",
+        "paragraph_1039"
+      ]
+    },
+    "adapters": {}
   }
 }

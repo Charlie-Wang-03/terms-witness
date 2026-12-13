@@ -1,0 +1,19 @@
+{
+  "commit": "d69dd7ea7a8cda2b48a7a734963f2570d38967d3",
+  "versions": [
+    "doubao-cn-4741956f094e94ca",
+    "douyin-cn-12e8d0a130a2dae1"
+  ],
+  "engine": {
+    "Finite.lean": "0c99caa74039299ad2921a85046813d92fc2702687a948d6de5b09a6cb4cff8f",
+    "Probe.lean": "c4274bc9c8f00d911ba61d6daa641f34f161a3c229e6696d71bdc731ecc16f5d",
+    "certify.py": "70ff840eefbdbe3828ba943063a44a39865698a42169c0b1cc0bcdd71fe93e71",
+    "discovery.py": "6d9f4c3ca8577902b6a4a83095b4a13fb4c94a6df8192a12dfaedf1fee28c272",
+    "discovery_replay.py": "8d2702ceb5b2e640814944ff5279162c2b823d92ba20342411d6dfdb9b6f26b8",
+    "finite.py": "5c568c466eeb55220e5d77501cc45533b36244a0bfa9de3f9e340e9bb91518cc",
+    "probes.py": "b2cef929e82b66c080aab6559638113e5b08d212444227be3722b1d0d766c735",
+    "projection.py": "588edfbc491cf4dae149499c6448cf20866df6aa425c7316b18d3997efc5e678"
+  },
+  "input": "0312579859c997653cf428e88fb7f0fd4b0ce114356cc3254a4574df526159dc",
+  "results": "a52302f72f3da089975b731bc27132a1cf870870047117c1032a6f7e5574a179"
+}

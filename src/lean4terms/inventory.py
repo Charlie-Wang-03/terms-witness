@@ -162,6 +162,8 @@ def check_reading(k, rows, notes):
                 {"structure", "personal_candidate", "organization", "minor_or_guardian", "mixed"}
                 and all("@" not in ref or ref.rsplit("@", 1)[1] in studies.SOURCES for ref in next_docs),
                 f"{k} stale reading at {i}")
+    if k not in PILOTS:
+        return
     # Independent manual collation of the main sections and nested subitems.
     chapters = [int(r[3].rstrip(".、")) for r in rows if r[2] == "heading" and r[3]]
     require(chapters == list(range(1, (14 if k == "B" else 16) + 1)), k + " chapter sequence")
@@ -187,6 +189,7 @@ def load_all(full=False, regenerate=False):
     profiles = load(HOME / "profiles.json")
     require(docs.keys() == profiles.keys(), "Inventory edition profiles")
     spans = evidence(docs)
+    readings = set(PILOTS).union(load(HOME / "agreements.json"))
     result, pending = {}, {}
     for k, (path, v) in docs.items():
         folder = ROOT / "corpus" / path
@@ -202,8 +205,8 @@ def load_all(full=False, regenerate=False):
             if full:
                 require(doc == expected, k + " extraction or outline drift")
         validate(doc, v, profiles[k], spans[k], text)
-        notes = load(folder / "reading.json") if k in PILOTS else {}
-        if k in PILOTS:
+        notes = load(folder / "reading.json") if k in readings else {}
+        if k in readings:
             check_reading(k, doc["rows"], notes)
         result[k] = (doc, notes, spans[k], text)
     for file, content in pending.items():
@@ -221,21 +224,41 @@ def entries(record, links):
     review = load(HOME / "profiles.json")[k].get("review", {})
     section = base = sub = ""
     section_start = None
+    used = set()
+    appendix = False
+    expanded = notes and k not in PILOTS
     for i, j, kind, token, depth, h in doc["rows"]:
         label = token.rstrip(".、")
+        if expanded and kind == "appendix":
+            appendix = True
         if kind in {"heading", "appendix"}:
             section, section_start, base, sub = label, i, "", ""
         elif kind == "number":
             base, sub = label, ""
         elif kind == "item" and label:
-            if notes and label in ("i", "ii", "iii"):
+            if expanded:
+                parent = base or section
+                if re.fullmatch(r"\(\d+\)", label):
+                    sub = label
+                    label = parent + label
+                else:
+                    label = parent + sub + ("." if parent or sub else "") + label
+            elif notes and label in ("i", "ii", "iii"):
                 label = sub + "." + label
             else:
                 sub = label
-            if base and label.startswith("("):
+            if not expanded and base and label.startswith("("):
                 label = base + label
         elif kind == "paragraph" and base and notes:
             label = base + "@" + str(i)
+        elif expanded and kind in {"row", "cell"} and base:
+            label = base + "@" + str(i)
+        if expanded and kind not in LAYOUT and label:
+            if appendix:
+                label = "附录" + label
+            if label in used:
+                label += "@" + str(i)
+            used.add(label)
         item = dict(start=i, end=j, kind=kind, token=token, depth=depth, sha256=h,
                     section_start=section_start, section=section, locator=label or f"@{i}")
         if str(i) in review:

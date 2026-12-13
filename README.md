@@ -8,9 +8,11 @@
 
 [豆包与抖音的独立 Lean 协议](research/inventory/agreements.md) · `uv run lean4terms agreement Douyin --clause 3.12` 直接从协议对象查看收回权、提示义务和两种闲置判定。
 
+[剪映与火山引擎的六份独立协议](research/inventory/editing-cloud.md) · `uv run lean4terms discover --cohort transfer` 单独检验新样本，追踪转让例外、退款依据、关停结算与删除窗口。
+
 [同一张回执，为什么会有两种删除结果？](research/semantics/README.md) · `uv run lean4terms semantics erasure` 重放删除证据，也可对照续费时刻、授权链和待出账用量。
 
-[机器选出的反通知与举证问题](research/studies/discovery.md) · `uv run lean4terms discover` 从可独立导入的协议生成待证问题，重放候选并核验证书。
+[机器选出的反通知与举证问题](research/studies/discovery.md) · `uv run lean4terms discover --cohort baseline` 从豆包和抖音主协议生成待证问题，重放候选并核验证书。
 
 [通用分析器与重放指南](research/studies/analyzers.md) · `uv run lean4terms analyze --check` 检查规范冲突、目标可达性、共同履行及授权传递。
 

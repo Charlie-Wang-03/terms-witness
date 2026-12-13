@@ -39,11 +39,11 @@
 ## 复现和审查
 
 ```sh
-uv run --frozen --offline lean4terms discover
-uv run --frozen --offline lean4terms discover --replay artifacts/runs/discover-时间戳/results.json
+uv run --frozen --offline lean4terms discover --cohort baseline
+uv run --frozen --offline lean4terms discover --cohort baseline --replay artifacts/runs/baseline-时间戳/results.json
 ```
 
-第二行用首次输出的目录替换示例路径。根工程研究检查也会重跑。查阅本地日志时，从 `questions.md` 进入 `results.json` 的 `tasks` 和 `tables`，再用 `ids` 访问 `rules` 与 `source.refs`，可定位版本、条号、原文字符范围、哈希、Lean 符号和零基规则序号。条件表的整数按 `atoms` 从低位到高位编码，1 表示假定成立，0 表示假定不成立。未知事实允许两种世界，不能直接填 0。`invalid` 单列被事实约束排除的赋值，例如从未登录就不可能在同一期间既登录又使用。
+第二行用首次输出的目录替换示例路径。不指定样本时，根工程和命令行都搜索所有已登记的独立协议。新增六份的单独结果见[迁移检验](../inventory/editing-cloud.md)。查阅本地日志时，从 `questions.md` 进入 `results.json` 的 `tasks` 和 `tables`，再用 `ids` 访问 `rules` 与 `source.refs`，可定位版本、条号、原文字符范围、哈希、Lean 符号和零基规则序号。条件表的整数按 `atoms` 从低位到高位编码，1 表示假定成立，0 表示假定不成立。未知事实允许两种世界，不能直接填 0。`invalid` 单列被事实约束排除的赋值，例如从未登录就不可能在同一期间既登录又使用。
 
 - [投影](../../src/lean4terms/projection.py)给出事件、角色、事实蕴含和授权词汇。词汇挂在单个动作上，不指定任何条款对。时间、客体、渠道、用途关键词只用于查找。原协议没有逐项定义唯一资源标识，关联在假设为同一对象、同一期间和同一适用范围时才成立。三条优先规则的外部文件未绑定，不据日期自动替代。
 - [搜索](../../src/lean4terms/discovery.py)按有向行为、规则类型、解释及共享事实分组。只比较直接同名动作，联结局部触发与后续动作，未覆盖近义表达、任意长的跨产品因果链、金额与真实日历。无共同事实的义务可能仍竞争同一资源。每组上限 10 个布尔事实，本次最大 7 个。未建边、缺文和超界见 `excluded` 与 `source.pending`。
