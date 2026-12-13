@@ -86,7 +86,6 @@ def nav_links(locale, path, active):
     items = (
         ("index.html", "nav_home", "home"),
         ("cases.html", "nav_cases", "cases"),
-        ("china-platforms.html", "nav_china", "china"),
         ("guide.html", "nav_guide", "guide"),
         ("sources.html", "nav_sources", "sources"),
         ("method.html", "nav_method", "method"),
@@ -187,7 +186,7 @@ def render_home(locale, path, counts, versions, findings):
         )
     )
     versions_by_id = {v["id"]: v for v in versions}
-    cases = "".join(case_card(locale, path, f, i, versions_by_id) for i, f in enumerate(findings, 1))
+    cases = all_case_cards(locale, path, findings, versions_by_id)
     body = (
         '<section class="portal-hero"><div class="hero-copy">'
         f'<p class="eyebrow">{h(t(locale, "home_eyebrow"))}</p>'
@@ -209,10 +208,6 @@ def render_home(locale, path, counts, versions, findings):
         '<section class="editorial-section"><div class="section-head">'
         f'<div><p class="eyebrow">{h(t(locale, "selected_work"))}</p><h2>{h(t(locale, "selected_cases"))}</h2></div>'
         f'<p>{h(t(locale, "selected_cases_note"))}</p></div><div class="case-list">{cases}</div></section>'
-        '<div class="reading-path-callout">'
-        f'<h2>{h(t(locale, "china_home_title"))}</h2><p>{h(t(locale, "china_home_body"))}</p>'
-        f'<a href="{link(path, route(locale, "china-platforms.html"))}">'
-        f'{h(t(locale, "china_home_link"))} →</a></div>'
         '<aside class="boundary-note"><span class="note-rule"></span>'
         f'<div><strong>{h(t(locale, "boundary_title"))}</strong><p>{h(t(locale, "boundary_text"))}</p></div>'
         f'<a href="{link(path, route(locale, "method.html"))}">{h(t(locale, "read_method"))} →</a></aside>'
@@ -303,7 +298,7 @@ def render_sources(locale, path, counts, versions, clauses, sources):
 
 def render_cases(locale, path, findings, versions):
     by_id = {v["id"]: v for v in versions}
-    cards = "".join(case_card(locale, path, f, i, by_id) for i, f in enumerate(findings, 1))
+    cards = all_case_cards(locale, path, findings, by_id)
     body = (
         intro(locale, "cases_eyebrow", "cases_title", "cases_lede")
         + '<div class="scope-banner">'
@@ -612,23 +607,34 @@ def china_versions():
     return {version["service"]: version for version in CHINA_EVIDENCE["source_versions"]}
 
 
+def china_case_card(locale, path, service, index):
+    ui = CHINA[locale]["ui"]
+    copy = CHINA[locale]["cases"][service]
+    version = china_versions()[service]
+    return (
+        f'<article class="case-row"><div class="row-index">{index:02d}<span class="row-line"></span></div>'
+        f'<div class="case-row-main"><div class="row-meta"><span>{h(copy["service_label"])}</span>'
+        f'<span class="status-badge status-draft">{h(ui["draft_label"])}</span></div>'
+        f'<h3><a href="{link(path, china_path(locale, service))}">{h(copy["title"])}</a></h3>'
+        f'<p>{h(copy["summary"])}</p><div class="row-links">'
+        f'<a href="{link(path, china_path(locale, service))}">{h(t(locale, "read_case"))} →</a>'
+        f'<a href="{safe_url(version["official_url"])}">{h(t(locale, "primary_source"))} ↗</a>'
+        '</div></div></article>'
+    )
+
+
+def all_case_cards(locale, path, findings, versions_by_id):
+    original = "".join(case_card(locale, path, finding, index, versions_by_id)
+                       for index, finding in enumerate(findings, 1))
+    research = "".join(china_case_card(locale, path, service, index)
+                       for index, service in enumerate(CHINA_ORDER, len(findings) + 1))
+    return original + research
+
+
 def render_china_index(locale, path):
     ui = CHINA[locale]["ui"]
-    versions = china_versions()
-    cards = "".join(
-        '<article class="case-row"><div class="row-index">'
-        f'{index:02d}<span class="row-line"></span></div><div class="case-row-main">'
-        f'<div class="row-meta"><span>{h(CHINA[locale]["cases"][service]["service_label"])}</span>'
-        f'<span class="status-badge status-draft">{h(ui["draft_label"])}</span></div>'
-        f'<h3><a href="{link(path, china_path(locale, service))}">'
-        f'{h(CHINA[locale]["cases"][service]["title"])}</a></h3>'
-        f'<p>{h(CHINA[locale]["cases"][service]["summary"])}</p>'
-        f'<div class="row-links"><a href="{link(path, china_path(locale, service))}">'
-        f'{h(ui["read_note"])} →</a>'
-        f'<a href="{safe_url(versions[service]["official_url"])}">{h(ui["source_link"])} ↗</a>'
-        '</div></div></article>'
-        for index, service in enumerate(CHINA_ORDER, 1)
-    )
+    cards = "".join(china_case_card(locale, path, service, index)
+                    for index, service in enumerate(CHINA_ORDER, 1))
     body = (
         f'<section class="page-intro"><p class="eyebrow">{h(ui["eyebrow"])}</p>'
         f'<h1>{h(ui["title"])}</h1><p class="lede">{h(ui["lead"])}</p></section>'
@@ -636,7 +642,7 @@ def render_china_index(locale, path):
         f'<p>{h(ui["draft_body"])}</p></div>'
         f'<div class="case-list case-list-large">{cards}</div>'
     )
-    return page(ui["title"], body, locale, path, "china")
+    return page(ui["title"], body, locale, path, "cases")
 
 
 def render_china_detail(locale, path, service):
@@ -672,10 +678,10 @@ def render_china_detail(locale, path, service):
         f'<p><a href="{safe_url(model_url)}">{h(ui["model_link"])} ↗</a> · '
         f'<a href="{safe_url(check_url)}">{h(ui["method_link"])} ↗</a></p></section>'
         f'<section><h2>{h(ui["open_title"])}</h2><p>{h(copy["open"])}</p>'
-        f'<p><a href="{link(path, route(locale, "china-platforms.html"))}">'
+        f'<p><a href="{link(path, route(locale, "cases.html"))}">'
         f'{h(ui["back_link"])} →</a></p></section></div>'
     )
-    return page(copy["title"], body, locale, path, "china")
+    return page(copy["title"], body, locale, path, "cases")
 
 
 class Links(HTMLParser):

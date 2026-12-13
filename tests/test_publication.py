@@ -51,14 +51,21 @@ class PublicationTests(unittest.TestCase):
             excerpt = escape(source["excerpt"], quote=True)
             self.assertIn(excerpt, rendered["sources.html"])
             self.assertIn(excerpt, rendered["zh-CN/sources.html"])
-        self.assertIn("china-platforms.html", rendered["index.html"])
-        self.assertIn("china-platforms.html", rendered["zh-CN/index.html"])
+        for prefix in ("", "zh-CN/"):
+            for name in ("index.html", "cases.html"):
+                page = rendered[prefix + name]
+                self.assertEqual(page.count('<article class="case-row">'), 6)
+                for service in site.CHINA_ORDER:
+                    self.assertIn(f'china/{service}.html', page)
+                self.assertNotIn('href="china-platforms.html"', page)
         for service in site.CHINA_ORDER:
             version = site.china_versions()[service]
             for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
                 detail = rendered[f"{prefix}china/{service}.html"]
                 self.assertIn(f'<html lang="{language}">', detail)
-                self.assertIn("status-draft", rendered[f"{prefix}china-platforms.html"])
+                self.assertIn("status-draft", rendered[f"{prefix}cases.html"])
+                self.assertIn(f'href="../cases.html">{site.CHINA[language]["ui"]["back_link"]}', detail)
+                self.assertIn('aria-current="page"', detail)
                 self.assertIn(version["official_url"].replace("&", "&amp;"), detail)
                 for passage in site.CHINA_EVIDENCE["passages"]:
                     if passage["source_version_id"] == version["id"]:

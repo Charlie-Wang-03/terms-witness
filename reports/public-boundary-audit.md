@@ -65,3 +65,11 @@ This fresh review covers the feature branch based on `698f141`, its China platfo
 | Delivery control | GitHub account `Charlie-Wang-03` is active; repository visibility is Public and remote `main` is `698f141` before this candidate. Pages upload/deploy requires manual `workflow_dispatch` from `main`. Verify the exact staged tree, remote SHA, hosted CI, deployed Pages URLs, and review labels after delivery. |
 
 Outcome: no identified privacy, short-quotation, or draft-claim boundary blocker for this candidate. This is a scoped publication audit; independent semantic review and any needed professional legal review remain outstanding before a positive company-defect claim.
+
+## Unified case presentation — 2026-12-13
+
+The user explicitly authorized pushing and deploying this presentation change. The candidate combines the existing six draft cases in the bilingual home and case lists, corrects the case return link, and retains existing research pages for compatibility. No source records, excerpts, model semantics, proof registries, or third-party assets were changed; the cases remain unreviewed draft observations and do not assert company defects or legal violations.
+
+The public gate passed all 15 steps in `artifacts/runs/clean-20261213T030118216941Z/execution.json`. A scan of 170 tracked files and generated site files found no defined private-key, common token, AWS key ID, or Windows user-path pattern; the largest tracked file is 114,204 bytes. A scan of 223 historical Git blobs found no defined credential patterns, and reachable paths contained no private cache, generated site, run logs, ZIP, PEM, P12, or key files. These pattern checks are limited, not a guarantee that all sensitive information has been detected. The full source cache, generated site, and run logs remain ignored; no untracked files were reported.
+
+This review covers the current scoped candidate. Hosted CI and Pages must be verified against its actual commit after publication. Independent semantic and legal review remain outstanding.
