@@ -1,6 +1,146 @@
 {
   "en": {
     "questions": {
+      "Q49": {
+        "question": "Does closing Volcengine also close Doubao?",
+        "analysis": "The two completed outcomes differ exactly when the personal identity was live.",
+        "follow_up": "Check the account type and closure receipt.",
+        "story": [
+          "Signing in with Doubao creates a new main account. An existing ordinary account stays separate.",
+          "Closing the linked cloud service leaves Doubao usable. Closing Doubao also starts cloud closure, subject to clearing outstanding services.",
+          "An ordinary registration during the 45 days does not rebind the same identity. Relinking requires completion and creates a fresh account."
+        ]
+      },
+      "Q50": {
+        "question": "How can a late bill be paid during a login freeze?",
+        "analysis": "With fixed access conditions, refiling is reachable exactly through both login gates or an alternative payment route.",
+        "follow_up": "Check unlock timing, identity status and payment alternatives.",
+        "story": [
+          "A charge for earlier consumption appears during the quiet period. Debt causes failure and instructions call for signing in again.",
+          "The sequence works if failure lifts the lock. A linked account still depends on a working Doubao identity unless another settlement route exists.",
+          "Induction covers every number of waiting steps in the locked model. A successful appeal can change these inputs. No actual lockout was observed."
+        ]
+      },
+      "Q51": {
+        "question": "What happens to credit if closure fails?",
+        "analysis": "The overlap requires unused rights, actual initiation and no separate deal under a preflight reading.",
+        "follow_up": "Check whether filing is possible and what happens after rejection.",
+        "story": [
+          "Suppose a cloud voucher remains. Clearance is required but the wording also associates forfeiture with starting the process.",
+          "The shared account text mentions completion. It cannot promise recovery of a separate cloud benefit.",
+          "If availability is checked before filing, the example may be unreachable. A separate release choice could clear benefits without clearing debt."
+        ]
+      },
+      "Q52": {
+        "question": "Does a shared sign-in move chats between products?",
+        "analysis": "The same session can coexist with different content permissions.",
+        "follow_up": "Check identity type and permission for the specific feature.",
+        "story": [
+          "A browser may carry sign-in across supported products. The account notice lists Feishu, TRAE, Coze and Volcengine among others.",
+          "Basic details, session state and usage data have separate rules. Common login alone does not synchronize content by default.",
+          "Account service necessity, law, consent or a necessary linked feature can change the default. An exception proves no actual transfer. Organization accounts are outside this test."
+        ]
+      },
+      "Q53": {
+        "question": "Which guest chats survive sign-in?",
+        "analysis": "Only device guests produce a conflict if transfer guarantees recovery of the same history.",
+        "follow_up": "Check how the linking screen defines guest history.",
+        "story": [
+          "One person is a device guest. Another is signed into Toutiao but has not linked a standalone Doubao account.",
+          "The notice describes both history transfer after linking and guest loss at Toutiao login. The second person may explain the difference.",
+          "Keeping the two identities separate makes the clauses jointly satisfiable. Earlier Toutiao AI records are outside this test."
+        ]
+      },
+      "Q54": {
+        "question": "Can a preference survive chat deletion?",
+        "analysis": "Eventual removal per item does not supply a common deadline.",
+        "follow_up": "Check how receipts distinguish entry updates, reference cessation and relearning.",
+        "story": [
+          "Deleting a chat can leave a coffee preference intact. Turning memory off pauses use. Turning it on can bring old items back.",
+          "Removing an item may take time to affect replies. New conversations can create new memories.",
+          "For any proposed deadline the model admits a longer finite delay. This does not measure production latency. A completion receipt must bound every affected item."
+        ]
+      },
+      "Q55": {
+        "question": "Which switch governs a mixed reply?",
+        "analysis": "Only a mixture of enabled and disabled sources separates the rules.",
+        "follow_up": "Check attribution and the boundaries of voluntary feedback.",
+        "story": [
+          "You upload a photo and type a question. Upload optimization is off but text remains on. Both categories mention the corresponding reply.",
+          "If both apply, blocking on any disabled source differs from blocking only when all sources are disabled.",
+          "The example concerns new personal content after opt-out. Related feedback has an exception. Logged-out data are excluded. No model use is observed."
+        ]
+      },
+      "Q56": {
+        "question": "Does the account switch cover PICO frames?",
+        "analysis": "Eligible captured frames diverge when the device allows use and the account does not.",
+        "follow_up": "Check scope, linkage and treatment of older frames.",
+        "story": [
+          "Stopping environment understanding ends new capture. PICO has a training setting while the Doubao FAQ describes account-wide controls.",
+          "First establish whether a device frame falls under the same shared-screen category. Only then compare the settings.",
+          "If settings always mirror one another, this witness is impossible. Passing either test does not imply actual training."
+        ]
+      },
+      "Q57": {
+        "question": "Can an embedded answer become an ad?",
+        "analysis": "Origin changes the result for commercial use when the disclosure and marking checks pass.",
+        "follow_up": "Check the originating feature, edition and separate licenses.",
+        "story": [
+          "You drafted an ad in Doubao inside Toutiao. Seeing it later in another client need not change the original terms.",
+          "The embedded notice restricts commercial use. Risk allocation and a disclaimer of ownership do not grant that permission.",
+          "The embedded notice controls conflicts. A clean result on these three checks does not establish permission."
+        ]
+      },
+      "Q58": {
+        "question": "Can a limited license travel through Xigua?",
+        "analysis": "Every possible delivery is covered exactly when the candidate pool is covered.",
+        "follow_up": "Check actual restrictions and destination controls.",
+        "story": [
+          "Suppose a sticker permits publication only in Jianying and Douyin. Posting to Xigua already exceeds that example.",
+          "Even with an additional Xigua license, check possible syndication to Toutiao editions and Wukong Browser.",
+          "Intersect destinations with all component licenses. This proposal requires control over downstream distribution. No actual transfer is inferred."
+        ]
+      },
+      "Q59": {
+        "question": "Does the upload route matter for a minute-long video?",
+        "analysis": "Separate application tasks, post-enrollment gates and later Douyin revenue.",
+        "follow_up": "Verify whether the program and signed rules still apply.",
+        "story": [
+          "The undated partner FAQ lists the Xigua route inside Jianying but excludes posting from Toutiao. The final screen cannot identify the route.",
+          "The Douyin app also has version and Xigua sync conditions. A qualifying video does not guarantee revenue.",
+          "For the listed Douyin route the threshold is 1880 with synchronization, original landscape content and at least 60 seconds. This is a historical or conditional test only."
+        ]
+      },
+      "Q60": {
+        "question": "Does deleting one post remove all copies?",
+        "analysis": "With discretion alone any nonempty set of copies admits incomplete removal.",
+        "follow_up": "Check per-service status and distinguish hiding from erasure.",
+        "story": [
+          "Toutiao reserves a power to propagate deletion for stated needs. That alone cannot confirm takedown everywhere.",
+          "The Xigua FAQ treats removal on Douyin separately for earnings. This cannot prove removal elsewhere.",
+          "Complete receipts that certify actual removal suffice for the defined copies. Independent downloads are outside the model."
+        ]
+      },
+      "Q61": {
+        "question": "Why did a familiar face still appear?",
+        "analysis": "When the mutual route fails the two-path model needs another explanation.",
+        "follow_up": "Check the stated reason without sharing contacts.",
+        "story": [
+          "Toutiao describes mutual consent for the Douyin friend-list route. Refusal removes a condition for that route.",
+          "A contact book, public details or interaction could yield the same result. A match alone does not establish bypass.",
+          "This is a counterexample to inference from appearance alone. It does not certify actual compliance."
+        ]
+      },
+      "Q62": {
+        "question": "Can the same song enter both AI tools?",
+        "analysis": "Given valid base rights, the second gate fails exactly when a nonowned component lacks onward authority.",
+        "follow_up": "Check whether the same component remains and which uses the grant covers.",
+        "story": [
+          "Assume basic rights to use a song but no right to sublicense it. Jianying explicitly mentions onward permission in its AI input warranty.",
+          "If the same track goes into the next tool, check it again. A disclaimer of output ownership supplies no music rights.",
+          "This compares input warranties only. Posting, promotion and downstream grants remain separate. No actual permission or refusal is inferred."
+        ]
+      },
       "Q40": {
         "question": "Does every commercial label clear an ad for release?",
         "analysis": "Combining lists intersects their scopes. The label interpretation matters only if all other tests pass and separate written consent is absent.",
@@ -397,6 +537,60 @@
       }
     },
     "rules": {
+      "VD01": "First sign-in creates a dedicated main account. No merger with an ordinary account or switching the link.",
+      "VD02": "After 45 days and completed closure a fresh link is possible. Doubao itself remains usable.",
+      "VD03": "Doubao cancellation starts the linked closure process. Clear outstanding services or debt first.",
+      "VD04": "Linked accounts use Doubao alone. Ordinary accounts have other sign-in routes.",
+      "VD05": "A Doubao ban ends linked sessions. Successful appeal can restore sign-in.",
+      "VE01": "The process checks the requirements subject to separate agreement.",
+      "VE02": "Clearance requires no remaining benefits. Starting with unused rights may forfeit them.",
+      "VE03": "Failed checks end the application. Resolve the reason before refiling.",
+      "VE04": "Service and recovery are restricted. Complaints and certain proceedings can interrupt closure.",
+      "VC01": "No login or new purchases during the 45 days. Delayed billing of prior use can derail closure.",
+      "VC02": "Separate registration can be available during closure, subject to phone and identity limits.",
+      "VC03": "After failure from late debt, sign in again, pay and reapply.",
+      "DB01": "Account coverage includes Doubao, Feishu, TRAE, Coze, consumer PICO, Volcengine and Doubao Input.",
+      "DB02": "Basic details may be shared. Usage data remain separate by default, subject to consent, linked features, account necessity and law.",
+      "DB03": "Web sign-in carries across covered products on the same device and browser.",
+      "DB04": "Personal closure ends service. Delete or anonymize data and isolate mandatory retention from ordinary business.",
+      "AC01": "The closed identity stops working across the system. Reusing a phone does not restore content. Prior third-party disclosures are excepted.",
+      "AC02": "Clear balances first. The waiver addresses prior benefits at completion.",
+      "AC03": "Third-party account closure belongs to the original platform.",
+      "G01": "A linked request may return personalized results without sharing the underlying Douyin history or preferences.",
+      "G02": "Memory may summarize details for later responses. Users can manage it separately.",
+      "G03": "A control deletes chat history.",
+      "G04": "Personal improvement requires encryption and de-identification preventing reidentification. Feedback is treated separately.",
+      "G05": "Screen processing depends on mode. Disabling environment understanding stops capture and interpretation.",
+      "G06": "For embedded use the specific notice governs, with the privacy policy filling gaps.",
+      "MI01": "Summarized items refresh periodically. Explicit instructions can update entries immediately.",
+      "MI02": "Switching off pauses use and updates. Old items can return on reactivation. Connector access is separate.",
+      "MI03": "Chats and memories are separate. References may persist briefly and enabled memory can learn again.",
+      "MT01": "Type-specific choices apply across the account. App, PC and web are named.",
+      "MT02": "Text and upload categories both include corresponding replies. Audio and shared frames are separate.",
+      "MT03": "The opt-out protects subsequent content except related voluntary feedback. Logged-out data are excluded.",
+      "PE01": "PICO has a training setting and processing safeguards. No ongoing identity memory is described for these frames.",
+      "PE02": "Capture stops and requires active reactivation after restart.",
+      "AT01": "First signed-in use creates a virtual identity. Its conversations cannot be recovered after Toutiao closure.",
+      "AT02": "Binding describes history transfer and possible standalone viewing. Unbinding is supported and effects may change.",
+      "AT03": "Guest history is temporary and becomes unrecoverable after Toutiao login, device change or removal.",
+      "AT04": "Embedded output is for reference and excludes commercial use.",
+      "AT05": "Provide conspicuous disclosure and preserve marks. The embedded notice controls inconsistent general terms.",
+      "B01": "Users bear reliance risks including commercial use.",
+      "B02": "Disclose prominently and do not misleadingly alter existing AI labels.",
+      "B03": "The provider disclaims ownership of output while reserving preexisting rights.",
+      "B04": "Personal uploads and posts carry a grant including transferable and sublicensable uses.",
+      "B05": "Input requires ownership or lawful authorization and respect for third-party rights.",
+      "Z01": "Auto-publication is authorized. Mirroring edits or deletions is discretionary under stated needs.",
+      "Z02": "Records become unrecoverable. Delete or anonymize in-account data subject to applicable exceptions.",
+      "ZP01": "Douyin list recommendations need login and both parties’ agreement. An uploaded contact book provides another possible route.",
+      "ZP02": "Other possible signals include authorized connections, public details and interactions.",
+      "X01": "Related editions share accounts and posts by default. Their own conflicting terms take priority.",
+      "X02": "Automatic syndication covers all or part of the content to named Toutiao and Wukong products.",
+      "XP01": "Third-party sync permissions and local visibility have separate controls.",
+      "O01": "Application counts require a listed route, horizontal format, one minute, declared originality and public visibility. Completion triggers review.",
+      "O02": "Route, Douyin version and synchronization, originality, orientation and duration matter. Toutiao and Douyin Studio are excluded.",
+      "O03": "The FAQ describes distribution to three services. Opting out of Douyin removes that revenue path.",
+      "O04": "Removing the Douyin copy ends that play and income route. Other services are assessed separately and actual amounts vary.",
       "H01": "Each asset in a saved, exported or published design has its own conditions.",
       "H02": "Unmarked assets default to personal, noncommercial mainland use. Business-linked accounts do not qualify for personal sharing.",
       "H03": "Marked assets allow listed mainland commercial uses subject to page and membership exceptions. Rights are revocable.",
@@ -630,6 +824,60 @@
   },
   "zh-CN": {
     "rules": {
+      "VD01": "个人首次用豆包登录火山引擎时，新建一对一关联主账号，不能并入旧普通账号，也不支持换绑。",
+      "VD02": "单独关闭关联云服务时，静默期为 45 天，完全关闭后才可经豆包新建关联，原豆包仍可用。",
+      "VD03": "从豆包发起注销时，关联云账号随之进入流程，仍有资源或欠费等须先处理。",
+      "VD04": "通过豆包创建的主账号登录时，只支持豆包登录，普通账号另有多种入口。",
+      "VD05": "豆包账号被封禁时，关联登录态退出，说明指向豆包申诉，申诉成功可恢复登录。",
+      "VE01": "申请注销云账号时，按系统指引核查全部条件，保留另行达成一致的情形。",
+      "VE02": "仍有未用权益时，清算条件要求无余额等，带权益发起又有视为放弃的后果。",
+      "VE03": "核查不满足条件时，驳回并通知，处理后须重提。",
+      "VE04": "注销静默期间，限制继续使用和数据找回，遇投诉等有权终止流程。",
+      "VC01": "进入 45 天静默期后，不可登录或新购，既往消费延迟出账仍可致欠费和注销失败。",
+      "VC02": "旧账号仍在静默期时，一般注册另有途径，受手机号与实名数量等限制。",
+      "VC03": "因延迟出账欠费导致注销失败时，需重新登录、清偿后再申请。",
+      "DB01": "使用豆包飞书账号服务时，适用列表含豆包、飞书、TRAE、扣子、PICO 非企业应用、火山引擎和豆包输入法等。",
+      "DB02": "共用个人账号时，基本资料可能共享，产品使用信息默认不同步，另查同意、关联必要、账号必要和法定例外。",
+      "DB03": "同设备同浏览器在体系内网页端登录时，登录状态可跨所述网页端延续。",
+      "DB04": "完成个人账号注销后，停止服务并删除或匿名化，法定留存须隔离且不用作日常业务。",
+      "AC01": "注销豆包飞书账号后，该凭证不能再登录体系内产品，同号再注册不恢复原内容，另有已授权第三方信息例外。",
+      "AC02": "申请注销共享账号时，要求财产结清，另写注销完成时放弃此前取得的利益。",
+      "AC03": "另用抖音等第三方授权登录时，第三方本身的注销由该平台处理。",
+      "G01": "绑定抖音并请求关联服务时，可基于关键词返回个性化结果，说明区分搜索结果与抖音行为记录、偏好。",
+      "G02": "启用记忆时，可提炼对话细节辅助回复，可用开关和指令管理。",
+      "G03": "管理个人信息时，提供对话历史删除入口。",
+      "G04": "个人版优化和训练时，要求加密、严格去标识化且不可重新识别，区分主动反馈和一般内容。",
+      "G05": "开启环境理解时，可按模式截取共享画面，关闭后停止截取与理解。",
+      "G06": "在头条内使用豆包时，个人信息处理先看专项说明，空缺再看一般隐私政策。",
+      "MI01": "形成记忆时，历史提炼有刷新周期，明确指令可实时更新记录。",
+      "MI02": "关闭记忆后，停止参考及更新，重新开启可能参考旧项，连接器访问另管。",
+      "MI03": "用户删除聊天或记忆时，两者分开，停止引用有延迟，开关开启时仍可新建记忆。",
+      "MT01": "按类型退出优化时，设置适用于整个豆包账号，列举应用、电脑和网页端。",
+      "MT02": "划分优化开关范围时，文本对话与上传素材两类都涵盖相应回复，另列声音和共享画面。",
+      "MT03": "关闭后产生内容或未登录使用时，关闭类别排除后续普通内容，主动反馈举报有关内容有例外，未登录数据不用于优化。",
+      "PE01": "管理 PICO 环境画面训练时，设备有训练设置，画面须经安全处理，不建立持续身份记忆。",
+      "PE02": "关闭环境理解时，停止新截取，下次启动需主动开启。",
+      "AT01": "登录头条首次使用时，建立虚拟身份，头条注销后其对话不可找回。",
+      "AT02": "授权绑定独立豆包时，描述未登录记录同步与跨端查看，可退出解绑，效果可能随升级变化。",
+      "AT03": "未登录头条使用时，记录临时关联设备，登录头条、换设备或卸载后不可找回。",
+      "AT04": "使用头条内豆包输出时，限于参考，排除商业使用等用途。",
+      "AT05": "传播生成内容或专项与一般规则不一致时，传播要显著提示并保留既有标识，专项规定优先。",
+      "B01": "依赖独立端输出时，承担相应风险，包括商业用途风险。",
+      "B02": "发布或传播生成信息时，显著标示或提示，不得误导性改动已有标识。",
+      "B03": "生成输出时，公司不主张输出所有权，既有平台权益保留。",
+      "B04": "个人用户上传发布内容时，条款含可转让及再许可的使用授权。",
+      "B05": "提交输入时，须自有知识产权或合法获授权且不侵权。",
+      "Z01": "跨公司或关联方产品传播时，授权自动同步发布，因生态、安全或风控必要有权同步修改删除等操作。",
+      "Z02": "成功注销后，记录不可恢复，账号内信息删除或匿名化，保留法定例外。",
+      "ZP01": "通过抖音朋友列表推荐时，抖音登录且双方同意，别人上传的通讯录另有可能路径。",
+      "ZP02": "使用其他关系线索时，也可基于授权关系、公开资料或互动推荐。",
+      "X01": "无特殊说明的关联版本之间，账号通用并同步发布，遇不一致看关联版本的约定。",
+      "X02": "使用西瓜账号发布时，授权自动同步，点名头条系列及悟空浏览器，可为全部或部分内容。",
+      "XP01": "管理作品时，第三方数据同步授权与本端作品可见性各有入口。",
+      "O01": "按该说明计算申请任务时，要看入口、横屏、达一分钟、声明原创与公开可见，完成后自动送审。",
+      "O02": "按该说明判断已加入者收益条件时，限定创作入口、抖音版本及同步条件、原创横屏和时长，排除头条端及抖音创作平台等。",
+      "O03": "通过列明入口发布时，说明涉及三端分发，取消向抖音同步会失去该端创作收益。",
+      "O04": "抖音副本被隐藏或删除后，抖音后续播放与该端创作收益受影响，另两端资格不因此丧失，金额另计。",
       "H01": "导出、存储或发布设计作品时，作品中的每项素材各有许可，使用仍受约束。",
       "H02": "未特别标记且无另行说明时，默认限大陆个人非商业用途，个人分享不含商事主体关联账号。",
       "H03": "有商业标记且页面和会员条款无特殊说明时，在大陆可按列明范围商用，许可可撤销。",

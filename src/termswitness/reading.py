@@ -3,7 +3,7 @@ import json
 import re
 
 from . import site
-from .corpus import ROOT, load_versions
+from .corpus import ROOT, load_versions, rule_source
 from .site import h, link, page, route, safe_url, source_name, t
 
 STUDY = ROOT / "research/phase2"
@@ -15,11 +15,12 @@ def read(path):
 
 BOOK = json.loads(read(ROOT / "web/study.json"))
 FEATURES = json.loads(read(ROOT / "web/features.json"))
-COMPANIES = FEATURES["companies"]
+COMPANIES = [dict(c, keys=list(c["keys"])) for c in FEATURES["companies"]]
 REPORTS = FEATURES["reports"]
 DATA = json.loads(read(STUDY / "rules.json"))
 STORES = json.loads(read(STUDY / "store-versions.json"))
-BYTEDANCE = json.loads(read(STUDY / "bytedance-versions.json"))
+BYTEDANCE = (json.loads(read(STUDY / "bytedance-versions.json")) +
+             json.loads(read(STUDY / "matrix-versions.json")))
 RULES = {r["id"]: r for r in DATA["rules"]}
 QUESTIONS = {q["id"]: q for q in json.loads(read(STUDY / "questions.json"))}
 SECTIONS = {qid: r for r in REPORTS for qid in r["questions"]}
@@ -30,7 +31,7 @@ SUPPORT = {
 # Keep the original Chinese narrative, including its limits, alongside the translations.
 CHAPTERS = dict(re.findall(r"^### [^\n]+（(Q\d+)）\n(.*?)(?=^##|\Z)",
                            "\n".join(read(STUDY / name) for name in
-                                     ("README.md", "stores.md", "bytedance.md")), re.M | re.S))
+                                     ("README.md", "stores.md", "bytedance.md", "matrix.md")), re.M | re.S))
 PROOF_TEXT = read(STUDY / "Interactions.lean")
 LEAN = dict(re.findall(r"^namespace (\w+)\n(.*?)^end \1$",
                        PROOF_TEXT, re.M | re.S))
@@ -110,7 +111,7 @@ class Reader:
         return self.href("companies/" + company["slug"])
 
     def company_names(self, qid, links=False):
-        owners = dict.fromkeys(r[0] for r in QUESTIONS[qid]["rules"])
+        owners = dict.fromkeys(rule_source(r) for r in QUESTIONS[qid]["rules"])
         result = []
         for company in COMPANIES:
             if any(k in owners for k in company["keys"]):
@@ -192,7 +193,7 @@ class Reader:
         links = []
         for row in data["rows"]:
             rid = row["rid"]
-            if rid[0] not in company["keys"]:
+            if rule_source(rid) not in company["keys"]:
                 raise ValueError("Comparison refers to another company's agreement")
             item = row[self.locale]
             links.append(f'<div><dt>{h(item["title"])}</dt><dd>{h(item["text"])} '
@@ -208,7 +209,7 @@ class Reader:
         versions = [self.versions[k] for k in keys]
         covered = {step["qid"] for step in company["steps"]}
         remaining = [qid for qid, q in QUESTIONS.items()
-                     if qid not in covered and any(r[0] in keys for r in q["rules"])]
+                     if qid not in covered and any(rule_source(r) in keys for r in q["rules"])]
         cases = [k for k, (_, _, vid) in self.originals.items()
                  if any(v["id"] == vid for v in versions)]
         documents = "".join(
@@ -272,7 +273,7 @@ class Reader:
         # A passage can contribute several rules. Give each one a target under one heading.
         groups = {}
         for rid in QUESTIONS[qid]["rules"]:
-            name = source_name(self.locale, self.versions[rid[0]])
+            name = source_name(self.locale, self.versions[rule_source(rid)])
             groups.setdefault((name, self.article(rid)), []).append(rid)
         rows = []
         for (name, article), ids in groups.items():
@@ -338,7 +339,7 @@ class Reader:
         title = say("条款索引", "Rule index")
         items = []
         for rid, r in RULES.items():
-            key = rid[0]
+            key = rule_source(rid)
             v = self.versions[key]
             related = [qid for qid, q in QUESTIONS.items() if rid in q["rules"]]
             links = "".join(f'<a href="{self.question_link(q)}">{h(self.copy[q]["question"])} →</a>'
@@ -359,6 +360,22 @@ class Reader:
 
     def exercise(self, slug):
         say = self.say
+        if slug == "accounts":
+            return f"""<aside class="experiment" hidden data-demo="accounts">
+            <h2>{say("旧账单让注销失败，还能重新申请吗？", "Can you reapply after a late bill?")}</h2>
+            <p>{say("假设是豆包关联主账号，欠费是唯一障碍。切换失败后的条件，看看能否缴费后重提。替代途径仅为改写建议。", "Assume a linked main account with debt as the sole obstacle. Change the conditions after failure. Alternative payment is a proposal.")}</p>
+            <label><input type="checkbox" data-cloud checked> {say("云端已解除登录限制", "Cloud login is restored")}</label>
+            <label><input type="checkbox" data-id-live> {say("豆包身份可用", "Doubao identity works")}</label>
+            <label><input type="checkbox" data-alt> {say("另有独立缴费途径", "Independent payment is available")}</label>
+            <output aria-live="polite"></output><a href="#Q50">{say("查看静默期分析", "Read about the quiet period")} →</a></aside>"""
+        if slug == "syndication":
+            return f"""<aside class="experiment" hidden data-demo="syndication">
+            <h2>{say("哪些去向还缺许可？", "Which destinations lack coverage?")}</h2>
+            <p>{say("假设唯一一件受限素材已获准在抖音发布。勾选准备分发的其他站点，看看需要补查哪里。只演示许可范围。", "One asset is cleared for Douyin alone. Select other candidate sites to test coverage. This is a license example only.")}</p>
+            <label><input type="checkbox" data-site checked> {say("西瓜视频", "Xigua")}</label>
+            <label><input type="checkbox" data-site checked> {say("今日头条", "Toutiao")}</label>
+            <label><input type="checkbox" data-site> {say("悟空浏览器", "Wukong Browser")}</label>
+            <output aria-live="polite"></output><a href="#Q58">{say("查看分发分析", "Inspect distribution")} →</a></aside>"""
         if slug == "bytedance":
             return f"""<aside class="experiment" hidden data-demo="bytedance">
             <h2>{say("关掉下载，配乐还能被拿走吗？", "Downloads off. Can someone still reuse the music?")}</h2>
@@ -424,7 +441,7 @@ class Reader:
                 more += f'<p><a href="{safe_url(SUPPORT[qid])}">Apple’s additional guidance ↗</a></p>'
             for ref in QUESTIONS[qid].get("supplements", []):
                 more += f'<p><a href="{safe_url(ref["url"])}">Epic · {h(ref["section"])} ↗</a></p>'
-        sources = dict.fromkeys(r[0] for r in QUESTIONS[qid]["rules"])
+        sources = dict.fromkeys(rule_source(r) for r in QUESTIONS[qid]["rules"])
         originals = " ".join(f'<a href="{safe_url(self.versions[k]["official_url"])}">'
                              f'{h(source_name(self.locale, self.versions[k]))} ↗</a>' for k in sources)
         if QUESTIONS[qid].get("supplements"):
@@ -458,6 +475,12 @@ class Reader:
                          f'{h(FEATURES["stories"][qid][self.locale]["title"])}</a>')
         compare = "".join(f'<li><strong>{h(label)}</strong><span>{h(body)}</span></li>'
                           for label, body in data["compare"])
+        series = next((group for group in FEATURES["series"] if slug in group), [])
+        related = "".join(
+            f'<a href="{self.href("reports/" + r["slug"])}">{h(r[self.locale]["tag"])} →</a>'
+            for r in REPORTS if r["slug"] in series and r != report)
+        if related:
+            contents += f'<strong>{say("同系列", "In this series")}</strong>{related}'
         body = f"""<header class="article-header">
         <a href="{self.href("reports")}">← {say("行业专题", "All topics")}</a> &nbsp; / &nbsp; {h(data["tag"])}
         <h1>{h(data["title"])}</h1><p class="lede">{h(data["lead"])}</p>
@@ -489,7 +512,7 @@ def pages(locale, findings):
         raise ValueError("Each study question needs one topic")
     for c in COMPANIES:
         for step in c["steps"]:
-            if not any(r[0] in c["keys"] for r in QUESTIONS[step["qid"]]["rules"]):
+            if not any(rule_source(r) in c["keys"] for r in QUESTIONS[step["qid"]]["rules"]):
                 raise ValueError("Company and question sources differ")
     if set(BOOK[locale]["rules"]) != RULES.keys() or BOOK["en"]["questions"].keys() != QUESTIONS.keys():
         raise ValueError("Study translations do not match the research records")

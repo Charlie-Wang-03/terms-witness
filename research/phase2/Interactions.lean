@@ -1063,4 +1063,433 @@ theorem repair (d : Nat → Prop) (f : Nat → Nat) (i p : Nat) :
 
 end OrderSync
 
+/- Personal accounts only. Each namespace isolates one contractual question. -/
+namespace CloudLink
+
+-- VD FAQ 1–4,10. An independent cloud account is outside the transition.
+structure State where
+  personal : Bool
+  linked : Bool
+  ordinary : Bool
+  deriving DecidableEq
+
+def closeCloud (s : State) : State := {s with linked := false}
+-- Model completed closure, conditional on successful processing, not a request.
+def closeBoth (s : State) : State := {s with personal := false, linked := false}
+def ready (s : State) (resources debt : Bool) : Prop :=
+  s.personal ∧ (s.linked → (resources = false ∧ debt = false))
+
+theorem witness :
+    let s : State := ⟨true,true,true⟩
+    ¬ ready s true false ∧ ready s false false ∧
+    closeCloud s ≠ closeBoth s ∧ (closeBoth s).ordinary = true := by
+  simp [ready, closeCloud, closeBoth]
+
+theorem asymmetric (s : State) : closeCloud s ≠ closeBoth s ↔ s.personal = true := by
+  cases s
+  simp [closeCloud, closeBoth]
+
+-- VC allows a fresh independent registration. VD requires completion for relinking.
+def relink (age : Nat) (complete : Bool) : Prop := 45 ≤ age ∧ complete
+
+theorem reopening : ¬ relink 44 false ∧ ¬ relink 45 false ∧ relink 45 true := by
+  unfold relink
+  decide
+
+-- Expose the blocker before confirming an irreversible request.
+theorem repair (s : State) (active : s.personal = true) (r d : Bool) :
+    ¬ ready s r d ↔ s.linked = true ∧ (r = true ∨ d = true) := by
+  unfold ready
+  grind
+
+end CloudLink
+
+namespace QuietBill
+
+-- VC quiet period. Failure exits it in one reading, leaves a lock in the other.
+inductive Stage where
+  | quiet | failed | cleared | filed | closed
+  deriving DecidableEq
+
+def tick (age : Nat) (late : Bool) : Stage :=
+  if late then .failed else if age < 45 then .quiet else .closed
+
+def step (locked otherPayment : Bool) : Stage → Stage
+  | .failed => if !locked || otherPayment then .cleared else .failed
+  | .cleared => .filed
+  | s => s
+
+def run (l a : Bool) : Nat → Stage
+  | 0 => .failed
+  | n + 1 => step l a (run l a n)
+
+theorem witness : tick 44 false = .quiet ∧ tick 45 false = .closed ∧
+    tick 12 true = .failed ∧ run false false 2 = .filed ∧ run true false 2 = .failed := by
+  decide
+
+theorem stuck (n : Nat) : run true false n = .failed := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [run, ih, step]
+
+-- Fixed lock, no external intervention. Reachability, not an eventual guarantee.
+theorem repair (l a : Bool) :
+    (∃ n, run l a n = .filed) ↔ l = false ∨ a = true := by
+  constructor
+  · rintro ⟨n,h⟩
+    cases l <;> cases a <;> simp_all [stuck]
+  · intro h
+    exact ⟨2, by cases l <;> cases a <;> simp_all [run, step]⟩
+
+-- VD: only Doubao login for this linked account. A separate failed bill
+-- recovery may be needed even after the cloud-side lock has lifted.
+theorem dependency (cloudLogin identityLive alternative : Bool) :
+    (∃ n, run (!(cloudLogin && identityLive)) alternative n = .filed) ↔
+    (cloudLogin = true ∧ identityLive = true) ∨ alternative = true := by
+  rw [repair]
+  simp
+
+theorem lostIdentity : ¬ (∃ n, run (!(true && false)) false n = .filed) ∧
+    (∃ n, run (!(true && false)) true n = .filed) := by
+  simp [repair]
+
+end QuietBill
+
+namespace ExitBalance
+
+-- VE §2. Snapshot just before initiation. Other requirements held satisfied.
+def eligible (unused debt deal : Bool) : Prop :=
+  deal ∨ (unused = false ∧ debt = false)
+def forfeited (unused filed : Bool) : Prop := unused ∧ filed
+
+theorem witness : ¬ eligible true false false ∧ forfeited true true ∧
+    eligible true false true ∧ ¬ eligible false true false := by
+  simp [eligible, forfeited]
+
+theorem gap (u d a f : Bool) :
+    (¬ eligible u d a ∧ forfeited u f) ↔ u = true ∧ f = true ∧ a = false := by
+  unfold eligible forfeited
+  grind
+
+-- Under the ordinary no-deal reading, initiation and completion have
+-- different consequences. Waiver on completion cannot fund a prior clearance.
+theorem repair (u d f : Bool) :
+    ¬ (forfeited u f ∧ eligible u d false) := by
+  unfold forfeited eligible
+  grind
+
+-- Preflight with an explicit choice to release unused rights, never debt.
+theorem preflight (u d consent : Bool) :
+    eligible (u && !consent) d false ↔
+    d = false ∧ (u = false ∨ consent = true) := by
+  simp [eligible]; grind
+
+end ExitBalance
+
+namespace LoginScope
+
+-- Q §1.4. Only the login rule and exceptions to default non-sync.
+def web (inScope sameDevice sameBrowser : Bool) : Prop :=
+  inScope ∧ sameDevice ∧ sameBrowser
+def separate (consent linkedNeed accountNeed law : Bool) : Prop :=
+  consent = false ∧ linkedNeed = false ∧ accountNeed = false ∧ law = false
+
+theorem witness : web true true true ∧ separate false false false false ∧
+    ¬ separate false true false false ∧ ¬ web true true false := by
+  simp [web, separate]
+
+-- Given a common login, any subset can still have separate data by default.
+theorem independent (protectedData : Nat → Bool) :
+    ∃ consent : Nat → Bool, ∀ i, web true true true ∧
+      (separate (consent i) false false false ↔ protectedData i = true) := by
+  exact ⟨fun i => !(protectedData i), fun i => by simp [web, separate]⟩
+
+-- Require a purpose for each exception. Lack of the default is not consent.
+theorem repair (c n a l : Bool) :
+    ¬ separate c n a l ↔ c = true ∨ n = true ∨ a = true ∨ l = true := by
+  unfold separate
+  grind
+
+end LoginScope
+
+namespace GuestHistory
+
+-- AT §1. An event is classified by BOTH logins at creation.
+inductive Origin where
+  | device | virtualId | bound
+  deriving DecidableEq
+
+def lostAtLogin (o : Origin) : Prop := o = .device
+def promised (wide : Bool) (o : Origin) : Prop :=
+  o = .virtualId ∨ (wide ∧ o = .device)
+-- Same records and same recovery channel assumed; no intervening export.
+def coherent (wide : Bool) (o : Origin) : Prop :=
+  ∃ available : Prop, (lostAtLogin o → ¬ available) ∧ (promised wide o → available)
+
+theorem witness : ¬ coherent true .device ∧ coherent false .virtualId := by
+  constructor
+  · rintro ⟨_, no, yes⟩
+    exact no rfl (yes (.inr ⟨rfl,rfl⟩))
+  · exact ⟨True, by simp [lostAtLogin]⟩
+
+theorem overlap (w : Bool) (o : Origin) :
+    (lostAtLogin o ∧ promised w o) ↔ w = true ∧ o = .device := by
+  cases o <;> simp [lostAtLogin, promised]
+
+theorem repair (w : Bool) : (∀ o, coherent w o) ↔ w = false := by
+  constructor
+  · intro h
+    cases w
+    · rfl
+    · exact False.elim (witness.1 (h .device))
+  · rintro rfl o
+    exact ⟨o = .virtualId, by cases o <;> simp [lostAtLogin, promised]⟩
+
+end GuestHistory
+
+namespace MemoryLag
+
+-- One previously retained item; deletion time is zero, no new learning.
+def available (onSwitch : Bool) (delay elapsed : Nat) : Prop :=
+  onSwitch ∧ elapsed < delay
+
+theorem witness : available true 3 1 ∧ ¬ available false 3 1 ∧
+    ¬ available true 3 3 := by unfold available; decide
+
+theorem noUniformBound (n : Nat) : ∃ lag, available true lag n ∧
+    ∀ m, lag ≤ m → ¬ available true lag m := by
+  refine ⟨n+1, ?_⟩
+  simp [available]
+
+-- A proposed completion receipt at t must cover every retained item.
+theorem repair (lag : Nat → Nat) (t : Nat) :
+    (∀ i m, t ≤ m → ¬ available true (lag i) m) ↔ ∀ i, lag i ≤ t := by
+  simp [available]
+  constructor
+  · exact fun h i => h i t (by omega)
+  · exact fun h i _ hm => Nat.le_trans (h i) hm
+
+end MemoryLag
+
+namespace MixedReply
+
+-- MT §§4–6. Personal, authenticated, post-switch reply, no extra exclusions.
+def blocked (strict : Bool) (sources : List Nat) (off : Nat → Prop) : Prop :=
+  if strict then ∃ k ∈ sources, off k else ∀ k ∈ sources, off k
+
+theorem witness :
+    blocked true [0,1] (· = 1) ∧ ¬ blocked false [0,1] (· = 1) ∧
+    blocked false [1] (· = 1) := by simp [blocked]
+
+theorem split (xs : List Nat) (off : Nat → Prop) :
+    (blocked true xs off ∧ ¬ blocked false xs off) ↔
+    (∃ k ∈ xs, off k) ∧ (∃ j ∈ xs, ¬ off j) := by simp [blocked]
+
+-- Proposed component-level filter removes all disabled sources unless a
+-- specific feedback item is in scope. Never include logged-out data.
+def keep (logged related : Bool) (xs : List Nat) (off : Nat → Prop) : Prop :=
+  logged ∧ (related ∨ ¬ blocked true xs off)
+
+theorem repair (xs ys : List Nat) (off : Nat → Prop) :
+    keep true false (xs ++ ys) off ↔ keep true false xs off ∧ keep true false ys off := by
+  simp [keep, blocked]
+  grind
+
+theorem exception : keep true true [1] (· = 1) ∧ ¬ keep false true [1] (· = 1) ∧
+    ¬ keep true false [1] (· = 1) := by simp [keep, blocked]
+
+end MixedReply
+
+namespace ScreenScope
+
+-- PE and MT. Assume the frame falls within both settings for comparison.
+def localTest (captured ready device : Bool) : Prop := captured ∧ ready ∧ device
+def both (captured ready device account : Bool) : Prop :=
+  localTest captured ready device ∧ account
+
+theorem witness : localTest true true true ∧ ¬ both true true true false ∧
+    ¬ localTest false true true ∧ both true true true true := by
+  simp [both, localTest]
+
+theorem gap (c r d a : Bool) :
+    (localTest c r d ∧ ¬ both c r d a) ↔ c = true ∧ r = true ∧ d = true ∧ a = false := by
+  unfold both localTest
+  grind
+
+-- Separate an old frame from the capture of the next one.
+theorem repair (ready device account : Bool) :
+    ¬ both false ready device account ∧
+    (both true ready device account ↔ ready = true ∧ device = true ∧ account = true) := by
+  simp [both, localTest, and_assoc]
+
+end ScreenScope
+
+namespace EmbeddedOutput
+
+-- AT §2 overrides general conditions. This test detects explicit blockers only.
+def obstacle (embedded commercial published visible kept : Bool) : Prop :=
+  (embedded ∧ commercial) ∨ (published ∧ visible = false) ∨ kept = false
+
+theorem witness : obstacle true true true true true ∧
+    ¬ obstacle false true true true true ∧ obstacle false false true false true ∧
+    obstacle false false true true false := by simp [obstacle]
+
+theorem originGap (c p v k : Bool) :
+    (obstacle true c p v k ∧ ¬ obstacle false c p v k) ↔
+    c = true ∧ (p = true → v = true) ∧ k = true := by
+  unfold obstacle
+  grind
+
+-- A proposal for uncertain provenance, not a new contractual prohibition.
+theorem repair (c p v k : Bool) :
+    (∀ e, ¬ obstacle e c p v k) ↔ c = false ∧ (p = true → v = true) ∧ k = true := by
+  simp [Bool.forall_bool, obstacle]
+
+end EmbeddedOutput
+
+namespace DestinationScope
+
+-- X §3.9, H §3.3. Candidate deliveries and covered destinations for ONE work.
+def safe (targets covered : Nat → Prop) : Prop := ∀ i, targets i → covered i
+def possible (pool chosen : Nat → Prop) : Prop := ∀ i, chosen i → pool i
+
+theorem witness :
+    let pool := fun i : Nat => i = 0 ∨ i = 1
+    let covered := fun i : Nat => i = 0
+    possible pool covered ∧ safe covered covered ∧ ¬ safe pool covered := by
+  simp [possible, safe]
+
+theorem robust (p c : Nat → Prop) :
+    (∀ s, possible p s → safe s c) ↔ safe p c := by
+  constructor
+  · exact fun h => h p (fun _ hi => hi)
+  · exact fun h s sub i hi => h i (sub i hi)
+
+-- Greatest safe subset under inclusion, even when the pool is infinite.
+theorem repair (p c s : Nat → Prop) :
+    (possible p s ∧ safe s c) ↔ possible (fun i => p i ∧ c i) s := by
+  unfold possible safe
+  grind
+
+end DestinationScope
+
+namespace PartnerRoute
+
+-- Undated handbook 4,7,11,13,14. Already enrolled. No earnings guaranteed.
+inductive Entry where
+  | xigua | jianyingViaXigua | mini | douyinApp | studioDouyin | toutiao
+  deriving DecidableEq
+
+def route (e : Entry) (version : Nat) (syncX : Bool) : Prop :=
+  e = .xigua ∨ e = .jianyingViaXigua ∨ e = .mini ∨
+    (e = .douyinApp ∧ 1880 ≤ version ∧ syncX)
+
+def base (e : Entry) (v : Nat) (x landscape original : Bool) (seconds : Nat) : Prop :=
+  route e v x ∧ landscape ∧ original ∧ 60 ≤ seconds
+
+def dy (eligible : Prop) (sync visible : Bool) : Prop := eligible ∧ sync ∧ visible
+
+theorem witness : base .jianyingViaXigua 0 false true true 60 ∧
+    ¬ base .toutiao 1880 true true true 60 ∧
+    ¬ base .douyinApp 1880 false true true 60 ∧
+    base .douyinApp 1880 true true true 60 ∧
+    ¬ base .douyinApp 1879 true true true 60 ∧
+    ¬ base .xigua 0 false true true 59 := by
+  simp [base, route]
+
+theorem boundary (v s : Nat) (x l o : Bool) :
+    base .douyinApp v x l o s ↔
+    1880 ≤ v ∧ x = true ∧ l = true ∧ o = true ∧ 60 ≤ s := by
+  simp [base, route, and_assoc]
+
+theorem repair (ok : Prop) (sync visible : Bool) :
+    (ok ∧ ¬ dy ok sync visible) ↔ ok ∧ (sync = false ∨ visible = false) := by
+  unfold dy
+  grind
+
+theorem optOut : ∃ ok : Prop, ok ∧ ¬ dy ok false true ∧ ¬ dy ok true false :=
+  ⟨True, by simp [dy]⟩
+
+end PartnerRoute
+
+namespace RemovalPower
+
+-- Z §3.8. Assume the necessity gate holds. The operator may choose a subset.
+def residual (sent removed : Nat → Prop) (i : Nat) : Prop := sent i ∧ ¬ removed i
+def permitted (sent action : Nat → Prop) : Prop := ∀ i, action i → sent i
+
+theorem witness :
+    let sent := fun i : Nat => i ≤ 1
+    let partialAction := fun i : Nat => i = 0
+    permitted sent partialAction ∧ residual sent partialAction 1 ∧
+    permitted sent sent ∧ ¬ residual sent sent 1 := by
+  simp [permitted, residual]
+
+theorem gap (sent : Nat → Prop) :
+    (∀ a, permitted sent a → ∀ i, ¬ residual sent a i) ↔ ¬ ∃ i, sent i := by
+  constructor
+  · rintro h ⟨i,hi⟩
+    exact h (fun _ => False) (fun _ f => f.elim) i ⟨hi, id⟩
+  · exact fun h _ _ i hr => h ⟨i, hr.1⟩
+
+-- Receipts must attest to actual removal; mere dispatch is insufficient.
+theorem repair (s a receipt : Nat → Prop) (sound : ∀ i, receipt i → a i)
+    (complete : ∀ i, s i → receipt i) : ∀ i, ¬ residual s a i :=
+  fun i h => h.2 (sound i (complete i h.1))
+
+end RemovalPower
+
+namespace FriendPaths
+
+-- ZP §1.4.2. The second input below is an actual independent match, not
+-- an assertion that the platform must use a contact book or profile.
+def viaList (login me peer : Bool) : Prop := login ∧ me ∧ peer
+def result (login me peer other : Bool) : Prop := viaList login me peer ∨ other
+
+theorem witness : result true false true true ∧ ¬ result true false true false ∧
+    result true true true false := by simp [result, viaList]
+
+theorem identifiable (l m p : Bool) :
+    (∀ a, result l m p a → a = true) ↔ ¬ viaList l m p := by
+  simp [Bool.forall_bool, result]
+
+theorem repair (l m p a : Bool) :
+    ¬ result l m p a ↔ (l = false ∨ m = false ∨ p = false) ∧ a = false := by
+  unfold result viaList
+  grind
+
+end FriendPaths
+
+namespace InputRights
+
+-- B §9.3 versus U §6.2. Fix one and the same third-party component.
+structure Right where
+  owns : Bool
+  base : Bool
+  delegate : Bool
+
+def input (r : Right) : Prop := r.owns ∨ r.base
+def stronger (r : Right) : Prop := r.owns ∨ (r.base ∧ r.delegate)
+def reusable (xs : List Right) : Prop := ∀ r ∈ xs, stronger r
+
+theorem witness :
+    let own : Right := ⟨true,false,false⟩
+    let song : Right := ⟨false,true,false⟩
+    input song ∧ ¬ reusable [own,song] ∧ reusable [own,⟨false,true,true⟩] := by
+  simp [input, reusable, stronger]
+
+theorem gap (xs : List Right) (valid : ∀ r ∈ xs, input r) :
+    ¬ reusable xs ↔ ∃ r ∈ xs, r.owns = false ∧ r.delegate = false := by
+  unfold input at valid
+  unfold reusable stronger
+  grind
+
+-- An additional rights check applies only where the same element survives.
+theorem repair (xs ys : List Right) :
+    reusable (xs ++ ys) ↔ reusable xs ∧ reusable ys := by
+  simp only [reusable, List.mem_append]
+  grind
+
+end InputRights
+
 end TermsWitness.Research.Phase2

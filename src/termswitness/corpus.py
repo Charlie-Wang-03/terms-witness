@@ -161,3 +161,8 @@ def verify(mode: str):
             if text[loc["start"]:loc["end"]] != s["excerpt"]:
                 raise ValueError("source locator mismatch: " + c["id"])
     return {"mode": mode, "status": "passed", "versions": len(versions), "clauses": len(clauses)}
+
+
+def rule_source(rule_id):
+    """The alphabetic document key preceding a study rule number."""
+    return rule_id.rstrip("0123456789")

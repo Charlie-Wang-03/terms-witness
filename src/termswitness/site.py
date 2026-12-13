@@ -224,6 +224,10 @@ def source_document(locale, path, version, clauses, sources, findings, *, metada
             f'<div><dt>{h(t(locale, "excerpt_hash"))}</dt><dd><code>{h(source["excerpt_sha256"])}</code></dd></div>'
             f'<div><dt>{h(t(locale, "source_version"))}</dt><dd><code>{h(version["id"])}</code></dd></div></dl></details></article>'
         )
+    rendered = ""
+    if "rendered_sha256" in version:
+        dom_label = "浏览器渲染后提取正文" if locale == "zh-CN" else "Text extracted after browser rendering"
+        rendered = f'<div><dt>{dom_label} · SHA-256</dt><dd><code>{h(version["rendered_sha256"])}</code></dd></div>'
     group = "" if metadata_only else " data-source-group"
     scope = h(version["id"]) if metadata_only else h(t(locale, "document_scope"))
     past = ""
@@ -244,7 +248,7 @@ def source_document(locale, path, version, clauses, sources, findings, *, metada
         f'<details class="record-details source-hashes"><summary>{h(t(locale, "show_hashes"))}</summary><dl>'
         f'<div><dt>{h(t(locale, "raw_hash"))}</dt><dd><code>{h(version["raw_sha256"])}</code></dd></div>'
         f'<div><dt>{h(t(locale, "normalized_hash"))}</dt><dd><code>{h(version["normalized_sha256"])}</code></dd></div>'
-        '</dl></details>'
+        f'{rendered}</dl></details>'
         f'<div class="fragment-list">{"".join(fragment_rows)}</div></section>'
     )
 
@@ -262,7 +266,7 @@ def study_sources(locale, path, section, title, versions):
 def render_sources(locale, path, counts, versions, clauses, sources, findings):
     from .reading import BYTEDANCE, STORES
 
-    platforms = "剪映协议与抖音隐私政策" if locale == "zh-CN" else "Jianying terms and Douyin privacy"
+    platforms = "字节跳动产品协议与说明" if locale == "zh-CN" else "ByteDance product terms and notices"
     stores = "游戏商店协议与政策" if locale == "zh-CN" else "Game store agreements and policies"
     versions = versions + CHINA_EVIDENCE["source_versions"]
     options = "".join(f'<option value="{h(v["id"])}">{h(source_name(locale, v))}</option>' for v in versions)

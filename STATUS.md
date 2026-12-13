@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## ByteDance product matrix (2026-12-13)
+
+Started from clean `164df45` on `codex/bytedance-matrix`. Authorized to push and deploy research drafts, models and verification metadata without comments. The user clarified that the cloud service Volcengine belongs in the study. Douyin Huoshan Edition is outside this delivery.
+
+- **Research.** The [product matrix](research/phase2/matrix.md) adds 16 documents, 54 rule notes and 48 Lean declarations across 14 models. The two new reports follow personal identities through Volcengine, Doubao, shared Feishu login and PICO assistant settings, then trace embedded AI and syndication across Toutiao, Xigua, Jianying and Douyin. Other account-system products are named only within that scope. The undated partner FAQ does not establish live program availability. Priority evidence is a failure notice establishing access to settlement after late billing and clarification of guest-history migration. No account, payment or content experiments were performed on a provider.
+- **Verification.** From the repository root, `python scripts/clean_gate.py` passed all 16 steps including 35 tests in `artifacts/runs/clean-20261213T075648737713Z` after correcting source-key matching and the interactive comparison. Local release checks passed public and full source verification in `artifacts/runs/release-20261213T075704033308Z`. The offline frozen `research/phase2/check.py --full-source` run in `artifacts/runs/phase2-20261213T075713354039Z` verified 34 captured documents, 258 ranges, the historical comparison and 157 Lean declarations across 45 models. Three Xigua documents require separately hashed browser renderings. Full verification checks stored files and extraction, not live rendering from a response alone. Online-only materials remain outside these checks. Edge checked 16 control combinations per language, product links, sources, proof expansion, review, search and history at widths from 320 to 1366 px.
+- **Publication.** The boundary audit covered 23 prior commits, 207 tracked files, ignored and untracked paths, third-party rights and 95 site files. No new verbatim passages, private captures, transient identifiers or sensitive files in the candidate. Publish original drafts and metadata only. Local audit and hosting receipts belong in `artifacts/runs/matrix-20261213/`. Check the pushed SHA and manual Pages deployment separately. Independent source interpretation, legal assessment and approval of formal findings remain pending.
+
 ## ByteDance product research (2026-12-13)
 
 Started on `codex/bytedance-rights` from clean `5171fa2`. The user authorized pushing and deploying research drafts, models and verification metadata without public comments.

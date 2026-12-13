@@ -5,7 +5,7 @@ import subprocess
 from datetime import date, datetime
 from pathlib import Path
 
-from .corpus import ROOT, digest, extract, load_versions
+from .corpus import ROOT, digest, extract, load_versions, rule_source
 from .reading import DATA, LEAN, QUESTIONS, RULES
 
 MANIFEST = ROOT / "research/versions/msa-2025-2026.json"
@@ -107,14 +107,14 @@ def check(full=False, pair=PAIR):
         check_dates(old, left)
         check_dates(new, right)
     ranges = pair["prior_ranges"]
-    require(ranges.keys() == {k for k in RULES if k.startswith("M")}, "incomplete prior ranges")
+    require(ranges.keys() == {k for k in RULES if rule_source(k) == "M"}, "incomplete prior ranges")
     delta = {}
     for rid, row in ranges.items():
         check_range(row, old, left, True)
         check_range(RULES[rid], new, right)
         delta[rid] = kind(row, RULES[rid])
     for rid, rule in RULES.items():
-        if rid.startswith("P"):
+        if rule_source(rid) == "P":
             check_range(rule, policy, linked)
     require(pair["context"].keys() == CONTEXT.keys(), "missing context")
     for key, (a, b) in pair["context"].items():
@@ -147,7 +147,7 @@ def scan(key, file):
     require(text, "empty candidate")
     aligned, unresolved = {}, []
     for rid, r in RULES.items():
-        if not rid.startswith(key):
+        if rule_source(rid) != key:
             continue
         section = base[r["start"]:r["end"]]
         require(checksum(section) == r["span_sha256"], rid + " baseline mismatch")

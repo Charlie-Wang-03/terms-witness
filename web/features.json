@@ -1,5 +1,534 @@
 {
+  "series": [["accounts", "syndication", "bytedance"]],
   "companies": [
+    {
+      "slug": "volcengine",
+      "keys": [
+        "VD",
+        "VE",
+        "VC"
+      ],
+      "zh-CN": {
+        "name": "火山引擎",
+        "title": "只想关掉云服务，豆包还能用吗？",
+        "lead": "用豆包登录火山引擎，会多出一个关联主账号。先分清你准备关掉哪一个。",
+        "end": "保留申请、核查结果和最终完成的三份记录。旧账单出现时，先确认账号还在哪个阶段。"
+      },
+      "en": {
+        "name": "Volcengine",
+        "title": "Closing cloud services without losing Doubao",
+        "lead": "A first sign-in creates a linked main account. Identify which account you want to close.",
+        "end": "Keep the application, review and completion notices. Check the stage if a bill arrives late."
+      },
+      "steps": [
+        {
+          "qid": "Q49",
+          "zh-CN": {
+            "stage": "先看",
+            "title": "认清两个账号",
+            "text": "旧主账号和新关联账号各自独立。"
+          },
+          "en": {
+            "stage": "Start",
+            "title": "Identify the accounts",
+            "text": "A preexisting account stays separate."
+          }
+        },
+        {
+          "qid": "Q51",
+          "zh-CN": {
+            "stage": "再看",
+            "title": "盘点未用权益",
+            "text": "查清代金券在哪一步失效。"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Check remaining credit",
+            "text": "When could a voucher expire?"
+          }
+        },
+        {
+          "qid": "Q50",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "遇到迟来的账单",
+            "text": "注销失败后，登录是否恢复？"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "A late bill",
+            "text": "Does login return after failure?"
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "VD02",
+            "zh-CN": {
+              "title": "重新绑定",
+              "text": "另行注册与通过原身份新建要分开。"
+            },
+            "en": {
+              "title": "Relinking",
+              "text": "Separate new registration from linking again."
+            }
+          },
+          {
+            "rid": "VE02",
+            "zh-CN": {
+              "title": "权益失效",
+              "text": "留意发起和批准两个时间。"
+            },
+            "en": {
+              "title": "Unused benefits",
+              "text": "Distinguish filing from approval."
+            }
+          },
+          {
+            "rid": "VC03",
+            "zh-CN": {
+              "title": "注销失败",
+              "text": "缴费后仍需再次申请。"
+            },
+            "en": {
+              "title": "Failure",
+              "text": "Payment is followed by reapplication."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
+      "slug": "doubao",
+      "keys": [
+        "B",
+        "G",
+        "MI",
+        "MT"
+      ],
+      "zh-CN": {
+        "name": "豆包",
+        "title": "删了对话，它为什么还记得？",
+        "lead": "聊天、记忆和模型改进有不同的控制入口。用一条偏好和一次图文问答逐项检查。",
+        "end": "先弄清希望停止哪一种使用，再找相应的开关和完成提示。"
+      },
+      "en": {
+        "name": "Doubao",
+        "title": "Can a preference outlive a chat?",
+        "lead": "Compare controls over history, memory and model improvement.",
+        "end": "Identify which use you want to stop and look for confirmation."
+      },
+      "steps": [
+        {
+          "qid": "Q54",
+          "zh-CN": {
+            "stage": "先看",
+            "title": "删除与遗忘",
+            "text": "条目更新和回答变化可能有时间差。"
+          },
+          "en": {
+            "stage": "Start",
+            "title": "Memory",
+            "text": "An entry update can precede a change in replies."
+          }
+        },
+        {
+          "qid": "Q55",
+          "zh-CN": {
+            "stage": "再看",
+            "title": "两类输入",
+            "text": "试着只关一个优化开关。"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Mixed inputs",
+            "text": "Consider disabling just one category."
+          }
+        },
+        {
+          "qid": "Q62",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "换个创作工具",
+            "text": "原素材的许可还够用吗？"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "Change tools",
+            "text": "Check whether original rights suffice."
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "G03",
+            "zh-CN": {
+              "title": "对话记录",
+              "text": "从历史列表删除。"
+            },
+            "en": {
+              "title": "Chat",
+              "text": "Manage the history list."
+            }
+          },
+          {
+            "rid": "MI02",
+            "zh-CN": {
+              "title": "记忆开关",
+              "text": "暂停使用和更新。"
+            },
+            "en": {
+              "title": "Memory",
+              "text": "Pause use and updates."
+            }
+          },
+          {
+            "rid": "MT03",
+            "zh-CN": {
+              "title": "模型改进",
+              "text": "区分一般对话与主动反馈。"
+            },
+            "en": {
+              "title": "Improvement",
+              "text": "Separate ordinary replies from feedback."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
+      "slug": "toutiao",
+      "keys": [
+        "Z",
+        "ZP",
+        "AT"
+      ],
+      "zh-CN": {
+        "name": "今日头条",
+        "title": "在头条里问豆包，用的是哪个身份？",
+        "lead": "从临时记录到独立应用，先认清登录入口。",
+        "end": "使用同样的产品名字，生成入口和当时的账号状态仍可能影响结果。"
+      },
+      "en": {
+        "name": "Toutiao",
+        "title": "Which identity holds your chats?",
+        "lead": "Trace a device guest, a virtual ID and a standalone app.",
+        "end": "Record the originating feature and the login state."
+      },
+      "steps": [
+        {
+          "qid": "Q53",
+          "zh-CN": {
+            "stage": "先看",
+            "title": "历史对话",
+            "text": "未登录的对象决定能否找回。"
+          },
+          "en": {
+            "stage": "Start",
+            "title": "Chat history",
+            "text": "Which login was missing?"
+          }
+        },
+        {
+          "qid": "Q57",
+          "zh-CN": {
+            "stage": "再看",
+            "title": "使用生成文案",
+            "text": "在另一个地方看到，能否换用途？"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Generated copy",
+            "text": "Does viewing elsewhere change its use?"
+          }
+        },
+        {
+          "qid": "Q61",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "好友推荐",
+            "text": "从相似结果反推来源要谨慎。"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "A familiar face",
+            "text": "One match can have several explanations."
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "AT01",
+            "zh-CN": {
+              "title": "虚拟身份",
+              "text": "头条账号下的功能身份。"
+            },
+            "en": {
+              "title": "Virtual identity",
+              "text": "Within a signed-in Toutiao session."
+            }
+          },
+          {
+            "rid": "AT03",
+            "zh-CN": {
+              "title": "设备游客",
+              "text": "切换设备可能丢失对话。"
+            },
+            "en": {
+              "title": "Guest",
+              "text": "Device changes can lose history."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
+      "slug": "xigua",
+      "keys": [
+        "X",
+        "XP",
+        "O"
+      ],
+      "zh-CN": {
+        "name": "西瓜视频",
+        "title": "一条视频能走多远？",
+        "lead": "把首发入口、可能同步的平台和收益说明排在一起。",
+        "end": "计划问答未标日期。先查当前适用规则，再判断自己的作品。"
+      },
+      "en": {
+        "name": "Xigua",
+        "title": "How far can a video travel?",
+        "lead": "Trace the upload route, possible destinations and revenue conditions.",
+        "end": "Verify applicability of the undated FAQ before relying on it."
+      },
+      "steps": [
+        {
+          "qid": "Q58",
+          "zh-CN": {
+            "stage": "先看",
+            "title": "素材去向",
+            "text": "一个许可未必覆盖所有目的地。"
+          },
+          "en": {
+            "stage": "Start",
+            "title": "Destinations",
+            "text": "Check each destination against the license."
+          }
+        },
+        {
+          "qid": "Q59",
+          "zh-CN": {
+            "stage": "再看",
+            "title": "收益条件",
+            "text": "核对首发入口和时长。"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Revenue",
+            "text": "Check route and duration."
+          }
+        },
+        {
+          "qid": "Q60",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "删除回执",
+            "text": "另一个平台的副本是否下线？"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "Removal",
+            "text": "Did the other copy come down?"
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "X02",
+            "zh-CN": {
+              "title": "分发范围",
+              "text": "点名头条系列及悟空浏览器。"
+            },
+            "en": {
+              "title": "Syndication",
+              "text": "Includes Toutiao and Wukong."
+            }
+          },
+          {
+            "rid": "XP01",
+            "zh-CN": {
+              "title": "作品权限",
+              "text": "同步管理和可见范围分开。"
+            },
+            "en": {
+              "title": "Controls",
+              "text": "Visibility and sync are different."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
+      "slug": "doubao-feishu",
+      "keys": [
+        "DB",
+        "AC"
+      ],
+      "zh-CN": {
+        "name": "豆包飞书账号",
+        "title": "登录一次，哪些东西会跟着走？",
+        "lead": "只讨论个人身份。飞书组织文档、企业租户和管理员权限不在这里。",
+        "end": "TRAE、扣子和豆包输入法在此仅核对账号范围，各自的产品条款仍要另查。"
+      },
+      "en": {
+        "name": "Doubao and Feishu accounts",
+        "title": "One login across services",
+        "lead": "Personal identities only. Organization documents and tenant administration are outside scope.",
+        "end": "TRAE, Coze and Doubao Input are covered here only at the shared identity level."
+      },
+      "steps": [
+        {
+          "qid": "Q52",
+          "zh-CN": {
+            "stage": "先看",
+            "title": "共用登录",
+            "text": "分开看身份和内容。"
+          },
+          "en": {
+            "stage": "Start",
+            "title": "Shared login",
+            "text": "Distinguish identity from usage data."
+          }
+        },
+        {
+          "qid": "Q49",
+          "zh-CN": {
+            "stage": "再看",
+            "title": "关联主账号",
+            "text": "看云服务注销的方向。"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Linked cloud account",
+            "text": "Check the direction of closure."
+          }
+        },
+        {
+          "qid": "Q51",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "注销前清算",
+            "text": "未用权益何时失效？"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "Clearance",
+            "text": "When do benefits lapse?"
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "DB02",
+            "zh-CN": {
+              "title": "内容记录",
+              "text": "核对具体处理目的。"
+            },
+            "en": {
+              "title": "Usage data",
+              "text": "Check the purpose."
+            }
+          },
+          {
+            "rid": "AC03",
+            "zh-CN": {
+              "title": "第三方账号",
+              "text": "由原平台处理注销。"
+            },
+            "en": {
+              "title": "Third parties",
+              "text": "Closure belongs to the originating platform."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
+      "slug": "pico",
+      "keys": [
+        "PE"
+      ],
+      "zh-CN": {
+        "name": "PICO 豆包助手",
+        "title": "关掉环境理解，哪些处理会停？",
+        "lead": "只研究个人设备上豆包助手看到的屏幕画面。",
+        "end": "采集状态、训练选项和旧数据处置要分开核对。"
+      },
+      "en": {
+        "name": "PICO Doubao Assistant",
+        "title": "When does screen capture stop?",
+        "lead": "Only frames processed by the personal device assistant are considered.",
+        "end": "Separate capture, training and earlier data."
+      },
+      "steps": [
+        {
+          "qid": "Q56",
+          "zh-CN": {
+            "stage": "先看",
+            "title": "画面使用",
+            "text": "核对设备与账号两处选择。"
+          },
+          "en": {
+            "stage": "Start",
+            "title": "Frames",
+            "text": "Compare account and device settings."
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "PE01",
+            "zh-CN": {
+              "title": "画面训练",
+              "text": "查看设备上的配置。"
+            },
+            "en": {
+              "title": "Training",
+              "text": "Check device settings."
+            }
+          },
+          {
+            "rid": "PE02",
+            "zh-CN": {
+              "title": "画面获取",
+              "text": "停止后下次需主动开启。"
+            },
+            "en": {
+              "title": "Capture",
+              "text": "Restart requires active choice."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
     {
       "slug": "jianying",
       "keys": "UYHF",
@@ -834,6 +1363,118 @@
   ],
   "reports": [
     {
+      "slug": "accounts",
+      "notes": [],
+      "cases": [],
+      "questions": [
+        "Q49",
+        "Q50",
+        "Q51",
+        "Q52",
+        "Q53",
+        "Q54",
+        "Q55",
+        "Q56"
+      ],
+      "zh-CN": {
+        "tag": "字节跳动 · 账号与数据",
+        "title": "关掉火山引擎，豆包还在吗？",
+        "lead": "同一个登录入口背后，可能有两个主账号。等到注销、补交旧账单或删除聊天记录时，分清它们才真正要紧。",
+        "opening": "从一个个人开发者的云账号出发，再看头条里的豆包、共享登录和 PICO 设备。以下只比较中国大陆成年个人用户，企业组织与租户另有约定。",
+        "closing": "申请之前先确认三件事。准备关闭的账号是哪一个，失败后靠什么登录，保存的内容何时停止被使用？",
+        "compare": [
+          [
+            "火山引擎",
+            "从哪一端发起注销，决定另一端是否也受影响。"
+          ],
+          [
+            "豆包与飞书",
+            "共用登录凭证，仍要逐项确认数据范围。"
+          ],
+          [
+            "头条与 PICO",
+            "同名功能在不同入口可能有自己的处理规则。"
+          ]
+        ]
+      },
+      "en": {
+        "tag": "ByteDance · Accounts and data",
+        "title": "Close Volcengine. Keep Doubao?",
+        "lead": "A familiar login can lead to another main account. That matters when a bill arrives late or a conversation disappears.",
+        "opening": "Follow a mainland Chinese adult using personal cloud services, shared login, embedded AI and a PICO device. Organizational accounts are outside scope.",
+        "closing": "Which identity will close, what login survives failure and when does data use stop?",
+        "compare": [
+          [
+            "Volcengine",
+            "The direction of closure matters."
+          ],
+          [
+            "Doubao and Feishu",
+            "Shared login has limits."
+          ],
+          [
+            "Toutiao and PICO",
+            "Check feature-specific controls."
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "syndication",
+      "notes": [],
+      "cases": [],
+      "questions": [
+        "Q57",
+        "Q62",
+        "Q58",
+        "Q59",
+        "Q60",
+        "Q61"
+      ],
+      "zh-CN": {
+        "tag": "字节跳动 · 创作与分发",
+        "title": "同一条视频，换个入口就能商用吗？",
+        "lead": "文案在头条里写，配乐交给剪映，成片从西瓜发出。用户只看到一条视频，协议却分别管着它从哪里来、可以去哪里。",
+        "opening": "以下场景面向中国大陆成年个人创作者。涉及中视频伙伴计划的问答没有标注日期，只有在账号确实适用该说明时，相关比较才成立。",
+        "closing": "把生成来源、素材许可和实际分发站点一起记下来。它们决定了发布之前要检查什么，删除之后又该找谁确认。",
+        "compare": [
+          [
+            "写文案",
+            "生成入口决定先查哪份说明。"
+          ],
+          [
+            "配音乐",
+            "把同一段素材交给下一款工具，还要核对转授权。"
+          ],
+          [
+            "发视频",
+            "上传入口与最后看到视频的平台可能不同。"
+          ]
+        ]
+      },
+      "en": {
+        "tag": "ByteDance · Creation and distribution",
+        "title": "Does a new upload route change your rights?",
+        "lead": "Write in Toutiao, edit in Jianying and post through Xigua. One video can pass through several agreements.",
+        "opening": "Mainland adult creators only. The partner FAQ is undated. Its comparisons are conditional on the rules still applying.",
+        "closing": "Record origin, licenses and actual destinations to check before release and after removal.",
+        "compare": [
+          [
+            "Writing",
+            "Check which feature generated the text."
+          ],
+          [
+            "Music",
+            "Trace rights to the next tool."
+          ],
+          [
+            "Distribution",
+            "Origin and destination can differ."
+          ]
+        ]
+      }
+    },
+    {
       "slug": "bytedance",
       "notes": [],
       "cases": [],
@@ -1140,6 +1781,174 @@
     }
   ],
   "stories": {
+    "Q49": {
+      "zh-CN": {
+        "title": "先看你从哪一端退出",
+        "story": [
+          "你有一个普通云账号，后来又用豆包登录了火山引擎。第一次这样登录时，系统会另建一个主账号。原有资源不会并过来。",
+          "单独关掉关联云服务，豆包仍能用。反过来注销豆包，关联云账号也要走注销流程。若还有活动资源或欠费，要先处理。"
+        ]
+      },
+      "en": {
+        "title": "Which end did you start from?"
+      }
+    },
+    "Q50": {
+      "zh-CN": {
+        "title": "第十二天来了一张旧账单",
+        "story": [
+          "你已关停云资源，申请注销。第十二天，以前的费用才入账。静默期内不能登录，欠费又会让注销失败，平台要求重新登录缴清再申请。",
+          "若失败时就解除限制，流程可以走通。但关联主账号还依赖豆包登录。若身份也不可用，且没有其他清偿渠道，只等下去解决不了问题。"
+        ]
+      },
+      "en": {
+        "title": "A bill arrives on day twelve"
+      }
+    },
+    "Q51": {
+      "zh-CN": {
+        "title": "申请和完成之间，谁承担损失？",
+        "story": [
+          "你还有一张没用的云代金券。注销协议先要求清算，又写到带着未用权益发起流程可能视为放弃。如果后来核查没通过，关键是权益在哪一步失效。",
+          "豆包飞书账号的注销文本在说明放弃利益时又提及完成注销。两份文本适用不同账号，不能直接借用后者替前者保证退回。"
+        ]
+      },
+      "en": {
+        "title": "A voucher between two decisions"
+      }
+    },
+    "Q52": {
+      "zh-CN": {
+        "title": "免登录不等于搬走聊天记录",
+        "story": [
+          "同一浏览器打开另一个支持统一账号的网页，不必再登录。账号须知还列出 TRAE、扣子和火山引擎等产品。",
+          "基本资料、登录状态和使用记录各有条件。输入、作品和偏好默认不因共同账号同步。另有授权、功能必要等例外要逐项核对。"
+        ]
+      },
+      "en": {
+        "title": "One browser, different records"
+      }
+    },
+    "Q53": {
+      "zh-CN": {
+        "title": "两个“未登录”，可能差一个账号",
+        "story": [
+          "小林没登录头条就问了问题。小周已经登录头条，用过内置豆包，却没绑定独立豆包。两人都说自己没登录豆包。",
+          "说明一处说绑定后同步未登录记录，另一处说登录头条后设备游客记录无法找回。若前一句只指小周，两人的结果就能解释。"
+        ]
+      },
+      "en": {
+        "title": "Signed out of which account?"
+      }
+    },
+    "Q54": {
+      "zh-CN": {
+        "title": "删聊天、关记忆、删记忆",
+        "story": [
+          "你曾让豆包记住不喝咖啡。删掉这段聊天，记忆条目可能仍在。关掉记忆会暂停使用与更新，重新打开后，未删的条目还可能被参考。",
+          "就算单独删除记忆，停止引用也可能需要时间。若开关一直开着，日后的对话还可能形成新记忆。"
+        ]
+      },
+      "en": {
+        "title": "Three different controls"
+      }
+    },
+    "Q55": {
+      "zh-CN": {
+        "title": "同一条回答，落在两个分类里",
+        "story": [
+          "你上传照片，又打字问照片里的花叫什么。你已退出上传图片的优化，文字对话开关还开着。两类说明都把相应回复算进去。",
+          "若这条回复同时归两类，只要一类关闭就排除，和所有关联类别都关闭才排除，结果不同。主动反馈相关内容另有例外。"
+        ]
+      },
+      "en": {
+        "title": "One reply, two categories"
+      }
+    },
+    "Q56": {
+      "zh-CN": {
+        "title": "关掉采集之后，旧画面怎么办？",
+        "story": [
+          "PICO 豆包助手的环境理解关闭后停止获取新画面。设备里另有训练设置，豆包常见问题又说按类别退出适用于整个账号。",
+          "先确认设备画面是否也属账号开关所说的共享画面。若同时适用，设备允许、账号关闭时，两种读法才可能产生差别。"
+        ]
+      },
+      "en": {
+        "title": "Capture and later use"
+      }
+    },
+    "Q57": {
+      "zh-CN": {
+        "title": "同叫豆包，先看生成入口",
+        "story": [
+          "你在今日头条里让豆包写了一段探店文案，后来在独立端也能看到它。头条内的专项说明对商业用途有明确限制。",
+          "独立端协议写了商用风险由用户承担，也写了公司不主张输出所有权。两句都不能替那段头条文案解除限制。公开传播还须检查显著提示和已有标识。"
+        ]
+      },
+      "en": {
+        "title": "Where was the copy written?"
+      }
+    },
+    "Q58": {
+      "zh-CN": {
+        "title": "原本只想发一个平台",
+        "story": [
+          "一张贴纸只允许在剪映和抖音发布。你准备把成片发到西瓜视频。先看第一站，单是西瓜本身就已经超出这个例子的许可范围。",
+          "即使补了西瓜许可，西瓜条款还点名今日头条系列和悟空浏览器，可能同步全部或部分内容。仍要逐个检查这条作品可能到达的地方。"
+        ]
+      },
+      "en": {
+        "title": "Check the first stop too"
+      }
+    },
+    "Q59": {
+      "zh-CN": {
+        "title": "能在头条看，不等于从头条发",
+        "story": [
+          "在未标日期的中视频伙伴计划问答里，剪映中的西瓜入口与头条后台待遇不同。前者在列，后者被排除。作品最终在头条出现，不能证明从哪里提交。",
+          "按该说明，抖音应用还要看版本和是否同步到西瓜。即使已加入、原创横屏且满一分钟，通过这些条件也无法推算收益金额。"
+        ]
+      },
+      "en": {
+        "title": "Visible on Toutiao, posted elsewhere"
+      }
+    },
+    "Q60": {
+      "zh-CN": {
+        "title": "删了源作品，还要查哪些地方？",
+        "story": [
+          "你在头条删除了一条曾经跨平台发布的作品。头条协议写了在特定必要情形下同步删除的权力。仅凭这条授权，无法确认每份副本都已下线。",
+          "西瓜的计划说明还单独讨论了隐藏或删除抖音版本之后另两端的收益。它不能当作另外两端已经删除的回执。"
+        ]
+      },
+      "en": {
+        "title": "Follow the copies"
+      }
+    },
+    "Q61": {
+      "zh-CN": {
+        "title": "同一个人，可能从两条路出现",
+        "story": [
+          "头条隐私政策把抖音好友列表推荐放在双方同意的条件下。假设你没有同意，这条路径就不满足条件。",
+          "但别人上传的通讯录、公开资料或既往互动也可能提供线索。单凭推荐结果，无法认定平台绕过了选择。"
+        ]
+      },
+      "en": {
+        "title": "Two paths to a match"
+      }
+    },
+    "Q62": {
+      "zh-CN": {
+        "title": "把同一段音乐交给第二个工具",
+        "story": [
+          "假设你只有一段音乐的基础使用许可，没有转授权。豆包输入保证写了自有权利或合法授权，剪映 AI 输入条款还特别写到转授权。",
+          "只要原曲仍被带到下一步，就要重查这一项。平台不主张输出所有权，也不会替你补上音乐人的许可。"
+        ]
+      },
+      "en": {
+        "title": "The second tool asks another question"
+      }
+    },
     "Q40": {
       "zh-CN": {
         "title": "昨天能用的贴纸，今天还能发吗？",
@@ -1514,6 +2323,20 @@
     }
   },
   "keywords": {
+    "Q49": "字节跳动 ByteDance 火山引擎 豆包 关联 注销 cloud link",
+    "Q50": "字节跳动 ByteDance 火山引擎 静默期 欠费 45 days bill",
+    "Q51": "字节跳动 ByteDance 火山引擎 余额 代金券 放弃 voucher",
+    "Q52": "字节跳动 ByteDance 飞书 豆包 扣子 TRAE PICO 火山引擎 账号 登录 Feishu",
+    "Q53": "字节跳动 ByteDance 今日头条 豆包 游客 虚拟 绑定 history",
+    "Q54": "字节跳动 ByteDance 豆包 记忆 聊天 删除 memory",
+    "Q55": "字节跳动 ByteDance 豆包 优化 训练 反馈 混合 training",
+    "Q56": "字节跳动 ByteDance PICO 豆包 环境理解 屏幕 训练 screen",
+    "Q57": "字节跳动 ByteDance 今日头条 豆包 商用 标识 ad",
+    "Q58": "字节跳动 ByteDance 剪映 西瓜 今日头条 悟空 素材 授权 license",
+    "Q59": "字节跳动 ByteDance 西瓜 剪映 今日头条 抖音 伙伴计划 收益 60 partner",
+    "Q60": "字节跳动 ByteDance 头条 西瓜 抖音 删除 同步 copies",
+    "Q61": "字节跳动 ByteDance 头条 抖音 推荐 通讯录 好友 friends",
+    "Q62": "字节跳动 ByteDance 豆包 剪映 抖音 AI 音乐 转授 rights",
     "Q40": "字节跳动 ByteDance 商用 贴纸 下架 草稿 commercial",
     "Q41": "字节跳动 ByteDance 配乐 转授权 再许可 AI music sublicense",
     "Q42": "字节跳动 ByteDance 取消 预加载 暂存 删除 preload",

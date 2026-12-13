@@ -4,6 +4,7 @@ import json
 import re
 from datetime import date
 
+from .corpus import rule_source
 from .reading import BOOK, CHAPTERS, DATA, FEATURES, LEAN, QUESTIONS, RULES, STUDY, read
 from .site import REPO_URL
 from .history import PAIR
@@ -27,7 +28,7 @@ FIELDS = {
 
 def versions(qid):
     prior = [PAIR["archive"]["id"]] if qid in PAIR["replay"] else []
-    return prior + list(dict.fromkeys(DATA["version_ids"][r[0]] for r in QUESTIONS[qid]["rules"]))
+    return prior + list(dict.fromkeys(DATA["version_ids"][rule_source(r)] for r in QUESTIONS[qid]["rules"]))
 
 
 def fingerprint(qid):
@@ -38,7 +39,7 @@ def fingerprint(qid):
              [[book["rules"][rid] for rid in q["rules"]] for book in BOOK.values()]]
     if qid in PAIR["replay"]:
         parts.extend([PAIR["archive"], PAIR["replay"][qid],
-                      [PAIR["prior_ranges"][r] for r in q["rules"] if r.startswith("M")]])
+                      [PAIR["prior_ranges"][r] for r in q["rules"] if rule_source(r) == "M"]])
     return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 

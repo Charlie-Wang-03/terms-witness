@@ -1,5 +1,75 @@
 {
   "tasks": {
+    "Q49": {
+      "skill": "reader",
+      "time": "5",
+      "kind": "example"
+    },
+    "Q50": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q51": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q52": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q53": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q54": {
+      "skill": "reader",
+      "time": "5",
+      "kind": "example"
+    },
+    "Q55": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q56": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q57": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q58": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q59": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q60": {
+      "skill": "reader",
+      "time": "5",
+      "kind": "example"
+    },
+    "Q61": {
+      "skill": "reader",
+      "time": "5",
+      "kind": "example"
+    },
+    "Q62": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
     "Q40": {
       "skill": "product",
       "time": "30",

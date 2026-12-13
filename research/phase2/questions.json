@@ -981,5 +981,342 @@
       "disagreement",
       "repair"
     ]
+  },
+  {
+    "id": "Q49",
+    "question": "关闭火山引擎，豆包也会一起注销吗？",
+    "rules": [
+      "VD01",
+      "VD02",
+      "VD03",
+      "VC02",
+      "DB01",
+      "AC01"
+    ],
+    "assessment": "排除误报",
+    "analysis": "当个人账号仍有效时，两种成功完成后的结果不同。普通旧账号保持独立，注销申请不等于注销完成。",
+    "follow_up": "分清普通账号和关联主账号，核对静默期结束后的完成通知。",
+    "model": "CloudLink",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "asymmetric",
+      "reopening",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q50",
+    "question": "静默期不能登录，迟到的账单怎么付？",
+    "rules": [
+      "VC01",
+      "VC03",
+      "VE04",
+      "VD04",
+      "VD05",
+      "VD03"
+    ],
+    "assessment": "执行边界",
+    "analysis": "固定暂停状态且没有外部干预时，能重新提交当且仅当云端恢复登录且豆包身份可用，或另有清偿渠道。",
+    "follow_up": "查失败通知是否说明解锁时间、原登录身份状态及替代缴费入口。",
+    "model": "QuietBill",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "stuck",
+      "repair",
+      "dependency",
+      "lostIdentity"
+    ]
+  },
+  {
+    "id": "Q51",
+    "question": "注销没通过，剩下的代金券还在吗？",
+    "rules": [
+      "VE01",
+      "VE02",
+      "VE03",
+      "AC02"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "按发起前检查、发起即放弃的读法，尚有权益且实际发起、没有另行约定时，两项条件会相遇。",
+    "follow_up": "核实未用权益会不会阻止提交，驳回时能否恢复，以及是否另有书面安排。",
+    "model": "ExitBalance",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair",
+      "preflight"
+    ]
+  },
+  {
+    "id": "Q52",
+    "question": "飞书与豆包共用登录，聊天也会互通吗？",
+    "rules": [
+      "DB01",
+      "DB02",
+      "DB03",
+      "DB04",
+      "AC01",
+      "AC03",
+      "G01"
+    ],
+    "assessment": "排除误报",
+    "analysis": "同一登录条件与不同内容范围可以同时成立。脱离默认规则也不证明已经传输。",
+    "follow_up": "确认使用个人身份还是组织身份，以及具体关联功能获得的授权。",
+    "model": "LoginScope",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "independent",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q53",
+    "question": "头条里的豆包，登录后能找回游客对话吗？",
+    "rules": [
+      "AT01",
+      "AT02",
+      "AT03",
+      "G06",
+      "Z02"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "若指同一历史且同步意味着能找回，宽读仅在设备游客这一类产生冲突。限定为头条虚拟身份可消除这一冲突。",
+    "follow_up": "查绑定提示是否分清设备游客和头条虚拟身份，以及升级是否改变了记录范围。",
+    "model": "GuestHistory",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "overlap",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q54",
+    "question": "删掉聊天，豆包还会记得偏好吗？",
+    "rules": [
+      "G02",
+      "G03",
+      "MI01",
+      "MI02",
+      "MI03"
+    ],
+    "assessment": "时间缺口",
+    "analysis": "每条记录最终停止被引用，与所有记录都有同一个已知完成期限，是两个不同命题。",
+    "follow_up": "查操作回执区分条目更新、停止引用和再次学习的方式。",
+    "model": "MemoryLag",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "noUniformBound",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q55",
+    "question": "关掉图片训练，图文混合回复听哪个开关？",
+    "rules": [
+      "MT01",
+      "MT02",
+      "MT03",
+      "G04",
+      "B04"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "对任意非空来源清单，两种排除方法只在同时含已关闭与未关闭来源时分歧。",
+    "follow_up": "核对多模态回复如何归类，反馈是否只包含相关片段。",
+    "model": "MixedReply",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "split",
+      "repair",
+      "exception"
+    ]
+  },
+  {
+    "id": "Q56",
+    "question": "关了豆包的画面优化，PICO 还要单独设置吗？",
+    "rules": [
+      "G05",
+      "PE01",
+      "PE02",
+      "MT01",
+      "MT02",
+      "MT03"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "已截取且处理前提满足时，设备单独判断与双重同意只在设备开、账号关时分开。",
+    "follow_up": "查同一身份下的开关是否联动、画面类别及旧数据说明。",
+    "model": "ScreenScope",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q57",
+    "question": "头条内生成的豆包文案，可以拿去做广告吗？",
+    "rules": [
+      "AT04",
+      "AT05",
+      "B01",
+      "B02",
+      "B03",
+      "G06"
+    ],
+    "assessment": "适用边界",
+    "analysis": "只看列明的三项障碍，其他两项都满足时，商业用途才让生成入口改变结果。",
+    "follow_up": "保留生成入口和适用版本，查是否有单独商业许可。",
+    "model": "EmbeddedOutput",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "originGap",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q58",
+    "question": "素材只限剪映和抖音，能走西瓜分发吗？",
+    "rules": [
+      "H04",
+      "H06",
+      "H08",
+      "H11",
+      "X01",
+      "X02",
+      "XP01",
+      "O03"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "对每一种可能分发都安全，当且仅当全部候选去向都在许可内。没有推定每条作品都会被同步。",
+    "follow_up": "查素材页的具体限制、候选去向以及发布前能否排除某个目的地。",
+    "model": "DestinationScope",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "robust",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q59",
+    "question": "同一条一分钟视频，换个发布入口有差别吗？",
+    "rules": [
+      "O01",
+      "O02",
+      "O03",
+      "O04",
+      "X02",
+      "D08"
+    ],
+    "assessment": "适用边界",
+    "analysis": "区分申请任务、已加入后必要条件和抖音端后续收益。第 59 秒和第 60 秒可得不同结果。",
+    "follow_up": "先核实该计划、入口和账号是否仍适用这份说明，再看实际签署规则。",
+    "model": "PartnerRoute",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "boundary",
+      "repair",
+      "optOut"
+    ]
+  },
+  {
+    "id": "Q60",
+    "question": "在一个平台删除视频，其他地方会一起消失吗？",
+    "rules": [
+      "Z01",
+      "X02",
+      "XP01",
+      "O04",
+      "D08"
+    ],
+    "assessment": "执行边界",
+    "analysis": "只给出可选择的同步权力时，只要有一份外发副本，就存在未全删的模型。若逐站回执真实且齐全，才足以排除这个反例。",
+    "follow_up": "查各站点的作品标识、删除状态和完成时间，区分隐藏、下线与后台清除。",
+    "model": "RemovalPower",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q61",
+    "question": "拒绝同步抖音好友，怎么还在头条看见熟人？",
+    "rules": [
+      "ZP01",
+      "ZP02",
+      "G01"
+    ],
+    "assessment": "排除误报",
+    "analysis": "若双方同意路径不成立，模型里出现同一结果就必须另有来源。实际来源未知，不能据此断定平台遵守或违反规则。",
+    "follow_up": "查推荐理由和授权范围，勿提交真实联系人或通讯录。",
+    "model": "FriendPaths",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "identifiable",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q62",
+    "question": "豆包能接收的配乐，剪映 AI 也一定能用吗？",
+    "rules": [
+      "B03",
+      "B04",
+      "B05",
+      "U01",
+      "H09",
+      "D22",
+      "D23"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "固定同一组件且基础许可有效时，第二道检查失败恰因至少一项既非自有又缺转授权。这只是对输入保证的比较。",
+    "follow_up": "查原曲是否仍在输入中、授权是否涵盖工具处理、上传发布与后续转授。",
+    "model": "InputRights",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ]
   }
 ]

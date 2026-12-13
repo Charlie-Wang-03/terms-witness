@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from termswitness import china, history  # noqa: E402
-from termswitness.corpus import digest, extract, load_versions  # noqa: E402
+from termswitness.corpus import digest, extract, load_versions, rule_source  # noqa: E402
 
 PREFIX = "TermsWitness.Research.Phase2."
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -28,6 +28,9 @@ def check_rules(data, full, stores, bytedance):
     cdn = "lf9-cdn-tos.draftstatic.com"
     targets = {"lv.ulikecam.com": cdn, cdn: cdn, "www.douyin.com": "www.douyin.com",
                "sf1-cdn-tos.douyinstatic.com": "sf1-cdn-tos.douyinstatic.com"}
+    for host in ("www.doubao.com", "www.toutiao.com", "docs.volcengine.com",
+                 "www.ixigua.com", "h5.ixigua.com", "studio.ixigua.com", "lf3-cdn-tos.draftstatic.com"):
+        targets[host] = host
     for v in bytedance:
         entry, final = (urlsplit(v[k]) for k in ("official_url", "retrieval_url"))
         require(entry.scheme == final.scheme == "https" and targets.get(entry.netloc) == final.netloc
@@ -41,10 +44,17 @@ def check_rules(data, full, stores, bytedance):
                 and v["country_version"] == "US" and v["language"] == "en", vid + " scope")
     for v in stores + bytedance:
         vid = v["id"]
+        rendered = v["normalizer"] == "rendered_htmlparser_text_nfc_v1"
+        require(rendered == ("rendered_sha256" in v), vid + " extraction mode")
+        if rendered:
+            require(urlsplit(v["official_url"]).netloc in
+                    {"www.ixigua.com", "h5.ixigua.com", "studio.ixigua.com"}
+                    and v["rendered_bytes"] > 0 and v["capture_note"]
+                    and re.fullmatch("[a-f0-9]{64}", v["rendered_sha256"]), vid + " DOM")
         require(vid not in versions and vid in data["version_ids"].values()
                 and re.fullmatch("[a-z0-9-]+", vid)
-                and vid == v["agreement_id"] + "-" + v["raw_sha256"][:16]
-                and v["normalizer"] == "htmlparser_text_nfc_v1"
+                and vid == v["agreement_id"] + "-" + v["rendered_sha256" if rendered else "raw_sha256"][:16]
+                and (rendered or v["normalizer"] == "htmlparser_text_nfc_v1")
                 and datetime.fromisoformat(v["observed_at"]).tzinfo and v["date_evidence"]
                 and all(re.fullmatch("[a-f0-9]{64}", v[k + "_sha256"]) and v[k + "_bytes"] > 0
                         for k in ("raw", "normalized")), vid + " version")
@@ -53,25 +63,33 @@ def check_rules(data, full, stores, bytedance):
     for key, vid in data["version_ids"].items():
         v = versions[vid]
         sources[key] = {k: v[k] for k in ("id", "raw_sha256", "normalized_sha256")}
+        if "rendered_sha256" in v:
+            sources[key]["rendered_sha256"] = v["rendered_sha256"]
         if full:
             raw = (ROOT / ".cache/sources" / (vid + ".html")).read_bytes()
             require(len(raw) == v["raw_bytes"] and digest(raw) == v["raw_sha256"], vid + " raw")
-            texts[key] = extract(raw)
+            if "rendered_sha256" in v:
+                dom = (ROOT / ".cache/sources" / (vid + ".dom.html")).read_bytes()
+                require(len(dom) == v["rendered_bytes"] and digest(dom) == v["rendered_sha256"],
+                        vid + " DOM")
+                texts[key] = extract(dom)
+            else:
+                texts[key] = extract(raw)
             saved = (ROOT / ".cache/sources" / (vid + ".txt")).read_bytes()
             require(saved == texts[key].encode() and len(saved) == v["normalized_bytes"]
                     and digest(saved) == v["normalized_sha256"], vid + " normalized")
     for r in data["rules"]:
         rid, lo, hi = r["id"], r["start"], r["end"]
-        require(re.fullmatch(r"[A-Z]\d+", rid) and rid not in rules, rid)
-        v = versions[sources[rid[0]]["id"]]
+        require(re.fullmatch(r"[A-Z]+\d+", rid) and rid not in rules, rid)
+        v = versions[sources[rule_source(rid)]["id"]]
         require(0 <= lo < hi <= v["normalized_bytes"] and
                 re.fullmatch(r"[0-9a-f]{64}", r["span_sha256"]), rid + " locator")
         require(all(r[k].strip() for k in ("article", "actor", "when", "modality", "effect")), rid)
         if full:
-            text = texts[rid[0]]
+            text = texts[rule_source(rid)]
             require(hi <= len(text) and digest(text[lo:hi].encode()) == r["span_sha256"], rid)
         rules[rid] = r
-    require(sources and {r[0] for r in rules} == set(sources), "missing rules")
+    require(sources and {rule_source(r) for r in rules} == set(sources), "missing rules")
     return rules, sources
 
 
@@ -142,18 +160,20 @@ def main():
     try:
         inputs = {f: (HERE / f).read_bytes() for f in
                   ("rules.json", "questions.json", "Interactions.lean", "check.py",
-                   "store-versions.json", "stores.md", "bytedance-versions.json", "bytedance.md")}
+                   "store-versions.json", "stores.md", "bytedance-versions.json", "bytedance.md",
+                   "matrix-versions.json", "matrix.md")}
         log["inputs"] = {k: digest(v) for k, v in inputs.items()}
         rules, log["sources"] = check_rules(json.loads(inputs["rules.json"]), args.full_source,
                                             json.loads(inputs["store-versions.json"]),
-                                            json.loads(inputs["bytedance-versions.json"]))
+                                            json.loads(inputs["bytedance-versions.json"]) +
+                                            json.loads(inputs["matrix-versions.json"]))
         questions = json.loads(inputs["questions.json"])
         log["online_only"] = {q["id"]: q["supplements"] for q in questions if q.get("supplements")}
         lean = inputs["Interactions.lean"].decode().replace("\r\n", "\n")
         names, models = check_links(questions, rules, lean)
         log["history"] = history.check(args.full_source)
         check_lean(lean, names, folder, log)
-        spans = {(r["id"][0], r["start"], r["end"]) for r in rules.values()}
+        spans = {(rule_source(r["id"]), r["start"], r["end"]) for r in rules.values()}
         log["counts"] = dict(rules=len(rules), spans=len(spans), questions=len(questions),
                              models=models, declarations=len(names))
         log["exit_code"] = 0

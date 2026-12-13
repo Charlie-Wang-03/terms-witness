@@ -84,6 +84,23 @@
     const get = selector => demo.querySelector(selector);
     const display = (selector, value) => { get(selector).textContent = value; };
     function compare() {
+      if (demo.dataset.demo === 'accounts') {
+        const login = get('[data-cloud]').checked && get('[data-id-live]').checked;
+        const alt = get('[data-alt]').checked;
+        display('output', login
+          ? pick('能通过原账号缴费后重提。', 'Reapply after paying through the account.')
+          : alt ? pick('能通过假设的独立途径处理欠费后重提。', 'Reapply via the proposed payment route.')
+            : pick('在这些条件持续不变时，没有可用的缴费途径。', 'No payment route while these conditions persist.'));
+        return;
+      }
+      if (demo.dataset.demo === 'syndication') {
+        const missing = [...demo.querySelectorAll('[data-site]:checked')]
+          .map(input => input.parentElement.textContent.trim());
+        display('output', missing.length
+          ? pick('还要补查' + missing.join('、') + '的许可。', 'Check rights for ' + missing.join(', ') + '.')
+          : pick('仅考虑抖音，示例许可已覆盖这个去向。', 'Douyin alone is covered in this example.'));
+        return;
+      }
       if (demo.dataset.demo === 'bytedance') {
         const paths = [];
         if (get('[data-download]').checked) paths.push(pick('下载提取', 'download'));

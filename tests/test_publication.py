@@ -57,7 +57,7 @@ class PublicationTests(unittest.TestCase):
                 else:
                     self.assertIn(f'template=review.yml&amp;target={qid}', block)
                     for rid in reading.QUESTIONS[qid]["rules"]:
-                        self.assertIn(reading.DATA["version_ids"][rid[0]], block)
+                        self.assertIn(reading.DATA["version_ids"][rid.rstrip("0123456789")], block)
         credit = {"question": next(iter(community.TASKS)), "name": "<test>", "en": "note", "zh-CN": "示例"}
         with patch.dict(community.DATA, credits=[credit]):
             with self.assertRaisesRegex(ValueError, "opted-in"):
@@ -77,7 +77,7 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(sum(html.count(marker) for html in pages.values()), 1, qid)
                 self.assertIn(marker, pages[site.route(locale, target)])
                 for company in reading.COMPANIES:
-                    if any(r[0] in company["keys"] for r in question["rules"]):
+                    if any(r.rstrip("0123456789") in company["keys"] for r in question["rules"]):
                         html = pages[site.route(locale, "companies/" + company["slug"] + ".html")]
                         self.assertEqual(html.count(f'href="../{target}#{qid}"'), 1, qid)
 

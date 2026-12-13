@@ -3,6 +3,7 @@ import json
 from urllib.parse import urlencode
 
 from . import reviews
+from .corpus import rule_source
 from .reading import COMPANIES, FEATURES, QUESTIONS, REPORTS, RULES, Reader, read
 from .site import REPO_URL, ROOT, SITE_URL, h, page, route, safe_url
 
@@ -120,7 +121,7 @@ class Community(Reader):
         s = self.say
         spec, research, q = TASKS[qid], QUESTIONS[qid], self.copy[qid]
         refs = research["rules"]
-        keys = list(dict.fromkeys(r[0] for r in refs))
+        keys = list(dict.fromkeys(rule_source(r) for r in refs))
         topic = TOPIC[qid]
         thread = spec.get("issue")
         values = dict(owner=" ".join(dict.fromkeys(self.company_for(k)["slug"] for k in keys)),
