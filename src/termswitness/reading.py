@@ -131,7 +131,10 @@ class Reader:
           <section><h2>{say("企业深读", "Company studies")}</h2>{companies}</section>
           <section><h2>{say("行业专题", "Across companies")}</h2>{topics}
           <a class="lookup-link" href="{self.href("cases")}">{say("已经有具体问题？搜索全部案例", "Have a question? Search the cases")} →</a></section>
-        </div>"""
+        </div>
+        <aside class="join-note"><h2>{say("一起找找遗漏的条件", "Help check a reading")}</h2>
+        <p>{say("有时，一条短信就会改变我们对通知是否送达的判断。选一个你熟悉的场景，看看还有哪些可能。", "One text message can change a conclusion about notice. What else could change the outcome?")}</p>
+        <a href="{self.href("review")}">{say("参与公众复核", "Review a question")} →</a></aside>"""
         return page(title, body, self.locale, path, "home")
 
     def reports(self):
@@ -264,6 +267,13 @@ class Reader:
                 rows.append(f'<span>{label} &nbsp; {links}</span>')
         return "".join(rows)
 
+    def review_link(self, qid):
+        from .community import credit_line
+
+        return (f'<p><a class="review-link" href="{self.href("review", qid)}">'
+                f'{self.say("补充依据或指出遗漏", "Add evidence or flag an omission")} →</a></p>'
+                + credit_line(self.locale, qid))
+
     def questions(self, path):
         self.path = path
         say = self.say
@@ -280,7 +290,7 @@ class Reader:
                 label = say("简答", "Short answer")
                 content = f"""<details data-answer="{qid}"><summary>{title}</summary>
                   <p>{h(q["analysis"])}</p><p>{say("还需核实", "Check next")} · {h(q["follow_up"])}</p>
-                  <div class="references">{self.rule_links(qid)}</div></details>"""
+                  <div class="references">{self.rule_links(qid)}</div>{self.review_link(qid)}</details>"""
             aliases = FEATURES["keywords"].get(qid, "")
             items.append(f"""<article class="entry question" id="{qid}" data-entry data-keywords="{h(aliases)}"
                 data-owner="{owners}" data-level="{kind}">
@@ -379,6 +389,7 @@ class Reader:
           <h2>{h(feature["title"])}</h2>
           {"".join(f"<p>{h(p)}</p>" for p in story)}
           <p class="open-check"><strong>{say("还需核实", "What to check")}</strong> {h(q["follow_up"])}</p>
+          {self.review_link(qid)}
           <details><summary>{say("展开研究原稿与依据", "Further analysis and sources")}</summary>
           {more}<p>{say("条款解读", "Rule notes")}</p>
           <div class="references">{self.rule_links(qid)}</div>

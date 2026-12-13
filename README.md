@@ -1,5 +1,9 @@
 # TermsWitness · 条款见证
 
+**[参与共建](https://charlie-wang-03.github.io/terms-witness/zh-CN/contribute.html)** · [试三题](https://charlie-wang-03.github.io/terms-witness/zh-CN/review.html#round) · [Review a question](https://charlie-wang-03.github.io/terms-witness/review.html) · [Open tasks](https://github.com/Charlie-Wang-03/terms-witness/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) · [Discuss](https://github.com/Charlie-Wang-03/terms-witness/discussions)
+
+发现一句可能改变结论的条款？请在对应任务留下公开链接、条号和理由。无需编程。A missing exception or a counterexample is a contribution. No code required.
+
 TermsWitness turns selected consumer agreement passages into small, inspectable models. It connects source excerpts to Z3 searches, independent witness replay, Lean proofs, and a static review site.
 
 ![From selected agreement passages through a structured model, Z3 witness search, Python replay and Lean checking to a review draft.](assets/readme/workflow.svg)

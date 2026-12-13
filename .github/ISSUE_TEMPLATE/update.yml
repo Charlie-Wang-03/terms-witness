@@ -1,0 +1,33 @@
+name: "协议更新 · Change"
+description: "报告版本差异及受影响的问题。 Identify a change to existing research."
+title: "[版本] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[查找原帖](https://github.com/Charlie-Wang-03/terms-witness/issues)，有相同问题请直接回复。这里公开可见，请只提供公开链接和必要定位，不要上传协议全文、截图、账号、订单、聊天记录或内部资料。
+        Check existing threads first. Everything here is public. Use links and locators only. No full terms, screenshots, personal or confidential data.
+  - type: input
+    id: target
+    attributes:
+      label: "协议和原问题 / Agreement and affected question"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "新旧版本、公开链接及日期 / Versions, public URLs and dates"
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: "哪项条件发生了变化？ / What condition changed?"
+      description: "注明条号。区分看到更新的日期和生效时间，未知可留明。 Cite sections. Separate observation and effective dates. Mark unknowns."
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "自愿同意网站署名 / Optional site credit"
+      description: "同意时填写希望展示的名字。留空不另行署名，GitHub 发言仍公开。 Enter a name to opt in. Blank means no extra listing. GitHub comments remain public."

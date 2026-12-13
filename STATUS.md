@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Open contributions and public review (2026-12-13)
+
+Started from clean `14160d6` on `codex/open-review`. The user authorized the public collaboration tools, tasks, push and Pages deployment. Reviewed 18 commits, 182 tracked files, ignored paths, source boundaries and task texts before opening the channels. No new independent review, company finding or legal assessment is implied.
+
+- **Community.** Enabled and verified Discussions. Created and read back issues #1–8 for Q01, Q04, Q09, Q13, Q20, Q22, Q28 and Q31. The bilingual queue connects 31 questions to their original answers, threads or prefilled forms. Eight scenarios supply the three-question exercise. Site credit requires explicit consent. Five issue forms and one PR template accompany the contribution guide.
+- **Verification.** `python scripts/clean_gate.py` passed all 16 steps and 30 tests in `artifacts/runs/clean-20261213T060018688144Z`. The full corpus check passed in `artifacts/runs/release-20261213T060032386592Z`. The separate offline study check with `--full-source` matched 144 rule references, 119 ranges and 42 declarations in `artifacts/runs/phase2-20261213T060040250041Z`. Edge checked both languages, 320–1366 px, filters, deep links, random rounds, no-script replies, previews and simulated clipboard success and denial. The forms parsed and thread destinations matched. No sample feedback was posted.
+- **Publication.** The changes add project-authored collaboration tools and examples only. Research evidence, original extracts, proof files and workflows remain unchanged. The current authorization covers publishing drafts. Recheck the candidate, remote branch, manual deployment and hosted files after each change. Local audit, browser results and publication receipts belong under `artifacts/runs/open-review-20261213/`.
+
 ## Company and topic publication (2026-12-13)
 
 The user authorized pushing and deploying the bilingual redesign from clean `e8c7fa3` on `codex/company-and-topic-reading`. The release scope is the draft site, with no change to company finding approval, independent interpretation review or legal review. Check publication boundaries, verify locally, fast-forward main, run the manual Pages workflow and compare hosted files and navigation.

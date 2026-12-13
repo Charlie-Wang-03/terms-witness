@@ -1,0 +1,33 @@
+name: "提名协议 · Nominate"
+description: "推荐下一份公开协议。 Suggest a public agreement to study."
+title: "[提名] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[查找原帖](https://github.com/Charlie-Wang-03/terms-witness/issues)，有相同问题请直接回复。这里公开可见，请只提供公开链接和必要定位，不要上传协议全文、截图、账号、订单、聊天记录或内部资料。
+        Check existing threads first. Everything here is public. Use links and locators only. No full terms, screenshots, personal or confidential data.
+  - type: input
+    id: target
+    attributes:
+      label: "企业、服务和地区 / Company, service and region"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "官方协议网址 / Official agreement URL"
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: "值得研究的问题 / What is worth studying?"
+      description: "哪些用户可能受影响？还需要对照哪些文件？ Who might be affected? Which related rules matter?"
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "自愿同意网站署名 / Optional site credit"
+      description: "同意时填写希望展示的名字。留空不另行署名，GitHub 发言仍公开。 Enter a name to opt in. Blank means no extra listing. GitHub comments remain public."

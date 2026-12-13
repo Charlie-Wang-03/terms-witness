@@ -1,0 +1,33 @@
+name: "复核与纠错 · Review"
+description: "指出遗漏、其他解释或误报。 Challenge an assumption or supply evidence."
+title: "[复核] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[查找原帖](https://github.com/Charlie-Wang-03/terms-witness/issues)，有相同问题请直接回复。这里公开可见，请只提供公开链接和必要定位，不要上传协议全文、截图、账号、订单、聊天记录或内部资料。
+        Check existing threads first. Everything here is public. Use links and locators only. No full terms, screenshots, personal or confidential data.
+  - type: input
+    id: target
+    attributes:
+      label: "问题编号或文章链接 / Question ID or link"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "版本和条款位置 / Version and clauses"
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: "判断、理由与公开依据 / Assessment, reason and evidence"
+      description: "可粘贴网站整理的意见。说明例外会怎样改变结论。 Paste your note and explain what changes."
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "自愿同意网站署名 / Optional site credit"
+      description: "同意时填写希望展示的名字。留空不另行署名，GitHub 发言仍公开。 Enter a name to opt in. Blank means no extra listing. GitHub comments remain public."

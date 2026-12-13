@@ -4,13 +4,37 @@ from html import escape
 from pathlib import Path
 from unittest.mock import patch
 from termswitness import reporting, site
-from termswitness import reading
+from termswitness import community, reading
 from termswitness.coverage import calculate
 from termswitness.evidence import state
 from termswitness.validation import records
 
 
 class PublicationTests(unittest.TestCase):
+    def test_review_links_and_credit_consent(self):
+        rendered = site.outputs()
+        for locale in site.LOCALES:
+            queue = rendered[site.route(locale, "review.html")]
+            for qid, task in community.TASKS.items():
+                topic = reading.SECTIONS.get(qid)
+                prefix = "../" if topic else ""
+                target = "reports/" + topic["slug"] + ".html" if topic else "cases.html"
+                self.assertIn(f'href="{prefix}review.html#{qid}"', rendered[site.route(locale, target)])
+                self.assertIn(f'href="{target}#{qid}"', queue)
+                block = queue.split(f'id="{qid}"', 1)[1].split('class="task-out"', 1)[1].split("</a>", 1)[0]
+                if "issue" in task:
+                    self.assertIn(f'/issues/{task["issue"]}"', block)
+                else:
+                    self.assertIn(f'template=review.yml&amp;target={qid}', block)
+                    for rid in reading.QUESTIONS[qid]["rules"]:
+                        self.assertIn(reading.DATA["version_ids"][rid[0]], block)
+        credit = {"question": next(iter(community.TASKS)), "name": "<test>", "en": "note", "zh-CN": "示例"}
+        with patch.dict(community.DATA, credits=[credit]):
+            with self.assertRaisesRegex(ValueError, "opted-in"):
+                site.outputs()
+            credit["consent"] = True
+            self.assertIn("&lt;test&gt;", site.outputs()["contributors.html"])
+
     def test_company_and_topic_routes_share_one_answer(self):
         rendered = site.outputs()
         for locale in site.LOCALES:

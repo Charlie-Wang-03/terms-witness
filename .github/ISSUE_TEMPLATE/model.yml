@@ -1,0 +1,33 @@
+name: "形式化建议 · Model"
+description: "检查前提、反例或改写方案。 Suggest a model, example or proof."
+title: "[模型] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[查找原帖](https://github.com/Charlie-Wang-03/terms-witness/issues)，有相同问题请直接回复。这里公开可见，请只提供公开链接和必要定位，不要上传协议全文、截图、账号、订单、聊天记录或内部资料。
+        Check existing threads first. Everything here is public. Use links and locators only. No full terms, screenshots, personal or confidential data.
+  - type: input
+    id: target
+    attributes:
+      label: "问题编号或模型名 / Question ID or model"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "适用版本、条款和前提 / Version, clauses and assumptions"
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: "例子、边界与预期 / Example, boundary and expected result"
+      description: "自然语言或真值表均可。给出前提能成立的例子和一个对照。 Prose or a truth table is fine. Give a feasible case and a contrast."
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "自愿同意网站署名 / Optional site credit"
+      description: "同意时填写希望展示的名字。留空不另行署名，GitHub 发言仍公开。 Enter a name to opt in. Blank means no extra listing. GitHub comments remain public."

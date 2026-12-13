@@ -1,0 +1,33 @@
+name: "条款疑点 · New lead"
+description: "一件事遇到两种规则？ Describe a scenario and the open question."
+title: "[线索] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[查找原帖](https://github.com/Charlie-Wang-03/terms-witness/issues)，有相同问题请直接回复。这里公开可见，请只提供公开链接和必要定位，不要上传协议全文、截图、账号、订单、聊天记录或内部资料。
+        Check existing threads first. Everything here is public. Use links and locators only. No full terms, screenshots, personal or confidential data.
+  - type: input
+    id: target
+    attributes:
+      label: "企业和产品 / Company and product"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "公开协议网址和条款位置 / Official URL and section"
+    validations:
+      required: true
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: "什么情况下会发生？哪一点不确定？ / Scenario and uncertainty"
+      description: "举一个虚构例子，说明可能改变结果的条件。 A hypothetical example is enough."
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: "自愿同意网站署名 / Optional site credit"
+      description: "同意时填写希望展示的名字。留空不另行署名，GitHub 发言仍公开。 Enter a name to opt in. Blank means no extra listing. GitHub comments remain public."
