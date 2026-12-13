@@ -67,9 +67,9 @@ partial def localReach (env : Environment) (pending : List Name)
   let body := (info.value? true).map Expr.getUsedConstants |>.getD #[]
   let more := info.type.getUsedConstants ++ body
   return localReach env (more.toList ++ ns) (seen.insert n)
-def traceClaim (env : Environment) (name : Name) : Json :=
+def traceClaim (env : Environment) (name : Name) (allLocal := false) : Json :=
   let reach := localReach env [name]
-  let hits := reach.toList.filter fun n ↦ (`Lean4Terms.Corporations).isPrefixOf n
+  let hits := reach.toList.filter fun n ↦ allLocal || (`Lean4Terms.Corporations).isPrefixOf n
   toJson (name.toString, hits.map (·.toString))
 """
 

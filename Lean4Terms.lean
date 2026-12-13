@@ -10,3 +10,9 @@ import Lean4Terms.Analysis.ByteDance.DouyinAgreement
 import Lean4Terms.Corporations.Alibaba.Taobao.CN.ServiceAgreement.Effective20250902Ha381792e.Taobao
 import Lean4Terms.Corporations.Tencent.WeChat.CN.License.Observed20261211H1c2f271f.WeChat
 import Lean4Terms.Corporations.ByteDance.Douyin.CN.UserAgreement.Effective20260220H12e8d0a1.Douyin
+import Lean4Terms.Analysis.AgreementEvidence
+import Lean4Terms.Analysis.AccountProcess
+import Lean4Terms.Analysis.CollectionTiming
+import Lean4Terms.Analysis.Funds
+import Lean4Terms.Analysis.ComponentRoutes
+import Lean4Terms.Analysis.CopyEvidence

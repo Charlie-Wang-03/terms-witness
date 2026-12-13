@@ -35,6 +35,8 @@ def main(argv=None):
     sub.add_parser("doctor")
     lookup = sub.add_parser("lookup", help="trace a document, version, clause or norm to Lean")
     lookup.add_argument("reference")
+    semantics = sub.add_parser("semantics", help="replay semantic comparisons in Lean")
+    semantics.add_argument("case", nargs="?", help="rules, account, renewal, funds, grant or erasure")
     agreement = sub.add_parser("agreement", help="inspect a standalone Lean agreement")
     agreement.add_argument("reference", help="edition alias, product, namespace or version")
     agreement.add_argument("--clause", help="source number or @offset")
@@ -84,10 +86,11 @@ def main(argv=None):
     ver = corpus_sub.add_parser("verify")
     ver.add_argument("--mode", choices=("public", "full"), required=True)
     args = parser.parse_args(argv)
-    if args.command == "agreement":
-        from . import agreements
+    if args.command in ("agreement", "semantics"):
+        from . import agreements, semantics
         try:
-            result = agreements.inspect(args.reference, args.clause, args.force)
+            result = (semantics.inspect(args.case) if args.command == "semantics" else
+                      agreements.inspect(args.reference, args.clause, args.force))
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         except (ValueError, KeyError, OSError) as exc:

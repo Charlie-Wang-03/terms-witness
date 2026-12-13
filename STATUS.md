@@ -2,6 +2,12 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Evidence, time and control in agreement models (2026-12-13)
+
+Started from clean local 52de0e2 on main. [Six comparisons](research/semantics/README.md) add 43 checked declarations and 27 executable inputs, reported separately from the earlier study counts. The models preserve the three-valued gate on its original domain. They locate the exact renewal timing boundary, distinguish a component-specific license path from an unbound grant flag, and exhibit two reachable states with identical delivery receipts and opposite deletion facts. Completion evidence requires authenticated, address-bound issuance after removal and no recreation. Account cooperation, channel schedules, calendar conventions and complete license files are explicit assumptions. These are model results, with independent semantic and implementation review outstanding.
+
+Root clean-20261213T114526012763Z and the staged export under artifacts/runs/semantics/public (clean-20261213T114718039968Z) each passed 17 steps and 54 tests. Full-source studies-20261213T114630227711Z and cache-free studies-20261213T114756752722Z agreed on 437 input hashes, all comparison records and allowed proof dependencies. The CLI replay matched those records. Corpus full (6 versions, 27 clauses) and china-platforms-20261213T114642728114Z passed separately. No public release or remote writes.
+
 ## Standalone mainland user agreements (2026-12-13)
 
 Started from clean local 8059816. Both retained mainland main agreements now import independently. [Research notes and reproduction](research/inventory/agreements.md) distinguish the 280 body units (269 carrying rules and 11 with explanatory dispositions) from the 1,534 expanded records. These include alternatives, action combinations and descriptive effects. There are 47 external reference positions. Each encoded rule admits an abstract witness. Separate property checks touch 15 Doubao and 13 Douyin body units. The 33 new declarations and five migrated study witnesses passed axiom and declaration dependency checks. None of these counts measures completeness against all legal obligations.

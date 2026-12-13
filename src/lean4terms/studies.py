@@ -212,8 +212,9 @@ def check_graph():
     audited = {row["file"] for row in formal} | set(china.MODULES.values())
     audited.update(module_path(v["module"]).relative_to(ROOT).as_posix() for v in MODELS.values())
     audited.update(module_path(analysis_module(k)).relative_to(ROOT).as_posix() for k in PROPERTIES)
-    from . import agreements
+    from . import agreements, semantics
     audited.update(agreements.structure())
+    audited.update(semantics.structure())
     tree = {p.relative_to(ROOT).as_posix() for p in (ROOT / "Lean4Terms").rglob("*.lean")}
     imported = set()
     for line in (ROOT / "Lean4Terms.lean").read_text(encoding="utf-8").splitlines():

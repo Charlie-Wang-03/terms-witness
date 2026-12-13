@@ -1,0 +1,247 @@
+{
+  "rules": {
+    "module": "Lean4Terms.Analysis.AgreementEvidence",
+    "norms": [
+      "D21",
+      "D25"
+    ],
+    "interpretation": "同一主体、相对方、行为与解释内逐条保留支持。相反规则为人工对照，专项范围与追溯适用均为输入。",
+    "proofs": {
+      "foldBridge": [
+        "Semantics.Support.embed"
+      ],
+      "gateConservative": [
+        "Semantics.condition",
+        "Agreements.Gate.eval"
+      ],
+      "oldObservation": [
+        "Semantics.Support.forget",
+        "Agreements.observe"
+      ],
+      "oldLoss": [
+        "Semantics.signed"
+      ],
+      "distinguish": [
+        "B.art2_11",
+        "B.art2_2",
+        "Semantics.decision"
+      ],
+      "applicability": [
+        "B.agreement",
+        "Semantics.applicable"
+      ],
+      "priorityLocal": [
+        "B.art2_6",
+        "Semantics.displaces"
+      ],
+      "scopeWitness": [
+        "B.art2_6",
+        "Semantics.displaces"
+      ],
+      "conflictIsLocal": [
+        "B.art2_11",
+        "Semantics.supportFor"
+      ],
+      "limits": [
+        "B.art14_6",
+        "B.art2_11"
+      ],
+      "interpretations": [
+        "B.art6_3_1",
+        "B.art6_3_4",
+        "Semantics.compareViews"
+      ],
+      "directed": [
+        "D.art8_5",
+        "D.art14_4",
+        "Semantics.Finding.performance"
+      ]
+    }
+  },
+  "account": {
+    "module": "Lean4Terms.Analysis.AccountProcess",
+    "norms": [
+      "D10"
+    ],
+    "interpretation": "仅本人账号，无自动批准或公平调度。由运营方与处理者配合的流程是候选实现。",
+    "proofs": {
+      "replayIff": [
+        "Semantics.run",
+        "Semantics.Path"
+      ],
+      "capability": [
+        "D.art3_11",
+        "Semantics.authority"
+      ],
+      "reachable": [
+        "D.art3_11",
+        "Semantics.process"
+      ],
+      "unilateral": [
+        "Semantics.singleParty",
+        "D.art3_11"
+      ]
+    }
+  },
+  "renewal": {
+    "module": "Lean4Terms.Analysis.CollectionTiming",
+    "norms": [
+      "F09",
+      "F11",
+      "F13",
+      "F14"
+    ],
+    "interpretation": "持续授权与单笔指令两读。取消同刻优先，渠道提前量是假设。通知以实际扣款计，按精确间隔比较。",
+    "proofs": {
+      "faithful": [
+        "F.CollectionScope.keeps",
+        "F.RenewalOrder.survives"
+      ],
+      "divergence": [
+        "Analysis.ByteDance.RenewalOrder.split",
+        "F.CollectionScope.keeps"
+      ],
+      "channelBoundary": [
+        "Semantics.Billing.order",
+        "F.CollectionScope.keeps"
+      ],
+      "comparison": [
+        "F.CollectionScope.readings",
+        "Semantics.Collection.valid"
+      ],
+      "lostChannel": [
+        "Semantics.classifies",
+        "F.CollectionScope.keeps"
+      ],
+      "hours": [
+        "F.PriceNotice.timely",
+        "Semantics.distance"
+      ],
+      "clocks": [
+        "F.CollectionScope.reminder",
+        "Semantics.distance"
+      ]
+    }
+  },
+  "funds": {
+    "module": "Lean4Terms.Analysis.Funds",
+    "norms": [
+      "VP03",
+      "VP04",
+      "TL03"
+    ],
+    "interpretation": "单币种、单付款人、单笔在途，撤销不取消已发指令。另对固定有效额度下不可混付的请求比较拆分顺序。",
+    "proofs": {
+      "single": [
+        "Semantics.Book.total",
+        "Semantics.postEntry"
+      ],
+      "conserved": [
+        "Semantics.run",
+        "Analysis.Funds.single"
+      ],
+      "delayed": [
+        "VP.Billing.charge",
+        "VP.Billing.unposted",
+        "Semantics.postEntry"
+      ],
+      "hiddenUsage": [
+        "Semantics.classifies",
+        "Semantics.postEntry"
+      ],
+      "reachable": [
+        "Semantics.postEntry"
+      ],
+      "splitOrder": [
+        "Analysis.ByteDance.Matrix.Ledger.orderWitness"
+      ]
+    }
+  },
+  "grant": {
+    "module": "Lean4Terms.Analysis.ComponentRoutes",
+    "norms": [
+      "H03",
+      "H05",
+      "H08",
+      "H09",
+      "D22",
+      "D23"
+    ],
+    "interpretation": "已核验基础使用资格的内嵌素材，逐组件检查转授路径。另行授权为假设。否定只及于已声明完整的档案。",
+    "proofs": {
+      "faithful": [
+        "Analysis.ByteDance.ComponentGrant.strict",
+        "Semantics.Dossier.evidence"
+      ],
+      "depthLimit": [
+        "Semantics.route",
+        "Semantics.Grant.matches"
+      ],
+      "componentGap": [
+        "H.Material.embedded",
+        "D.art10_2",
+        "D.art10_3",
+        "Semantics.route"
+      ],
+      "scopeChecks": [
+        "Semantics.Grant.matches",
+        "H.Material.embedded"
+      ],
+      "loss": [
+        "Semantics.classifies",
+        "Semantics.Dossier.cleared"
+      ]
+    }
+  },
+  "erasure": {
+    "module": "Lean4Terms.Analysis.CopyEvidence",
+    "norms": [
+      "D11",
+      "H12",
+      "H13",
+      "Y01",
+      "Y02",
+      "MI02",
+      "MI03"
+    ],
+    "interpretation": "覆盖清单外部给定。仅对已认证、按地址绑定且删除后不重建的副本讨论完成证明。送达不保证履行。",
+    "proofs": {
+      "faithful": [
+        "Analysis.ByteDance.CopyRecall.criterion",
+        "Semantics.controllable"
+      ],
+      "retention": [
+        "Semantics.removeAt",
+        "Analysis.ByteDance.MemoryLag.available"
+      ],
+      "exception": [
+        "D.art3_11",
+        "Semantics.supportFor"
+      ],
+      "receiptCases": [
+        "Semantics.recallStep",
+        "Semantics.proofOfRemoval"
+      ],
+      "demand": [
+        "H.Material.confirmation",
+        "Semantics.evidenceAt"
+      ],
+      "invisible": [
+        "Semantics.Knows",
+        "Semantics.classifies"
+      ],
+      "invariant": [
+        "Semantics.recallStep",
+        "Semantics.run"
+      ],
+      "bound": [
+        "Semantics.evidenceAt",
+        "Analysis.CopyEvidence.invariant"
+      ],
+      "verifiable": [
+        "Semantics.Knows",
+        "Analysis.CopyEvidence.invariant"
+      ]
+    }
+  }
+}
