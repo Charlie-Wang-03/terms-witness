@@ -1,0 +1,62 @@
+[
+  {
+    "clause": "存储-2-2-c23f4a39ec",
+    "id": "VY01",
+    "article": "存储 2.2",
+    "modality": "义务",
+    "actor": "火山引擎",
+    "when": "超过必要留存时间",
+    "effect": "删除或匿名化，另有说明及法定要求除外",
+    "start": 8362,
+    "end": 8672,
+    "span_sha256": "c23f4a39ecd96094947cd33c28f774de417ba9ecba17b681be669664a48e4ebd"
+  },
+  {
+    "clause": "个人权利-2-3-1cfe4d0b00",
+    "id": "VY02",
+    "article": "个人权利 2–3",
+    "modality": "效果",
+    "actor": "火山引擎",
+    "when": "账号注销",
+    "effect": "终止服务，个人信息按相关规定和注销协议处理",
+    "start": 12795,
+    "end": 12910,
+    "span_sha256": "1cfe4d0b00ec739bee85db6c76830d8ce987424fe3698e4659540815824a374a"
+  },
+  {
+    "clause": "七-47d86f8bfe",
+    "id": "VY03",
+    "article": "七",
+    "modality": "范围",
+    "actor": "用户",
+    "when": "选择服务",
+    "effect": "主要面向成年人与组织，单列未成年人",
+    "start": 14279,
+    "end": 14416,
+    "span_sha256": "47d86f8bfeacb3310df0d26a28e87983ce3d7e5404ad83cbd5c1d05c159b08b3"
+  },
+  {
+    "clause": "一-4-e2a4adcc4e",
+    "id": "VY04",
+    "article": "一·4",
+    "modality": "定义",
+    "actor": "客户",
+    "when": "处理客户数据",
+    "effect": "区别客户数据与平台用户个人信息，客户数据中仍可能含他人个人信息",
+    "start": 6548,
+    "end": 7441,
+    "span_sha256": "e2a4adcc4e23e1ee00129dc7096d9040814e446ddbebd44b490b842de6f41062"
+  },
+  {
+    "clause": "九-af1dd6dd10",
+    "id": "VY05",
+    "article": "九",
+    "modality": "范围",
+    "actor": "用户",
+    "when": "使用第三方服务",
+    "effect": "另有独立隐私政策的第三方服务需核对该政策",
+    "start": 14947,
+    "end": 15442,
+    "span_sha256": "af1dd6dd10bd7878ddeb5b9b2f81d5da3ecc4294d178be54a8e1c4a5394b8689"
+  }
+]

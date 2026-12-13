@@ -661,5 +661,194 @@
       "witness",
       "elapsedInsufficient"
     ]
+  },
+  "ByteDance/Volcengine/Lifecycle": {
+    "module": "Lean4Terms.Analysis.ByteDance.Volcengine.Lifecycle",
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Prepaid",
+      "ByteDance/Volcengine/WaiveEarly",
+      "ByteDance/Volcengine/WaiveExplicit"
+    ],
+    "theorems": [
+      "witness",
+      "failureReachable"
+    ]
+  },
+  "ByteDance/Volcengine/Recovery": {
+    "module": "Lean4Terms.Analysis.ByteDance.Volcengine.Recovery",
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Link"
+    ],
+    "theorems": [
+      "witness",
+      "retryBothKinds",
+      "assisted",
+      "residualStep",
+      "residualInvariant",
+      "reachableTrap",
+      "independentBarriers",
+      "noUnilateralRetry",
+      "repeatedDenial",
+      "readinessGap"
+    ]
+  },
+  "ByteDance/Volcengine/Inspection": {
+    "module": "Lean4Terms.Analysis.ByteDance.Volcengine.Inspection",
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Link",
+      "ByteDance/Volcengine/ChargeFirst",
+      "ByteDance/Volcengine/CloseFirst"
+    ],
+    "theorems": [
+      "witness",
+      "cashOrder",
+      "newRejections",
+      "safeStep",
+      "noDelayedFailure",
+      "repair",
+      "unchanged",
+      "inspectionLaw",
+      "boundaryRace",
+      "childAndPeer",
+      "interruption",
+      "indistinguishable",
+      "missingSignal",
+      "sufficientSignal"
+    ],
+    "rewrite_checks": [
+      "repair",
+      "newRejections",
+      "unchanged",
+      "sufficientSignal"
+    ]
+  },
+  "ByteDance/Volcengine/Settlement": {
+    "module": "Lean4Terms.Analysis.ByteDance.Volcengine.Settlement",
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Prepaid",
+      "ByteDance/Volcengine/PackBoundary",
+      "ByteDance/Volcengine/PackExclusive",
+      "ByteDance/Volcengine/WaiveEarly",
+      "ByteDance/Volcengine/WaiveExplicit",
+      "ByteDance/Volcengine/Dormancy"
+    ],
+    "theorems": [
+      "witness",
+      "refundSensitivity",
+      "orderAndScope",
+      "waiverTiming",
+      "repair",
+      "noDebtWaiver",
+      "authentication"
+    ],
+    "rewrite_checks": [
+      "repair",
+      "noDebtWaiver"
+    ]
+  },
+  "ByteDance/Volcengine/Retention": {
+    "module": "Lean4Terms.Analysis.ByteDance.Volcengine.Retention",
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Preserve",
+      "ByteDance/Volcengine/Immediate",
+      "ByteDance/Volcengine/Interrupted",
+      "ByteDance/Volcengine/OriginalWindow",
+      "ByteDance/Volcengine/Personal"
+    ],
+    "theorems": [
+      "window",
+      "witness",
+      "noDefaultCollision",
+      "immediateConflict",
+      "failedAttempt",
+      "exceptionBoundary"
+    ]
+  },
+  "ByteDance/Volcengine/Dependencies": {
+    "module": "Lean4Terms.Analysis.ByteDance.Volcengine.Dependencies",
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Link",
+      "ByteDance/Volcengine/Arrears"
+    ],
+    "theorems": [
+      "witness",
+      "minimalTrap",
+      "dropEach",
+      "distinctAppeals",
+      "clockSensitivity",
+      "timeAlone"
+    ]
   }
 }

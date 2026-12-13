@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "主账号与-IAM-5c1c820655",
+    "id": "VA01",
+    "article": "主账号与 IAM",
+    "modality": "定义",
+    "actor": "主账号",
+    "when": "管理资源",
+    "effect": "主账号控制并付费，IAM 是归属身份，不独立计费",
+    "start": 615,
+    "end": 1249,
+    "span_sha256": "5c1c8206559a034bf56c140eb7704eb91f9d10ce86d42a491b1dbe8cd5312be3"
+  },
+  {
+    "clause": "权限对比-1ae6757880",
+    "id": "VA02",
+    "article": "权限对比",
+    "modality": "授权",
+    "actor": "主账号",
+    "when": "使用 IAM",
+    "effect": "子身份默认无权限，依显式授权操作，不能一概视为独立主账号",
+    "start": 1249,
+    "end": 1384,
+    "span_sha256": "1ae67578801fdd15aca46dfe0b24dc8eadd66fdcf4548ca42c7e9fd43d471117"
+  }
+]

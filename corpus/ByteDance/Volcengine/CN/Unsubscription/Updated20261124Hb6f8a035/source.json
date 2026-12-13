@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-unsubscription-cn-b6f8a035fe5f76db",
+  "agreement_id": "volcengine-unsubscription-cn",
+  "official_url": "https://docs.volcengine.com/docs/billing-center/unsubscription?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/billing-center/unsubscription?lang=zh",
+  "observed_at": "2026-12-13T16:40:57.2632995+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-11-24",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "b6f8a035fe5f76db335e4001bbd0e080eae4f03d07b8e209442e473598c43a46",
+  "normalized_sha256": "07b8dd764ab94c04e78cafa19b8340f8172be02afbaf4713677d46c65763982e",
+  "raw_bytes": 363746,
+  "normalized_bytes": 22935,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-ark-platform-cn-9712cc3ece79db20",
+  "agreement_id": "volcengine-ark-platform-cn",
+  "official_url": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/ark/volcengine-ark-platform-terms?lang=zh",
+  "observed_at": "2026-12-13T16:42:05.3478454+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": "2026-08-05",
+  "effective_on": "2026-08-11",
+  "last_updated_on": "2026-11-19",
+  "date_evidence": "Published and effective labels in body. Update from footer.",
+  "raw_sha256": "9712cc3ece79db200f8009c5c761f4b7108ed38629f4399ac6b41b2b2fc61b00",
+  "normalized_sha256": "4de8379e3d3a4936f90bcee05945bfcb5b5d0d94b82e7eda09f14d66cec873bd",
+  "raw_bytes": 539193,
+  "normalized_bytes": 23585,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "scope"
+}

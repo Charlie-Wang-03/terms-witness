@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-withdrawal-cn-5c6febe8ae37a29a",
+  "agreement_id": "volcengine-withdrawal-cn",
+  "official_url": "https://docs.volcengine.com/docs/billing-center/withdrawal-operation-guide-lines?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/billing-center/withdrawal-operation-guide-lines?lang=zh",
+  "observed_at": "2026-12-13T16:41:56.5825908+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2024-05-11",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "5c6febe8ae37a29abec72fc97789951525e3289cee791198117009f17e65a989",
+  "normalized_sha256": "8294cf6627a5f7858228016986c00d3c64cbe106471b8ea7a19f785f5b1d88e4",
+  "raw_bytes": 241366,
+  "normalized_bytes": 7990,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

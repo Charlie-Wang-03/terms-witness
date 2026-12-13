@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "退订概述-e50e3f2c6b",
+    "id": "VF01",
+    "article": "退订概述",
+    "modality": "流程",
+    "actor": "客户",
+    "when": "解约",
+    "effect": "后付费注销或全额提现前走控制台或工单退订，预付费现金退款另计，已开票须处理",
+    "start": 2452,
+    "end": 2907,
+    "span_sha256": "e50e3f2c6b518afd1f5d16a97cfd8bc6fed53a0e31d8dfc136eaa6115b8e2509"
+  },
+  {
+    "clause": "一-669288a46e",
+    "id": "VF02",
+    "article": "一",
+    "modality": "条件",
+    "actor": "客户",
+    "when": "主张七日无理由",
+    "effect": "须适用产品、期限、年度名额等条件，资源包须未使用，活动另约",
+    "start": 2907,
+    "end": 3176,
+    "span_sha256": "669288a46ef14ebee6838b16848226d67fac249a08075f05db6fdcff9786c5b6"
+  },
+  {
+    "clause": "未生效续费周期-e97b976f6b",
+    "id": "VF03",
+    "article": "未生效续费周期",
+    "modality": "效果",
+    "actor": "客户",
+    "when": "仅撤销未来续费",
+    "effect": "保留当前资源至原到期日，不等于实例退订",
+    "start": 8117,
+    "end": 8375,
+    "span_sha256": "e97b976f6b2c61fc62a2e4fa43325e40d726eedc156084650c39f92b5e259d1b"
+  },
+  {
+    "clause": "四-cc3ed2054f",
+    "id": "VF04",
+    "article": "四",
+    "modality": "例外",
+    "actor": "客户",
+    "when": "临时升配",
+    "effect": "处于临时升配期间不支持退订",
+    "start": 8689,
+    "end": 8714,
+    "span_sha256": "cc3ed2054fbf405e4dfb7e54290fd3a24fdc679c2ba97d870ef4ae2480cf3a7d"
+  }
+]

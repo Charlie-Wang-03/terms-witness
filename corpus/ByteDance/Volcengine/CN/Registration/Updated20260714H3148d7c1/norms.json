@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "准备与入口-ba4d903b5e",
+    "id": "VR01",
+    "article": "准备与入口",
+    "modality": "条件",
+    "actor": "普通个人",
+    "when": "官网注册",
+    "effect": "使用可接收短信的境内手机号，同号最多六个账号",
+    "start": 599,
+    "end": 953,
+    "span_sha256": "ba4d903b5eb738b89d7b505dec90f5ffe0907cab8d905bffa171f53d0532c415"
+  },
+  {
+    "clause": "下一步-c67e6ce5d0",
+    "id": "VR02",
+    "article": "下一步",
+    "modality": "条件",
+    "actor": "账号持有人",
+    "when": "购买或体验产品",
+    "effect": "需要完成实名认证",
+    "start": 3478,
+    "end": 3542,
+    "span_sha256": "c67e6ce5d0ff0c8ca25cce30ba58915bd097c60065cc7c2bf3f44e74cde6748c"
+  }
+]

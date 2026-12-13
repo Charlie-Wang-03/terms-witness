@@ -1,0 +1,301 @@
+{
+  "register": {
+    "actor": "holder",
+    "rules": [
+      "VR01",
+      "VT01",
+      "VD01",
+      "VD06"
+    ],
+    "basis": "成功注册分支，绑定首次登录新建；普通注册满足手机号条件，账号未被占用"
+  },
+  "addPeer": {
+    "actor": "holder",
+    "rules": [
+      "VC02",
+      "VC05",
+      "VH05"
+    ],
+    "basis": "假设尚有配额，记录另一独立主账号的存在，不恢复原账号"
+  },
+  "addChild": {
+    "actor": "holder",
+    "rules": [
+      "VA01",
+      "VA02",
+      "VD07"
+    ],
+    "basis": "主账号在可用会话内创建，未授予代注销权"
+  },
+  "identify": {
+    "actor": "holder",
+    "rules": [
+      "VT02",
+      "VI01"
+    ],
+    "basis": "会话内提交真实个人材料，具体信息不进入模型"
+  },
+  "verify": {
+    "actor": "provider",
+    "rules": [
+      "VI02",
+      "VR02",
+      "VC04",
+      "VD09"
+    ],
+    "basis": "审核结果外给，可失败重试，关联身份只考虑个人"
+  },
+  "fund": {
+    "actor": "holder",
+    "rules": [
+      "VM01",
+      "VP03",
+      "VB01"
+    ],
+    "basis": "在线成功入账一单位，无欠款，不含信控"
+  },
+  "activate": {
+    "actor": "holder",
+    "rules": [
+      "VP01",
+      "VP02",
+      "VP03",
+      "VR02",
+      "VC04"
+    ],
+    "basis": "资格已满足的单份订单，预付先扣款，后付开通，停止后不开第二份"
+  },
+  "consume": {
+    "actor": "holder",
+    "rules": [
+      "VP03"
+    ],
+    "basis": "后付仅记一次正用量，计量当时未出账"
+  },
+  "release": {
+    "actor": "holder",
+    "rules": [
+      "VF01",
+      "VF02",
+      "VF03",
+      "VF04",
+      "VP04",
+      "VP05",
+      "VP07"
+    ],
+    "basis": "后付退订成功或预付已核定可退。退订且实例销毁并视为服务终止；未来续期撤回不算"
+  },
+  "post": {
+    "actor": "provider",
+    "rules": [
+      "VP03",
+      "VP04",
+      "VP05",
+      "VB01",
+      "VC01"
+    ],
+    "basis": "按既往用量记账一次，现金不足记欠款，最终关闭后拒绝再扣"
+  },
+  "withdraw": {
+    "actor": "holder",
+    "rules": [
+      "VW01",
+      "VG01",
+      "VM01",
+      "VP04"
+    ],
+    "basis": "结算成功取尽可提现额，不把预留当作已支付"
+  },
+  "refund": {
+    "actor": "provider",
+    "rules": [
+      "VK01",
+      "VF01",
+      "VP04"
+    ],
+    "basis": "退款已核准，入余额或外部原路，未收齐时不当作已清"
+  },
+  "gift": {
+    "actor": "provider",
+    "rules": [
+      "VE02"
+    ],
+    "basis": "假设得到一个注销页面可放弃的券，不保证获赠"
+  },
+  "waive": {
+    "actor": "holder",
+    "rules": [
+      "VE02",
+      "VH02"
+    ],
+    "basis": "显式放弃该券，不销账、不影响现金"
+  },
+  "prepare": {
+    "actor": "holder",
+    "rules": [
+      "VE06",
+      "VH01",
+      "VP08"
+    ],
+    "basis": "外部核实准备完成，数据、密钥、争议、关联、未竟业务等均已独立核清，财务及所选资源另查"
+  },
+  "request": {
+    "actor": "holder",
+    "rules": [
+      "VT04",
+      "VH01",
+      "VE09",
+      "VE02",
+      "VC03"
+    ],
+    "basis": "本人验证、同意、发起或重提。失败后重用仍有效的准备事实，起点放弃仅作敏感性读法"
+  },
+  "cancel": {
+    "actor": "holder",
+    "rules": [
+      "VH01"
+    ],
+    "basis": "仅准备阶段有会话可撤回，未证明权益恢复"
+  },
+  "submit": {
+    "actor": "holder",
+    "rules": [
+      "VH02",
+      "VH03",
+      "VE09"
+    ],
+    "basis": "已填原因且确认，提交给核查；残留项代表复核发现，不代表客户端一定允许越过"
+  },
+  "inspect": {
+    "actor": "provider",
+    "rules": [
+      "VE01",
+      "VE02",
+      "VE03",
+      "VE06",
+      "VH02",
+      "VH03"
+    ],
+    "basis": "全项通过进入静默并登出，否则驳回且发送通知；优惠券协议例外不扩至欠款"
+  },
+  "wait": {
+    "actor": "clock",
+    "rules": [
+      "VH03",
+      "VH04"
+    ],
+    "basis": "正整数模型日，期间事件另列，不跨越未处理的静默截止日"
+  },
+  "fail": {
+    "actor": "provider",
+    "rules": [
+      "VC01",
+      "VC03",
+      "VH04"
+    ],
+    "basis": "静默后出账造成欠款，选取失败分支。另保留企业未处理的前缀"
+  },
+  "finish": {
+    "actor": "provider",
+    "rules": [
+      "VH03",
+      "VH04",
+      "VH05",
+      "VC05",
+      "VE08",
+      "VD02"
+    ],
+    "basis": "未欠费且等待足期，按系统正常完成，子身份清退，独立账号不随之消灭"
+  },
+  "interrupt": {
+    "actor": "provider",
+    "rules": [
+      "VE04"
+    ],
+    "basis": "存在合格投诉等时平台可中止注销，不是用户撤回"
+  },
+  "freeze": {
+    "actor": "provider",
+    "rules": [
+      "VT03",
+      "VT10",
+      "VX01"
+    ],
+    "basis": "安全或违规事由已成立时平台选择全限，不代表所有风险必冻结"
+  },
+  "appeal": {
+    "actor": "holder",
+    "rules": [
+      "VT06",
+      "VD07"
+    ],
+    "basis": "普通身份通过外部渠道递交合格申诉，非登录凭证"
+  },
+  "resolve": {
+    "actor": "provider",
+    "rules": [
+      "VT06",
+      "VT10"
+    ],
+    "basis": "审核通过解除冻结或不通过保持限制，恢复会话须另登录"
+  },
+  "ban": {
+    "actor": "identity",
+    "rules": [
+      "VT07",
+      "VD05"
+    ],
+    "basis": "关联上游发生封禁并退出云会话，未推断触发原因"
+  },
+  "petition": {
+    "actor": "holder",
+    "rules": [
+      "VD05",
+      "VD07"
+    ],
+    "basis": "经上游身份渠道申诉，未承诺成功"
+  },
+  "decideAppeal": {
+    "actor": "identity",
+    "rules": [
+      "VD05"
+    ],
+    "basis": "上游批准或拒绝，解除身份障碍不替代解除云限制"
+  },
+  "login": {
+    "actor": "holder",
+    "rules": [
+      "VD04",
+      "VD05",
+      "VC03",
+      "VH04"
+    ],
+    "basis": "有效身份且云侧允许，静默期间禁止登录"
+  },
+  "settle": {
+    "actor": "holder",
+    "rules": [
+      "VM01",
+      "VP03",
+      "VP04",
+      "VC03"
+    ],
+    "basis": "足额支付已确认到账，结清单笔欠款，另有费用须另核"
+  },
+  "externalPay": {
+    "actor": "holder",
+    "rules": [
+      "VM02",
+      "VP03"
+    ],
+    "basis": "仅在已核实独立代偿路径且到账时，不假定个人有对公能力"
+  },
+  "restore": {
+    "actor": "provider",
+    "rules": [
+      "VC03",
+      "VH04"
+    ],
+    "basis": "解释分支，假设客服能单独解除失败锁，未证明存在或必然发生"
+  }
+}

@@ -678,5 +678,296 @@
       "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01"
     ],
     "reading": "同一关联账号、同一次注销。将关闭完成解释为到达 closed，延迟出账导致欠费的分支按失败处理。未纳入重提和人工干预。"
+  },
+  "ByteDance/Volcengine/Registration": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/前言-1-1-1-0e523f8a26/VT01",
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/1-1-3-1-1-4-442e348ebd/VT02",
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/2-2-2-3-bd1df27dd5/VT09",
+      "ByteDance/Volcengine/CN/Registration/Updated20260714H3148d7c1/准备与入口-ba4d903b5e/VR01",
+      "ByteDance/Volcengine/CN/Registration/Updated20260714H3148d7c1/下一步-c67e6ce5d0/VR02",
+      "ByteDance/Volcengine/CN/Identity/Updated20250113Hac282ef3/1-2-ec4254b2d2/VI01",
+      "ByteDance/Volcengine/CN/Identity/Updated20250113Hac282ef3/2-3-3-1-3-2-79b6dcba4c/VI02",
+      "ByteDance/Volcengine/CN/AccountRoles/Updated20261022H64198660/主账号与-IAM-5c1c820655/VA01",
+      "ByteDance/Volcengine/CN/AccountRoles/Updated20261022H64198660/权限对比-1ae6757880/VA02",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-1-3-e4a8abc2ab/VD01",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/一-三-472fff7c91/VD06",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-9-bd3ca5a95d/VD09",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/实名-0c2e44678d/VC04"
+    ],
+    "reading": "成年本人取得合法凭据，配额满足，绑定只建新主账号，验证结论由平台作出。"
+  },
+  "ByteDance/Volcengine/Contract": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/前言-1-c3a6235f2b/VP01",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/2-1-2-5-58f5fff0f0/VP02",
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/2-2-2-3-bd1df27dd5/VT09"
+    ],
+    "reading": "限本人确认适用的中国大陆自营订单，无优先纸本或另约。帮助页仅作流程证据。"
+  },
+  "ByteDance/Volcengine/Metering": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/3-1-3-4-4d043b1de6/VP03",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/3-7-3-9-d35569adf4/VP04",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-1-12-4-5ca376ddbe/VP05",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-8-900affdce0/VP07",
+      "ByteDance/Volcengine/CN/TopUp/Updated20250304H6c425fe7/使用场景与在线充值-564acac4eb/VM01",
+      "ByteDance/Volcengine/CN/AccountBalance/Updated20250208H7fb067a7/账户概况-416c5f19b4/VB01",
+      "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035/退订概述-e50e3f2c6b/VF01",
+      "ByteDance/Volcengine/CN/Withdrawal/Updated20240511H5c6febe8/可提现金额计算-f9cae452a6/VW01",
+      "ByteDance/Volcengine/CN/FundsFAQ/Updated20261029He5b871a2/提现与预留-5ad92ed939/VG01"
+    ],
+    "reading": "单一后付费订单，一个正用量单位，一个等额现金单位，退订销毁先释放提现预留，服务结束不抹账。"
+  },
+  "ByteDance/Volcengine/Ready": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/1-4-1-3963e9c578/VT04",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-3dc7df97c9/VE01",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Balance-64f3365511/VE02",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Rejection-7e38248aa2/VE03",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/二-其他条件-1c5459947d/VE06",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/一-二-19c68cefd8/VE09",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/流程-步骤-1-2-115da13b71/VH01",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/步骤-3-b870e67788/VH02",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/步骤-4-5-42871b1a4c/VH03"
+    ],
+    "reading": "准备汇总其他必要条件，核查仍查资源、财务、退款、权益。有限另约只处理指定券。"
+  },
+  "ByteDance/Volcengine/PostedOnly": {
+    "norms": [
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Balance-64f3365511/VE02",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/静默期说明-f8ff89c8bd/VH04"
+    ],
+    "reading": "待付项按当前可见账单核查，延迟计量有可能未被看见。作为操作性读法，不推出实体债务已履行。"
+  },
+  "ByteDance/Volcengine/Accrued": {
+    "norms": [
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Balance-64f3365511/VE02",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/3-7-3-9-d35569adf4/VP04",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-1-12-4-5ca376ddbe/VP05",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01"
+    ],
+    "reading": "已用待记账也阻断通过。既是待付项的宽读法，也是核查改写，需要可靠的待出账标志。"
+  },
+  "ByteDance/Volcengine/Quiet": {
+    "norms": [
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-5-d6a262666c/VC02",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-6-183182ebaf/VC03",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-5-51ea1f2373/VC05",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Quiet-period-1c19d51d27/VE04",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/三-2ef267c4a7/VE08",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-4-e5e18865d0/VD02",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/三-关闭服务-01764c7412/VD08",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/步骤-4-5-42871b1a4c/VH03",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/静默期说明-f8ff89c8bd/VH04",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/常见问题-2-4-e1ded31cc0/VH05"
+    ],
+    "reading": "静默期四十五天，默认按成功路径期满完成；出账失败选常见问题描述的分支，期满同刻另分顺序。"
+  },
+  "ByteDance/Volcengine/Exit": {
+    "norms": [
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-6-183182ebaf/VC03",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/静默期说明-f8ff89c8bd/VH04"
+    ],
+    "reading": "失败立即解除静默登录限制，仍需凭据和登录，不自动恢复会话。"
+  },
+  "ByteDance/Volcengine/Residual": {
+    "norms": [
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-6-183182ebaf/VC03",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/静默期说明-f8ff89c8bd/VH04"
+    ],
+    "reading": "失败不自动解锁且模型内无人另行解除。该压力测试与重新登录指引有张力，缺少原文保证，不作为实际默认。"
+  },
+  "ByteDance/Volcengine/Assisted": {
+    "norms": [
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-6-183182ebaf/VC03",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/静默期说明-f8ff89c8bd/VH04"
+    ],
+    "reading": "失败后假设平台另有解锁动作，能否获准、耗时均未知。"
+  },
+  "ByteDance/Volcengine/External": {
+    "norms": [
+      "ByteDance/Volcengine/CN/TopUp/Updated20250304H6c425fe7/对公汇款-cfe1ab9d90/VM02",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/3-1-3-4-4d043b1de6/VP03",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-6-183182ebaf/VC03"
+    ],
+    "reading": "假设已验证的额外通路只清偿，不提供账号访问或重提权限。"
+  },
+  "ByteDance/Volcengine/Appeals": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/1-3-14089ddc81/VT03",
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/1-5-42369b935e/VT06",
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/1-6-549f0d997a/VT07",
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/6-1-448c2f3038/VT10",
+      "ByteDance/Volcengine/CN/Sanctions/Updated20251103H175249a9/处罚说明-e57733948b/VX01",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/III-d4ac9d538b/VD04",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-11-dbec6c127e/VD05",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/三-账号服务-2a8fa44ad1/VD07",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/Scope-bf9d10ab31/DB01"
+    ],
+    "reading": "云端全限与上游封禁分离。普通账号云端申诉、豆包身份上游申诉；身份之外云端冻结的关联救济未定。"
+  },
+  "ByteDance/Volcengine/Prepaid": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/3-7-3-9-d35569adf4/VP04",
+      "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035/退订概述-e50e3f2c6b/VF01",
+      "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035/一-669288a46e/VF02",
+      "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035/未生效续费周期-e97b976f6b/VF03",
+      "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035/四-cc3ed2054f/VF04",
+      "ByteDance/Volcengine/CN/RefundRoute/Updated20231204Hb9969826/退款资金流向-ab81df80be/VK01",
+      "ByteDance/Volcengine/CN/Withdrawal/Updated20240511H5c6febe8/可提现金额计算-f9cae452a6/VW01"
+    ],
+    "reading": "可退未用资源包已审定，现金部分一单位，余额或原路两分支，退款未完成按未清算。"
+  },
+  "ByteDance/Volcengine/PackBoundary": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035/一-669288a46e/VF02"
+    ],
+    "reading": "申请时间以整日表示，满七日仍在窗口。资格、名额、开票、绑定、活动等由订单核实。"
+  },
+  "ByteDance/Volcengine/WaiveEarly": {
+    "norms": [
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Balance-64f3365511/VE02",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/流程-步骤-1-2-115da13b71/VH01",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/步骤-3-b870e67788/VH02"
+    ],
+    "reading": "将发起理解为进入注销准备时已放弃指定权益，后续撤回不自动恢复，供反例检验。"
+  },
+  "ByteDance/Volcengine/WaiveExplicit": {
+    "norms": [
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-3dc7df97c9/VE01",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Balance-64f3365511/VE02",
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/步骤-3-b870e67788/VH02"
+    ],
+    "reading": "仅放弃按钮或特别协议处分指定券，普通申请本身不处分权益。"
+  },
+  "ByteDance/Volcengine/Preserve": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-7-20448fe99d/VP06",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/6-4-6-8-83f8fb5b50/VP08",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/二-其他条件-1c5459947d/VE06",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/二-静默期-0e05d9f87a/VE07",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/三-2ef267c4a7/VE08",
+      "ByteDance/Volcengine/CN/Privacy/Effective20261203H48409583/一-4-e2a4adcc4e/VY04"
+    ],
+    "reading": "同一客户内容，先终止后静默，保留至默认或专门约定日。以删除日为共同变量，不推导客户可读。"
+  },
+  "ByteDance/Volcengine/Immediate": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-7-20448fe99d/VP06",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/二-静默期-0e05d9f87a/VE07"
+    ],
+    "reading": "将静默期内删除强读成入口即删，仅作对照。"
+  },
+  "ByteDance/Volcengine/Interrupted": {
+    "norms": [
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/二-静默期-0e05d9f87a/VE07",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-7-20448fe99d/VP06"
+    ],
+    "reading": "失败结束静默并加速删除期限，作为条件假设，尚无证据确认。"
+  },
+  "ByteDance/Volcengine/Personal": {
+    "norms": [
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/特别提示-三-e354eae451/VE05",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/三-2ef267c4a7/VE08",
+      "ByteDance/Volcengine/CN/Privacy/Effective20261203H48409583/存储-2-2-c23f4a39ec/VY01",
+      "ByteDance/Volcengine/CN/Privacy/Effective20261203H48409583/个人权利-2-3-1cfe4d0b00/VY02",
+      "ByteDance/Volcengine/CN/Privacy/Effective20261203H48409583/七-47d86f8bfe/VY03",
+      "ByteDance/Volcengine/CN/Privacy/Effective20261203H48409583/一-4-e2a4adcc4e/VY04",
+      "ByteDance/Volcengine/CN/Privacy/Effective20261203H48409583/九-af1dd6dd10/VY05",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/5-3-0c67f8fce6/DB04"
+    ],
+    "reading": "个人信息按独立记录分类，法定例外未知，客户数据与运营账单不直接套用此结论。"
+  },
+  "ByteDance/Volcengine/Dormancy": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/1-4-2-1-4-4-f8b3bd3996/VT05"
+    ],
+    "reading": "按连续未登录月数及服务可用性检验单一裁量权，不强制注销。"
+  },
+  "ByteDance/Volcengine/Link": {
+    "norms": [
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-1-3-e4a8abc2ab/VD01",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-4-e5e18865d0/VD02",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-10-1c84590962/VD03",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/III-d4ac9d538b/VD04",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-11-dbec6c127e/VD05",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/Scope-211dcf44e9/AC01",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-5-d6a262666c/VC02"
+    ],
+    "reading": "豆包主动注销的资源欠款门槛仅及关联云账号；重新绑定要求真实关闭，旧身份已注销不能据此复用。"
+  },
+  "ByteDance/Volcengine/Arrears": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/11-1-11-2-cbc30e0482/VP09",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/3-7-3-9-d35569adf4/VP04",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-1-12-4-5ca376ddbe/VP05"
+    ],
+    "reading": "逾期另有到期证据才起算，固定本金日数与工作日数分别输入，不把出账日视为逾期起算日。"
+  },
+  "ByteDance/Volcengine/Notices": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/8-2-4cc38ed221/VT08",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/14-2-c49235b124/VP10",
+      "ByteDance/Volcengine/CN/FundsFAQ/Updated20261029He5b871a2/五-欠费通知-19aa2a3e1f/VG03",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/II-Rejection-7e38248aa2/VE03"
+    ],
+    "reading": "欠费提醒、核查驳回与电子送达属不同事件。通知发送不构成实际阅读证据。"
+  },
+  "ByteDance/Volcengine/Payout": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Withdrawal/Updated20240511H5c6febe8/提现方式-3e140acb6b/VW02",
+      "ByteDance/Volcengine/CN/FundsFAQ/Updated20261029He5b871a2/提现到账-c6c9550458/VG02"
+    ],
+    "reading": "最长原路期限和具体网银期限不直接矛盾。以原支付渠道、实际充值时间及可用回款方式核实。"
+  },
+  "ByteDance/Volcengine/Organizations": {
+    "norms": [
+      "ByteDance/Volcengine/CN/EnterpriseOrganization/Updated20240510H177a73af/二-9b805b4576/VN01",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-9-bd3ca5a95d/VD09"
+    ],
+    "reading": "个人主账号不引入企业组织管理责任。"
+  },
+  "ByteDance/Volcengine/Ark": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ArkPlatform/Effective20260811H9712cc3e/1-ba1130b165/VQ01",
+      "ByteDance/Volcengine/CN/ArkPlatform/Effective20260811H9712cc3e/3-7-14-27af2a240e/VQ02",
+      "ByteDance/Volcengine/CN/ArkPlatform/Effective20260811H9712cc3e/3-7-17-968dd6d73a/VQ03",
+      "ByteDance/Volcengine/CN/SpecificModels/Updated20240717H31bbefca/前言与许可-b0ef7e94e9/VS01"
+    ],
+    "reading": "无方舟或特定模型订购使用事实。模型 API、体验用途及特定终止退款不套入一般云服务。"
+  },
+  "ByteDance/Volcengine/PackExclusive": {
+    "norms": [
+      "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035/一-669288a46e/VF02"
+    ],
+    "reading": "满七日即出窗口，其他条件与包含端点的读法相同。"
+  },
+  "ByteDance/Volcengine/OriginalWindow": {
+    "norms": [
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01",
+      "ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/二-静默期-0e05d9f87a/VE07",
+      "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/12-7-20448fe99d/VP06"
+    ],
+    "reading": "失败未加速删除期限，比较原窗口仍适用的情况，未确定是否还负删除义务。"
+  },
+  "ByteDance/Volcengine/ChargeFirst": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/静默期说明-f8ff89c8bd/VH04",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-5-51ea1f2373/VC05"
+    ],
+    "reading": "在同一到期日，先记入旧用量，检查失败后不再最终关闭。"
+  },
+  "ByteDance/Volcengine/CloseFirst": {
+    "norms": [
+      "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc/静默期说明-f8ff89c8bd/VH04",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-64288caf7d/VC01",
+      "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-5-51ea1f2373/VC05"
+    ],
+    "reading": "在同一到期日，先处理到期，后台是否仍处理应收另查，模型不允许再次扣款。"
   }
 }

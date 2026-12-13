@@ -105,6 +105,58 @@ def check_links():
     return names
 
 
+def check_volcengine(full, log):
+    """Bind the account inventory, event controllers and proof imports without a reader."""
+    folder = HERE / "volcengine"
+    sections = studies.load(folder / "sections.json")
+    transitions = studies.load(folder / "transitions.json")
+    paths = {item["alias"]: path for path, item in studies.CATALOG.items()
+             if path.startswith("ByteDance/Volcengine/")}
+    require(paths.keys() == sections.keys(), "Volcengine document inventory")
+    refs = {studies.NORMS[n]["id"] for key, item in studies.INTERPRETATIONS.items()
+            if key.startswith("ByteDance/Volcengine/") for n in item["norms"]}
+    counts = {}
+    for key, path in paths.items():
+        v = studies.load(ROOT / "corpus" / path / "source.json")
+        body = sections[key]
+        starts = [lo for lo, _, _ in body["sections"]]
+        require(starts and starts[0] == body["start"] and starts == sorted(set(starts))
+                and 0 <= starts[0] <= starts[-1] < body["end"] <= v["normalized_bytes"], path)
+        for lo, status, reason in body["sections"]:
+            require(status in {"域", "模", "疑", "外", "非", "注", "缺"} and reason.strip(), path)
+            counts[status] = counts.get(status, 0) + 1
+        for rid, norm in studies.RULES.items():
+            if rule_source(rid) == key:
+                require(rid in refs and body["start"] <= norm["start"] < norm["end"] <= body["end"],
+                        "Unmapped rule or out of body: " + rid)
+        if full:
+            text = (ROOT / ".cache/sources" / (v["id"] + ".txt")).read_text(encoding="utf-8")
+            require(body["start"] == text.rindex("问问助手") + len("问问助手")
+                    and body["end"] == text.rindex("最近更新时间："), path + " body")
+            require(text[body["end"]:].startswith("最近更新时间：" + v["last_updated_on"].replace("-", ".")),
+                    path + " update")
+            for field, label in (("effective_on", "生效日期"), ("published_on", "发布日期")):
+                m = re.search(label + r"：(\d{4})年\s*(\d+) *月\s*(\d+) *日", text[body["start"]:])
+                value = datetime(*map(int, m.groups())).date().isoformat() if m else None
+                require(value == v[field], path + " " + field)
+
+    domain = "Lean4Terms.Domains.Cloud"
+    code = studies.module_path(domain + ".Account").read_text(encoding="utf-8")
+    block = code.split("inductive Event where", 1)[1].split("deriving", 1)[0]
+    events = dict(re.findall(r"\|\s*(\w+)(?: \(\w+ : (\w+)\))?", block))
+    require(events.keys() == transitions.keys(), "Event inventory mismatch")
+    audit = ["open " + domain]
+    for name, typ in events.items():
+        row = transitions[name]
+        require(row["basis"].strip() and row["rules"] and set(row["rules"]) <= refs, name)
+        require(re.fullmatch("[a-zA-Z]+", row["actor"]), name + " actor")
+        binder = f" (x : {typ})" if typ else ""
+        arg = " x" if typ else ""
+        audit.append(f"example{binder} : actor (.{name}{arg}) = .{row['actor']} := by rfl")
+    log["volcengine"] = dict(documents=len(paths), sections=counts, events=len(events))
+    return "\n".join(audit) + "\n"
+
+
 def check_lean(names, folder, log):
     build = ["lake", "build", "Lean4Terms.Analysis"]
     result = subprocess.run(build, cwd=ROOT, capture_output=True)
@@ -112,6 +164,7 @@ def check_lean(names, folder, log):
     log.update(build=build, build_exit=result.returncode)
     require(result.returncode == 0, "Build failed, see " + str(folder / "build.log"))
     source = "import Lean4Terms.Analysis\n" + "\n".join("#print axioms " + n for n in sorted(names)) + "\n"
+    source += check_volcengine(log["full_source"], log)
     cmd = ["lake", "env", "lean", "--stdin"]
     log["lean"] = subprocess.check_output(["lake", "env", "lean", "--version"],
                                           cwd=ROOT, text=True).strip()
@@ -143,7 +196,7 @@ def main():
     try:
         paths = [Path(__file__).resolve(), ROOT / "src/lean4terms/studies.py",
                  ROOT / "src/lean4terms/history.py", ROOT / "lean-toolchain", ROOT / "lakefile.toml",
-                 ROOT / "research/china-platforms/evidence.json", *HERE.glob("*.json"),
+                 ROOT / "research/china-platforms/evidence.json", *HERE.rglob("*.json"),
                  *(ROOT / "data/versions").glob("*.json"), *(ROOT / "corpus").rglob("*.json"),
                  *(ROOT / "Lean4Terms").rglob("*.lean")]
         log["inputs"] = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in sorted(paths)}

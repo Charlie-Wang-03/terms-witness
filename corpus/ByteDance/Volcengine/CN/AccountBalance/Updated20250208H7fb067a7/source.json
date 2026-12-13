@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-account-balance-cn-7fb067a70aee15ba",
+  "agreement_id": "volcengine-account-balance-cn",
+  "official_url": "https://docs.volcengine.com/docs/billing-center/account-description?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/billing-center/account-description?lang=zh",
+  "observed_at": "2026-12-13T16:41:55.2250186+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2025-02-08",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "7fb067a70aee15ba4df82f0261865e9db97e84436318c8f0aaa650aec62a7475",
+  "normalized_sha256": "34700ec0808df3a07b54069f9627666fe503b431f5750f1f1839ae2f2bcf4cde",
+  "raw_bytes": 262730,
+  "normalized_bytes": 8487,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-account-roles-cn-64198660561b388d",
+  "agreement_id": "volcengine-account-roles-cn",
+  "official_url": "https://docs.volcengine.com/docs/account-related/understanding-volcano-engine-account?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/account-related/understanding-volcano-engine-account?lang=zh",
+  "observed_at": "2026-12-13T16:40:44.2371404+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-10-22",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "64198660561b388d11f8c6a4c389fdbea8c54820aa49918c6c9bef5cc2759fbb",
+  "normalized_sha256": "bb294830e36cbd2c1cb9d4ab9f3929b2c4c84563b1a22cdbeaa312a4b8739e3c",
+  "raw_bytes": 243358,
+  "normalized_bytes": 6246,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

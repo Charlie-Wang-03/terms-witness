@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-funds-faq-cn-e5b871a24004de29",
+  "agreement_id": "volcengine-funds-faq-cn",
+  "official_url": "https://docs.volcengine.com/docs/billing-center/funding-faq?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/billing-center/funding-faq?lang=zh",
+  "observed_at": "2026-12-13T16:41:57.5012445+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-10-29",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "e5b871a24004de29865568105b4747c3377b49f56ff2b32242d5f26f4e000499",
+  "normalized_sha256": "915ba63fd388b7739345ba925683f9c7db5e93da6cb92010427edd26cda1dfea",
+  "raw_bytes": 466609,
+  "normalized_bytes": 25215,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

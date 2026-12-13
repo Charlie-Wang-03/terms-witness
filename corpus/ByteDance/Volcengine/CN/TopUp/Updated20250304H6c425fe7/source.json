@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-top-up-cn-6c425fe7dc4cab5e",
+  "agreement_id": "volcengine-top-up-cn",
+  "official_url": "https://docs.volcengine.com/docs/billing-center/top-up?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/billing-center/top-up?lang=zh",
+  "observed_at": "2026-12-13T16:41:55.8261924+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2025-03-04",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "6c425fe7dc4cab5e01efdd8145b3a20a98d41130112a5828bc5790970f7c2f15",
+  "normalized_sha256": "8dbf4bb131db6e25fe9b3625b9c9b3b2d561fbbbe2dd1da7472b017327b0e36f",
+  "raw_bytes": 235393,
+  "normalized_bytes": 7431,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

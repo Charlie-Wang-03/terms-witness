@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "使用场景与在线充值-564acac4eb",
+    "id": "VM01",
+    "article": "使用场景与在线充值",
+    "modality": "流程",
+    "actor": "用户",
+    "when": "登录在线充值",
+    "effect": "到账款可抵扣后付费账单",
+    "start": 2452,
+    "end": 2865,
+    "span_sha256": "564acac4ebcfef7ccab47f8e7ed71de63a6a495dcd608ae43aed04488b85e943"
+  },
+  {
+    "clause": "对公汇款-cfe1ab9d90",
+    "id": "VM02",
+    "article": "对公汇款",
+    "modality": "例外",
+    "actor": "汇款方",
+    "when": "专属汇款账号已开通且匹配",
+    "effect": "区分自动入账与人工认领，不能推定个人具备替代渠道",
+    "start": 2865,
+    "end": 3351,
+    "span_sha256": "cfe1ab9d90a3b8551d229d46266d8233358ac72d71b65f785fa4e447c9f1523e"
+  }
+]

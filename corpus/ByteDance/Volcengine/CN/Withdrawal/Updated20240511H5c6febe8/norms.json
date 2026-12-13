@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "可提现金额计算-f9cae452a6",
+    "id": "VW01",
+    "article": "可提现金额计算",
+    "modality": "计算",
+    "actor": "客户",
+    "when": "申请提现",
+    "effect": "现金需减冻结、欠费、欠票和按量预留，预留与是否开通后付费有关",
+    "start": 2599,
+    "end": 2840,
+    "span_sha256": "f9cae452a69bfcf34261932b67280bdda74857853dcf5b1e4e479fd3fefb7636"
+  },
+  {
+    "clause": "提现方式-3e140acb6b",
+    "id": "VW02",
+    "article": "提现方式",
+    "modality": "流程",
+    "actor": "客户",
+    "when": "余额原路提现",
+    "effect": "渠道与时间会影响原路退回",
+    "start": 2840,
+    "end": 3115,
+    "span_sha256": "3e140acb6b8398d0816a15823179b5599ccdb880a97bd19ec7aa1c5aac5dad30"
+  }
+]

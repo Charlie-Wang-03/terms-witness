@@ -1,0 +1,14 @@
+[
+  {
+    "clause": "账户概况-416c5f19b4",
+    "id": "VB01",
+    "article": "账户概况",
+    "modality": "计算",
+    "actor": "平台",
+    "when": "账户结算",
+    "effect": "可用余额为未冻结现金加信控减未付账单，负数可能关停",
+    "start": 2682,
+    "end": 2880,
+    "span_sha256": "416c5f19b4ee1f7ca9e0326f6e3d435ad771db2d2910ba500a3f1edaa98cf7aa"
+  }
+]

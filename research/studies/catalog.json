@@ -134,5 +134,73 @@
   "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592": {
     "version_id": "xigua-partner-cn-0b462592cfed4dbc",
     "alias": "O"
+  },
+  "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441": {
+    "version_id": "volcengine-terms-cn-a1335441f8fafb50",
+    "alias": "VT"
+  },
+  "ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308": {
+    "version_id": "volcengine-products-and-services-cn-e3912308f8722e7a",
+    "alias": "VP"
+  },
+  "ByteDance/Volcengine/CN/Identity/Updated20250113Hac282ef3": {
+    "version_id": "volcengine-identity-cn-ac282ef3267a5de4",
+    "alias": "VI"
+  },
+  "ByteDance/Volcengine/CN/ClosureProcedure/Updated20260713H88d0d1fc": {
+    "version_id": "volcengine-closure-procedure-cn-88d0d1fc011031bf",
+    "alias": "VH"
+  },
+  "ByteDance/Volcengine/CN/Registration/Updated20260714H3148d7c1": {
+    "version_id": "volcengine-registration-cn-3148d7c1f10edce3",
+    "alias": "VR"
+  },
+  "ByteDance/Volcengine/CN/Sanctions/Updated20251103H175249a9": {
+    "version_id": "volcengine-sanctions-cn-175249a9ffe879a1",
+    "alias": "VX"
+  },
+  "ByteDance/Volcengine/CN/Privacy/Effective20261203H48409583": {
+    "version_id": "volcengine-privacy-cn-48409583e6aac4be",
+    "alias": "VY"
+  },
+  "ByteDance/Volcengine/CN/AccountRoles/Updated20261022H64198660": {
+    "version_id": "volcengine-account-roles-cn-64198660561b388d",
+    "alias": "VA"
+  },
+  "ByteDance/Volcengine/CN/Unsubscription/Updated20261124Hb6f8a035": {
+    "version_id": "volcengine-unsubscription-cn-b6f8a035fe5f76db",
+    "alias": "VF"
+  },
+  "ByteDance/Volcengine/CN/AccountBalance/Updated20250208H7fb067a7": {
+    "version_id": "volcengine-account-balance-cn-7fb067a70aee15ba",
+    "alias": "VB"
+  },
+  "ByteDance/Volcengine/CN/TopUp/Updated20250304H6c425fe7": {
+    "version_id": "volcengine-top-up-cn-6c425fe7dc4cab5e",
+    "alias": "VM"
+  },
+  "ByteDance/Volcengine/CN/Withdrawal/Updated20240511H5c6febe8": {
+    "version_id": "volcengine-withdrawal-cn-5c6febe8ae37a29a",
+    "alias": "VW"
+  },
+  "ByteDance/Volcengine/CN/RefundRoute/Updated20231204Hb9969826": {
+    "version_id": "volcengine-refund-route-cn-b9969826bfc6d4c8",
+    "alias": "VK"
+  },
+  "ByteDance/Volcengine/CN/FundsFAQ/Updated20261029He5b871a2": {
+    "version_id": "volcengine-funds-faq-cn-e5b871a24004de29",
+    "alias": "VG"
+  },
+  "ByteDance/Volcengine/CN/ArkPlatform/Effective20260811H9712cc3e": {
+    "version_id": "volcengine-ark-platform-cn-9712cc3ece79db20",
+    "alias": "VQ"
+  },
+  "ByteDance/Volcengine/CN/SpecificModels/Updated20240717H31bbefca": {
+    "version_id": "volcengine-specific-models-cn-31bbefcad636983c",
+    "alias": "VS"
+  },
+  "ByteDance/Volcengine/CN/EnterpriseOrganization/Updated20240510H177a73af": {
+    "version_id": "volcengine-enterprise-organization-cn-177a73af836d04a6",
+    "alias": "VN"
   }
 }

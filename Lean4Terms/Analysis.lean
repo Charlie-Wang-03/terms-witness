@@ -30,6 +30,12 @@ import Lean4Terms.Analysis.ByteDance.RemixControls
 import Lean4Terms.Analysis.ByteDance.RemovalPower
 import Lean4Terms.Analysis.ByteDance.RenewalOrder
 import Lean4Terms.Analysis.ByteDance.ScreenScope
+import Lean4Terms.Analysis.ByteDance.Volcengine.Dependencies
+import Lean4Terms.Analysis.ByteDance.Volcengine.Inspection
+import Lean4Terms.Analysis.ByteDance.Volcengine.Lifecycle
+import Lean4Terms.Analysis.ByteDance.Volcengine.Recovery
+import Lean4Terms.Analysis.ByteDance.Volcengine.Retention
+import Lean4Terms.Analysis.ByteDance.Volcengine.Settlement
 import Lean4Terms.Analysis.Microsoft.Annual
 import Lean4Terms.Analysis.Microsoft.Expiry
 import Lean4Terms.Analysis.Microsoft.Locked

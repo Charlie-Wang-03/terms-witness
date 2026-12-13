@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-terms-cn-a1335441f8fafb50",
+  "agreement_id": "volcengine-terms-cn",
+  "official_url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-termsof-service?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-termsof-service?lang=zh",
+  "observed_at": "2026-12-13T16:40:41.2108793+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": "2026-11-27",
+  "effective_on": "2026-12-03",
+  "last_updated_on": "2026-11-27",
+  "date_evidence": "Published and effective labels in body. Update from footer.",
+  "raw_sha256": "a1335441f8fafb5037c8a3f0e590307664ccb45dbf92e3337d6c1e4ac703a61a",
+  "normalized_sha256": "b66f02b692b2680502b55930c8636c6fe26e32608aa722966f88ec537ffc12f2",
+  "raw_bytes": 289719,
+  "normalized_bytes": 34702,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "contract"
+}

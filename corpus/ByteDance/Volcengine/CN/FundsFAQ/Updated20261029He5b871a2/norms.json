@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "提现与预留-5ad92ed939",
+    "id": "VG01",
+    "article": "提现与预留",
+    "modality": "条件",
+    "actor": "客户",
+    "when": "后付费退订且资源销毁",
+    "effect": "释放按量预留，欠票部分仍不可提",
+    "start": 7928,
+    "end": 8176,
+    "span_sha256": "5ad92ed939974ab0caab8054a53e562a30a2648dd4d084bcc2ab259936f260e0"
+  },
+  {
+    "clause": "提现到账-c6c9550458",
+    "id": "VG02",
+    "article": "提现到账",
+    "modality": "条件",
+    "actor": "客户",
+    "when": "网银原路退回",
+    "effect": "网银与其他渠道的原路期限分别说明",
+    "start": 8176,
+    "end": 8522,
+    "span_sha256": "c6c9550458025ff1b04f5cd8890c49b86d2de3ba0e956329e988807974fc9db0"
+  },
+  {
+    "clause": "五-欠费通知-19aa2a3e1f",
+    "id": "VG03",
+    "article": "五·欠费通知",
+    "modality": "程序",
+    "actor": "平台",
+    "when": "扣成欠费且可用余额持续为负",
+    "effect": "实时发送提醒，随后两天另有提醒安排",
+    "start": 9102,
+    "end": 9188,
+    "span_sha256": "19aa2a3e1f0aea821ddb89e57f5de66c281aabc13ab28c6f7d1aa6e0e3a2a462"
+  }
+]

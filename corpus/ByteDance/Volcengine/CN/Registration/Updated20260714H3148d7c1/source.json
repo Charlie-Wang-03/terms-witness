@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-registration-cn-3148d7c1f10edce3",
+  "agreement_id": "volcengine-registration-cn",
+  "official_url": "https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh",
+  "observed_at": "2026-12-13T16:40:42.7843483+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-07-14",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "3148d7c1f10edce3f071d3ccb045db5274e5f82189ad8a651ff24210f4403112",
+  "normalized_sha256": "6fecf83d3ecf104b27983f4060e5ba2bd11310de26cd71da15c0c232656540ce",
+  "raw_bytes": 275582,
+  "normalized_bytes": 9504,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

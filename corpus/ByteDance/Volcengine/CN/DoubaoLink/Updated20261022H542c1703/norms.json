@@ -58,5 +58,53 @@
     "start": 3371,
     "end": 3473,
     "span_sha256": "dbec6c127e0c2abe30dc35e29a527eb5bc43bf22ba5370c520d7b99bf4792b24"
+  },
+  {
+    "clause": "一-三-472fff7c91",
+    "id": "VD06",
+    "article": "一、三",
+    "modality": "范围",
+    "actor": "个人",
+    "when": "使用豆包入口",
+    "effect": "独立个人身份，旧账号不互通，首次登录自动建主账号",
+    "start": 608,
+    "end": 812,
+    "span_sha256": "472fff7c910585d6561bc486537f1fd397dcb9e6bd87156d063422e33220a66b"
+  },
+  {
+    "clause": "三-账号服务-2a8fa44ad1",
+    "id": "VD07",
+    "article": "三·账号服务",
+    "modality": "限制",
+    "actor": "关联账号",
+    "when": "查找恢复或使用子身份",
+    "effect": "账号找回申诉转豆包，子身份支持编程访问但不支持控制台登录",
+    "start": 1407,
+    "end": 1648,
+    "span_sha256": "2a8fa44ad1020bc9b5c1465d543d126cb408b8b703322cb08d45c7694ac44abe"
+  },
+  {
+    "clause": "三-关闭服务-01764c7412",
+    "id": "VD08",
+    "article": "三·关闭服务",
+    "modality": "流程",
+    "actor": "关联账号",
+    "when": "单独关闭火山引擎",
+    "effect": "先处理资源财务，沿用普通注销流程，豆包本身不受影响",
+    "start": 1648,
+    "end": 1867,
+    "span_sha256": "01764c7412166ecdc85d0f2dedc8b030c5dd705a552941f225dc4c9e7bf87c94"
+  },
+  {
+    "clause": "FAQ-9-bd3ca5a95d",
+    "id": "VD09",
+    "article": "FAQ 9",
+    "modality": "限制",
+    "actor": "关联账号",
+    "when": "申请认证",
+    "effect": "限个人身份",
+    "start": 3002,
+    "end": 3220,
+    "span_sha256": "bd3ca5a95dd88e2095222003742401042fdaedb63860812625c6af41fbdf64e6"
   }
 ]

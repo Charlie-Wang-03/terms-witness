@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-specific-models-cn-31bbefcad636983c",
+  "agreement_id": "volcengine-specific-models-cn",
+  "official_url": "https://docs.volcengine.com/docs/ark/specific-model-service-agreements?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/ark/specific-model-service-agreements?lang=zh",
+  "observed_at": "2026-12-13T16:42:05.8501723+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2024-07-17",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "31bbefcad636983c9f2430e4c1b5eca48ca9c9577198c0e09272221c0719244d",
+  "normalized_sha256": "1f8fac5ff0eacd9ad7ce5d2675bdca3251c425fae2e1e3f00d67e463a52d0f0c",
+  "raw_bytes": 537801,
+  "normalized_bytes": 20788,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "scope"
+}

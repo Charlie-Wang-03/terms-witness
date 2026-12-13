@@ -1,0 +1,62 @@
+[
+  {
+    "clause": "流程-步骤-1-2-115da13b71",
+    "id": "VH01",
+    "article": "流程、步骤 1–2",
+    "modality": "流程",
+    "actor": "持有人",
+    "when": "进入申请",
+    "effect": "需读协议及验证，进入保留期之前可撤回",
+    "start": 749,
+    "end": 1397,
+    "span_sha256": "115da13b71c2a037e9f58dd45e1921aca6e777bc9efbf413d75ffa5e28a6dfc2"
+  },
+  {
+    "clause": "步骤-3-b870e67788",
+    "id": "VH02",
+    "article": "步骤 3",
+    "modality": "流程",
+    "actor": "持有人",
+    "when": "清点资源和财务",
+    "effect": "欠费和手动退订项阻断，指定事项可放弃，其他可随账号清退，检测可能滞后",
+    "start": 1397,
+    "end": 2042,
+    "span_sha256": "b870e677883b7a7ee34fe3cb2c842570b2f548c314d4035b7bc8ca6afb9bf932"
+  },
+  {
+    "clause": "步骤-4-5-42871b1a4c",
+    "id": "VH03",
+    "article": "步骤 4–5",
+    "modality": "流程",
+    "actor": "双方",
+    "when": "原因填报并确认",
+    "effect": "关闭实例、登出并进入不可缩短的四十五天静默，正常期满自动注销",
+    "start": 2042,
+    "end": 2333,
+    "span_sha256": "42871b1a4ce4a9d2ecea9238291605c449634872f909a9a16f0666f630c17357"
+  },
+  {
+    "clause": "静默期说明-f8ff89c8bd",
+    "id": "VH04",
+    "article": "静默期说明",
+    "modality": "限制",
+    "actor": "主账号及 IAM",
+    "when": "静默中",
+    "effect": "禁止登录新购，配额待完成释放，延迟出账可能失败需重登结清重提",
+    "start": 2333,
+    "end": 2891,
+    "span_sha256": "f8ff89c8bd7d4b0c932e69cfabec73cee1862399f09418205e6e7d9a0c0c6135"
+  },
+  {
+    "clause": "常见问题-2-4-e1ded31cc0",
+    "id": "VH05",
+    "article": "常见问题 2–4",
+    "modality": "范围",
+    "actor": "账号持有人",
+    "when": "最终注销",
+    "effect": "另有第三方依赖例外，IAM 用户等随主账号清退",
+    "start": 3032,
+    "end": 3464,
+    "span_sha256": "e1ded31cc0740d4cbf7857fa5476e31b7afffc86b938c7e774203d536ef4bbdd"
+  }
+]

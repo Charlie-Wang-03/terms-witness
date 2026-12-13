@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-refund-route-cn-b9969826bfc6d4c8",
+  "agreement_id": "volcengine-refund-route-cn",
+  "official_url": "https://docs.volcengine.com/docs/billing-center/refund-flow?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/billing-center/refund-flow?lang=zh",
+  "observed_at": "2026-12-13T16:41:57.0484774+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2023-12-04",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "b9969826bfc6d4c801955b6dbacd8c484c4f489aa32e457da9753eefd2ff4716",
+  "normalized_sha256": "9d12bb357597e860fdb06d566732f5331969c38485066c8d81edae30a3c06ce4",
+  "raw_bytes": 226618,
+  "normalized_bytes": 6280,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

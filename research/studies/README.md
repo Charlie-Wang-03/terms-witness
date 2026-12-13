@@ -8,6 +8,8 @@ uv run lean4terms lookup ByteDance/Volcengine/CN/CancellationFAQ
 uv run lean4terms lookup VC01
 ```
 
+[火山引擎联合模型与研究报告](volcengine/README.md)给出生命周期、状态转换与条文对照，以及不同解释下的证明。
+
 ## 读一条证据链
 
 1. 从[目录](catalog.json)找到企业、产品、地区、文件名与版本。目录用于研究归类。集团名称不决定缔约主体，同一集团下的账号、授权和法律义务也不能自动合并。

@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "1-ba1130b165",
+    "id": "VQ01",
+    "article": "1",
+    "modality": "范围",
+    "actor": "方舟用户",
+    "when": "订购或使用方舟",
+    "effect": "专用条款与订单、通用协议等共同适用",
+    "start": 1771,
+    "end": 2069,
+    "span_sha256": "ba1130b16549326c7c388ec11afa685d3656e378a98bae0554d60cd19ce7887c"
+  },
+  {
+    "clause": "3-7-14-27af2a240e",
+    "id": "VQ02",
+    "article": "3.7.14",
+    "modality": "范围",
+    "actor": "模型使用人",
+    "when": "调用 API 或体验中心",
+    "effect": "输入输出受模型规则约束，体验内容用途受限",
+    "start": 7482,
+    "end": 7849,
+    "span_sha256": "27af2a240ed78249994e5cafa011d1696a7ae260b2eb12dbe535e3ec23521b96"
+  },
+  {
+    "clause": "3-7-17-968dd6d73a",
+    "id": "VQ03",
+    "article": "3.7.17",
+    "modality": "权力与申请",
+    "actor": "平台和用户",
+    "when": "特定提前终止",
+    "effect": "符合列举情形可能提前终止，未消费完的直接预付金额有申请退款路径",
+    "start": 8093,
+    "end": 8463,
+    "span_sha256": "968dd6d73a22ddf4544205c76b8597aa92ecf782156e05bf91fb3dafd5d11bd8"
+  }
+]

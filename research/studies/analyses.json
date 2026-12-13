@@ -596,5 +596,183 @@
     ],
     "assessment": "在上述解释下，满 45 天仍不足以推出满足重新关联的两个条件。",
     "follow_up": "核对真实结算时点及关闭完成的认定。未验证实际行为。"
+  },
+  "ByteDance/Volcengine/Lifecycle": {
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Prepaid",
+      "ByteDance/Volcengine/WaiveEarly",
+      "ByteDance/Volcengine/WaiveExplicit"
+    ],
+    "models": [
+      "ByteDance/Volcengine/Lifecycle"
+    ],
+    "assessment": "两种主账号均能从注册经退订提现到达延迟出账失败。",
+    "follow_up": "确认预留释放、计量截止和核查实际口径。"
+  },
+  "ByteDance/Volcengine/Recovery": {
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Link"
+    ],
+    "models": [
+      "ByteDance/Volcengine/Recovery"
+    ],
+    "assessment": "外部清偿无法替代重新登录；身份申诉存在成功路径但用户不能保证结果。",
+    "follow_up": "核对失败后登录状态和上游申诉是否开放。"
+  },
+  "ByteDance/Volcengine/Inspection": {
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Link",
+      "ByteDance/Volcengine/ChargeFirst",
+      "ByteDance/Volcengine/CloseFirst"
+    ],
+    "models": [
+      "ByteDance/Volcengine/Inspection"
+    ],
+    "assessment": "把已用未出账列入检查可阻断模型内晚出账失败，额外拒绝仅发生在原本通过且有未出账用量时。",
+    "follow_up": "两条可达轨迹在隐去用量后不可区分。核实未出账标志能否可靠获得及处理期限。"
+  },
+  "ByteDance/Volcengine/Settlement": {
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Prepaid",
+      "ByteDance/Volcengine/PackBoundary",
+      "ByteDance/Volcengine/PackExclusive",
+      "ByteDance/Volcengine/WaiveEarly",
+      "ByteDance/Volcengine/WaiveExplicit",
+      "ByteDance/Volcengine/Dormancy"
+    ],
+    "models": [
+      "ByteDance/Volcengine/Settlement"
+    ],
+    "assessment": "退订、退款入余额、提现和放弃的时序影响核查结果。",
+    "follow_up": "核对首次不可逆确认点、可退资格与到账渠道。"
+  },
+  "ByteDance/Volcengine/Retention": {
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Preserve",
+      "ByteDance/Volcengine/Immediate",
+      "ByteDance/Volcengine/Interrupted",
+      "ByteDance/Volcengine/OriginalWindow",
+      "ByteDance/Volcengine/Personal"
+    ],
+    "models": [
+      "ByteDance/Volcengine/Retention"
+    ],
+    "assessment": "默认期限可兼容，立即删除或失败加速删除时可能无共同日期。",
+    "follow_up": "核实数据对象、实际服务终止日、特殊期限和失败后的删除规则。"
+  },
+  "ByteDance/Volcengine/Dependencies": {
+    "interpretations": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Accrued",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/External",
+      "ByteDance/Volcengine/Appeals",
+      "ByteDance/Volcengine/Link",
+      "ByteDance/Volcengine/Arrears"
+    ],
+    "models": [
+      "ByteDance/Volcengine/Dependencies"
+    ],
+    "assessment": "对固定失败轨迹得到无法恢复会话的精确条件，与付款资格分离。",
+    "follow_up": "核对失败解锁渠道、身份状态和实际工作日历。"
+  },
+  "ByteDance/Volcengine/Notices": {
+    "interpretations": [
+      "ByteDance/Volcengine/Notices"
+    ],
+    "models": [],
+    "assessment": "仅将驳回建模为发送，未断言实际送达。",
+    "follow_up": "复核发送时间、通知渠道及静默时的可读性。"
+  },
+  "ByteDance/Volcengine/Payout": {
+    "interpretations": [
+      "ByteDance/Volcengine/Payout"
+    ],
+    "models": [],
+    "assessment": "最长可支持期不能直接当成每种渠道的保证。",
+    "follow_up": "核对网银、电子钱包和实际退款路径。"
+  },
+  "ByteDance/Volcengine/Organizations": {
+    "interpretations": [
+      "ByteDance/Volcengine/Organizations"
+    ],
+    "models": [],
+    "assessment": "个人主账号的基础流程不引入企业管理权。",
+    "follow_up": "另核企业协议和组织授权。"
+  },
+  "ByteDance/Volcengine/Ark": {
+    "interpretations": [
+      "ByteDance/Volcengine/Ark"
+    ],
+    "models": [],
+    "assessment": "另行订购、调用或体验时需另审。",
+    "follow_up": "确认具体模型、接口、授权与解除事由。"
   }
 }

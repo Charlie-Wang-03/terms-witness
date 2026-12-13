@@ -46,5 +46,65 @@
     "start": 2253,
     "end": 2639,
     "span_sha256": "1c19d51d277ccad1021db9e97cf18dfe7b48f1fb0644de32dd27c0d58fffdd9e"
+  },
+  {
+    "clause": "特别提示-三-e354eae451",
+    "id": "VE05",
+    "article": "特别提示、三",
+    "modality": "义务",
+    "actor": "火山引擎",
+    "when": "注销成功",
+    "effect": "个人信息删除或匿名化，有法定例外，原有责任不免",
+    "start": 954,
+    "end": 1254,
+    "span_sha256": "e354eae45180481a63f2cd58dc907af83b76fbbfbb01d7af414bfd89952650f4"
+  },
+  {
+    "clause": "二-其他条件-1c5459947d",
+    "id": "VE06",
+    "article": "二·其他条件",
+    "modality": "条件",
+    "actor": "申请人",
+    "when": "提交注销",
+    "effect": "处理存续合同、数据备份或放弃、密钥、外部绑定、争议及其他义务",
+    "start": 1514,
+    "end": 2107,
+    "span_sha256": "1c5459947d029ab8184418a3677b09b04603803b39a675fb184efbb9e50bcebd"
+  },
+  {
+    "clause": "二-静默期-0e05d9f87a",
+    "id": "VE07",
+    "article": "二·静默期",
+    "modality": "义务",
+    "actor": "火山引擎",
+    "when": "进入静默",
+    "effect": "静默期内删除内容，停止提供恢复服务，约定及法定要求等除外，暂停不计 SLA",
+    "start": 2253,
+    "end": 2640,
+    "span_sha256": "0e05d9f87a05684dd900a08eca4352dfc909b21eb55d248fe6dee13609a97684"
+  },
+  {
+    "clause": "三-2ef267c4a7",
+    "id": "VE08",
+    "article": "三",
+    "modality": "效果",
+    "actor": "双方",
+    "when": "完成注销",
+    "effect": "失去账号访问与恢复，税务等法定留存除外",
+    "start": 2640,
+    "end": 2963,
+    "span_sha256": "2ef267c4a70c43f4d31dee3104353a1bfa8b3d784d6df067014857da1f61e508"
+  },
+  {
+    "clause": "一-二-19c68cefd8",
+    "id": "VE09",
+    "article": "一、二",
+    "modality": "定义与程序",
+    "actor": "双方",
+    "when": "持有人主动申请",
+    "effect": "目标为关闭特定账号及关联关系，申请后逐项核查",
+    "start": 1254,
+    "end": 1514,
+    "span_sha256": "19c68cefd8c904c32cdeaf3ddca85121865f93e36c173d45367d1f5e29dd17a1"
   }
 ]

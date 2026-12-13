@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-sanctions-cn-175249a9ffe879a1",
+  "agreement_id": "volcengine-sanctions-cn",
+  "official_url": "https://docs.volcengine.com/docs/legal-agreements/classification-and-punishment-explanation-of-violations?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/legal-agreements/classification-and-punishment-explanation-of-violations?lang=zh",
+  "observed_at": "2026-12-13T16:40:43.1609007+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2025-11-03",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "175249a9ffe879a1c339227a2b5da93740bf1e8558abe3eeab833c5635cec4e1",
+  "normalized_sha256": "bcdc9b1cdd672c7064b55eb556b6d2f884fbe963bde81cc8ca792470070ac7e4",
+  "raw_bytes": 228903,
+  "normalized_bytes": 8226,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "rule"
+}

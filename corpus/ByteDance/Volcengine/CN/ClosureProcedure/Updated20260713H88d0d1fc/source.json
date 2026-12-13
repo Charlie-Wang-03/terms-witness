@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-closure-procedure-cn-88d0d1fc011031bf",
+  "agreement_id": "volcengine-closure-procedure-cn",
+  "official_url": "https://docs.volcengine.com/docs/account-related/account-cancellation?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/account-related/account-cancellation?lang=zh",
+  "observed_at": "2026-12-13T16:40:42.4406402+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-07-13",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "88d0d1fc011031bfe82fc74414ae47cbef726d1d51fef55298da1caf025a9207",
+  "normalized_sha256": "a5be34243f33e88b196708047f602b4571b8a1759126854379835aee2d0e177e",
+  "raw_bytes": 317965,
+  "normalized_bytes": 9544,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "guidance"
+}

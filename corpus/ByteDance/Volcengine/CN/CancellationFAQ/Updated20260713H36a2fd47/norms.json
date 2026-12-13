@@ -34,5 +34,29 @@
     "start": 1703,
     "end": 1778,
     "span_sha256": "183182ebaf609f0d577af69d3d8f03afd907f2535389db1feac0d6550b47b17a"
+  },
+  {
+    "clause": "实名-0c2e44678d",
+    "id": "VC04",
+    "article": "实名",
+    "modality": "条件",
+    "actor": "账号持有人",
+    "when": "购买或使用云资源",
+    "effect": "需完成实名认证",
+    "start": 742,
+    "end": 991,
+    "span_sha256": "0c2e44678d4e24c82d9f8a2a1490bbced12e1ff3742a438f612d0519ce28a8f8"
+  },
+  {
+    "clause": "FAQ-4-5-51ea1f2373",
+    "id": "VC05",
+    "article": "FAQ 4–5",
+    "modality": "限制",
+    "actor": "持有人",
+    "when": "最终注销或另行注册",
+    "effect": "注销后不再扣费，普通独立注册受手机号和实名配额限制",
+    "start": 1214,
+    "end": 1703,
+    "span_sha256": "51ea1f23736e3c84427df1bb102e8c7c13a996d52cbcba6eb7c5a6eaa6f05d7f"
   }
 ]

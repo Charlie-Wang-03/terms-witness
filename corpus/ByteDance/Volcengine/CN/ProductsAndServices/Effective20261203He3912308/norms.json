@@ -1,0 +1,122 @@
+[
+  {
+    "clause": "前言-1-c3a6235f2b",
+    "id": "VP01",
+    "article": "前言、1",
+    "modality": "范围",
+    "actor": "客户和服务方",
+    "when": "选购实际服务",
+    "effect": "提供方依订单与规则确定，排除第三方专有安排",
+    "start": 781,
+    "end": 1831,
+    "span_sha256": "c3a6235f2b76b3b2c4ff84e8f94d1c210e66347e1f8b5d7b2f54d3e04193a983"
+  },
+  {
+    "clause": "2-1-2-5-58f5fff0f0",
+    "id": "VP02",
+    "article": "2.1–2.5",
+    "modality": "优先",
+    "actor": "签约双方",
+    "when": "线上确认或实际开通并使用",
+    "effect": "有效纸本优先，未另约的列举文件按约定顺序处理，同时受基本条款等约束",
+    "start": 1831,
+    "end": 2405,
+    "span_sha256": "58f5fff0f0d4147dc3ff25e0f6642ee3d6e015bdabfb525edc7ed5b16a9315f9"
+  },
+  {
+    "clause": "3-1-3-4-4d043b1de6",
+    "id": "VP03",
+    "article": "3.1–3.4",
+    "modality": "结算",
+    "actor": "客户及平台",
+    "when": "后付费开通并使用",
+    "effect": "按周期实际用量记账扣款，不足时有暂停权，信控另约",
+    "start": 2638,
+    "end": 3455,
+    "span_sha256": "4d043b1de63e937ea645b33f320da8d194236ad7d7ff2d3cfa0ebce9eb4da21a"
+  },
+  {
+    "clause": "3-7-3-9-d35569adf4",
+    "id": "VP04",
+    "article": "3.7–3.9",
+    "modality": "义务",
+    "actor": "客户",
+    "when": "服务停止",
+    "effect": "已用费用仍须支付，退款须有法定、页面承诺或其他例外，提现可申请",
+    "start": 4309,
+    "end": 4515,
+    "span_sha256": "d35569adf4c11d2205905ff2f3e8a8b2f60be5e13ec67b438577030e47719d81"
+  },
+  {
+    "clause": "12-1-12-4-5ca376ddbe",
+    "id": "VP05",
+    "article": "12.1–12.4",
+    "modality": "存续",
+    "actor": "双方",
+    "when": "到期未续且无另约",
+    "effect": "使用权限终止，欠费追索权保留",
+    "start": 10786,
+    "end": 11146,
+    "span_sha256": "5ca376ddbe63cdac8c3f71f170bc2aaa7cb69c19cebb971429bebee28ee62416"
+  },
+  {
+    "clause": "12-7-20448fe99d",
+    "id": "VP06",
+    "article": "12.7",
+    "modality": "义务",
+    "actor": "双方",
+    "when": "全部或部分服务终止",
+    "effect": "客户数据默认保留十五天，专用条款或服务规则可改期，客户须期满前处理，届满后清除",
+    "start": 11428,
+    "end": 11644,
+    "span_sha256": "20448fe99ddb093daba4735ea9afdcbc6991124a69b774096cbfcee7543fe8a8"
+  },
+  {
+    "clause": "12-8-900affdce0",
+    "id": "VP07",
+    "article": "12.8",
+    "modality": "存续",
+    "actor": "双方",
+    "when": "提前终止",
+    "effect": "协商、重大违约或其他约定条件下可终止，既有权利义务不受影响",
+    "start": 11644,
+    "end": 11870,
+    "span_sha256": "900affdce0cf40c0518ac1f6bba41d06c6a7563991ed14b9f3c4a2ef7c33b65d"
+  },
+  {
+    "clause": "6-4-6-8-83f8fb5b50",
+    "id": "VP08",
+    "article": "6.4–6.8",
+    "modality": "责任",
+    "actor": "客户和平台",
+    "when": "处理客户数据",
+    "effect": "客户负责备份，运营数据另列，单独数据约定优先",
+    "start": 6926,
+    "end": 7421,
+    "span_sha256": "83f8fb5b501e028d3a109aee2f7edc65f8d3f010f5a47bea6386045ef9263157"
+  },
+  {
+    "clause": "11-1-11-2-cbc30e0482",
+    "id": "VP09",
+    "article": "11.1–11.2",
+    "modality": "义务与权力",
+    "actor": "客户和平台",
+    "when": "逾期付款",
+    "effect": "本金继续履行，按日万分之五，超过三十工作日可单方解除",
+    "start": 10195,
+    "end": 10482,
+    "span_sha256": "cbc30e0482715f5f107de9099ecb72b0e6dbc83c089937406f7fcc84f9037aa7"
+  },
+  {
+    "clause": "14-2-c49235b124",
+    "id": "VP10",
+    "article": "14.2",
+    "modality": "送达",
+    "actor": "平台",
+    "when": "通知",
+    "effect": "多种形式，电子送达依发送成功判断",
+    "start": 12348,
+    "end": 12711,
+    "span_sha256": "c49235b12462eedef32714c4a7d9525bf93992ffdd4f0ebe4623357373bac01f"
+  }
+]

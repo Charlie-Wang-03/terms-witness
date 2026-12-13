@@ -1,0 +1,20 @@
+{
+  "id": "volcengine-enterprise-organization-cn-177a73af836d04a6",
+  "agreement_id": "volcengine-enterprise-organization-cn",
+  "official_url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-enterprise-organization-management-service-agreement?lang=zh",
+  "retrieval_url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-enterprise-organization-management-service-agreement?lang=zh",
+  "observed_at": "2026-12-13T16:42:06.2111729+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2024-05-10",
+  "date_evidence": "Last update from page footer. No distinct publication or effective date identified.",
+  "raw_sha256": "177a73af836d04a635b6bdbdf67f583d08e2a8835a00c10d82ac07657cb44426",
+  "normalized_sha256": "6c7a45a1a034d3d8b9266584ad735f652735ea1daf64cf2eae87cbb42c7332e4",
+  "raw_bytes": 154860,
+  "normalized_bytes": 6683,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "scope"
+}
