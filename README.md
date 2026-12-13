@@ -12,6 +12,8 @@
 
 [同一张回执，为什么会有两种删除结果？](research/semantics/README.md) · `uv run lean4terms semantics erasure` 重放删除证据，也可对照续费时刻、授权链和待出账用量。
 
+[跨企业盲测：四份新协议里，机器找到了什么？](research/holdout/README.md) · 拆解百度与 Dropbox 的三个候选，说明哔哩哔哩与 Google 零命中的原因和限制。
+
 [从协议自动推导例外、账目、期限与授权边界](research/studies/derivation.md) · `uv run lean4terms discover --derive` 从八份协议中搜索条款组合，生成 Lean 证明，检查哪些结论会随前提改变。
 
 [机器选出的反通知与举证问题](research/studies/discovery.md) · `uv run lean4terms discover --cohort baseline` 从豆包和抖音主协议生成待证问题，重放候选并核验证书。
