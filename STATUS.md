@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Main branch consolidation and publication review (2026-12-13)
+
+The maintainer authorized consolidation, push and manual Pages deployment of the research drafts and technical package. The sole remote branch was main at dabc4e5. All 16 other local tips were ancestors of or identical to eacb50b. Main fast-forwarded across the four research commits without rewriting history. Retire only verified merged local branch names after checking the published revision and site.
+
+- The root public gate clean-20261213T101031338710Z passed all 17 steps including 47 tests. The separate full-source study check studies-20261213T101119959308Z covered 77 versions, 437 rule records and 267 declarations. The original six-version full check and china-platforms-20261213T101122175439Z passed. Offline uv reported a certificate directory warning.
+- Reviewed the 28 commits through eacb50b, 478 tracked files, ignored and untracked paths, third-party notices and the generated 92 pages and three assets. Reviewed the four build and axiom evidence logs. No private captures, credentials or large files were identified in the audited package. The original version and excerpt files are unchanged. New sources are represented by links, metadata, locators and project-authored analyses. The site contains the reader selection. The extended research drafts are in the repository.
+- This authorization covers distribution of drafts only. Independent interpretation review and any required legal assessment remain pending. The final revision audit, push comparison, hosted checks and deployment receipts are recorded separately under the local run directory for consolidation.
+
 ## ByteDance product dependencies (2026-12-13)
 
 Started from clean 6035501 on codex/bytedance-product-matrix. Local research only. [Research draft](research/studies/matrix/README.md) and [operator and product index](research/studies/matrix/products.json).
