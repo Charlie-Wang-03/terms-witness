@@ -10,6 +10,8 @@
 
 [同一张回执，为什么会有两种删除结果？](research/semantics/README.md) · `uv run lean4terms semantics erasure` 重放删除证据，也可对照续费时刻、授权链和待出账用量。
 
+[机器选出的反通知与举证问题](research/studies/discovery.md) · `uv run lean4terms discover` 从可独立导入的协议生成待证问题，重放候选并核验证书。
+
 [通用分析器与重放指南](research/studies/analyzers.md) · `uv run lean4terms analyze --check` 检查规范冲突、目标可达性、共同履行及授权传递。
 
 [字节跳动产品组合研究](research/studies/matrix/README.md) 沿账号、交易、内容与数据四条路径，检查身份迁移、扣款顺序、分发许可和删除范围。美国版单列。
