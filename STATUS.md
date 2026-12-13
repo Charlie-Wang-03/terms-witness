@@ -2,6 +2,13 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Reading edition publication (2026-12-13)
+
+The user authorized pushing and deploying the reading edition as research drafts. Starting from clean `91fef1c` on `codex/public-research-site`, the three local research commits descend from remote main `865b330`. The repository is public. No company finding, legal opinion or independent review is approved by the publication request. The current delivery requires a fresh boundary audit, local verification, a fast-forward push, hosted checks, manual Pages dispatch from main and live content comparison.
+
+- **Prepublication checks.** The root `python scripts/clean_gate.py` passed all 16 steps and 28 tests in `artifacts/runs/clean-20261213T044701482015Z/execution.json`. The local full check matched the original sources in `artifacts/runs/release-20261213T044716661690Z/full_corpus.log`. The separate offline study check with `--full-source` matched all 144 references and audited 42 declarations in `artifacts/runs/phase2-20261213T044723365180Z/execution.json`.
+- **Boundary review.** Checked 181 tracked files, the 15-commit history through the reading edition, ignored and untracked paths, and all 43 generated site files. The three historical attestation logs flagged by the path check were reviewed and are unchanged from the initial public tree. No unexpected private paths, full captures, credential-pattern hits or oversized files were found. Original short excerpts are unchanged. The new materials consist of project-authored research, summaries, code, artwork and source references. Original agreements remain third-party material. Full responses, extracted texts, local logs and caches stay outside the delivery. Only the generated site is eligible for Pages. Local audit and hosted comparison records belong in `artifacts/runs/reading-edition-20261213/`.
+
 ## Public research site, phase 3 (2026-12-13)
 
 Started from clean `69573a6` on `codex/six-agreement-study`. The user requested the public research redesign. Completed locally on `codex/public-research-site`. The reading edition includes three bilingual reports, 14 modeled scenarios with optional proofs, 17 shorter notes, 144 bilingual rule summaries, and the six original cases. Each report includes a comparison of alternative outcomes. The original 27 excerpts remain available separately. Study data, proof sources and approval states are unchanged.
