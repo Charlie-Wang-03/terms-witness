@@ -2,7 +2,17 @@
 
 Updated 2026-12-14. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Research publication and contribution routes (2026-12-14)
+
+Started from clean local main a400f3e. The [source map](docs/sources.md) describes the README projection, [research directory](web/research.json), live Lean replay at build time and generated Pages edition in public/. The former site/ is a compatibility baseline. Both frozen engines and first-run inputs matched. [Contribution controls](docs/maintenance.md) separate proposed GitHub settings from local checks. No new push, Pages deployment or repository settings changes. The new PR workflow awaits a hosted run. Independent semantic, legal and publication decisions remain separate.
+
+Root checks on Python 3.12.10 and Lean 4.36.0. An initial sandbox temporary-directory test hit Windows access restrictions. Using the project test directory and normal host context passed. On 2026-12-13 UTC, python scripts/clean_gate.py ran 17:03:32–17:07:39 with local cache, exit 0 across 19 steps and 73 tests (artifacts/runs/clean-20261213T170332858506Z). Pages build and comparison reran 41 repair theorems and 28 evidence bindings in public mode. The index-only export in artifacts/runs/pub14 had no private cache. Its scripts/publish_site.py ran 17:08:35–17:09:40, exit 0 (repair-20261213T170835934719Z). All 111 generated files matched by SHA-256, including 108 HTML pages. This separate export tested publication, not the entire CI workflow.
+
+Headless Chrome checked 60 combinations of language, page and viewport, including mobile navigation, comparison expansion and review consent reset, with no reported errors. Local Markdown links and YAML syntax checked. python scripts/check_contribution.py screened the staged files. No private data is needed to build the public edition. Review the settings and approvals again before any publication.
+
 ## Main and Pages publication (2026-12-14)
+
+Hosted baseline a400f3e passed [push checks](https://github.com/Charlie-Wang-03/terms-witness/actions/runs/49135136867) and [Pages verification and deployment](https://github.com/Charlie-Wang-03/terms-witness/actions/runs/49135154017). Deployment 8515842164 matched main. Five live HTML responses matched local output. This records that revision only.
 
 Started from clean main c507b16, 17 commits ahead of da131a5. Main was already the sole local and remote branch, with one worktree and no divergent history. Authorized to push the public research drafts and deploy the verified site from main. No branch deletion or history rewrite needed.
 

@@ -26,6 +26,13 @@ body:
       description: "举一个虚构例子，说明可能改变结果的条件。 A hypothetical example is enough."
     validations:
       required: true
+  - type: checkboxes
+    id: public_check
+    attributes:
+      label: "公开前检查 / Before posting"
+      options:
+        - label: "我有权公开本次提交，已移除原文附件、个人记录及保密材料。 I may share this contribution and removed source files, personal records and confidential material."
+          required: true
   - type: input
     id: credit
     attributes:

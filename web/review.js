@@ -23,9 +23,31 @@
     const preview = find('[data-preview]');
     const note = preview.querySelector('textarea');
     const status = preview.querySelector('[role=status]');
+    const consent = document.createElement('input');
+    consent.type = 'checkbox';
+    const notice = document.createElement('label');
+    notice.className = 'share-check';
+    notice.append(consent, say(
+      ' 我已移除个人记录和非公开内容，只保留公开定位和自己的分析。',
+      ' I removed private records and kept only public locators and my own analysis.'));
+    note.closest('label').after(notice);
+    const copy = find('[data-copy]');
+    copy.disabled = true;
+    consent.addEventListener('change', () => { copy.disabled = !consent.checked; });
+    const reset = () => {
+      consent.checked = false;
+      copy.disabled = true;
+      status.textContent = '';
+    };
+    note.addEventListener('input', reset);
     editor.hidden = false;
-    editor.addEventListener('input', () => { preview.hidden = true; status.textContent = ''; });
+    editor.addEventListener('input', event => {
+      if (event.target === consent || event.target === note) return;
+      preview.hidden = true;
+      reset();
+    });
     find('[data-prepare]').addEventListener('click', () => {
+      reset();
       verdict.required = true;
       if (!verdict.reportValidity()) return;
       reason.setCustomValidity(reason.value.trim() ? '' : say('请写一句理由或给出来源。', 'Add a reason or source.'));
@@ -39,7 +61,8 @@
       preview.hidden = false;
       note.focus();
     });
-    find('[data-copy]').addEventListener('click', async () => {
+    copy.addEventListener('click', async () => {
+      if (!consent.checked) return;
       try {
         await navigator.clipboard.writeText(note.value);
         status.textContent = say('已复制，尚未提交。', 'Copied, not submitted.');

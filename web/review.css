@@ -51,3 +51,6 @@
   .review-task>summary strong {font-size:1.13rem}
   .review-filters select {padding-inline:.25rem}
 }
+[data-preview] .share-check{display:flex;align-items:flex-start;gap:.6rem;margin:.8rem 0;color:var(--ink);font-size:.9rem}
+[data-preview] .share-check input{flex:none;width:1.1rem;height:1.1rem;margin:.2rem 0;accent-color:var(--accent)}
+[data-copy]:disabled{opacity:.6;cursor:not-allowed}

@@ -1,0 +1,80 @@
+"""Publication boundaries outside the frozen research packages."""
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from scripts import check_contribution as intake, publish_site as pub, research_pages as pages
+
+
+class PublicationTests(unittest.TestCase):
+    def test_directory_and_readme_agree(self):
+        rows = pub.catalog()
+        summary = pub.overview(rows, pub.metrics())
+        pub.update_readme(summary, False)
+        with self.assertRaisesRegex(ValueError, "README drift"):
+            pub.update_readme(summary + " drift", False)
+        for locale in pub.site.LOCALES:
+            reader = pages.Reader(locale, rows, pub.metrics(), {}, {})
+            index = reader.directory()
+            for row in rows:
+                self.assertEqual(index.count('href="' + pages.destination(row) + '"'), 1)
+                self.assertIn(row["file"], summary)
+
+    def test_generated_sources_are_not_new_authorities(self):
+        row = pub.catalog()[0]
+        with patch.object(pub.studies, "load", return_value=[row, row]):
+            with self.assertRaises(ValueError):
+                pub.catalog()
+        with patch.object(pub.studies, "load", return_value=[dict(row, file="../private.md")]):
+            with self.assertRaises(ValueError):
+                pub.catalog()
+
+    def test_reject_stale_or_unexpected_output(self):
+        with TemporaryDirectory(dir=Path.cwd()) as tmp:
+            target = Path(tmp)
+            pub.publish({"a.html": "<p>ok</p>"}, target, False)
+            with self.assertRaises(ValueError):
+                pub.publish({"a.html": "changed"}, target, True)
+            (target / ".hidden").write_text("private", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unexpected"):
+                pub.publish({"a.html": "<p>ok</p>"}, target, False)
+
+    def test_control_selection_must_be_unambiguous(self):
+        sample = {"priority": {}, "input": "marker"}
+        for samples in ([], [sample, sample]):
+            with self.assertRaises(ValueError):
+                pages.example({"samples": samples}, "marker", "case", "reason")
+
+    def test_markup_escaped_and_language_switch(self):
+        row = next(r for r in pub.catalog() if r["id"] == "holdout")
+        fake = dict(row, en=dict(row["en"], title="<script>unsafe</script>", review="A & B"))
+        html = pages.Reader("en", [fake], {}, {}, {}).paper(fake)
+        self.assertIn("&lt;script&gt;unsafe&lt;/script&gt;", html)
+        self.assertIn("A &amp; B", html)
+        self.assertIn('hreflang="zh-CN"', html)
+        self.assertIn('href="../contribute.html#safety"', html)
+
+
+class ContributionTests(unittest.TestCase):
+    def test_private_paths_links_and_size(self):
+        for path in (".private/plan.md", "d/.cache/raw", "foo.PDF", "a/.env.local", "site/a", "public/b"):
+            self.assertIsNotNone(intake.classify(path, "100644", 1))
+        for mode in ("120000", "160000"):
+            self.assertIsNotNone(intake.classify("sample.md", mode, 1))
+        self.assertIsNotNone(intake.classify("tiny.md", "100644", intake.LIMIT + 1))
+        self.assertIsNone(intake.classify("research/proof.lean", "100644", 80))
+
+    def test_no_content_in_diagnostics(self):
+        secret = b"gh" + b"p_" + b"z" * 34
+        raw = b":000000 100644 zero id A\x00sensitive-filename\x00"
+        out = StringIO()
+        with patch.object(intake, "git", side_effect=[raw, b"40", secret]), \
+                patch("sys.argv", ["screen"]), redirect_stdout(out):
+            self.assertEqual(intake.main(), 1)
+        self.assertNotIn(secret.decode(), out.getvalue())
+        self.assertNotIn("sensitive-filename", out.getvalue())
+        self.assertIsNotNone(intake.inspect(b"\0binary"))
+        self.assertIsNone(intake.inspect("第 3 条，反例".encode()))

@@ -45,6 +45,8 @@ def main():
         ("report_check", ["uv", "run", "--frozen", "--offline", "lean4terms", "report", "build", "--check"]),
         ("site_build", ["uv", "run", "--frozen", "--offline", "lean4terms", "site", "build"]),
         ("site_check", ["uv", "run", "--frozen", "--offline", "lean4terms", "site", "build", "--check"]),
+        ("pages", ["uv", "run", "--frozen", "--offline", "python", "scripts/publish_site.py"]),
+        ("pages_check", ["uv", "run", "--frozen", "--offline", "python", "scripts/publish_site.py", "--check"]),
         ("coverage", ["uv", "run", "--frozen", "--offline", "lean4terms", "coverage"]),
         ("tests", ["uv", "run", "--frozen", "--offline", "python", "-m", "unittest", "discover", "-s", "tests", "-v"]),
         ("release", ["uv", "run", "--frozen", "--offline", "lean4terms", "release-check", "--local"]),

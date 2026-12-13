@@ -31,6 +31,13 @@ body:
     attributes:
       label: "独立复核补充说明（可选） / Optional independent review"
       description: "写明原分析参与情况、利益关系、工具辅助、例外和时间条件，说明是否同意公开转述。 Disclose involvement, interests, tools, exceptions, timing and consent to public summary."
+  - type: checkboxes
+    id: public_check
+    attributes:
+      label: "公开前检查 / Before posting"
+      options:
+        - label: "我有权公开本次提交，已移除原文附件、个人记录及保密材料。 I may share this contribution and removed source files, personal records and confidential material."
+          required: true
   - type: input
     id: credit
     attributes:

@@ -3,6 +3,7 @@
 .cache/
 .private/
 site/
+/public/
 artifacts/runs/
 reports/release-candidate.json
 __pycache__/

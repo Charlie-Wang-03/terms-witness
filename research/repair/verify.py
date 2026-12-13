@@ -111,10 +111,10 @@ def check_results(results, spec):
                         "Invalid rejection")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full-source", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     start = trial.now()
     folder = ROOT / "artifacts/runs" / start.strftime("repair-%Y%m%dT%H%M%S%fZ")
     folder.mkdir(parents=True)
@@ -146,6 +146,7 @@ def main():
         for name, r in results.items():
             print(name, len(r["samples"]), "controls,", len(r["candidates"]), "guards,", r["retained"])
         log["exit_code"] = 0
+        return results, log
     finally:
         log["end"] = trial.now().isoformat()
         trial.save(folder / "execution.json", log)

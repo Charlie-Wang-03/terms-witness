@@ -26,6 +26,13 @@ body:
       description: "自然语言或真值表均可。给出前提能成立的例子和一个对照。 Prose or a truth table is fine. Give a feasible case and a contrast."
     validations:
       required: true
+  - type: checkboxes
+    id: public_check
+    attributes:
+      label: "公开前检查 / Before posting"
+      options:
+        - label: "我有权公开本次提交，已移除原文附件、个人记录及保密材料。 I may share this contribution and removed source files, personal records and confidential material."
+          required: true
   - type: input
     id: credit
     attributes:
