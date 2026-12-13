@@ -1,6 +1,14 @@
 # Lean4Terms status
 
-Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
+Updated 2026-12-14. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
+
+## Main and Pages publication (2026-12-14)
+
+Started from clean main c507b16, 17 commits ahead of da131a5. Main was already the sole local and remote branch, with one worktree and no divergent history. Authorized to push the public research drafts and deploy the verified site from main. No branch deletion or history rewrite needed.
+
+Pre-push audit covered the 46 reachable commits, 1,149 file objects including 312 additions or revisions, ignored and untracked paths, third-party notices and 95 generated site files. No private planning files, complete responses, extracted documents or credentials identified for upload. Existing site matches included official links and short quotations. Only the selected reader content appears on Pages. The new studies are available through the repository README. This authorization covers publication as drafts only. The automatic release record leaves human approval separate. Independent semantic and legal review remain open.
+
+Root checks with Python 3.12.10 and Lean 4.36.0 on 2026-12-13 UTC (Dec 14 in Shanghai). Re-extraction via holdout model.check_source and transfer verify.verify matched all eight sources at 16:33:04. python scripts/clean_gate.py passed 17 steps including 66 tests at 16:31:34–16:35:38 (artifacts/runs/clean-20261213T163134309340Z). Offline research/repair/verify.py --full-source checked 41 theorems and 28 spans (repair-20261213T163539111234Z), followed by lean4terms corpus verify --mode full for the six original versions and 27 selections, all exit 0. Offline uv warned about the local certificate directory. No TLS settings changed. Hosted results must be checked against the pushed commit in Actions and Pages.
 
 ## Cross-agreement repair verification (2026-12-13)
 
