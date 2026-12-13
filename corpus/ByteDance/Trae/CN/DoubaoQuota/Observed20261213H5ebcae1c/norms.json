@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "须知-82b781defe",
+    "id": "TL01",
+    "article": "须知",
+    "modality": "优先",
+    "actor": "TRAE",
+    "when": "涉及豆包订阅关联且冲突",
+    "effect": "关联须知的明确优先范围限所列协议",
+    "start": 506,
+    "end": 698,
+    "span_sha256": "82b781defea7ff5329e014744109fe23412a20fa72d5443f9a2c0903f498f05d"
+  },
+  {
+    "clause": "其他注意事项-88bce5e765",
+    "id": "TL02",
+    "article": "其他注意事项",
+    "modality": "后果",
+    "actor": "TRAE",
+    "when": "豆包订阅失效或变更",
+    "effect": "关联同步，换算额度随之失效",
+    "start": 790,
+    "end": 938,
+    "span_sha256": "88bce5e7651a32c8d7f3239034145f8cc1a28abf74d45f1e28a7e4aea7fc8410"
+  },
+  {
+    "clause": "积分使用规则-4f4c785a91",
+    "id": "TL03",
+    "article": "积分使用规则",
+    "modality": "顺序",
+    "actor": "TRAE",
+    "when": "已关联并有适用模型",
+    "effect": "Seed 优先豆包，不足或不可用改用 TRAE；其他模型仅 TRAE，图片视频不可用豆包额度",
+    "start": 1438,
+    "end": 1581,
+    "span_sha256": "4f4c785a91a444224193c76b209f239bafd5a6d305199b3b493b3490a4d6cea3"
+  },
+  {
+    "clause": "解除关联-0d03dbacc4",
+    "id": "TL04",
+    "article": "解除关联",
+    "modality": "许可",
+    "actor": "个人用户",
+    "when": "TRAE 解除额度关联",
+    "effect": "可随时解除且不影响豆包会员额度和有效期",
+    "start": 1724,
+    "end": 1770,
+    "span_sha256": "0d03dbacc47349f929cefad1e383ba047091090e918d1429390d38802825dfce"
+  }
+]

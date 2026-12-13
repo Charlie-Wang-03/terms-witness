@@ -1,0 +1,20 @@
+{
+  "id": "trae-privacy-cn-da27ae444885561c",
+  "agreement_id": "trae-privacy-cn",
+  "official_url": "https://docs.trae.cn/ide_privacy-policy?lang=zh",
+  "retrieval_url": "https://docs.trae.cn/ide_privacy-policy?lang=zh",
+  "observed_at": "2026-12-13T17:36:52.2879443+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-12-16",
+  "last_updated_on": "2026-12-09",
+  "date_evidence": "Header update and effective dates. Publication date not separately stated.",
+  "raw_sha256": "da27ae444885561cb24d34aa86ee10db4969ae190bf94dce4668f746d865e323",
+  "normalized_sha256": "8f7459a12ef4afdfc6c07442e9bcc4c549d3bf967d13dc610398c333cb8b9104",
+  "raw_bytes": 160494,
+  "normalized_bytes": 38851,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

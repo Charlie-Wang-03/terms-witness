@@ -1,0 +1,21 @@
+{
+  "id": "pico-privacy-cn-b8f70fdbfab791e6",
+  "agreement_id": "pico-privacy-cn",
+  "official_url": "https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/pico_website_proto/liuxiaohan-.html",
+  "retrieval_url": "https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/pico_website_proto/liuxiaohan-.html",
+  "observed_at": "2026-12-13T17:37:27.7944764+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-04-21",
+  "last_updated_on": "2026-04-21",
+  "date_evidence": "Header update and effective dates. Publication date not separately stated.",
+  "raw_sha256": "b8f70fdbfab791e6c4ab2c383e761842bc2d1c07cd8f7a44c3765a12fb5576b9",
+  "normalized_sha256": "76c61b6b060ed10691687cc33ea1508af1cf2d143e31321086d5998b71a15595",
+  "raw_bytes": 78789,
+  "normalized_bytes": 64424,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy",
+  "linked_from": "https://www.picoxr.com/cn/legal/privacy-policy"
+}

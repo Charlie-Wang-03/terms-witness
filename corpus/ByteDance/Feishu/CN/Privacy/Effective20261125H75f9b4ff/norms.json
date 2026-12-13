@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "1-25-1-2-388a7a6e36",
+    "id": "FP01",
+    "article": "1.25.1–2",
+    "modality": "范围",
+    "actor": "飞书与豆包",
+    "when": "个人统一账号办公数据",
+    "effect": "指定办公数据同步展示处理，文件等存云盘，其他数据依飞书政策",
+    "start": 15604,
+    "end": 15935,
+    "span_sha256": "388a7a6e36f219152b274e5379bc726296de62a3df63fc4b98abb091949e687b"
+  },
+  {
+    "clause": "1-25-7-51316423d0",
+    "id": "FP02",
+    "article": "1.25.7",
+    "modality": "后果",
+    "actor": "飞书",
+    "when": "主动申请注销飞书服务等",
+    "effect": "体系内对应状态同步变化，具体影响范围和留存按各产品规定",
+    "start": 16821,
+    "end": 17194,
+    "span_sha256": "51316423d0d3721c9cc22056bde9a5461aa3a7d35d9e63ec779346da92e27c36"
+  },
+  {
+    "clause": "6-3-1-d2fe8cf1e9",
+    "id": "FP03",
+    "article": "6.3.1",
+    "modality": "程序",
+    "actor": "个人用户",
+    "when": "申请注销",
+    "effect": "统一凭证路径另见账号须知",
+    "start": 24555,
+    "end": 24655,
+    "span_sha256": "d2fe8cf1e9f90ba637376fdcfb35db06465a6d734da99d72c0cfa0c7a5512a72"
+  }
+]

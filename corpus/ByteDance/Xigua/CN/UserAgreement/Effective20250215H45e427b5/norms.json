@@ -22,5 +22,29 @@
     "start": 3376,
     "end": 3595,
     "span_sha256": "89a091cdb68dd20c8202800add166ebd4f37ed016cc7c61a83242cb3386fec63"
+  },
+  {
+    "clause": "前言-2aca261da3",
+    "id": "X03",
+    "article": "前言",
+    "modality": "主体",
+    "actor": "西瓜视频",
+    "when": "大陆产品及关联版本",
+    "effect": "北京抖音信息服务有限公司",
+    "start": 63,
+    "end": 114,
+    "span_sha256": "2aca261da3a702c012f6beb8888406e522a07f1a1abea67593c4d59e94769a24"
+  },
+  {
+    "clause": "4-5-2e3565dcd9",
+    "id": "X04",
+    "article": "4.5",
+    "modality": "义务",
+    "actor": "发布者",
+    "when": "非真实合成音视频或易混淆内容",
+    "effect": "显著标识",
+    "start": 5028,
+    "end": 5154,
+    "span_sha256": "2e3565dcd99a9a94e446fb09ac7e9f77d14e73d7f109130303ceeed59bffcc2f"
   }
 ]

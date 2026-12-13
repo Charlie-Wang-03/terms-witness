@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "前言-934f34ca55",
+    "id": "PU01",
+    "article": "前言",
+    "modality": "主体",
+    "actor": "PICO",
+    "when": "中国大陆设备软件",
+    "effect": "海南创见未来科技有限公司及其关联公司",
+    "start": 58,
+    "end": 176,
+    "span_sha256": "934f34ca556df0c90acc3b57013019d4101dcfc0bfd0d9bceffc84be39e53bd9"
+  },
+  {
+    "clause": "4-1-2-7a59999340",
+    "id": "PU02",
+    "article": "4.1–2",
+    "modality": "范围",
+    "actor": "PICO",
+    "when": "登录相关功能",
+    "effect": "使用豆包凭证，非账号相关功能可分离",
+    "start": 3073,
+    "end": 3496,
+    "span_sha256": "7a5999934029f53cc413d7a75fe9ace37888fce7433a4e8f774f97e44ef81f95"
+  }
+]

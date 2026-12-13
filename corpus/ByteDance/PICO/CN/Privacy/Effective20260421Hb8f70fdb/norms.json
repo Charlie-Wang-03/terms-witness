@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "2-1-3-9ec7a2cb55",
+    "id": "PP01",
+    "article": "2.1.3",
+    "modality": "范围",
+    "actor": "PICO 与豆包",
+    "when": "统一登录",
+    "effect": "账号信息与经授权其他信息共同处理，资料同步，绑定与处罚联动",
+    "start": 15527,
+    "end": 16210,
+    "span_sha256": "9ec7a2cb5511eeb1d29ff3701a8662aedba4cf77aa998a4baa2347b0f9b85d35"
+  },
+  {
+    "clause": "6-3-7e42f27c88",
+    "id": "PP02",
+    "article": "6.3",
+    "modality": "程序",
+    "actor": "个人用户",
+    "when": "申请退出产品或服务",
+    "effect": "可联系申请，回复期限另计，不能直接视为全体系注销",
+    "start": 21128,
+    "end": 21552,
+    "span_sha256": "7e42f27c8885c59bdcee3161837992e3b1c541a2d863144ba93fd335691c2623"
+  }
+]

@@ -774,5 +774,125 @@
     "models": [],
     "assessment": "另行订购、调用或体验时需另审。",
     "follow_up": "确认具体模型、接口、授权与解除事由。"
+  },
+  "ByteDance/Matrix/Identity": {
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application"
+    ],
+    "models": [
+      "ByteDance/Matrix/Identity"
+    ],
+    "assessment": "手机号相同和身份统一均不足以单独满足权益合并条件。申请时状态变化也不决定文件物理删除日。",
+    "follow_up": "核实每个产品的新旧凭证、绑定历史与实际迁移时间。"
+  },
+  "ByteDance/Matrix/Exit": {
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/CloudHistory",
+      "ByteDance/Matrix/BindingWide",
+      "ByteDance/Matrix/BindingNarrow"
+    ],
+    "models": [
+      "ByteDance/Matrix/Exit"
+    ],
+    "assessment": "同号融合可能移除火山登录绑定，仍可能有历史注销前置。宽解释且没有额外解约时，用户不能通过重复操作退出。",
+    "follow_up": "确认原凭证及已融合个人分别适用哪套须知，权益绑定的范围与自动释放渠道。"
+  },
+  "ByteDance/Matrix/Ledger": {
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/Plans",
+      "ByteDance/Matrix/Quota"
+    ],
+    "models": [
+      "ByteDance/Matrix/Ledger"
+    ],
+    "assessment": "可用最高档位相同的账号可以有不同续费授权。解除豆包额度关联可改变同一笔请求的扣减来源，整笔扣减时，两笔均能单独使用订阅额度的 Seed 请求能否连续成功取决于顺序。",
+    "follow_up": "核实拆单、汇率、退款、过期时刻与购买渠道。"
+  },
+  "ByteDance/Matrix/Cascade": {
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/CloudHistory",
+      "ByteDance/Matrix/BindingWide",
+      "ByteDance/Matrix/BindingNarrow",
+      "ByteDance/Matrix/Plans",
+      "ByteDance/Matrix/Quota",
+      "ByteDance/Matrix/TwoGates"
+    ],
+    "models": [
+      "ByteDance/Matrix/Cascade"
+    ],
+    "assessment": "统一登录影响范围、云端余债、申请后会话、前置清算和二次提示不可互相替代。",
+    "follow_up": "查明申请触发的具体状态与服务级退出范围。"
+  },
+  "ByteDance/Matrix/Processing": {
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/Plans",
+      "ByteDance/Matrix/Quota",
+      "ByteDance/Matrix/Retention",
+      "ByteDance/Matrix/RepositoryBroad",
+      "ByteDance/Matrix/RepositoryCarve",
+      "ByteDance/Matrix/LedgerData"
+    ],
+    "models": [
+      "ByteDance/Matrix/Processing"
+    ],
+    "assessment": "新政策生效后才比较一般训练与云端代码排除。复制件、会话和订阅消耗记录必须分别核对。",
+    "follow_up": "核实数据同一性、具体留存与训练排除顺序。"
+  },
+  "ByteDance/Matrix/OfficeFlow": {
+    "interpretations": [
+      "ByteDance/Matrix/Office"
+    ],
+    "models": [
+      "ByteDance/Matrix/OfficeFlow"
+    ],
+    "assessment": "关闭记忆不会切断连接器。禁用阻止未来访问，不能改写已接收事实。",
+    "follow_up": "核实外部独立处理期限、实际授权范围及文件选择记录。"
+  },
+  "ByteDance/Matrix/Preferences": {
+    "interpretations": [
+      "ByteDance/Matrix/ScreenDevice",
+      "ByteDance/Matrix/ScreenJoint"
+    ],
+    "models": [
+      "ByteDance/Matrix/Preferences"
+    ],
+    "assessment": "设备许可而账号关闭、普通已登录安全画面时两种解释分离。主动反馈与未登录分别建模。",
+    "follow_up": "核实 PICO 设置与账号级类别映射。"
+  },
+  "ByteDance/Matrix/Distribution": {
+    "interpretations": [
+      "ByteDance/Matrix/Outlets",
+      "ByteDance/Matrix/Generation",
+      "ByteDance/Matrix/Recall"
+    ],
+    "models": [
+      "ByteDance/Matrix/Distribution"
+    ],
+    "assessment": "三端分发只取消抖音不能修复西瓜和头条的覆盖不足，单站删除回执不能证明下游清除。",
+    "follow_up": "核对每件素材的页面授权、生成源及实际转发链。"
+  },
+  "USDS/Distribution": {
+    "interpretations": [
+      "USDS/Distribution"
+    ],
+    "models": [
+      "USDS/Distribution"
+    ],
+    "assessment": "美国版列出的商业音乐发布平台与再许可权不同。原件删除后，他人作品中的组成部分可能继续可见。",
+    "follow_up": "核实具体音源、用户设置、当地版本及独立许可。"
   }
 }

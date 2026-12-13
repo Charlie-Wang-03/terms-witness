@@ -70,5 +70,41 @@
     "start": 20015,
     "end": 20115,
     "span_sha256": "f9acbe3ab4b7ef5e75f2f0cc70a8c4a64e32ddf6b6eaa31ea627476bbc5f0378"
+  },
+  {
+    "clause": "1-4-5-493868e584",
+    "id": "G07",
+    "article": "1.4.5",
+    "modality": "流程",
+    "actor": "豆包",
+    "when": "同一账号登录飞书",
+    "effect": "生成文件与录音、编程产物可在飞书管理，反向支持文件同步；作为对话参考须选定文档",
+    "start": 5705,
+    "end": 5985,
+    "span_sha256": "493868e58460047494937be3794adafbaa705f559e1cc1d83e24a27fc1fd354a"
+  },
+  {
+    "clause": "1-4-6-1efe30cc89",
+    "id": "G08",
+    "article": "1.4.6",
+    "modality": "范围",
+    "actor": "豆包与飞书",
+    "when": "个人版办公产物",
+    "effect": "限提供相关办公功能目的共同处理",
+    "start": 5985,
+    "end": 6135,
+    "span_sha256": "1efe30cc890d9090ff5acd2423da2ef502b0d4680019883b107785a857e591e2"
+  },
+  {
+    "clause": "1-10-1-10-1-d3765f0b7b",
+    "id": "G09",
+    "article": "1.10–1.10.1",
+    "modality": "范围",
+    "actor": "豆包",
+    "when": "PICO 助手",
+    "effect": "豆包承担助手信息处理角色；唤醒方式与语音处理边界分开",
+    "start": 9916,
+    "end": 10400,
+    "span_sha256": "d3765f0b7b38e1fdb096ca10bc68333ebbeeac5df1a47f7bafcff424a24bf835"
   }
 ]

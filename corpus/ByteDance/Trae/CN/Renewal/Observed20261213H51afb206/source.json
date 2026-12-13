@@ -1,0 +1,20 @@
+{
+  "id": "trae-renewal-cn-51afb20632141f94",
+  "agreement_id": "trae-renewal-cn",
+  "official_url": "https://docs.trae.cn/ide_trae-auto-renewal-service-agreement?lang=zh",
+  "retrieval_url": "https://docs.trae.cn/ide_trae-auto-renewal-service-agreement?lang=zh",
+  "observed_at": "2026-12-13T17:38:27.6314169+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No separate publication, update or effective date identified. Event dates in the body do not date this edition.",
+  "raw_sha256": "51afb20632141f946d1f84ab1880a90743ef9183523abc3788a267c38d27b9be",
+  "normalized_sha256": "90663d0cc3e62096e6abcc348866bac3bca5fbaa5e921ac0cd3f2600aa6aaf88",
+  "raw_bytes": 85759,
+  "normalized_bytes": 5212,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

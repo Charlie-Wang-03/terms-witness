@@ -46,5 +46,29 @@
     "start": 11308,
     "end": 11488,
     "span_sha256": "4ac3261d37d77ead7dce9837329ed26b2d6062d734f715503a4df5625f18d21d"
+  },
+  {
+    "clause": "导言-eeb163b685",
+    "id": "U05",
+    "article": "导言",
+    "modality": "主体",
+    "actor": "剪映",
+    "when": "大陆剪映及关联版本",
+    "effect": "深圳市脸萌科技有限公司及其关联方",
+    "start": 49,
+    "end": 99,
+    "span_sha256": "eeb163b685e7b6ae04843791cc1b099d5aa407836cd0259498c283554b55f699"
+  },
+  {
+    "clause": "6-4-699f4eda40",
+    "id": "U06",
+    "article": "6.4",
+    "modality": "禁止",
+    "actor": "用户",
+    "when": "平台已添加 AI 标识",
+    "effect": "不得遮挡、涂改或删除，平台有权加标",
+    "start": 7506,
+    "end": 7793,
+    "span_sha256": "699f4eda4059e53d19827f7d8ed6385d02a42e729c7b16acee8bf16e0161f132"
   }
 ]

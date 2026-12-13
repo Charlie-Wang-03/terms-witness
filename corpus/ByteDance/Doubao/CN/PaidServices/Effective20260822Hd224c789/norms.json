@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "4-2-2-97b0f20e3f",
+    "id": "BQ01",
+    "article": "4.2.2",
+    "modality": "顺序",
+    "actor": "豆包",
+    "when": "创作功能的不同权益",
+    "effect": "免费、额度包、套餐依序消耗，不推至 TRAE 的 Seed 请求",
+    "start": 3933,
+    "end": 4018,
+    "span_sha256": "97b0f20e3f2ec5d46eb8151215c39ca09918b3089f9525552ab018f755650b56"
+  },
+  {
+    "clause": "4-2-2-4-6bd30f8599",
+    "id": "BQ02",
+    "article": "4.2.2(4)",
+    "modality": "后果",
+    "actor": "豆包",
+    "when": "会员失效但另购额度包仍有效且有余额",
+    "effect": "可继续创作，会员附加能力可能丧失或降级",
+    "start": 4018,
+    "end": 4215,
+    "span_sha256": "6bd30f859953fc7ecc70d2d2590411ea53c5b510c31437b1fd0da5e1ffe788b0"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "2-4-4e7c17fd07",
+    "id": "CX01",
+    "article": "2–4",
+    "modality": "条件",
+    "actor": "轻量版用户",
+    "when": "注销前",
+    "effect": "财产结清或自愿放弃，支付及关联需清理，无争议",
+    "start": 885,
+    "end": 1113,
+    "span_sha256": "4e7c17fd0742d18dd79659dc025d520ac97633e942a28dfd29dcec208ee3baa1"
+  },
+  {
+    "clause": "9-c64f8e60dd",
+    "id": "CX02",
+    "article": "9",
+    "modality": "程序",
+    "actor": "轻量版用户",
+    "when": "曾经用火山账号登录且使用",
+    "effect": "先注销云账号，依账号状态决定是否二次注销，仅停用可保留云账号",
+    "start": 1504,
+    "end": 1754,
+    "span_sha256": "c64f8e60ddaaa271fad1c4fd5e7b34614ef8020be12692356bd290053ecdc09a"
+  },
+  {
+    "clause": "特别提示-f02d51573b",
+    "id": "CX03",
+    "article": "特别提示",
+    "modality": "后果",
+    "actor": "轻量版",
+    "when": "产品账号完成注销",
+    "effect": "本人不能通过原账号取回产品内容，已授权提供至第三方的信息另论，个人信息删除或匿名化有例外",
+    "start": 406,
+    "end": 677,
+    "span_sha256": "f02d51573b08aafa1c865805e6413813b826301ddd47fa9265d73259172db09c"
+  }
+]

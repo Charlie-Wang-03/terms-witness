@@ -1,0 +1,20 @@
+{
+  "id": "feishu-services-cn-4aa7e86feb75c4ac",
+  "agreement_id": "feishu-services-cn",
+  "official_url": "https://www.feishu.cn/terms",
+  "retrieval_url": "https://www.feishu.cn/terms",
+  "observed_at": "2026-12-13T17:36:21.6005367+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-11-25",
+  "last_updated_on": "2026-11-18",
+  "date_evidence": "Header update and effective dates. Publication date not separately stated.",
+  "raw_sha256": "4aa7e86feb75c4acd6069ed17464950a5b2a28de766d6cf53ff72fc4b86cf4b8",
+  "normalized_sha256": "fe61ce584b82d0dfdd59f350cab5bcec052d7237b0cec103a27671dbe1a5f7bc",
+  "raw_bytes": 336323,
+  "normalized_bytes": 52129,
+  "normalizer": "feishu_embedded_text_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

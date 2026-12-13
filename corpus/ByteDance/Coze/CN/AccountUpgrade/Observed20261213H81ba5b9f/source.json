@@ -1,0 +1,20 @@
+{
+  "id": "coze-accountupgrade-cn-81ba5b9f78f8afd4",
+  "agreement_id": "coze-accountupgrade-cn",
+  "official_url": "https://docs.coze.cn/guides_account_upgrade_notification",
+  "retrieval_url": "https://docs.coze.cn/guides_account_upgrade_notification",
+  "observed_at": "2026-12-13T17:38:27.6313845+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No separate publication, update or effective date identified. Event dates in the body do not date this edition. Migration notice, not proof of individual migration.",
+  "raw_sha256": "81ba5b9f78f8afd4d9708598135200b1d062a24f95e4edbb67e9b924f959c811",
+  "normalized_sha256": "bd8495df226009c9ba69bb4185e7b3503adf70b5e701d7ced963ab6dc7edb71b",
+  "raw_bytes": 49191,
+  "normalized_bytes": 5078,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "product_guidance"
+}

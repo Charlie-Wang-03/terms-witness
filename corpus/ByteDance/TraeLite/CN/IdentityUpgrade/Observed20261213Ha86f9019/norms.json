@@ -1,0 +1,62 @@
+[
+  {
+    "clause": "升级计划-e814021932",
+    "id": "CU01",
+    "article": "升级计划",
+    "modality": "范围",
+    "actor": "轻量版",
+    "when": "2026年12月2日起",
+    "effect": "启动统一凭证升级，须核实实际完成状态",
+    "start": 521,
+    "end": 642,
+    "span_sha256": "e81402193286d9c7958c52b8eab2f3b7cd8e7277d0828791c426672458c3fc6b"
+  },
+  {
+    "clause": "具体方案-同号-bf6fded6bc",
+    "id": "CU02",
+    "article": "具体方案·同号",
+    "modality": "流程",
+    "actor": "轻量版",
+    "when": "手机号相同但抖音号不同",
+    "effect": "合并后只保留统一侧原绑定抖音号",
+    "start": 2720,
+    "end": 2905,
+    "span_sha256": "bf6fded6bc3ba615c7982b60f7154e320d0c3752ab564886c9cc56ad51ccbfd4"
+  },
+  {
+    "clause": "具体方案-无手机-cb951fe9b3",
+    "id": "CU03",
+    "article": "具体方案·无手机",
+    "modality": "流程",
+    "actor": "轻量版",
+    "when": "仅有抖音、飞书或火山等原凭证",
+    "effect": "原凭证可用于网页，移动端另设密码，部分能力受限",
+    "start": 2952,
+    "end": 3237,
+    "span_sha256": "cb951fe9b3f813e4736f56beca8b46a8914e8eec48a8510a4f861c885c8488bd"
+  },
+  {
+    "clause": "融合前后-数据及注销-317b7bd892",
+    "id": "CU04",
+    "article": "融合前后·数据及注销",
+    "modality": "后果",
+    "actor": "轻量版",
+    "when": "统一凭证迁移完成",
+    "effect": "订单、记录等归至新凭证；统一注销完成影响体系数据",
+    "start": 3895,
+    "end": 4349,
+    "span_sha256": "317b7bd892c335281c07e30a90351ced7bb993d4aebacc1107993d7a79114300"
+  },
+  {
+    "clause": "具体方案-一致-6c80f82803",
+    "id": "CU05",
+    "article": "具体方案·一致",
+    "modality": "后果",
+    "actor": "轻量版",
+    "when": "手机及抖音号与统一侧一致并已融合",
+    "effect": "原火山与飞书绑定不保留，未说明历史使用事实归零",
+    "start": 2494,
+    "end": 2675,
+    "span_sha256": "6c80f8280384eb9b87f64bdbe6710833058f20de317613ba3bb1a374bb778a48"
+  }
+]

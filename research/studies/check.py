@@ -4,7 +4,7 @@ import json
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -22,12 +22,22 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def feishu_text(raw):
+    """Select the unique current legal text field in the captured Feishu page, without JS."""
+    s = raw.decode("utf-8")
+    candidates = [json.JSONDecoder().raw_decode(s[m.end():])[0]
+                  for m in re.finditer('"Id3cZpabXU":', s)]
+    item, = [c for c in candidates if c["text"].startswith("更新日期：2026年11月18日")]
+    return item["text"]
+
+
 def check_rules(data, full, stores, bytedance):
     versions = {v["id"]: v for v in load_versions() + china.load()["source_versions"]}
     cdn = "lf9-cdn-tos.draftstatic.com"
     targets = {"lv.ulikecam.com": cdn, cdn: cdn, "www.douyin.com": "www.douyin.com",
                "sf1-cdn-tos.douyinstatic.com": "sf1-cdn-tos.douyinstatic.com"}
-    for host in ("www.doubao.com", "www.toutiao.com", "docs.volcengine.com",
+    for host in ("www.feishu.cn", "docs.coze.cn", "www.coze.cn", "docs-lite.trae.cn",
+                 "docs.trae.cn", "lf26-cdn-tos.draftstatic.com", "www.doubao.com", "www.toutiao.com", "docs.volcengine.com",
                  "www.ixigua.com", "h5.ixigua.com", "studio.ixigua.com", "lf3-cdn-tos.draftstatic.com"):
         targets[host] = host
     for v in bytedance:
@@ -38,11 +48,14 @@ def check_rules(data, full, stores, bytedance):
         vid = v["id"]
         url = urlsplit(v["official_url"])
         require(url.scheme == "https" and url.netloc in
-                {"store.steampowered.com", "legal.epicgames.com", "www.playstation.com"}
+                {"store.steampowered.com", "legal.epicgames.com", "www.playstation.com",
+                 "www.capcut.com", "t.tiktok.com"}
                 and v["retrieval_url"] == v["official_url"]
                 and v["country_version"] == "US" and v["language"] == "en", vid + " scope")
     for v in stores + bytedance:
         vid = v["id"]
+        embedded = urlsplit(v["official_url"]).netloc == "www.feishu.cn"
+        plain = "feishu_embedded_text_v1" if embedded else "htmlparser_text_nfc_v1"
         rendered = v["normalizer"] == "rendered_htmlparser_text_nfc_v1"
         require(rendered == ("rendered_sha256" in v), vid + " extraction mode")
         if rendered:
@@ -53,7 +66,7 @@ def check_rules(data, full, stores, bytedance):
         require(vid not in versions and vid in data["version_ids"].values()
                 and re.fullmatch("[a-z0-9-]+", vid)
                 and vid == v["agreement_id"] + "-" + v["rendered_sha256" if rendered else "raw_sha256"][:16]
-                and (rendered or v["normalizer"] == "htmlparser_text_nfc_v1")
+                and (rendered or v["normalizer"] == plain)
                 and datetime.fromisoformat(v["observed_at"]).tzinfo and v["date_evidence"]
                 and all(re.fullmatch("[a-f0-9]{64}", v[k + "_sha256"]) and v[k + "_bytes"] > 0
                         for k in ("raw", "normalized")), vid + " version")
@@ -73,7 +86,7 @@ def check_rules(data, full, stores, bytedance):
                         vid + " DOM")
                 texts[key] = extract(dom)
             else:
-                texts[key] = extract(raw)
+                texts[key] = feishu_text(raw) if v["normalizer"] == "feishu_embedded_text_v1" else extract(raw)
             saved = (ROOT / ".cache/sources" / (vid + ".txt")).read_bytes()
             require(saved == texts[key].encode() and len(saved) == v["normalized_bytes"]
                     and digest(saved) == v["normalized_sha256"], vid + " normalized")
@@ -157,6 +170,69 @@ def check_volcengine(full, log):
     return "\n".join(audit) + "\n"
 
 
+def check_matrix(full, log):
+    """Match operators to product editions, independent of the shared login list."""
+    index = studies.load(HERE / "matrix/products.json")
+    roots = ("ByteDance/Matrix/", "USDS/")
+    chains = index["chains"]
+    models = {k for group in chains.values() for k in group}
+    require(chains.keys() == {"identity", "content", "data", "transactions"}
+            and all(chains.values()) and models == {k for k in studies.MODELS if k.startswith(roots)},
+            "Missing product analysis")
+    for key in models:
+        region = "US" if key.startswith("USDS/") else "CN"
+        refs = studies.references(studies.ANALYSES[key])
+        imports = studies.sources(studies.MODELS[key]["module"])
+        require(all(p.split("/")[2] == region for p in refs) and
+                all(m.split(".")[4] == region for m in imports
+                    if m.startswith("Lean4Terms.Corporations.")), key + " mixes regions")
+
+    refs = {n for k, v in studies.INTERPRETATIONS.items() if k.startswith(roots) for n in v["norms"]}
+    docs = {n.rsplit("/", 2)[0] for n in refs}
+    products = index["products"]
+    require(products.keys() == {p.rsplit("/", 2)[0] for p in docs}, "Unidentified product")
+    roles = list(index["other_roles"])
+    for key, row in products.items():
+        require(row["basis"].startswith(key + "/"), key + " operator from wrong product")
+        roles.append(row)
+    mentions = index["mentions_only"]
+    for row in roles + [mentions]:
+        ref = row["basis"]
+        require(ref in refs, ref + " missing interpretation")
+        if row is mentions:
+            require("/FeishuLogin/" in ref and ref.split("/")[1] == "Doubao", ref)
+            labels = row["names"]
+        else:
+            require(row["scope"].strip(), ref)
+            labels = [row["named_entity"]]
+        require(labels and all(x.strip() for x in labels), ref)
+        if full:
+            norm = studies.NORMS[ref]
+            vid = studies.CATALOG[ref.rsplit("/", 2)[0]]["version_id"]
+            text = (ROOT / ".cache/sources" / (vid + ".txt")).read_text(encoding="utf-8")
+            require(all(x in text[norm["start"]:norm["end"]] for x in labels), ref + " name")
+
+    versions = {v["id"]: v for v in load_versions() + china.load()["source_versions"] + studies.EXTRA}
+    audit = []
+    for path in docs:
+        v = versions[studies.CATALOG[path]["version_id"]]
+        future = v.get("effective_on") and v["effective_on"] > v["observed_at"][:10]
+        require(bool(future) == (path in index["prospective"]), path + " timing")
+    for path, predicate in index["prospective"].items():
+        require(path in docs and predicate in {"newPrivacy", "newLite"}, path)
+        v = versions[studies.CATALOG[path]["version_id"]]
+        day = datetime.fromisoformat(v["effective_on"])
+        if full:
+            text = (ROOT / ".cache/sources" / (v["id"] + ".txt")).read_text(encoding="utf-8")
+            require(re.search("生效日期：" + day.strftime("%Y[年/]%m[月/]%d"), text), path)
+        for d, value in ((day - timedelta(days=1), "false"), (day, "true")):
+            name = "Lean4Terms.Analysis.ByteDance.Matrix.Ledger." + predicate
+            audit.append(f"example : {name} {d:%Y%m%d} = {value} := by decide")
+    log["matrix"] = dict(products=len(products), direct_versions=len(docs), direct_norms=len(refs),
+                         models=len(models), prospective=len(index["prospective"]))
+    return "\n".join(audit) + "\n"
+
+
 def check_lean(names, folder, log):
     build = ["lake", "build", "Lean4Terms.Analysis"]
     result = subprocess.run(build, cwd=ROOT, capture_output=True)
@@ -165,6 +241,7 @@ def check_lean(names, folder, log):
     require(result.returncode == 0, "Build failed, see " + str(folder / "build.log"))
     source = "import Lean4Terms.Analysis\n" + "\n".join("#print axioms " + n for n in sorted(names)) + "\n"
     source += check_volcengine(log["full_source"], log)
+    source += check_matrix(log["full_source"], log)
     cmd = ["lake", "env", "lean", "--stdin"]
     log["lean"] = subprocess.check_output(["lake", "env", "lean", "--version"],
                                           cwd=ROOT, text=True).strip()

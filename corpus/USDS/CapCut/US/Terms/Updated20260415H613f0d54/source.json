@@ -1,0 +1,20 @@
+{
+  "id": "capcut-terms-us-613f0d543470fc69",
+  "agreement_id": "capcut-terms-us",
+  "official_url": "https://www.capcut.com/clause/terms-of-service?lang=en&store_region=US",
+  "retrieval_url": "https://www.capcut.com/clause/terms-of-service?lang=en&store_region=US",
+  "observed_at": "2026-12-13T17:36:21.4087281+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-04-15",
+  "date_evidence": "Header update only. No separate publication or effective date identified.",
+  "raw_sha256": "613f0d543470fc6922a947350c42c17bc301312ceb7bf1f1ab0fc9e1a780672a",
+  "normalized_sha256": "90c5e13ec4ecf97165a7e2f97104a3f35cfeea30b56a2fba32986daade89425e",
+  "raw_bytes": 84866,
+  "normalized_bytes": 77597,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

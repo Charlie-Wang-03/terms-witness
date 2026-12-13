@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "1-0891051fe8",
+    "id": "CT01",
+    "article": "1",
+    "modality": "主体",
+    "actor": "扣子",
+    "when": "2024年文本",
+    "effect": "北京春田知韵科技有限公司及或关联方",
+    "start": 185,
+    "end": 244,
+    "span_sha256": "0891051fe8e641d9a9cb5a7d7f62bf02b8e9c6649e4e1da4b0dc8bb27aa4580b"
+  },
+  {
+    "clause": "4-1-2-4d1aa738d2",
+    "id": "CT02",
+    "article": "4.1–2",
+    "modality": "范围",
+    "actor": "个人用户",
+    "when": "旧版统一登录",
+    "effect": "春田知韵的统一标识可用于关联产品，另有第三方授权入口",
+    "start": 1690,
+    "end": 2173,
+    "span_sha256": "4d1aa738d2cf7e9c16bb2d6264536be7cc053bb6e9119c3aea452a5336a02a4f"
+  }
+]

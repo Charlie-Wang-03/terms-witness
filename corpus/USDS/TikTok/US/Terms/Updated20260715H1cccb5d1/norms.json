@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "Preamble-ce7649d9a0",
+    "id": "TK01",
+    "article": "Preamble",
+    "modality": "主体",
+    "actor": "TikTok",
+    "when": "美国平台",
+    "effect": "美国运营及订约主体为 TikTok USDS Joint Venture LLC",
+    "start": 26,
+    "end": 355,
+    "span_sha256": "ce7649d9a0693f787585fd6842785c68db124540235bddea205b132554d8bb90"
+  },
+  {
+    "clause": "3-5-ef71dc297c",
+    "id": "TK02",
+    "article": "3.5",
+    "modality": "许可",
+    "actor": "美国平台",
+    "when": "用户提供其内容",
+    "effect": "包括多层转许可，具体使用范围依协议",
+    "start": 15700,
+    "end": 16285,
+    "span_sha256": "ef71dc297c3423ef3b8ba20b23b363c4862d188c1b45e30d19b6ffe1fa46a425"
+  },
+  {
+    "clause": "3-5-Users-1f24a46414",
+    "id": "TK03",
+    "article": "3.5·Users",
+    "modality": "许可",
+    "actor": "其他用户",
+    "when": "分享行为和设置允许时",
+    "effect": "他人可复制、改编并纳入其内容等",
+    "start": 16900,
+    "end": 17385,
+    "span_sha256": "1f24a464144295f0b95f465d35f2ccc53a74c7d8373ddbc161e2d0966e58c02d"
+  },
+  {
+    "clause": "3-6-d2c446d767",
+    "id": "TK04",
+    "article": "3.6",
+    "modality": "例外",
+    "actor": "美国平台",
+    "when": "原内容被删但已纳入其他用户作品",
+    "effect": "删除原件仍可能公开可见",
+    "start": 18845,
+    "end": 19318,
+    "span_sha256": "d2c446d767f53c48297af8e9d6acfefa989412e256b8c01dd10016e76ce0e85e"
+  }
+]

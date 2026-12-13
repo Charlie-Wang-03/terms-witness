@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "1-登录-79cd999b43",
+    "id": "CQ01",
+    "article": "1·登录",
+    "modality": "例外",
+    "actor": "部分个人用户",
+    "when": "不能使用统一账号",
+    "effect": "原登录方式可用于网页，可设账号密码登录移动端",
+    "start": 2141,
+    "end": 2313,
+    "span_sha256": "79cd999b43737c7571660090ce08fda6b16c522ae381c29378bd9e0a8b47f322"
+  },
+  {
+    "clause": "1-3-a445bb909c",
+    "id": "CQ02",
+    "article": "1.3",
+    "modality": "范围",
+    "actor": "两端",
+    "when": "关联后",
+    "effect": "标识、订阅、积分、消耗记录等为订阅管理及权益实时同步",
+    "start": 8694,
+    "end": 8944,
+    "span_sha256": "a445bb909c21ff8655efe491bbc4fedb9445fbe2aee3c9d61cefce29d1aa5ff7"
+  },
+  {
+    "clause": "六-2-1-558d88b873",
+    "id": "CQ03",
+    "article": "六·2.1",
+    "modality": "程序",
+    "actor": "统一账号用户",
+    "when": "申请注销",
+    "effect": "列出账号入口及单项服务申请，回复时限与完成分开",
+    "start": 15460,
+    "end": 15884,
+    "span_sha256": "558d88b87317da027f857e38667ebd94dc49e03c52a11a98fec3b3619cd7ce4c"
+  },
+  {
+    "clause": "六-2-2-3f55687ab1",
+    "id": "CQ04",
+    "article": "六·2.2",
+    "modality": "程序",
+    "actor": "原凭证用户",
+    "when": "曾用火山登录",
+    "effect": "先办云端，视状态决定二次注销",
+    "start": 15884,
+    "end": 16423,
+    "span_sha256": "3f55687ab1f11f5e64e2d0b2dad2157b2a306d6e4a0f0d6184b86252973fa3b7"
+  }
+]

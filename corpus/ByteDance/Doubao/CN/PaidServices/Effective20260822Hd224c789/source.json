@@ -1,0 +1,20 @@
+{
+  "id": "doubao-paidservices-cn-d224c789aa047753",
+  "agreement_id": "doubao-paidservices-cn",
+  "official_url": "https://www.doubao.com/legal/ey01",
+  "retrieval_url": "https://www.doubao.com/legal/ey01",
+  "observed_at": "2026-12-13T17:40:10.8280673+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-08-22",
+  "last_updated_on": "2026-08-15",
+  "date_evidence": "Header update and effective dates. Publication date not separately stated.",
+  "raw_sha256": "d224c789aa047753ee833200a9d0881ab6dbc4f9ecd79f09551a2795746b8041",
+  "normalized_sha256": "72dfa3e90fa81417dbef63c3655376d8b03a2409d8b6044a8bed4a3e3c812baf",
+  "raw_bytes": 70249,
+  "normalized_bytes": 47471,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

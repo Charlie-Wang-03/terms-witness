@@ -1,0 +1,20 @@
+{
+  "id": "traelite-cancellation-cn-3bbaab9df64c1b12",
+  "agreement_id": "traelite-cancellation-cn",
+  "official_url": "https://docs.coze.cn/guides_deactivate",
+  "retrieval_url": "https://docs.coze.cn/guides_deactivate",
+  "observed_at": "2026-12-13T17:38:27.6313604+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No separate publication, update or effective date identified. Event dates in the body do not date this edition.",
+  "raw_sha256": "3bbaab9df64c1b12d08226e8964b7d3e019c831c486b974df9b62a9db36f3a82",
+  "normalized_sha256": "412454c759a0bb27cb80d37b48ff3e75ab46ca9e3c349d5bb95ee373dcbfbbc7",
+  "raw_bytes": 57930,
+  "normalized_bytes": 4896,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

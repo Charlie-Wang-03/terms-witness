@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "1-1-0fe6c69392",
+    "id": "CD01",
+    "article": "1.1",
+    "modality": "流程",
+    "actor": "轻量版",
+    "when": "上传、对话发送、互通目录或任务产物",
+    "effect": "列举文件自动进入云盘",
+    "start": 506,
+    "end": 709,
+    "span_sha256": "0fe6c693922b9df236f40819044193f8298f4268bcc25c6e1f95be4448af2be4"
+  },
+  {
+    "clause": "1-4-5b895360e9",
+    "id": "CD02",
+    "article": "1.4",
+    "modality": "范围",
+    "actor": "轻量版",
+    "when": "本地项目与同步目录",
+    "effect": "本地修改可能回传，普通本地项目默认不自动上传",
+    "start": 843,
+    "end": 1021,
+    "span_sha256": "5b895360e957b7c5c53448f862c61748307ef88ad87e30718dd6c08763c852e7"
+  },
+  {
+    "clause": "3-1-2-7bde10a99d",
+    "id": "CD03",
+    "article": "3.1.2",
+    "modality": "可能",
+    "actor": "轻量版桌面端",
+    "when": "已启用同步，直接在本地目录删除",
+    "effect": "对应云端文件可能随之删除，回传和结果需核实",
+    "start": 2651,
+    "end": 2855,
+    "span_sha256": "7bde10a99d94d21ce443fe9ccfaf599eda2d7e7d00b8adde181c897c2bd07814"
+  },
+  {
+    "clause": "3-1-4-34d8fa2c79",
+    "id": "CD04",
+    "article": "3.1.4",
+    "modality": "流程",
+    "actor": "轻量版云盘",
+    "when": "选中文件并确认删除",
+    "effect": "先入垃圾箱，保留期内可恢复，30 日届满自动彻底删除",
+    "start": 3055,
+    "end": 3155,
+    "span_sha256": "34d8fa2c79dc672ba83786b1e134b8910437ca4ada47a816f568718f48e47633"
+  }
+]

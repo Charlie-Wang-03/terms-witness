@@ -322,5 +322,29 @@
     "start": 12977,
     "end": 13118,
     "span_sha256": "f6b63d168c18b9153fbf30037f01871ef976103060cd9376a56ce74d2920952c"
+  },
+  {
+    "clause": "导言-9a883c2079",
+    "id": "D28",
+    "article": "导言",
+    "modality": "主体",
+    "actor": "抖音",
+    "when": "大陆产品及关联版本",
+    "effect": "北京抖音科技有限公司及其关联方",
+    "start": 62,
+    "end": 129,
+    "span_sha256": "9a883c20793626b03722d042c090a2ad9d50ccbbdb36a8f1f7285f960034c5ab"
+  },
+  {
+    "clause": "4-5-ea4d08c0d7",
+    "id": "D29",
+    "article": "4.5",
+    "modality": "义务",
+    "actor": "发布者",
+    "when": "非真实合成音视频或易混淆内容",
+    "effect": "显著标识，平台有添加提示的权力",
+    "start": 4995,
+    "end": 5204,
+    "span_sha256": "ea4d08c0d70fba09779f79188ba504d83581e2ea327f574007cb4b3dc3013b36"
   }
 ]

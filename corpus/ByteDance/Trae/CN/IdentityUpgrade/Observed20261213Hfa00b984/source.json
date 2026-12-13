@@ -1,0 +1,20 @@
+{
+  "id": "trae-identityupgrade-cn-fa00b984c012d3bf",
+  "agreement_id": "trae-identityupgrade-cn",
+  "official_url": "https://docs.trae.cn/ide_important-notice-for-trae-account-upgrade-and-integration?lang=zh",
+  "retrieval_url": "https://docs.trae.cn/ide_important-notice-for-trae-account-upgrade-and-integration?lang=zh",
+  "observed_at": "2026-12-13T17:40:11.0962626+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No separate publication, update or effective date identified. Event dates in the body do not date this edition. Migration notice, not proof of individual migration.",
+  "raw_sha256": "fa00b984c012d3bf69d3d97c90427ce5742b5c487203b4e32885cc7ce6765973",
+  "normalized_sha256": "5ab108356ecb2b217dc6d8717bec8fb142fa4bb26d7124bea289f10b8f9f068b",
+  "raw_bytes": 100272,
+  "normalized_bytes": 11179,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "product_guidance"
+}

@@ -969,5 +969,274 @@
       "ByteDance/Volcengine/CN/CancellationFAQ/Updated20260713H36a2fd47/FAQ-4-5-51ea1f2373/VC05"
     ],
     "reading": "在同一到期日，先处理到期，后台是否仍处理应收另查，模型不允许再次扣款。"
+  },
+  "ByteDance/Matrix/Credentials": {
+    "norms": [
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/Scope-bf9d10ab31/DB01",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/1-4-a-b-c63a492e95/DB02",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/5-3-0c67f8fce6/DB04",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/1-1-e-8c0d52e9b6/DB05",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/Scope-211dcf44e9/AC01",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/4-26a8d4332d/AC03",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/1-da060f196f/B06",
+      "ByteDance/Coze/CN/Terms/Updated20240510H786ba6b8/1-0891051fe8/CT01",
+      "ByteDance/Coze/CN/Terms/Updated20240510H786ba6b8/4-1-2-4d1aa738d2/CT02",
+      "ByteDance/Coze/CN/AccountUpgrade/Observed20261213H81ba5b9f/常见问题-6e551c26d7/CA01",
+      "ByteDance/Coze/CN/BrandTransition/Observed20261213H2b0ffa25/升级说明-ef2c461bcb/CB01",
+      "ByteDance/Coze/CN/BrandTransition/Observed20261213H2b0ffa25/三-f4de4e98ee/CB03"
+    ],
+    "reading": "统一标识限实际完成迁移的同一凭证。旧扣子同号双账号、仅授权登录抖音、原账号与统一账号均不当然合并。品牌与地址变化不证明个人已迁移。"
+  },
+  "ByteDance/Matrix/Merge": {
+    "norms": [
+      "ByteDance/TraeLite/CN/IdentityUpgrade/Observed20261213Ha86f9019/升级计划-e814021932/CU01",
+      "ByteDance/TraeLite/CN/IdentityUpgrade/Observed20261213Ha86f9019/具体方案-同号-bf6fded6bc/CU02",
+      "ByteDance/TraeLite/CN/IdentityUpgrade/Observed20261213Ha86f9019/具体方案-无手机-cb951fe9b3/CU03",
+      "ByteDance/TraeLite/CN/IdentityUpgrade/Observed20261213Ha86f9019/融合前后-数据及注销-317b7bd892/CU04",
+      "ByteDance/TraeLite/CN/IdentityUpgrade/Observed20261213Ha86f9019/具体方案-一致-6c80f82803/CU05",
+      "ByteDance/Trae/CN/IdentityUpgrade/Observed20261213Hfa00b984/简要说明-31507ae6f9/TU01",
+      "ByteDance/Trae/CN/IdentityUpgrade/Observed20261213Hfa00b984/登录方式-b1e416ff2a/TU02",
+      "ByteDance/Trae/CN/IdentityUpgrade/Observed20261213Hfa00b984/权益类型-注销-ba56970911/TU03",
+      "ByteDance/Trae/CN/IdentityUpgrade/Observed20261213Hfa00b984/具体方案-绑定差异-3cfd0e65f4/TU04",
+      "ByteDance/Trae/CN/Terms/Updated20261211H073876b1/一-4ce124f75e/TRC01",
+      "ByteDance/Trae/CN/Terms/Updated20261211H073876b1/4-1-2-beebf9ec68/TRC03",
+      "ByteDance/TraeLite/CN/Terms/Effective20261218H6099b825/一-d0471c3a49/CL01",
+      "ByteDance/TraeLite/CN/Privacy/Effective20261218Hb894276d/1-登录-79cd999b43/CQ01",
+      "ByteDance/TraeLite/CN/Linking/Observed20261213H71f63422/一-b8b29fd401/LK01"
+    ],
+    "reading": "大陆成年个人。手机号、原社交绑定、升级进度、注册身份、可见入口及企业购买史分别给定。新文本仅在各自生效后适用。无手机的网页原凭证和移动端密码分开。"
+  },
+  "ByteDance/Matrix/Application": {
+    "norms": [
+      "ByteDance/Feishu/CN/Services/Effective20261125H4aa7e86f/1-1-8e71109275/FS01",
+      "ByteDance/Feishu/CN/Services/Effective20261125H4aa7e86f/2-2-82e2a8f3e3/FS02",
+      "ByteDance/Feishu/CN/Services/Effective20261125H4aa7e86f/3-2-8-29fb4ef994/FS03",
+      "ByteDance/Feishu/CN/Services/Effective20261125H4aa7e86f/3-4-3-9e2ea7a8d8/FS04",
+      "ByteDance/Feishu/CN/Privacy/Effective20261125H75f9b4ff/1-25-7-51316423d0/FP02",
+      "ByteDance/Feishu/CN/Privacy/Effective20261125H75f9b4ff/6-3-1-d2fe8cf1e9/FP03",
+      "ByteDance/PICO/CN/DeviceLicense/Effective20260421H17347be8/前言-934f34ca55/PU01",
+      "ByteDance/PICO/CN/DeviceLicense/Effective20260421H17347be8/4-1-2-7a59999340/PU02",
+      "ByteDance/PICO/CN/Privacy/Effective20260421Hb8f70fdb/2-1-3-9ec7a2cb55/PP01",
+      "ByteDance/PICO/CN/Privacy/Effective20260421Hb8f70fdb/6-3-7e42f27c88/PP02"
+    ],
+    "reading": "飞书申请会触发状态变化，但具体范围与留存另查。会话立即失效是压力分支。PICO 非账号功能、单项退出申请、账号完成注销分开。"
+  },
+  "ByteDance/Matrix/CloudHistory": {
+    "norms": [
+      "ByteDance/TraeLite/CN/Cancellation/Observed20261213H3bbaab9d/9-c64f8e60dd/CX02",
+      "ByteDance/TraeLite/CN/ResourceGuide/Observed20261213Hb7bfe22f/注意事项-698adc29c8/CY01",
+      "ByteDance/TraeLite/CN/ResourceGuide/Observed20261213Hb7bfe22f/注销前准备-4fbec9b7fc/CY02",
+      "ByteDance/TraeLite/CN/ResourceGuide/Observed20261213Hb7bfe22f/注销账号-3568f6186c/CY03",
+      "ByteDance/TraeLite/CN/IdentityUpgrade/Observed20261213Ha86f9019/具体方案-一致-6c80f82803/CU05",
+      "ByteDance/TraeLite/CN/Privacy/Effective20261218Hb894276d/六-2-2-3f55687ab1/CQ04",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-1-3-e4a8abc2ab/VD01",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-4-e5e18865d0/VD02",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-10-1c84590962/VD03",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/III-d4ac9d538b/VD04",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-11-dbec6c127e/VD05",
+      "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/前言-1-1-1-0e523f8a26/VT01"
+    ],
+    "reading": "注销指引关于资源清理看注册渠道，须知的前置注销看曾经登录且使用。保留历史与当前绑定两个变量。云主账号同一性须另证，二次操作按可见提示输入。"
+  },
+  "ByteDance/Matrix/BindingWide": {
+    "norms": [
+      "ByteDance/TraeLite/CN/Cancellation/Observed20261213H3bbaab9d/2-4-4e7c17fd07/CX01",
+      "ByteDance/TraeLite/CN/Linking/Observed20261213H71f63422/一-b8b29fd401/LK01",
+      "ByteDance/TraeLite/CN/IdentityUpgrade/Observed20261213Ha86f9019/融合前后-数据及注销-317b7bd892/CU04",
+      "ByteDance/Coze/CN/BrandTransition/Observed20261213H2b0ffa25/二-3077a64d79/CB02",
+      "ByteDance/TraeLite/CN/Terms/Effective20261218H6099b825/一-关联-26fd2375e0/CL02",
+      "ByteDance/Trae/CN/DoubaoQuota/Observed20261213H5ebcae1c/解除关联-0d03dbacc4/TL04"
+    ],
+    "reading": "假设轻量版注销须知同样约束已完成关联的个人，且其他产品的服务绑定包括不可撤销的权益关联。无额外释放或强制解约，其他条件可满足。检验同时适用时的阻塞。"
+  },
+  "ByteDance/Matrix/BindingNarrow": {
+    "norms": [
+      "ByteDance/TraeLite/CN/Cancellation/Observed20261213H3bbaab9d/2-4-4e7c17fd07/CX01",
+      "ByteDance/TraeLite/CN/Linking/Observed20261213H71f63422/一-b8b29fd401/LK01",
+      "ByteDance/Trae/CN/DoubaoQuota/Observed20261213H5ebcae1c/解除关联-0d03dbacc4/TL04",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/1-1-e-8c0d52e9b6/DB05"
+    ],
+    "reading": "权益关联不计入注销前必须由本人解除的外部绑定。另将终止时自动释放作为修订假设，排除把可解除的豆包额度关联或抖音绑定当成相同对象。"
+  },
+  "ByteDance/Matrix/TwoGates": {
+    "norms": [
+      "ByteDance/TraeLite/CN/Cancellation/Observed20261213H3bbaab9d/2-4-4e7c17fd07/CX01",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/Scope-211dcf44e9/AC01",
+      "ByteDance/Doubao/CN/AccountCancellation/Observed20261213H8daea1c3/2-9cbe8a6dfe/AC02",
+      "ByteDance/Volcengine/CN/DoubaoLink/Updated20261022H542c1703/FAQ-10-1c84590962/VD03",
+      "ByteDance/Feishu/CN/Privacy/Effective20261125H75f9b4ff/1-25-7-51316423d0/FP02",
+      "ByteDance/Trae/CN/Privacy/Effective20261216Hda27ae44/六-2-e92dedfb85/TPC03",
+      "ByteDance/TraeLite/CN/Privacy/Effective20261218Hb894276d/六-2-1-558d88b873/CQ03"
+    ],
+    "reading": "局部放弃与统一侧已结清分别检查，同一余额计入统一闸门仅作桥接。申请飞书服务注销后，若影响唯一入口且无代偿，已发生的云端欠款仍阻碍退出。不假定申请必会锁定。"
+  },
+  "ByteDance/Matrix/Plans": {
+    "norms": [
+      "ByteDance/Coze/CN/BrandTransition/Observed20261213H2b0ffa25/二-3077a64d79/CB02",
+      "ByteDance/TraeLite/CN/Linking/Observed20261213H71f63422/一-b8b29fd401/LK01",
+      "ByteDance/TraeLite/CN/Linking/Observed20261213H71f63422/二-45b8c20363/LK02",
+      "ByteDance/TraeLite/CN/Linking/Observed20261213H71f63422/三-bb91aebb30/LK03",
+      "ByteDance/Trae/CN/Renewal/Observed20261213H51afb206/自动续费-4bf30be83b/RE01",
+      "ByteDance/Trae/CN/Renewal/Observed20261213H51afb206/取消-6c880c3747/RE02",
+      "ByteDance/TraeLite/CN/PersonalSubscription/Effective20261218H41751434/附录-取消-24b9e96138/LP01"
+    ],
+    "reading": "已有有效个人订阅，只建模新指令授权。以抽象序数比较档位，按各端和实际渠道独立撤销；临期已扣以新专约生效后可能分支表示。无退款或实际扣费推论。"
+  },
+  "ByteDance/Matrix/Quota": {
+    "norms": [
+      "ByteDance/Trae/CN/DoubaoQuota/Observed20261213H5ebcae1c/须知-82b781defe/TL01",
+      "ByteDance/Trae/CN/DoubaoQuota/Observed20261213H5ebcae1c/其他注意事项-88bce5e765/TL02",
+      "ByteDance/Trae/CN/DoubaoQuota/Observed20261213H5ebcae1c/积分使用规则-4f4c785a91/TL03",
+      "ByteDance/Trae/CN/DoubaoQuota/Observed20261213H5ebcae1c/解除关联-0d03dbacc4/TL04",
+      "ByteDance/Trae/CN/Terms/Updated20261211H073876b1/一-会员-9a638727d6/TRC02",
+      "ByteDance/Doubao/CN/PaidServices/Effective20260822Hd224c789/4-2-2-97b0f20e3f/BQ01",
+      "ByteDance/Doubao/CN/PaidServices/Effective20260822Hd224c789/4-2-2-4-6bd30f8599/BQ02"
+    ],
+    "reading": "同凭证且已成功关联。指定 Seed 文字请求按已换算单价，整笔切换不拆分；其他与媒体用途不动用该额度。豆包创作包单列，不移植本地消耗顺序。"
+  },
+  "ByteDance/Matrix/Retention": {
+    "norms": [
+      "ByteDance/Trae/CN/RemoteSessions/Observed20261213Hb53802ff/代码库数据-0d07425ece/TS01",
+      "ByteDance/Trae/CN/RemoteSessions/Observed20261213Hb53802ff/对话历史数据-05081d6186/TS02",
+      "ByteDance/TraeLite/CN/CloudDrive/Observed20261213H043b77af/1-1-0fe6c69392/CD01",
+      "ByteDance/TraeLite/CN/CloudDrive/Observed20261213H043b77af/1-4-5b895360e9/CD02",
+      "ByteDance/TraeLite/CN/CloudDrive/Observed20261213H043b77af/3-1-2-7bde10a99d/CD03",
+      "ByteDance/TraeLite/CN/CloudDrive/Observed20261213H043b77af/3-1-4-34d8fa2c79/CD04",
+      "ByteDance/TraeLite/CN/Cancellation/Observed20261213H3bbaab9d/特别提示-f02d51573b/CX03",
+      "ByteDance/Trae/CN/Privacy/Effective20261216Hda27ae44/1-2-17-cea7d372bf/TPC04"
+    ],
+    "reading": "云端智能体代码与会话清单限定于原会话，额外导出另存须有独立动作。区分本地删除与云盘确认删除。单次删除以保留期整日计，忽略后续新操作，注销只断言不能取回，个人助理记忆是否同一记录待查。"
+  },
+  "ByteDance/Matrix/RepositoryBroad": {
+    "norms": [
+      "ByteDance/Trae/CN/RemoteSessions/Observed20261213Hb53802ff/代码库数据-0d07425ece/TS01",
+      "ByteDance/Trae/CN/Privacy/Effective20261216Hda27ae44/1-2-11-25818cc2a9/TPC01"
+    ],
+    "reading": "未来一般训练条款取宽读，假定同一份会话代码属于一般候选，安全条件满足且未限制。可能性不表示实际发生。对照明确的代码排除承诺。"
+  },
+  "ByteDance/Matrix/RepositoryCarve": {
+    "norms": [
+      "ByteDance/Trae/CN/RemoteSessions/Observed20261213Hb53802ff/代码库数据-0d07425ece/TS01",
+      "ByteDance/Trae/CN/Privacy/Effective20261216Hda27ae44/1-2-11-25818cc2a9/TPC01"
+    ],
+    "reading": "一般候选先排除代码库与列举的配置，其他输入依旧独立检查。这是解释或修订，未推定优先关系。"
+  },
+  "ByteDance/Matrix/LedgerData": {
+    "norms": [
+      "ByteDance/Trae/CN/Privacy/Effective20261216Hda27ae44/1-2-16-acfbfabc5a/TPC02",
+      "ByteDance/TraeLite/CN/Privacy/Effective20261218Hb894276d/1-3-a445bb909c/CQ02",
+      "ByteDance/TraeLite/CN/Linking/Observed20261213H71f63422/二-45b8c20363/LK02",
+      "ByteDance/Trae/CN/DoubaoQuota/Observed20261213H5ebcae1c/积分使用规则-4f4c785a91/TL03"
+    ],
+    "reading": "两个未来版本均已生效且关联同时存在。只有把实时读取的豆包权益记录和跨端记录的消耗明细当作同一数据、又持久保存，才形成所检验的张力。"
+  },
+  "ByteDance/Matrix/Office": {
+    "norms": [
+      "ByteDance/Feishu/CN/Privacy/Effective20261125H75f9b4ff/1-25-1-2-388a7a6e36/FP01",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-4-5-493868e584/G07",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-4-6-1efe30cc89/G08",
+      "ByteDance/Feishu/CN/Services/Effective20261125H4aa7e86f/2-2-82e2a8f3e3/FS02",
+      "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/1-4-a-b-c63a492e95/DB02",
+      "ByteDance/Doubao/CN/WorkTasks/Observed20261213Hcac453c5/四-2-60fc386ded/GA01",
+      "ByteDance/Doubao/CN/WorkTasks/Observed20261213Hcac453c5/四-2-b7ed4eff3b/GA02",
+      "ByteDance/Doubao/CN/WorkTasks/Observed20261213Hcac453c5/四-3-775917fd59/GA03",
+      "ByteDance/Doubao/CN/Memory/Observed20261213H45ee59ce/FAQ-1-97ab9bb011/MI01",
+      "ByteDance/Doubao/CN/Memory/Observed20261213H45ee59ce/FAQ-4-1-e3581d5a9f/MI02",
+      "ByteDance/Doubao/CN/Memory/Observed20261213H45ee59ce/FAQ-4-2-03d50305a7/MI03",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-2-7-719155bbf8/G02",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/6-2-5be94a972c/G03"
+    ],
+    "reading": "同一成人个人凭证的指定办公文件。同步可见、主动选择、执行指令与第三方实际收到分列。仅跟踪收到过，不假设继续持有。记忆删除后按停止引用已经生效判定。"
+  },
+  "ByteDance/Matrix/ScreenDevice": {
+    "norms": [
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-10-2-95e4e21cfd/G05",
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-10-1-10-1-d3765f0b7b/G09",
+      "ByteDance/PICO/CN/Environment/Observed20261213H88b48767/III-3-27da9ca7ff/PE01",
+      "ByteDance/PICO/CN/Environment/Observed20261213H88b48767/III-4-1d75601d25/PE02",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-1-2-fde4b5d17b/MT01",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-4-fd48bd8f89/MT02",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-5-6-39f96603a7/MT03",
+      "ByteDance/PICO/CN/DeviceLicense/Effective20260421H17347be8/前言-934f34ca55/PU01",
+      "ByteDance/PICO/CN/Privacy/Effective20260421Hb8f70fdb/2-1-3-9ec7a2cb55/PP01"
+    ],
+    "reading": "对新画面假设已采集且完成必要安全处理；设备独立解释，手机、网页和电脑用账号设置。未登录排除。反馈仅指该次相关数据。"
+  },
+  "ByteDance/Matrix/ScreenJoint": {
+    "norms": [
+      "ByteDance/Doubao/CN/PrivacyPolicy/Effective20261209H807f2503/1-10-2-95e4e21cfd/G05",
+      "ByteDance/PICO/CN/Environment/Observed20261213H88b48767/III-3-27da9ca7ff/PE01",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-1-2-fde4b5d17b/MT01",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-4-fd48bd8f89/MT02",
+      "ByteDance/Doubao/CN/Training/Observed20261213H135525f4/FAQ-5-6-39f96603a7/MT03",
+      "ByteDance/Feishu/CN/Services/Effective20261125H4aa7e86f/4-9-958a8e05bb/FS05"
+    ],
+    "reading": "假设同一画面也在豆包对应类别，要求同时通过两道检查。飞书主动评价的改进目的另列，不自动推导豆包训练授权。"
+  },
+  "ByteDance/Matrix/Outlets": {
+    "norms": [
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/导言-eeb163b685/U05",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/6-4-699f4eda40/U06",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-2-2-a0ed496889/H03",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-3-5513e48325/H04",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-5-a8ffa3f177/H06",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/3-7-087e56b3d3/H08",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-导语-1-39521cbabb/H09",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/导言-9a883c2079/D28",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/4-5-ea4d08c0d7/D29",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-2-4c19344f7c/D22",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/前言-2aca261da3/X03",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/4-5-2e3565dcd9/X04",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/3-7-ecd4c7cef3/X01",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/3-9-89a091cdb6/X02",
+      "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4/1-4c41fbc263/Z03",
+      "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4/5-2-2-bea30bfa45/Z04",
+      "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4/3-8-c6e7734382/Z01",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-7-0fef8e3530/O02",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-11-d36adbce2f/O03",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-13-14-1fea3e05fe/O04"
+    ],
+    "reading": "中视频计划已加入且满足发布与载体条件。单项限制素材只可在剪映和抖音或另有覆盖授权。准确来源与显著标识分别检查，收益仅指资格。"
+  },
+  "ByteDance/Matrix/Generation": {
+    "norms": [
+      "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76/2-Use-55b2889842/AT04",
+      "ByteDance/Toutiao/CN/DoubaoAssistant/Observed20261213H45d85a76/2-Priority-17922a3afb/AT05",
+      "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/9-3-3b846aaedf/B05",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/6-2-0cc1799ae0/U01",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/11-2-17c6152f43/U02",
+      "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/11-3-f635b46416/U03",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-2-4c19344f7c/D22",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-3-bdfa773bee/D23",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/5-导语-1-39521cbabb/H09"
+    ],
+    "reading": "来源为头条内豆包时按专项说明检查商用、提示及标识保留。对其他来源不作当然许可。测试同一组件上传的严格转授权解释。"
+  },
+  "ByteDance/Matrix/Recall": {
+    "norms": [
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/7-3-0dccd061f0/H12",
+      "ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/7-4-3493214ab6/H13",
+      "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4/3-8-c6e7734382/Z01",
+      "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/3-9-89a091cdb6/X02",
+      "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/10-5-a16d3d7e98/D24",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-11-d36adbce2f/O03",
+      "ByteDance/Xigua/CN/PartnerProgram/Observed20261213H0b462592/FAQ-13-14-1fea3e05fe/O04",
+      "ByteDance/Douyin/CN/PrivacyPolicy/Effective20260918H8610cfc4/1-3-1-发布前-df76ff0916/I01"
+    ],
+    "reading": "同一已发布副本链，外发和再转发均需实际发生，接收端删除以回执为条件。仅隐藏、关闭同步、未确认预加载删除均不能充当全网删除凭证。"
+  },
+  "USDS/Distribution": {
+    "norms": [
+      "USDS/CapCut/US/Terms/Updated20260415H613f0d54/1-343f0ac778/CC01",
+      "USDS/CapCut/US/Materials/Updated20260122He3885e4c/开篇-49947eadfa/CM01",
+      "USDS/CapCut/US/Materials/Updated20260122He3885e4c/Platform-Materials-3ad9ac62e7/CM02",
+      "USDS/CapCut/US/Materials/Updated20260122He3885e4c/Commercial-Sounds-07af194381/CM03",
+      "USDS/TikTok/US/Terms/Updated20260715H1cccb5d1/Preamble-ce7649d9a0/TK01",
+      "USDS/TikTok/US/Terms/Updated20260715H1cccb5d1/3-5-ef71dc297c/TK02",
+      "USDS/TikTok/US/Terms/Updated20260715H1cccb5d1/3-5-Users-1f24a46414/TK03",
+      "USDS/TikTok/US/Terms/Updated20260715H1cccb5d1/3-6-d2c446d767/TK04"
+    ],
+    "reading": "只取美国成年个人。商业声音成片的目的地、转授权和他人实际纳入分别判断。一般素材不可转授不自动套给商业音乐。无中美互通或同主体推断。"
   }
 }

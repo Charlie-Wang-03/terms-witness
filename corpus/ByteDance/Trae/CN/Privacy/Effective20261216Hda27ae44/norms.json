@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "1-2-11-25818cc2a9",
+    "id": "TPC01",
+    "article": "1.2(11)",
+    "modality": "可能",
+    "actor": "TRAE",
+    "when": "加密、严格去标识且不能再识别",
+    "effect": "可能训练，可依指引限制；不直接覆盖特别排除数据",
+    "start": 5788,
+    "end": 5898,
+    "span_sha256": "25818cc2a92fd59821465d4e22fe58a9a02939de3d9e1c2ce24c5c820cdd99dd"
+  },
+  {
+    "clause": "1-2-16-acfbfabc5a",
+    "id": "TPC02",
+    "article": "1.2(16)",
+    "modality": "范围",
+    "actor": "TRAE",
+    "when": "关联豆包会员",
+    "effect": "订阅数据实时读取不持久化，消耗行为另收集，可回传必要消耗数据",
+    "start": 6321,
+    "end": 6629,
+    "span_sha256": "acfbfabc5aa1a35ad5b3b05dab081e0e730abf00c76cba4bfa58db487faf084c"
+  },
+  {
+    "clause": "六-2-e92dedfb85",
+    "id": "TPC03",
+    "article": "六·2",
+    "modality": "程序",
+    "actor": "个人用户",
+    "when": "账号与单项服务退出",
+    "effect": "列有统一账号注销及申请产品服务注销，先核验，回复不等同于完成",
+    "start": 11221,
+    "end": 11640,
+    "span_sha256": "e92dedfb85c9688530587c79d1722bc131b6622fb784d8ec8bfd00c5a3d76eb4"
+  },
+  {
+    "clause": "1-2-17-cea7d372bf",
+    "id": "TPC04",
+    "article": "1.2(17)",
+    "modality": "可能",
+    "actor": "TRAE",
+    "when": "个人助理在多端连续使用",
+    "effect": "对话、设备、记忆可能同步至隔离云端，不等于同一云会话记录",
+    "start": 6629,
+    "end": 6801,
+    "span_sha256": "cea7d372bf520f6e2b491ff22236180ee3023f6d15a4f9a554ccbbcd2b1b28e2"
+  }
+]

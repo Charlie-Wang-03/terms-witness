@@ -1,0 +1,20 @@
+{
+  "id": "traelite-clouddrive-cn-043b77af53062ca7",
+  "agreement_id": "traelite-clouddrive-cn",
+  "official_url": "https://docs.coze.cn/coze-drive-terms-of-use",
+  "retrieval_url": "https://docs.coze.cn/coze-drive-terms-of-use",
+  "observed_at": "2026-12-13T17:40:10.8280671+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No separate publication, update or effective date identified. Event dates in the body do not date this edition.",
+  "raw_sha256": "043b77af53062ca7dd89977bff3f6ed113920a39397625a7ada1db4254a16614",
+  "normalized_sha256": "db548c59b85614f97c1b031776ec69a4dd337123e2ca81825ef52e52926a1ceb",
+  "raw_bytes": 70747,
+  "normalized_bytes": 10585,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

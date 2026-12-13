@@ -1,0 +1,20 @@
+{
+  "id": "doubao-worktasks-cn-cac453c55de0b781",
+  "agreement_id": "doubao-worktasks-cn",
+  "official_url": "https://www.doubao.com/legal/DoubaoAgentModeNotice",
+  "retrieval_url": "https://www.doubao.com/legal/DoubaoAgentModeNotice",
+  "observed_at": "2026-12-13T17:36:52.0019807+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No separate publication, update or effective date identified. Event dates in the body do not date this edition.",
+  "raw_sha256": "cac453c55de0b781964dd6a81da2d213ee9df3db967b724b523df8287460bbbc",
+  "normalized_sha256": "86f3b8bb0d15a240327f87013e3e7a1a42f251d9f45836eaf9030c4437e7debf",
+  "raw_bytes": 18893,
+  "normalized_bytes": 11793,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

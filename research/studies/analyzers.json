@@ -36,6 +36,30 @@
     "Tencent/Rulebook": [
       "Tencent/Backup",
       "Tencent/Chats"
+    ],
+    "ByteDance/Matrix/Rulebook": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/BindingWide",
+      "ByteDance/Matrix/BindingNarrow",
+      "ByteDance/Matrix/Quota",
+      "ByteDance/Matrix/RepositoryBroad",
+      "ByteDance/Matrix/RepositoryCarve",
+      "ByteDance/Matrix/Outlets",
+      "ByteDance/Matrix/Generation",
+      "ByteDance/Matrix/Office",
+      "ByteDance/Matrix/CloudHistory",
+      "ByteDance/Matrix/TwoGates",
+      "ByteDance/Matrix/Plans",
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual"
     ]
   }
 }

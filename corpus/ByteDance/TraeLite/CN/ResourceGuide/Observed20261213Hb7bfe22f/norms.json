@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "注意事项-698adc29c8",
+    "id": "CY01",
+    "article": "注意事项",
+    "modality": "流程",
+    "actor": "轻量版用户",
+    "when": "按历史注册渠道",
+    "effect": "飞书或抖音来源可延续，火山注册则要同步注销及清空云资源",
+    "start": 382,
+    "end": 530,
+    "span_sha256": "698adc29c86a44f7ef53d7b00db7501a4c4e01ecf9f0bf287680f00323a77a64"
+  },
+  {
+    "clause": "注销前准备-4fbec9b7fc",
+    "id": "CY02",
+    "article": "注销前准备",
+    "modality": "条件",
+    "actor": "轻量版用户",
+    "when": "清理资源",
+    "effect": "非个人空间退出、删除或移交，删除项目和已发布资源，下架商品；火山注册另清角色",
+    "start": 581,
+    "end": 1177,
+    "span_sha256": "4fbec9b7fcb4a8946cc59937d8245de3b976df381e9cc6f6d3f545734e4d3121"
+  },
+  {
+    "clause": "注销账号-3568f6186c",
+    "id": "CY03",
+    "article": "注销账号",
+    "modality": "流程",
+    "actor": "轻量版用户",
+    "when": "火山注册",
+    "effect": "转向火山控制台，检查残留资源",
+    "start": 1352,
+    "end": 1518,
+    "span_sha256": "3568f6186cbfe7fa79462fa3988c85e1fbea61196e02751861a8d973a6eb6856"
+  }
+]

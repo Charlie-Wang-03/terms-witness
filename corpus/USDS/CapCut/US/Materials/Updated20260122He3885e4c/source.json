@@ -1,0 +1,20 @@
+{
+  "id": "capcut-materials-us-e3885e4c446d88a0",
+  "agreement_id": "capcut-materials-us",
+  "official_url": "https://www.capcut.com/clause/material-license-agreement?lang=en&store_region=US",
+  "retrieval_url": "https://www.capcut.com/clause/material-license-agreement?lang=en&store_region=US",
+  "observed_at": "2026-12-13T17:36:21.2464371+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-01-22",
+  "date_evidence": "Header update only. No separate publication or effective date identified.",
+  "raw_sha256": "e3885e4c446d88a085529e9a59068c197b5295a10dea36db40d0850f28a203fc",
+  "normalized_sha256": "06d81b3415c24e76921e1da00223b1916bf818b31e0e9d84548062ef49fa268b",
+  "raw_bytes": 41875,
+  "normalized_bytes": 36813,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

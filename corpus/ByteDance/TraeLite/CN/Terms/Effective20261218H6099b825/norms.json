@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "一-d0471c3a49",
+    "id": "CL01",
+    "article": "一",
+    "modality": "主体",
+    "actor": "轻量版",
+    "when": "12月18日版，按服务分流",
+    "effect": "北京春田知韵科技有限公司及或关联方，个人订阅另看专约及渠道",
+    "start": 469,
+    "end": 1368,
+    "span_sha256": "d0471c3a4945a54e014ae56b978664259ac7df3751e3f6962dce068cac8c5a5e"
+  },
+  {
+    "clause": "一-关联-26fd2375e0",
+    "id": "CL02",
+    "article": "一·关联",
+    "modality": "条件",
+    "actor": "轻量版用户",
+    "when": "同一统一账号双注册",
+    "effect": "完成关联不可撤销并适用列明协议",
+    "start": 1368,
+    "end": 1560,
+    "span_sha256": "26fd2375e0c37c12cdb5a886a693eb5aac84e04d99d9d378ab4c3f3e2a6ee36f"
+  }
+]

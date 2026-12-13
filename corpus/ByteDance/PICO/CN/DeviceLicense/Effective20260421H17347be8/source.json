@@ -1,0 +1,21 @@
+{
+  "id": "pico-devicelicense-cn-17347be8dc9937b0",
+  "agreement_id": "pico-devicelicense-cn",
+  "official_url": "https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/pico_website_proto/liuxiaohan--.html",
+  "retrieval_url": "https://lf26-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/pico_website_proto/liuxiaohan--.html",
+  "observed_at": "2026-12-13T17:37:27.7944399+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-04-21",
+  "last_updated_on": "2026-04-21",
+  "date_evidence": "Header update and effective dates. Publication date not separately stated.",
+  "raw_sha256": "17347be8dc9937b05cb9d571ee9448d534199c6860d480d766f0454740c511dd",
+  "normalized_sha256": "aff985c0a140e1a860874125948053b500062f6be1a5d85701c7d262bfea12be",
+  "raw_bytes": 53152,
+  "normalized_bytes": 40672,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy",
+  "linked_from": "https://www.picoxr.com/cn/legal/terms-of-service"
+}

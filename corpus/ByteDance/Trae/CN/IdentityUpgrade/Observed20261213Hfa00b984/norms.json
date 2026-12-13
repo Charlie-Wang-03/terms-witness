@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "简要说明-31507ae6f9",
+    "id": "TU01",
+    "article": "简要说明",
+    "modality": "流程",
+    "actor": "TRAE",
+    "when": "大陆个人账号升级",
+    "effect": "代码项目历史记录及会员积分保留，企业版不适用",
+    "start": 420,
+    "end": 644,
+    "span_sha256": "31507ae6f9e852b747d39e742fed747197ede8e648afd3c74da1062e0f4aeed2"
+  },
+  {
+    "clause": "登录方式-b1e416ff2a",
+    "id": "TU02",
+    "article": "登录方式",
+    "modality": "流程",
+    "actor": "TRAE",
+    "when": "手机号不同或无既有统一凭证",
+    "effect": "创建新账号，已有账号并存，统一登录不能推定两个身份合并",
+    "start": 725,
+    "end": 923,
+    "span_sha256": "b1e416ff2a70ed48579f2c4ed01695a06096e692bccfc1c4576e1469240a34ec"
+  },
+  {
+    "clause": "权益类型-注销-ba56970911",
+    "id": "TU03",
+    "article": "权益类型·注销",
+    "modality": "后果",
+    "actor": "TRAE",
+    "when": "融合后完成注销",
+    "effect": "统一注销影响体系相关数据",
+    "start": 3762,
+    "end": 3951,
+    "span_sha256": "ba56970911aaa985c7746081723070d28f1ac3cc005090b1d0d7ff95a8a32442"
+  },
+  {
+    "clause": "具体方案-绑定差异-3cfd0e65f4",
+    "id": "TU04",
+    "article": "具体方案·绑定差异",
+    "modality": "后果",
+    "actor": "TRAE",
+    "when": "同手机但其他绑定有差异",
+    "effect": "以统一侧抖音及 Apple 身份为准",
+    "start": 2849,
+    "end": 3043,
+    "span_sha256": "3cfd0e65f478d9fb3bce4fb114d6b99ca130dccb71c9d88ff0ac4b092810677e"
+  }
+]

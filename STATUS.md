@@ -2,6 +2,16 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## ByteDance product dependencies (2026-12-13)
+
+Started from clean 6035501 on codex/bytedance-product-matrix. Local research only. [Research draft](research/studies/matrix/README.md) and [operator and product index](research/studies/matrix/products.json).
+
+- Direct evidence spans 43 document versions and 134 selected rule records across 11 mainland product entries and two separate US entries. The index keeps historical Coze and the announced Lite edition distinct. Names listed only in the login notice are outside the product set. Four future editions are separated by effective date. This is not exhaustive clause coverage.
+- Added 26 source versions, 88 rule records, 20 interpretations, nine combined models and 56 checked declarations. Findings include the disputed irreversible association at cancellation, dependence on historical cloud use, order sensitivity of whole charges, limits of downstream deletion evidence, and distinct memory, connector and storage controls.
+- Local public gate clean-20261213T100247757188Z and staged export matrix/public/artifacts/runs/clean-20261213T100521903039Z without the private cache each passed 17 steps and 47 tests. The independent export intentionally could not verify full sources. Local analysis analyze-20261213T100259335315Z, strict replay analyze-20261213T100405309884Z and the export produced byte-identical results for 142 finite samples, including 23 new contrasts.
+- Full local source checks passed for the original six versions and the inclusive 77-version catalog. studies-20261213T100342443106Z verified 437 selected rule records over 412 ranges and audited 267 declarations with Lean 4.36.0. China check china-platforms-20261213T100344665622Z passed. Offline uv warned about the local certificate directory. Complete responses and extracted texts remain excluded.
+- Pending independent interpretation and legal review. Check whether the cancellation notice applies after migration, the unit of billing, actual onward deletion and device setting scope. No live user testing, publication approval, remote write or deployment.
+
 ## Reusable rule analysis (2026-12-13)
 
 Started from clean 01a0a4c on codex/general-analyzers. [Finite analysis and replay guide](research/studies/analyzers.md). Local research only.

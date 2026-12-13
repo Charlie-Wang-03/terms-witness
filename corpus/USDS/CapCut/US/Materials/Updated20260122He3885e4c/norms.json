@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "开篇-49947eadfa",
+    "id": "CM01",
+    "article": "开篇",
+    "modality": "主体",
+    "actor": "CapCut",
+    "when": "美国用户素材许可",
+    "effect": "相对方为 TikTok USDS Joint Venture LLC",
+    "start": 137,
+    "end": 411,
+    "span_sha256": "49947eadfab14b3c9f0d924e43823aad9f7313e3a155ada0935e62ebdfa68592"
+  },
+  {
+    "clause": "Platform-Materials-3ad9ac62e7",
+    "id": "CM02",
+    "article": "Platform Materials",
+    "modality": "限制",
+    "actor": "用户",
+    "when": "一般平台素材并满足适用条件",
+    "effect": "基础许可不可转让及转许可；音乐另按专项条款",
+    "start": 4939,
+    "end": 5290,
+    "span_sha256": "3ad9ac62e7518d449acb8c9f040e06ad9062b654ad1b9e7dd6e96f64f20b2f58"
+  },
+  {
+    "clause": "Commercial-Sounds-07af194381",
+    "id": "CM03",
+    "article": "Commercial Sounds",
+    "modality": "限制",
+    "actor": "商业用户",
+    "when": "成片含商业曲库音乐",
+    "effect": "列明 CapCut、TikTok 和 TikTok for Business，其他平台须另行许可",
+    "start": 14527,
+    "end": 14861,
+    "span_sha256": "07af1943819add1d92c568d3d4bfff174cb0b7a8d9a21e2135149bee2a3ea933"
+  }
+]

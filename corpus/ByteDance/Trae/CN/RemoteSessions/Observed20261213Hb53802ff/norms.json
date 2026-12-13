@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "代码库数据-0d07425ece",
+    "id": "TS01",
+    "article": "代码库数据",
+    "modality": "禁止",
+    "actor": "TRAE",
+    "when": "云端智能体会话代码和所列配置",
+    "effect": "仅供正常功能，承诺不用于模型训练",
+    "start": 567,
+    "end": 755,
+    "span_sha256": "0d07425ece81cf7c3e2697d1c1d4be0b11732789e85aafe60bfdf2c701df4441"
+  },
+  {
+    "clause": "对话历史数据-05081d6186",
+    "id": "TS02",
+    "article": "对话历史数据",
+    "modality": "后果",
+    "actor": "TRAE",
+    "when": "主动删除云会话",
+    "effect": "会话代码、历史对话、上下文和指标删除，其他副本另核",
+    "start": 755,
+    "end": 996,
+    "span_sha256": "05081d61866ebec4001e9ef08336764a4f19d904e567ea895af4cea1bfb5335c"
+  }
+]

@@ -8,6 +8,8 @@ uv run lean4terms lookup ByteDance/Volcengine/CN/CancellationFAQ
 uv run lean4terms lookup VC01
 ```
 
+[字节跳动产品组合研究](matrix/README.md) 沿账号、交易、内容与数据四条路径，检查身份迁移、扣款顺序、分发许可和删除范围。美国版单列。
+
 [火山引擎联合模型与研究报告](volcengine/README.md)给出生命周期、状态转换与条文对照，以及不同解释下的证明。
 
 [通用分析器](analyzers.md)从已建模规则生成候选。`lookup` 返回的 `rulebooks` 可用于定位哪些分析器输入依赖该解释。

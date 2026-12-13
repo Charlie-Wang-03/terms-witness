@@ -850,5 +850,192 @@
       "clockSensitivity",
       "timeAlone"
     ]
+  },
+  "ByteDance/Matrix/Identity": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.Identity",
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application"
+    ],
+    "theorems": [
+      "witness",
+      "conditions",
+      "earlyLoss",
+      "independentFeature",
+      "statusBoundary"
+    ]
+  },
+  "ByteDance/Matrix/Exit": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.Exit",
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/CloudHistory",
+      "ByteDance/Matrix/BindingWide",
+      "ByteDance/Matrix/BindingNarrow",
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/Link"
+    ],
+    "theorems": [
+      "historyGap",
+      "witness",
+      "cloudBarrier",
+      "alternatives",
+      "permanent",
+      "exactEscape",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/Matrix/Ledger": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.Ledger",
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/Plans",
+      "ByteDance/Matrix/Quota"
+    ],
+    "theorems": [
+      "conserved",
+      "shift",
+      "orderBoundary",
+      "orderWitness",
+      "stillRenewing",
+      "hiddenPair",
+      "witness",
+      "possibleLate",
+      "staggered",
+      "dated"
+    ]
+  },
+  "ByteDance/Matrix/Cascade": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.Cascade",
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/CloudHistory",
+      "ByteDance/Matrix/BindingWide",
+      "ByteDance/Matrix/BindingNarrow",
+      "ByteDance/Matrix/Plans",
+      "ByteDance/Matrix/Quota",
+      "ByteDance/Matrix/TwoGates",
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/Link"
+    ],
+    "theorems": [
+      "impact",
+      "pressureBoundary",
+      "secondVisit",
+      "separateGates",
+      "witness"
+    ]
+  },
+  "ByteDance/Matrix/Processing": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.Processing",
+    "interpretations": [
+      "ByteDance/Matrix/Credentials",
+      "ByteDance/Matrix/Merge",
+      "ByteDance/Matrix/Application",
+      "ByteDance/Matrix/Plans",
+      "ByteDance/Matrix/Quota",
+      "ByteDance/Matrix/Retention",
+      "ByteDance/Matrix/RepositoryBroad",
+      "ByteDance/Matrix/RepositoryCarve",
+      "ByteDance/Matrix/LedgerData"
+    ],
+    "theorems": [
+      "divergence",
+      "conservative",
+      "persistenceBoundary",
+      "sessionBoundary",
+      "residual",
+      "survivingCopy",
+      "afterBothDeletes",
+      "distinctOrigins",
+      "witness"
+    ]
+  },
+  "ByteDance/Matrix/OfficeFlow": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.OfficeFlow",
+    "interpretations": [
+      "ByteDance/Matrix/Office"
+    ],
+    "theorems": [
+      "transfer",
+      "disabling",
+      "received",
+      "witness",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "ByteDance/Matrix/Preferences": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.Preferences",
+    "interpretations": [
+      "ByteDance/Matrix/ScreenDevice",
+      "ByteDance/Matrix/ScreenJoint"
+    ],
+    "theorems": [
+      "difference",
+      "accountWide",
+      "witness",
+      "distinct"
+    ]
+  },
+  "ByteDance/Matrix/Distribution": {
+    "module": "Lean4Terms.Analysis.ByteDance.Matrix.Distribution",
+    "interpretations": [
+      "ByteDance/Matrix/Outlets",
+      "ByteDance/Matrix/Generation",
+      "ByteDance/Matrix/Recall"
+    ],
+    "theorems": [
+      "simultaneous",
+      "routeInvariant",
+      "witness",
+      "lastCopy",
+      "downstream",
+      "noCompleteLocalTest",
+      "decisive",
+      "repair"
+    ],
+    "rewrite_checks": [
+      "repair"
+    ]
+  },
+  "USDS/Distribution": {
+    "module": "Lean4Terms.Analysis.USDS.Distribution",
+    "interpretations": [
+      "USDS/Distribution"
+    ],
+    "theorems": [
+      "difference",
+      "afterDeletion",
+      "witness"
+    ]
   }
 }

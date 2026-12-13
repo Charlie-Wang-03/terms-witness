@@ -58,5 +58,17 @@
     "start": 9769,
     "end": 9881,
     "span_sha256": "3b846aaedfbfae782a380643e2294a921acdceebc483d3538027567e663f65d4"
+  },
+  {
+    "clause": "1-da060f196f",
+    "id": "B06",
+    "article": "1",
+    "modality": "主体",
+    "actor": "豆包",
+    "when": "提供豆包软件及相关服务",
+    "effect": "北京春田知韵科技有限公司及或关联方",
+    "start": 65,
+    "end": 112,
+    "span_sha256": "da060f196f10d171f2bba1a5d002f7afa92111b2ac9bafa3835430f180f0f71a"
   }
 ]

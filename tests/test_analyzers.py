@@ -35,6 +35,24 @@ class RulebookTests(unittest.TestCase):
         self.assertEqual(self.rows("ByteDance", "deviceIncluded")[0]["status"], "overlap")
         self.assertEqual(self.rows("ByteDance", "virtualOnly")[0]["status"], "inactive")
 
+    def test_product_boundaries(self):
+        def outcomes(*names):
+            return [self.rows("ByteDance/Matrix", n)[0]["status"] for n in names]
+
+        self.assertEqual(outcomes("pairedtruefalsefalse", "pairedtruefalsetrue",
+                                  "pairedtruetruetrue", "pairedfalsefalsetrue"),
+                         ["unknown", "blocked", "cooperative", "unilateral"])
+        self.assertEqual(outcomes("repository20261213false", "repository20261216false",
+                                  "repository20261216true"), ["inactive", "overlap", "inactive"])
+        self.assertEqual(outcomes("distributionfalsefalse", "distributiontruefalse",
+                                  "distributiontruetrue"), ["infeasible", "infeasible", "feasible"])
+        self.assertEqual(outcomes("connectorfalse", "connectortrue"), ["cooperative", "blocked"])
+        self.assertEqual(outcomes("componentfalsefalse", "componenttruefalse", "componenttruetrue"),
+                         ["unknown", "gap", "covered"])
+        self.assertEqual(outcomes("priorCloudfalsefalse", "priorCloudfalsetrue",
+                                  "priorCloudtruefalse", "priorCloudtruetrue"),
+                         ["blocked", "blocked", "cooperative", "cooperative"])
+
     def test_shared_path_classification(self):
         for owner, names in [("Tencent", ["withExport", "withReturn", "onlySoftware"]),
                              ("ByteDance/Volcengine", ["exit", "providerUnlock", "residual"])]:

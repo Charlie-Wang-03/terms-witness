@@ -1,0 +1,62 @@
+[
+  {
+    "clause": "1-1-8e71109275",
+    "id": "FS01",
+    "article": "1.1",
+    "modality": "主体",
+    "actor": "飞书",
+    "when": "使用飞书",
+    "effect": "北京飞书科技有限公司及其关联方，部分服务属豆包系列",
+    "start": 39,
+    "end": 155,
+    "span_sha256": "8e711092755b2c15c2c6e015d9124a73f58006669ba120756223a8e9d6816532"
+  },
+  {
+    "clause": "2-2-82e2a8f3e3",
+    "id": "FS02",
+    "article": "2.2",
+    "modality": "许可",
+    "actor": "个人用户",
+    "when": "本人个人账号登录",
+    "effect": "约定范围内可上传、查阅或删除",
+    "start": 1057,
+    "end": 1133,
+    "span_sha256": "82e2a8f3e3b1f76c60b3e46a32218a6ea91dfc500dd52ba37f9da16f4f99f1f9"
+  },
+  {
+    "clause": "3-2-8-29fb4ef994",
+    "id": "FS03",
+    "article": "3.2.8",
+    "modality": "后果",
+    "actor": "个人用户",
+    "when": "统一账号冻结、封禁或注销",
+    "effect": "对应飞书服务全部或部分不可用",
+    "start": 4213,
+    "end": 4343,
+    "span_sha256": "29fb4ef994f06148294493e6f2958fb634bafdce3cecab884ab83cf7ca158427"
+  },
+  {
+    "clause": "3-4-3-9e2ea7a8d8",
+    "id": "FS04",
+    "article": "3.4.3",
+    "modality": "后果",
+    "actor": "飞书",
+    "when": "统一账号注销完成",
+    "effect": "不能再登录使用，数据与文件按约定时间和适用规则删除",
+    "start": 4769,
+    "end": 4857,
+    "span_sha256": "9e2ea7a8d8becfa06efbcad571a4f8ec1194e6128997de3deec4401437cb140e"
+  },
+  {
+    "clause": "4-9-958a8e05bb",
+    "id": "FS05",
+    "article": "4.9",
+    "modality": "流程",
+    "actor": "飞书",
+    "when": "主动评价 AI 输出",
+    "effect": "处理相关输入输出改进功能，个人信息匿名化",
+    "start": 6427,
+    "end": 6592,
+    "span_sha256": "958a8e05bb3338b46313b92384af897dfcad8c466bf79e121625b9a6c8fc84c1"
+  }
+]

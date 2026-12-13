@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "一-4ce124f75e",
+    "id": "TRC01",
+    "article": "一",
+    "modality": "主体",
+    "actor": "TRAE",
+    "when": "按服务和付费渠道",
+    "effect": "北京春田知韵科技有限公司及或关联方，火山渠道另适用企业条款",
+    "start": 612,
+    "end": 1051,
+    "span_sha256": "4ce124f75e345ca48567716f595e027d70ec86eea0a9a72110247af7dcdb3158"
+  },
+  {
+    "clause": "一-会员-9a638727d6",
+    "id": "TRC02",
+    "article": "一·会员",
+    "modality": "条件",
+    "actor": "注册用户",
+    "when": "同一凭证及有效豆包订阅",
+    "effect": "完成关联后指定场景可消耗剩余额度，豆包付费权益争议适用相关约定",
+    "start": 1051,
+    "end": 1233,
+    "span_sha256": "9a638727d6d16e2c44f1d19d9569e0cd8428b5172bf210eb3277d64b5e466c9f"
+  },
+  {
+    "clause": "4-1-2-beebf9ec68",
+    "id": "TRC03",
+    "article": "4.1–2",
+    "modality": "流程",
+    "actor": "个人用户",
+    "when": "登录账号功能",
+    "effect": "用豆包飞书凭证；不登录不影响无关功能",
+    "start": 2660,
+    "end": 3090,
+    "span_sha256": "beebf9ec68c5024217759f12e5b98e0b227a943801e8a4af3f9a7ebb0ebef39c"
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "products": {
+    "ByteDance/Volcengine/CN": {
+      "basis": "ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/前言-1-1-1-0e523f8a26/VT01",
+      "named_entity": "北京火山引擎科技有限公司",
+      "scope": "火山引擎官网和云服务，不含第三方服务"
+    },
+    "ByteDance/Doubao/CN": {
+      "basis": "ByteDance/Doubao/CN/UserAgreement/Effective20260917H4741956f/1-da060f196f/B06",
+      "named_entity": "北京春田知韵科技有限公司",
+      "scope": "豆包软件及服务，含关联方"
+    },
+    "ByteDance/Feishu/CN": {
+      "basis": "ByteDance/Feishu/CN/Services/Effective20261125H4aa7e86f/1-1-8e71109275/FS01",
+      "named_entity": "北京飞书科技有限公司",
+      "scope": "飞书及关联方，个人办公场景"
+    },
+    "ByteDance/Coze/CN": {
+      "basis": "ByteDance/Coze/CN/Terms/Updated20240510H786ba6b8/1-0891051fe8/CT01",
+      "named_entity": "北京春田知韵科技有限公司",
+      "scope": "扣子 2024 年文本，含关联方。更名和个人迁移另查"
+    },
+    "ByteDance/Trae/CN": {
+      "basis": "ByteDance/Trae/CN/Terms/Updated20261211H073876b1/一-4ce124f75e/TRC01",
+      "named_entity": "北京春田知韵科技有限公司",
+      "scope": "TRAE 中国版及关联方，限个人功能"
+    },
+    "ByteDance/TraeLite/CN": {
+      "basis": "ByteDance/TraeLite/CN/Terms/Effective20261218H6099b825/一-d0471c3a49/CL01",
+      "named_entity": "北京春田知韵科技有限公司",
+      "scope": "轻量版预告协议，含关联方。生效前不据此推定现行运营方"
+    },
+    "ByteDance/PICO/CN": {
+      "basis": "ByteDance/PICO/CN/DeviceLicense/Effective20260421H17347be8/前言-934f34ca55/PU01",
+      "named_entity": "海南创见未来科技有限公司",
+      "scope": "大陆设备许可及关联公司，助手处理另查"
+    },
+    "ByteDance/Douyin/CN": {
+      "basis": "ByteDance/Douyin/CN/UserAgreement/Effective20260220H12e8d0a1/导言-9a883c2079/D28",
+      "named_entity": "北京抖音科技有限公司",
+      "scope": "抖音及关联方"
+    },
+    "ByteDance/Jianying/CN": {
+      "basis": "ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/导言-eeb163b685/U05",
+      "named_entity": "深圳市脸萌科技有限公司",
+      "scope": "剪映及关联方"
+    },
+    "ByteDance/Toutiao/CN": {
+      "basis": "ByteDance/Toutiao/CN/UserAgreement/Observed20261213H25eb4da4/1-4c41fbc263/Z03",
+      "named_entity": "北京抖音信息服务有限公司",
+      "scope": "今日头条及关联方"
+    },
+    "ByteDance/Xigua/CN": {
+      "basis": "ByteDance/Xigua/CN/UserAgreement/Effective20250215H45e427b5/前言-2aca261da3/X03",
+      "named_entity": "北京抖音信息服务有限公司",
+      "scope": "西瓜视频"
+    },
+    "USDS/CapCut/US": {
+      "basis": "USDS/CapCut/US/Terms/Updated20260415H613f0d54/1-343f0ac778/CC01",
+      "named_entity": "TikTok USDS Joint Venture LLC",
+      "scope": "美国 CapCut 协议相对方"
+    },
+    "USDS/TikTok/US": {
+      "basis": "USDS/TikTok/US/Terms/Updated20260715H1cccb5d1/Preamble-ce7649d9a0/TK01",
+      "named_entity": "TikTok USDS Joint Venture LLC",
+      "scope": "美国 TikTok 平台运营方"
+    }
+  },
+  "other_roles": [
+    {
+      "basis": "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/Scope-bf9d10ab31/DB01",
+      "named_entity": "北京春田知韵科技有限公司",
+      "scope": "个人账号服务，含关联公司"
+    },
+    {
+      "basis": "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/Scope-bf9d10ab31/DB01",
+      "named_entity": "北京飞书科技有限公司",
+      "scope": "企业账号服务，含关联公司。本组排除"
+    },
+    {
+      "basis": "ByteDance/TraeLite/CN/CloudDrive/Observed20261213H043b77af/1-1-0fe6c69392/CD01",
+      "named_entity": "北京火山引擎科技有限公司",
+      "scope": "轻量版云盘提供者，不证明本人用云账号登录"
+    },
+    {
+      "basis": "USDS/CapCut/US/Materials/Updated20260122He3885e4c/开篇-49947eadfa/CM01",
+      "named_entity": "TikTok USDS Joint Venture LLC",
+      "scope": "美国 CapCut 素材许可相对方"
+    }
+  ],
+  "mentions_only": {
+    "basis": "ByteDance/Doubao/CN/FeishuLogin/Effective20261202He3ff3f21/Scope-bf9d10ab31/DB01",
+    "names": [
+      "小豆",
+      "豆包开放平台",
+      "豆包手机助手",
+      "豆包输入法"
+    ]
+  },
+  "chains": {
+    "identity": [
+      "ByteDance/Matrix/Identity",
+      "ByteDance/Matrix/Exit",
+      "ByteDance/Matrix/Cascade"
+    ],
+    "content": [
+      "ByteDance/Matrix/Distribution",
+      "USDS/Distribution"
+    ],
+    "data": [
+      "ByteDance/Matrix/OfficeFlow",
+      "ByteDance/Matrix/Preferences",
+      "ByteDance/Matrix/Processing"
+    ],
+    "transactions": [
+      "ByteDance/Matrix/Ledger",
+      "ByteDance/Matrix/Cascade"
+    ]
+  },
+  "prospective": {
+    "ByteDance/Trae/CN/Privacy/Effective20261216Hda27ae44": "newPrivacy",
+    "ByteDance/TraeLite/CN/Terms/Effective20261218H6099b825": "newLite",
+    "ByteDance/TraeLite/CN/Privacy/Effective20261218Hb894276d": "newLite",
+    "ByteDance/TraeLite/CN/PersonalSubscription/Effective20261218H41751434": "newLite"
+  }
+}

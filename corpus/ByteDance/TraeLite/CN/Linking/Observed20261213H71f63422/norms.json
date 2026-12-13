@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "一-b8b29fd401",
+    "id": "LK01",
+    "article": "一",
+    "modality": "条件",
+    "actor": "个人用户",
+    "when": "同一豆包账号且已迁移并开放",
+    "effect": "可选择关联或跳过，缺手机或有指定团队企业购买史不支持，关联不可撤销",
+    "start": 943,
+    "end": 1332,
+    "span_sha256": "b8b29fd4019cffcc5d3f2a3448f66cf9e901acaee66908271e615d39236e1384"
+  },
+  {
+    "clause": "二-45b8c20363",
+    "id": "LK02",
+    "article": "二",
+    "modality": "流程",
+    "actor": "两端",
+    "when": "完成关联",
+    "effect": "订阅增购余额共用，豆包额度单列限 Seed，等级取高，续费并存",
+    "start": 1332,
+    "end": 1512,
+    "span_sha256": "45b8c203635adef689979a4c628e69dc7a8c8024ee2ce54c7b27b918275c1c9d"
+  },
+  {
+    "clause": "三-bb91aebb30",
+    "id": "LK03",
+    "article": "三",
+    "modality": "程序",
+    "actor": "订阅用户",
+    "when": "关联后跨端购买及取消",
+    "effect": "另一端原套餐仍保留并续费，分别取消，iOS 另走商店渠道",
+    "start": 1718,
+    "end": 2015,
+    "span_sha256": "bb91aebb3071fba81dc65444d9f55cc7fb242b3d2db085449213035940ca919e"
+  }
+]

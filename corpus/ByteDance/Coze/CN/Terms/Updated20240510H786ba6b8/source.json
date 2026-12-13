@@ -1,0 +1,20 @@
+{
+  "id": "coze-terms-cn-786ba6b89d9d18b2",
+  "agreement_id": "coze-terms-cn",
+  "official_url": "https://www.coze.cn/legal/terms",
+  "retrieval_url": "https://www.coze.cn/legal/terms",
+  "observed_at": "2026-12-13T17:36:20.1351347+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2024-05-10",
+  "date_evidence": "Header update only. No separate publication or effective date identified. Historical public text. Current applicability not established.",
+  "raw_sha256": "786ba6b89d9d18b27980d91ca2ae910c5df955b854ce23bd9c796256451578fa",
+  "normalized_sha256": "176f022af0e7e7a7241738a42541dfef9ad5c2ae65cffad25f9a3273dede39a3",
+  "raw_bytes": 58933,
+  "normalized_bytes": 51919,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

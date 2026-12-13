@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "自动续费-4bf30be83b",
+    "id": "RE01",
+    "article": "自动续费",
+    "modality": "授权",
+    "actor": "TRAE",
+    "when": "开通并绑定支付",
+    "effect": "到期或临近到期可发扣款指令，支付渠道决定实际时间",
+    "start": 734,
+    "end": 1000,
+    "span_sha256": "4bf30be83b8ba2b26ebbe1b8a010506943d6eb4c1687dc6301d646c803ae926d"
+  },
+  {
+    "clause": "取消-6c880c3747",
+    "id": "RE02",
+    "article": "取消",
+    "modality": "程序",
+    "actor": "个人用户",
+    "when": "未取消续费",
+    "effect": "续费指令继续，已扣费用有不退约定",
+    "start": 1256,
+    "end": 1384,
+    "span_sha256": "6c880c3747ee3524455800df02eb8ab0823fc850a16b5c4b1a549e89688b56e0"
+  }
+]

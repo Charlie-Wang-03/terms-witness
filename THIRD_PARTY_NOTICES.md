@@ -17,3 +17,5 @@ Runtime dependencies pinned in `uv.lock`: `z3-solver==4.15.4.0`, `jsonschema==4.
 The handoff PoC, original design documents, and original research inputs are retained in a private local archive and are not part of this public tree. This repository publishes the independently built root project and its selected, short source excerpts.
 
 The [Volcengine account study](research/studies/volcengine/README.md) uses version metadata and selected ranges from official terms, billing rules and guidance. The original texts remain with their rights holders. Raw pages and extracted text are excluded. The analysis is a research draft.
+
+The [product study](research/studies/matrix/README.md) cites Chinese service agreements, account migration notices, product documentation and privacy policies, and separately the US CapCut and TikTok terms. Each publisher retains rights to its material. Source metadata, text range digests and independently written models and findings are included here. Complete pages, scripts and extracted documents stay outside version control.

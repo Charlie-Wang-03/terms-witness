@@ -1,0 +1,20 @@
+{
+  "id": "tiktok-terms-us-1cccb5d19c16b4bf",
+  "agreement_id": "tiktok-terms-us",
+  "official_url": "https://t.tiktok.com/legal/page/us/terms-of-service/en",
+  "retrieval_url": "https://t.tiktok.com/legal/page/us/terms-of-service/en",
+  "observed_at": "2026-12-13T17:40:10.8280672+08:00",
+  "language": "en",
+  "country_version": "US",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-07-15",
+  "date_evidence": "Header update only. No separate publication or effective date identified.",
+  "raw_sha256": "1cccb5d19c16b4bf9d99176ecdc299874a567c8f7c73a747a97dcab8e7944182",
+  "normalized_sha256": "3332786c17b9861adfb7cdbef2c7b47aedb8a77b913885de8578b7daac258f85",
+  "raw_bytes": 331827,
+  "normalized_bytes": 42371,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

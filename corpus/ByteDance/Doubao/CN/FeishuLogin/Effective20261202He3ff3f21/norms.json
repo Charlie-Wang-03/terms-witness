@@ -46,5 +46,17 @@
     "start": 8569,
     "end": 8759,
     "span_sha256": "0c67f8fce60994b2ee6638ea94ae8f7920b9a72bae47f4e6f87ae3f7cde902cd"
+  },
+  {
+    "clause": "1-1-e-8c0d52e9b6",
+    "id": "DB05",
+    "article": "1.1(e)",
+    "modality": "许可",
+    "actor": "个人用户",
+    "when": "抖音授权登录统一个人账号",
+    "effect": "可在两处解绑，不能推出原抖音账号随之注销",
+    "start": 2143,
+    "end": 2254,
+    "span_sha256": "8c0d52e9b68b3baa1aedfce49f3d164a596fb7aec09e56825820b774f8c94851"
   }
 ]

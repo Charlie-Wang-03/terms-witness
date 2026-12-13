@@ -22,5 +22,29 @@
     "start": 4099,
     "end": 4367,
     "span_sha256": "e9fefd99da08be0ced8dffaa19c15d913ac3bd9ffb8aaa52cad59bae6930be5e"
+  },
+  {
+    "clause": "1-4c41fbc263",
+    "id": "Z03",
+    "article": "1",
+    "modality": "主体",
+    "actor": "今日头条",
+    "when": "面向个人提供服务",
+    "effect": "北京抖音信息服务有限公司及其关联方",
+    "start": 49,
+    "end": 92,
+    "span_sha256": "4c41fbc26342793dad95e7999e844ad284cd0407c660615815cc326c5ad823f0"
+  },
+  {
+    "clause": "5-2-2-bea30bfa45",
+    "id": "Z04",
+    "article": "5.2.2",
+    "modality": "义务",
+    "actor": "发布者",
+    "when": "涉及生成内容等指定类型",
+    "effect": "准确标注信息来源",
+    "start": 5709,
+    "end": 5761,
+    "span_sha256": "bea30bfa456fad4126601997bb388351788471915afbed28c6e4e3f3aed9702b"
   }
 ]

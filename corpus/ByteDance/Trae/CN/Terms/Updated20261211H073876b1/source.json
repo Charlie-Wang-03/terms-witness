@@ -1,0 +1,20 @@
+{
+  "id": "trae-terms-cn-073876b1d9f1aaf9",
+  "agreement_id": "trae-terms-cn",
+  "official_url": "https://docs.trae.cn/ide_terms-of-service?lang=zh",
+  "retrieval_url": "https://docs.trae.cn/ide_terms-of-service?lang=zh",
+  "observed_at": "2026-12-13T17:36:52.3004068+08:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-12-11",
+  "date_evidence": "Header update only. No separate publication or effective date identified.",
+  "raw_sha256": "073876b1d9f1aaf932f527019ea9d4285e5f6fb4d7e8e759fe87113ff0ef03b0",
+  "normalized_sha256": "9cf46a9874a0430f7741054b7b2672b0876431d9a29f73450f88e79fdbeebf5e",
+  "raw_bytes": 164125,
+  "normalized_bytes": 40180,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "referenced_policy"
+}

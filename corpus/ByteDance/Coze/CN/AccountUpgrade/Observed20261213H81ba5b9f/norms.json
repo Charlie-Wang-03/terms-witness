@@ -1,0 +1,14 @@
+[
+  {
+    "clause": "常见问题-6e551c26d7",
+    "id": "CA01",
+    "article": "常见问题",
+    "modality": "流程",
+    "actor": "双账号用户",
+    "when": "公告所述基础版和专业版已有两个账号",
+    "effect": "同号仍可在统一入口选择不同账号",
+    "start": 1258,
+    "end": 1389,
+    "span_sha256": "6e551c26d7b0ef834684b995e7a87cffac731eb0ff5019d6f58aad33a850da70"
+  }
+]
