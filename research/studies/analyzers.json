@@ -1,0 +1,41 @@
+{
+  "properties": {
+    "Finite": [
+      "generated",
+      "preserved",
+      "exactClosure",
+      "overlapIff",
+      "authorityIff",
+      "planIff",
+      "witness"
+    ]
+  },
+  "rulebooks": {
+    "Apple/Rulebook": [
+      "Apple/Family"
+    ],
+    "ByteDance/Rulebook": [
+      "ByteDance/GuestHistory",
+      "ByteDance/ComponentGrant"
+    ],
+    "ByteDance/Volcengine/Rulebook": [
+      "ByteDance/Volcengine/Registration",
+      "ByteDance/Volcengine/Contract",
+      "ByteDance/Volcengine/Metering",
+      "ByteDance/Volcengine/Ready",
+      "ByteDance/Volcengine/PostedOnly",
+      "ByteDance/Volcengine/Quiet",
+      "ByteDance/Volcengine/Exit",
+      "ByteDance/Volcengine/Residual",
+      "ByteDance/Volcengine/Assisted",
+      "ByteDance/Volcengine/Preserve",
+      "ByteDance/Volcengine/Immediate",
+      "ByteDance/Volcengine/Interrupted",
+      "ByteDance/Volcengine/OriginalWindow"
+    ],
+    "Tencent/Rulebook": [
+      "Tencent/Backup",
+      "Tencent/Chats"
+    ]
+  }
+}

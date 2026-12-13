@@ -35,6 +35,9 @@ def main(argv=None):
     sub.add_parser("doctor")
     lookup = sub.add_parser("lookup", help="trace a document, version, clause or norm to Lean")
     lookup.add_argument("reference")
+    analyze = sub.add_parser("analyze", help="search typed rulebooks and verify finite certificates in Lean")
+    analyze.add_argument("--check", action="store_true", help="print the summary and local artifact path")
+    analyze.add_argument("--replay", metavar="RESULTS", help="recompute and compare a saved results.json")
     sub.add_parser("validate")
     gen = sub.add_parser("generate")
     gen.add_argument("--check", action="store_true")
@@ -68,6 +71,14 @@ def main(argv=None):
     ver = corpus_sub.add_parser("verify")
     ver.add_argument("--mode", choices=("public", "full"), required=True)
     args = parser.parse_args(argv)
+    if args.command == "analyze":
+        from . import analyzers
+        try:
+            print(json.dumps(analyzers.run(args.check, args.replay), ensure_ascii=False, indent=2))
+            return 0
+        except (ValueError, KeyError, OSError) as exc:
+            print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+            return 3
     if args.command == "lookup":
         from . import studies
         try:

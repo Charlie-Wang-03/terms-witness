@@ -71,6 +71,13 @@ DATA = dict(version_ids=SOURCES, rules=list(RULES.values()))
 INTERPRETATIONS = load(HERE / "interpretations.json")
 MODELS = load(HERE / "models.json")
 ANALYSES = load(HERE / "analyses.json")
+ANALYZERS = load(HERE / "analyzers.json")
+RULEBOOKS = ANALYZERS["rulebooks"]
+PROPERTIES = ANALYZERS["properties"]
+
+
+def analysis_module(key):
+    return "Lean4Terms.Analysis." + key.replace("/", ".")
 
 
 def module_path(module):
@@ -131,6 +138,7 @@ def lookup(term):
              if c["source_version_id"] in versions}
     return dict(versions=sorted({CATALOG[n.rsplit("/", 2)[0]]["version_id"] for n in refs}),
                 registry=original, china_cases=cases,
+                rulebooks=[analysis_module(k) for k, ids in RULEBOOKS.items() if readings.intersection(ids)],
                 norms=sorted(refs), interpretations=sorted(readings),
                 modules={k: v["module"] for k, v in models.items()},
                 declarations=[m["module"] + "." + t for m in models.values() for t in m["theorems"]],
@@ -155,9 +163,32 @@ def check_graph():
         require(not linked or set(result["interpretations"]) <= linked, "Unrelated model " + key)
 
     imports = set(module_path("Lean4Terms.Analysis").read_text(encoding="utf-8").splitlines())
-    require(imports == {"import " + v["module"] for v in MODELS.values()} and len(imports) == len(MODELS),
+    modules = [v["module"] for v in MODELS.values()]
+    modules.extend(analysis_module(k) for k in [*PROPERTIES, *RULEBOOKS])
+    require(PROPERTIES and RULEBOOKS and imports == {"import " + m for m in modules}
+            and len(imports) == len(modules),
             "Analysis imports differ from registry")
     claims = set()
+    for key, ids in RULEBOOKS.items():
+        module = analysis_module(key)
+        require(ids and len(ids) == len(set(ids)) and set(ids) <= INTERPRETATIONS.keys()
+                and re.fullmatch(r"[A-Z]\w*(/[A-Z]\w*)*/Rulebook", key)
+                and "namespace " + module + "\n" in module_path(module).read_text(encoding="utf-8"),
+                "Invalid rulebook " + key)
+        docs = {n.rsplit("/", 2)[0] for ident in ids for n in INTERPRETATIONS[ident]["norms"]}
+        for name in sources(module):
+            if name.startswith("Lean4Terms.Corporations."):
+                require("/".join(name.split(".")[2:-1]) in docs, "Unmapped rulebook document " + name)
+    for key, expected in PROPERTIES.items():
+        module = analysis_module(key)
+        files = sources(module)
+        body = files[module]
+        names = re.findall(r"^theorem (\w+)", body, re.M)
+        require(names and "witness" in names and names == expected and len(names) == len(set(names))
+                and body.count("namespace " + module + "\n") == 1
+                and all(n == module or n.startswith(("Lean4Terms.Domains.", "Lean4Terms.Foundations."))
+                        for n in files), "Invalid generic property " + key)
+        claims.update(module + "." + n for n in names)
     for key, model in MODELS.items():
         module, ids = model["module"], model["interpretations"]
         require(module == "Lean4Terms.Analysis." + key.replace("/", ".")
@@ -180,6 +211,7 @@ def check_graph():
     formal = load(ROOT / "proofs/registry.json")["declarations"]
     audited = {row["file"] for row in formal} | set(china.MODULES.values())
     audited.update(module_path(v["module"]).relative_to(ROOT).as_posix() for v in MODELS.values())
+    audited.update(module_path(analysis_module(k)).relative_to(ROOT).as_posix() for k in PROPERTIES)
     tree = {p.relative_to(ROOT).as_posix() for p in (ROOT / "Lean4Terms").rglob("*.lean")}
     imported = set()
     for line in (ROOT / "Lean4Terms.lean").read_text(encoding="utf-8").splitlines():

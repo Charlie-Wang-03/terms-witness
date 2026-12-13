@@ -2,6 +2,15 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Reusable rule analysis (2026-12-13)
+
+Started from clean 01a0a4c on codex/general-analyzers. [Finite analysis and replay guide](research/studies/analyzers.md). Local research only.
+
+- The same conflict, reachability and delegation properties run on ByteDance and Tencent projections. Joint performance runs on ByteDance and Apple. Inputs are handwritten projections of selected interpretations. Bodies of agreements are not parsed automatically. The 119 inputs include three isolated controls. Results are conditional model statements, with no change in the approved findings.
+- For one Volcengine account and one customer content item, 90 reachable runs compare two readings at each whole-day offset 0 through 44 before expiry. With accelerated deletion, offsets 0 through 14 have no common day under the default hold. Offset 15 first works. All 45 offsets allow a plan under the unchanged window. Next verify the failure deadline, object identity and exceptions independently.
+- Public checks passed all 17 steps including 46 tests locally (clean-20261213T092836880667Z) and on a staged export without private caches (analyzers/public, clean-20261213T093043519306Z). Results from analyze-20261213T092846050714Z, the clean export and a separate CLI replay (analyze-20261213T092854760625Z) matched byte for byte. Seven generic declarations and 119 instance certificates passed dependency audits. Lean rejected four intentionally corrupted claims, one per property (analyzers/negative.json).
+- Full-source technical checks passed for the original six versions and for the 51-version study catalog including them. The study run studies-20261213T092934769188Z checked 349 selected rules and audited 211 declarations including the seven generic ones. China checks ran in china-platforms-20261213T092936802160Z. Offline uv warned about the local certificate directory. Source checks and kernel proofs do not supply independent semantic review or legal approval. No push, deployment or external communication.
+
 ## Volcengine personal accounts (2026-12-13)
 
 Local branch codex/volcengine-lifecycle from clean d65bb30. [Research draft and evidence guide](research/studies/volcengine/README.md).

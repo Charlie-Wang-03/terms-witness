@@ -4,6 +4,8 @@
 
 [版本目录](research/studies/catalog.json) · [证据与模型指南](research/studies/README.md) · [企业规则](Lean4Terms/Corporations) · [分析与证明](Lean4Terms/Analysis)
 
+[通用分析器与重放指南](research/studies/analyzers.md) · `uv run lean4terms analyze --check` 检查规范冲突、目标可达性、共同履行及授权传递。
+
 [火山引擎联合研究 · 注销前看不到的最后一笔账](research/studies/volcengine/README.md) 对照了资金预留、晚出账、身份申诉和数据保留。
 
 以火山引擎为例，`uv run lean4terms lookup ByteDance/Volcengine` 反查相关分析。`uv run lean4terms lookup VC01` 从延迟出账的规则追到具体定理。检查边界条件时，可以直接运行 `lake build Lean4Terms.Analysis.ByteDance.DelayedBillRelinking`。

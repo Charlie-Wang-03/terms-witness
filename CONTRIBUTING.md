@@ -45,6 +45,8 @@ Proof validity, source interpretation, legal assessment, and permission to publi
 
 ## Extending the research
 
+For reusable properties, see the [rulebook and replay guide](research/studies/analyzers.md). Bind typed inputs to existing interpretations, include alternative routes and unknowns, and run `uv run lean4terms analyze --check`. Keep company-specific rules in their own modules.
+
 Start with a specific question and the clauses that could change the answer. The initial cases are examples. The checks follow identifiers and evidence links as collections grow.
 
 - **US registry.** Record the official domain in `data/companies/` and the reviewed URL and scope in `data/agreements/`. Review each capture's dates independently. Bind the model's `domain_condition_id` and `domain_witness` in `models/registry.json`. Register its Lean declarations, audit, property and evidence. Add executable search, independent replay and Lean checks for new queries. Use `uv run lean4terms generate` to refresh derived records. Recheck affected evidence before updating its fingerprint.
