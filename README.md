@@ -12,6 +12,8 @@
 
 [同一张回执，为什么会有两种删除结果？](research/semantics/README.md) · `uv run lean4terms semantics erasure` 重放删除证据，也可对照续费时刻、授权链和待出账用量。
 
+[从协议自动推导例外、账目、期限与授权边界](research/studies/derivation.md) · `uv run lean4terms discover --derive` 从八份协议中搜索条款组合，生成 Lean 证明，检查哪些结论会随前提改变。
+
 [机器选出的反通知与举证问题](research/studies/discovery.md) · `uv run lean4terms discover --cohort baseline` 从豆包和抖音主协议生成待证问题，重放候选并核验证书。
 
 [通用分析器与重放指南](research/studies/analyzers.md) · `uv run lean4terms analyze --check` 检查规范冲突、目标可达性、共同履行及授权传递。

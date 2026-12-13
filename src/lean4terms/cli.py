@@ -51,8 +51,11 @@ def main(argv=None):
     inv.add_argument("--reader", action="store_true", help="write a private offline reader to .cache")
     inv.add_argument("--markdown", action="store_true", help="print the metadata-only review sheet")
     discover = sub.add_parser("discover", help="search independent Lean agreement objects")
-    discover.add_argument("--cohort", choices=("baseline", "transfer"),
-                          help="rebuild a fixed sample using the benchmark engine")
+    mode = discover.add_mutually_exclusive_group()
+    mode.add_argument("--derive", action="store_true",
+                      help="derive exception, balance, timing and delegation constraints")
+    mode.add_argument("--cohort", choices=("baseline", "transfer"),
+                      help="rebuild a fixed sample using the benchmark engine")
     discover.add_argument("--replay", metavar="RESULTS", help="verify a previous results.json")
     analyze = sub.add_parser("analyze", help="search typed rulebooks and verify finite certificates in Lean")
     analyze.add_argument("--check", action="store_true", help="print the summary and local artifact path")
@@ -114,6 +117,9 @@ def main(argv=None):
         try:
             if args.command == "analyze":
                 result = analyzers.run(args.check, args.replay)
+            elif args.derive:
+                from . import derive
+                result = derive.run(args.replay)
             elif args.cohort:
                 from . import benchmark
                 result = benchmark.run(args.cohort, args.replay)

@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from lean4terms import agreements, china, history, inventory, probes, semantics, studies  # noqa: E402
+from lean4terms import agreements, china, derive, history, inventory, probes, semantics, studies  # noqa: E402
 from lean4terms.corpus import digest, extract, load_versions, rule_source  # noqa: E402
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -273,7 +273,8 @@ def main():
     try:
         paths = [Path(__file__).resolve(), ROOT / "src/lean4terms/studies.py",
                  *(ROOT / "src/lean4terms" / (m + ".py") for m in (
-                     "probes", "projection", "discovery", "discovery_replay", "certify", "analyzers", "finite")),
+                     "probes", "projection", "discovery", "discovery_replay", "certify", "analyzers", "finite",
+                     "derive", "relate", "constraints", "derive_proof", "derive_replay")),
                  ROOT / "src/lean4terms/inventory.py", ROOT / "src/lean4terms/partition.py",
                  ROOT / "research/inventory/profiles.json",
                  ROOT / "research/inventory/combinations.json",
@@ -301,6 +302,7 @@ def main():
         log["semantics"] = semantics.audit(folder)
         docs = [studies.load(folder / ("agreement-" + k + ".json")) for k in agreements.REGISTRY]
         log["discovery"] = probes.audit(folder, docs)
+        log["derivation"] = derive.audit(folder / "derivation", docs)
         spans = {(rule_source(r["id"]), r["start"], r["end"]) for r in rules.values()}
         log["counts"] = dict(rules=len(rules), spans=len(spans), analyses=len(studies.ANALYSES),
                              models=len(studies.MODELS), declarations=len(names))
