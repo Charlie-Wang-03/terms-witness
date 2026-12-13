@@ -4,12 +4,29 @@ from html import escape
 from pathlib import Path
 from unittest.mock import patch
 from termswitness import reporting, site
+from termswitness import reading
 from termswitness.coverage import calculate
 from termswitness.evidence import state
 from termswitness.validation import records
 
 
 class PublicationTests(unittest.TestCase):
+    def test_company_and_topic_routes_share_one_answer(self):
+        rendered = site.outputs()
+        for locale in site.LOCALES:
+            pages = {path: html for path, html in rendered.items() if path.endswith(".html")
+                     and path.startswith("zh-CN/") == (locale == "zh-CN")}
+            for qid, question in reading.QUESTIONS.items():
+                marker = f'data-answer="{qid}"'
+                chapter = reading.SECTIONS.get(qid)
+                target = "reports/" + chapter["slug"] + ".html" if chapter else "cases.html"
+                self.assertEqual(sum(html.count(marker) for html in pages.values()), 1, qid)
+                self.assertIn(marker, pages[site.route(locale, target)])
+                for company in reading.COMPANIES:
+                    if any(r[0] in company["keys"] for r in question["rules"]):
+                        html = pages[site.route(locale, "companies/" + company["slug"] + ".html")]
+                        self.assertEqual(html.count(f'href="../{target}#{qid}"'), 1, qid)
+
     def test_stale_dependency_detected(self):
         finding = records("findings")[0].copy()
         finding["dependency_sha256"] = "0" * 64
@@ -61,18 +78,21 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(source_page.count(" data-source-group>"), counts["agreement_versions"])
             for passage in site.CHINA_EVIDENCE["passages"]:
                 self.assertIn(escape(passage["excerpt"]), source_page)
-            for name in ("index.html", "cases.html"):
-                page = rendered[prefix + name]
-                self.assertEqual(page.count('<article class="case-row">'), len(records("findings")) + len(site.CHINA_CASES))
-                for service in site.CHINA_CASES:
-                    self.assertIn(f'china/{service}.html', page)
-                self.assertNotIn('href="china-platforms.html"', page)
+            home = rendered[prefix + "index.html"]
+            library = rendered[prefix + "cases.html"]
+            self.assertIn('href="companies.html"', home)
+            self.assertIn('href="reports.html"', home)
+            self.assertNotIn('href="china-platforms.html"', home)
+            self.assertEqual(library.count('data-level="original"'), counts["cases"])
+            for service in site.CHINA_CASES:
+                self.assertEqual(library.count(f'href="china/{service}.html"'), 1)
+                self.assertNotIn(f'china/{service}.html', home)
         for service in site.CHINA_CASES:
             version = site.china_versions()[service]
             for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
                 detail = rendered[f"{prefix}china/{service}.html"]
                 self.assertIn(f'<html lang="{language}">', detail)
-                self.assertIn("status-draft", rendered[f"{prefix}cases.html"])
+                self.assertIn(site.CHINA[language]["ui"]["draft_title"], detail)
                 self.assertIn(f'href="../cases.html">{site.CHINA[language]["ui"]["back_link"]}', detail)
                 self.assertIn('aria-current="page"', detail)
                 self.assertIn(version["official_url"].replace("&", "&amp;"), detail)

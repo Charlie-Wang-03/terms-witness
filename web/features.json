@@ -1,0 +1,862 @@
+{
+  "companies": [
+    {
+      "slug": "microsoft",
+      "keys": "MP",
+      "zh-CN": {
+        "name": "微软",
+        "title": "一笔订阅，能保住几个服务？",
+        "lead": "账号还开着，邮箱能不能收信，网盘里的文件能不能取回？这三件事，要查两份文件。",
+        "end": "判断是否会失去资料，先分开看账号状态、服务访问和内容处置。收到某一种警告，不能据此推断另外两种后果已经发生。"
+      },
+      "en": {
+        "name": "Microsoft",
+        "title": "What does a subscription keep alive?",
+        "lead": "An open account, a working inbox and access to files are three different questions spread across two documents.",
+        "end": "Track account status, access to a service and treatment of stored content separately. A warning about one does not establish an outcome for the others."
+      },
+      "steps": [
+        {
+          "qid": "Q12",
+          "zh-CN": {
+            "stage": "起点",
+            "title": "先分清主账号与具体服务",
+            "text": "假设你每周都用微软账号收邮件，买了订阅，却一年没打开过网盘。活动政策把有效订阅列入主账号保活的例外。服务协议却单独点名邮箱和网盘，要求两边分别登录。"
+          },
+          "en": {
+            "stage": "Start here",
+            "title": "Separate the account from its services",
+            "text": "Imagine checking mail weekly on a paid subscription, without opening OneDrive all year. The activity policy protects the main account during an active subscription. The services agreement separately names both services and calls for visits to each."
+          }
+        },
+        {
+          "qid": "Q31",
+          "zh-CN": {
+            "stage": "转折",
+            "title": "同一个邮箱，既收通知也受限制",
+            "text": "即使满足登录要求，仍有另一道门槛。微软存储超额可能暂停邮箱收发。此时判断用户有没有理会清理通知，先得知道通知发到了哪里。"
+          },
+          "en": {
+            "stage": "Turning point",
+            "title": "The warning depends on the inbox",
+            "text": "Even with regular sign-ins, exceeding the Microsoft storage quota can interrupt email. Before interpreting silence as a failure to respond, check where the storage warning went."
+          }
+        },
+        {
+          "qid": "Q13",
+          "zh-CN": {
+            "stage": "再往后",
+            "title": "把最后登录和订阅到期分别记下来",
+            "text": "把时间线拉到订阅结束。若订阅期间一直没登录，最后一次登录和到期日可能相隔几年。活动政策说到期后仍须登录，怎样确定下一次截止日期就很重要。"
+          },
+          "en": {
+            "stage": "Later",
+            "title": "Write down both dates",
+            "text": "Once the subscription ends, the last login may be years in the past. The policy calls for a sign-in after expiry. Which date determines the next deadline matters."
+          }
+        }
+      ],
+      "contrast": {
+        "zh-CN": "为什么“订阅还有效”回答不了存储问题？",
+        "en": "What does a paid subscription leave unresolved?",
+        "rows": [
+          {
+            "rid": "P07",
+            "zh-CN": {
+              "title": "付费有效",
+              "text": "它能让主账号在订阅期间保持活跃。"
+            },
+            "en": {
+              "title": "Subscription still active",
+              "text": "This preserves the main account’s active status during the subscription."
+            }
+          },
+          {
+            "rid": "M22",
+            "zh-CN": {
+              "title": "存储超限",
+              "text": "收发邮件另看两种配额。即便订阅有效，这一项也要单独核对。"
+            },
+            "en": {
+              "title": "Quota exceeded",
+              "text": "Mail depends on two quotas. Even a subscriber needs to check both."
+            }
+          },
+          {
+            "rid": "M19",
+            "zh-CN": {
+              "title": "通知渠道",
+              "text": "如果唯一的联系地址恰好是这个邮箱，核实是否还走了短信等途径，比再查一次订阅状态有用。"
+            },
+            "en": {
+              "title": "Contact channel",
+              "text": "If that inbox is the only address on file, look for a text or another delivery route before checking the subscription again."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "taobao",
+      "keys": "T",
+      "zh-CN": {
+        "name": "淘宝",
+        "title": "账户收回了，订单还算数吗？",
+        "lead": "一封关于旧账户的通知，可能关系到另一个平台的登录，也可能关系到一笔早已退款的订单。",
+        "end": "核对一件事时，先找出回收通知的对象，再找终止通知的渠道，最后看每笔订单是否仍有未完成的义务。"
+      },
+      "en": {
+        "name": "Taobao",
+        "title": "What ends when Taobao reclaims an account?",
+        "lead": "A notice about an old account could touch access to another service or an order refunded long ago.",
+        "end": "Identify what was reclaimed, how termination was communicated and which orders still carry obligations."
+      },
+      "steps": [
+        {
+          "qid": "Q14",
+          "zh-CN": {
+            "stage": "身份",
+            "title": "收回的是名字，还是账户？",
+            "text": "看到“回收”先找它后面的名词。会员名被收回，仍可用手机号或邮箱登录。回收整个账户则要另查支付宝绑定、跨平台登录和未到期业务三项条件。"
+          },
+          "en": {
+            "stage": "Identity",
+            "title": "A name or the entire account?",
+            "text": "Check the object of reclamation. Losing a member name still leaves phone and email access. Reclaiming an account involves payment identity, activity across services and outstanding business."
+          }
+        },
+        {
+          "qid": "Q01",
+          "zh-CN": {
+            "stage": "通知",
+            "title": "先失去登录，再被通知终止",
+            "text": "假如账户确已回收，登录入口随之关闭。平台若还要另行通知终止协议，这条消息又该从哪里读到？这时第八条的联系方式也要一起看。"
+          },
+          "en": {
+            "stage": "Notice",
+            "title": "A notice after sign-in ends",
+            "text": "If access is already gone, how would the user read a later notice ending the agreement? The contact options in section 8 now matter as much as the account rule."
+          }
+        },
+        {
+          "qid": "Q03",
+          "zh-CN": {
+            "stage": "交易",
+            "title": "再看订单自己的状态",
+            "text": "协议结束时，交易另一方仍可能要求继续履行。要先把还在进行的订单和此前已依法依约关闭的订单分开。平台关系和交易关系有各自的结束条件。"
+          },
+          "en": {
+            "stage": "Orders",
+            "title": "Check each order separately",
+            "text": "A counterparty may ask for performance after the agreement ends. Separate orders still in progress from orders already closed under the rules. The two relationships can end at different times."
+          }
+        }
+      ],
+      "contrast": {
+        "zh-CN": "回收账户之后，平台还会留着资料吗？",
+        "en": "What happens to records after reclamation?",
+        "rows": [
+          {
+            "rid": "T06",
+            "zh-CN": {
+              "title": "账户被回收",
+              "text": "用户失去了用这个账户登录的入口。这一步本身没有回答资料是否已被删除。"
+            },
+            "en": {
+              "title": "Access ends",
+              "text": "Losing the login route does not tell us whether data was erased."
+            }
+          },
+          {
+            "rid": "T25",
+            "zh-CN": {
+              "title": "协议也终止了",
+              "text": "淘宝仍可保存第五条所列的资料。这里保留的是一种选择，没有规定一定保存到哪一天。"
+            },
+            "en": {
+              "title": "The agreement ends too",
+              "text": "Taobao may retain the information covered by section 5. This power gives no guaranteed date of retention."
+            }
+          },
+          {
+            "rid": "T24",
+            "zh-CN": {
+              "title": "用户想补查记录",
+              "text": "除非法律明定，协议没有要求淘宝在终止后向本人或其指定的人披露账户信息。资料仍在和能拿到副本可能是两回事。"
+            },
+            "en": {
+              "title": "The user asks for a copy",
+              "text": "Absent an express legal requirement, the terms impose no disclosure duty after termination. Retention may coexist with no access to a copy."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wechat",
+      "keys": "W",
+      "zh-CN": {
+        "name": "微信",
+        "title": "换手机前，你到底备份了什么？",
+        "lead": "旧手机上有微信软件、账号和聊天记录。它们随同一部手机使用，却分别受不同条款约束。",
+        "end": "把换机拆成三个可核实的问题。软件能否安装？记录能否打开？账号能否登录？任何一项成功，都不足以替另外两项作保证。"
+      },
+      "en": {
+        "name": "WeChat",
+        "title": "What did you actually back up?",
+        "lead": "The app, the account and the conversations travel together on a phone. Different clauses govern each one.",
+        "end": "Can the app install, can the messages open, and can the user sign in? Passing one check gives no guarantee about the others."
+      },
+      "steps": [
+        {
+          "qid": "Q04",
+          "zh-CN": {
+            "stage": "软件",
+            "title": "安装包能复制几份？",
+            "text": "把旧手机上的软件留一份备用，会同时遇到专门的备份许可和通用的复制限制。两条放在一起，问题落在什么算作书面许可。"
+          },
+          "en": {
+            "stage": "Software",
+            "title": "How many backup copies?",
+            "text": "Keeping one spare copy brings a specific backup license into contact with a broader copying restriction. What counts as written permission determines how they fit together."
+          }
+        },
+        {
+          "qid": "Q05",
+          "zh-CN": {
+            "stage": "内容",
+            "title": "聊天记录要单独看",
+            "text": "能装回软件，并不保证能找回昨天发来的照片。卸载影响的是终端记录。另存的数据能否读取、服务器端是否能取回，是另外两件事。"
+          },
+          "en": {
+            "stage": "Messages",
+            "title": "Treat conversations separately",
+            "text": "Reinstalling the app gives no guarantee about yesterday’s photos. Uninstalling affects local history. An export must still be readable, or a server copy retrievable."
+          }
+        },
+        {
+          "qid": "Q20",
+          "zh-CN": {
+            "stage": "入口",
+            "title": "最后还要能登录",
+            "text": "如果登录另一个版本要扫码，而手里只有旧设备，能否继续使用旧版、有没有迁移入口，就会影响换机安排。协议对旧版的支持有保留。"
+          },
+          "en": {
+            "stage": "Access",
+            "title": "Check how you will sign in",
+            "text": "If another version needs a QR login and only the old phone is available, continued support and migration options matter. The agreement gives no continuing guarantee for old versions."
+          }
+        }
+      ],
+      "contrast": {
+        "zh-CN": "每天打开微信，功能账号就不会被回收吗？",
+        "en": "Does using the main account protect a feature account?",
+        "rows": [
+          {
+            "rid": "W13",
+            "zh-CN": {
+              "title": "一个微信，多种账号",
+              "text": "有的功能会要求基于微信另建账号。先确认你想找回的内容究竟挂在哪个账号下。"
+            },
+            "en": {
+              "title": "An extra identity",
+              "text": "Some features use a separate account based on WeChat. Identify which account actually holds the content."
+            }
+          },
+          {
+            "rid": "W14",
+            "zh-CN": {
+              "title": "“长期不登录”指向谁",
+              "text": "条款把回收权指向长期未登录的那个账号。只知道每天都打开微信，还不足以判断某个功能账号的登录记录。"
+            },
+            "en": {
+              "title": "Which account was idle?",
+              "text": "The reclamation power refers to the particular idle account. Opening WeChat each day does not establish a login history for a specific feature."
+            }
+          },
+          {
+            "rid": "W12",
+            "zh-CN": {
+              "title": "换机与换人",
+              "text": "换手机不意味着可以把账号一并交给下一位机主。原注册人的使用权另有限制。"
+            },
+            "en": {
+              "title": "A new phone or a new user?",
+              "text": "Changing devices does not give the next phone owner a right to use the original applicant’s account."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "douyin",
+      "keys": "D",
+      "zh-CN": {
+        "name": "抖音",
+        "title": "一条仅朋友可见的视频，会走多远？",
+        "lead": "从发布、同步到合拍，再到注销账号，追踪一条作品在不同环节涉及的权限。",
+        "end": "可见范围决定谁能看，授权范围决定别人能做什么。两者还要分别查清持续多久。仅凭协议不能确认视频曾向不该看到的人展示。"
+      },
+      "en": {
+        "name": "Douyin",
+        "title": "How far can a friends-only video travel?",
+        "lead": "Follow one post from publication through sync, remixing and eventual account closure.",
+        "end": "Audience settings concern who can see a post. Licenses concern uses of it. Each has its own duration. The agreement alone shows no actual exposure."
+      },
+      "steps": [
+        {
+          "qid": "Q07",
+          "zh-CN": {
+            "stage": "发布",
+            "title": "先问作品发到了哪里",
+            "text": "发布时选了朋友可见。抖音与关联版本原则上同步，运营方的其他产品另有同步授权。要推断某个人能看到，还差目标产品如何处理可见范围这一环。"
+          },
+          "en": {
+            "stage": "Posting",
+            "title": "Where did the post go?",
+            "text": "A post is shared with friends. Affiliated versions have a sync default. Other products have a separate grant. The destination’s audience rules are still needed to infer who can see it."
+          }
+        },
+        {
+          "qid": "Q21",
+          "zh-CN": {
+            "stage": "使用",
+            "title": "能合拍，能拿去做广告吗？",
+            "text": "一位朋友能用合拍功能，与一家商户能把素材投进广告，是两个授权问题。先看授权给了谁，再看用途和转授条件。"
+          },
+          "en": {
+            "stage": "Reuse",
+            "title": "Can a remix become an ad?",
+            "text": "A friend using a remix tool and a merchant running an ad need different permissions. Follow who received the grant and whether it covers this purpose and downstream use."
+          }
+        },
+        {
+          "qid": "Q22",
+          "zh-CN": {
+            "stage": "退出",
+            "title": "注销能收回哪些东西？",
+            "text": "注销影响登录与账号内信息的处理。已经发出的作品许可是否继续，还要查授权期限、注销规则和下游使用者的依据。"
+          },
+          "en": {
+            "stage": "Exit",
+            "title": "What does cancellation undo?",
+            "text": "Cancellation affects sign-in and account information. Existing content grants call for a separate check of duration, cancellation terms and downstream authority."
+          }
+        }
+      ],
+      "contrast": {
+        "zh-CN": "“仅朋友可见”到底回答了哪一个问题？",
+        "en": "Which question does a friends-only setting answer?",
+        "rows": [
+          {
+            "rid": "D17",
+            "zh-CN": {
+              "title": "作者的责任",
+              "text": "限制观众仍属于发布的一种情况。发布者仍要对内容合规负责。"
+            },
+            "en": {
+              "title": "Author responsibility",
+              "text": "Content rules still apply to a post with a restricted audience."
+            }
+          },
+          {
+            "rid": "D23",
+            "zh-CN": {
+              "title": "平台获授的权利",
+              "text": "作品授权列有推广和再许可等用途。某次具体使用是否受可见设置约束，还得核对该功能的特别规则。"
+            },
+            "en": {
+              "title": "Operator permissions",
+              "text": "The license lists promotion and sublicensing. Check the feature terms to see how audience settings constrain a particular use."
+            }
+          },
+          {
+            "rid": "D19",
+            "zh-CN": {
+              "title": "其他人的用途",
+              "text": "即便有人是你的朋友、能看到视频，也不能凭这个设置推定他已获平台书面许可去商用。"
+            },
+            "en": {
+              "title": "A viewer’s use",
+              "text": "Being able to watch as a friend does not establish written platform permission for commercial use."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "apple",
+      "keys": "A",
+      "zh-CN": {
+        "name": "Apple",
+        "title": "收据还在，为什么内容可能打不开？",
+        "lead": "沿着一笔家庭购买，分清谁付款、谁取得内容，以及换设备时能否重新下载。",
+        "end": "一张收据能说明谁出过钱。要判断下一部手机能否继续使用，还得查购买账号、共享资格、设备状态和内容供应。"
+      },
+      "en": {
+        "name": "Apple",
+        "title": "Why might a purchase stop opening?",
+        "lead": "Follow a family purchase through payment, access and download on another device.",
+        "end": "A receipt records payment. Access on a new phone also depends on the purchasing account, sharing eligibility, device status and availability."
+      },
+      "steps": [
+        {
+          "qid": "Q09",
+          "zh-CN": {
+            "stage": "付款",
+            "title": "先看谁按下购买键",
+            "text": "家庭成员发起购买时，会先使用自己的商店余额。组织者可能只付差额，却同样收到票据。以后成员退出时，发起购买的人就很重要。"
+          },
+          "en": {
+            "stage": "Payment",
+            "title": "Who initiated the purchase?",
+            "text": "A member’s credit is used first. The organizer can pay the balance and receive a receipt. Who initiated the purchase matters if the member later leaves."
+          }
+        },
+        {
+          "qid": "Q10",
+          "zh-CN": {
+            "stage": "设备",
+            "title": "再看哪台设备需要登录",
+            "text": "家庭关系没有变化，换设备时仍可能遇到限制。电脑授权、内容同步和同时登录各自计数，看到其中一个上限无法替代另两个判断。"
+          },
+          "en": {
+            "stage": "Devices",
+            "title": "Which devices need sign-in?",
+            "text": "Even without a family change, device rules can intervene. Computer authorization, sync and concurrent sign-in count different things."
+          }
+        },
+        {
+          "qid": "Q25",
+          "zh-CN": {
+            "stage": "供应",
+            "title": "最后确认内容仍然在架",
+            "text": "即使账号和设备都合适，内容下架、下载到期或消耗型项目的一次下载限制，都可能挡住重新取得内容的路。"
+          },
+          "en": {
+            "stage": "Availability",
+            "title": "Is it still offered?",
+            "text": "Even with the right account and device, removal, expiry or one-time download limits can block retrieval."
+          }
+        }
+      ],
+      "contrast": {
+        "zh-CN": "同样是“手机里已经有了”，三种结果",
+        "en": "Three ways a download can behave",
+        "rows": [
+          {
+            "rid": "A09",
+            "zh-CN": {
+              "title": "购买的电影",
+              "text": "内容通常还能取得，但下架可能让重新下载变得不可行。要区分本地副本和商店供应。"
+            },
+            "en": {
+              "title": "Purchased movie",
+              "text": "A local copy and a new download are different. Removal may affect retrieval from the store."
+            }
+          },
+          {
+            "rid": "A11",
+            "zh-CN": {
+              "title": "订阅里的游戏",
+              "text": "Apple Arcade 的应用已经下载，订阅结束仍会影响打开它的资格。"
+            },
+            "en": {
+              "title": "Subscription game",
+              "text": "An installed Apple Arcade game can still lose access when the subscription ends."
+            }
+          },
+          {
+            "rid": "A25",
+            "zh-CN": {
+              "title": "游戏内消耗品",
+              "text": "消耗型购买只提供一次下载，换设备时也不能把它当作普通购买来转移。"
+            },
+            "en": {
+              "title": "Consumable item",
+              "text": "A consumable in-app purchase allows one download and cannot be moved across devices like a regular file."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "reports": [
+    {
+      "slug": "notices",
+      "notes": [
+        "Q15",
+        "Q16",
+        "Q20",
+        "Q23",
+        "Q24",
+        "Q29",
+        "Q30"
+      ],
+      "cases": [
+        "taobao"
+      ],
+      "zh-CN": {
+        "tag": "通知与补救",
+        "title": "当清理通知寄进了停收的邮箱",
+        "lead": "网盘满了，平台要你赶快清理。偏偏收通知的邮箱也停了。你看不到信，平台能算你没回应吗？",
+        "opening": "把三个平台的条款并排读，有三件事常被说成同一件事。消息发出去了，用户有地方能读到，用户还来得及做点什么。少了中间一步，最后的沉默就很难解释。",
+        "closing": "判断一次通知有没有给人机会，最有用的证据是它走的渠道、用户能读到的时刻和最后期限。只有一条发送记录，回答不了全部三个问题。",
+        "compare": [
+          [
+            "发出",
+            "淘宝看电子通知是否发送成功。"
+          ],
+          [
+            "读到",
+            "微软的两项存储条款对收悉的措辞不同。"
+          ],
+          [
+            "补救",
+            "抖音提到收到后的操作，但没有在该条写明等待多久。"
+          ]
+        ]
+      },
+      "en": {
+        "tag": "Notices and remedies",
+        "title": "A cleanup warning sent to a blocked inbox",
+        "lead": "Your storage is full. You need to clear space. But the email telling you what to do goes to a mailbox that has stopped receiving mail. What does your silence mean?",
+        "opening": "Three agreements separate events we often treat as one. A message goes out. Someone can read it. There is still time to act. Without the middle step, silence is hard to interpret.",
+        "closing": "Look for the channel, the time the person could read the message and the deadline. A dispatch log alone cannot answer all three questions.",
+        "compare": [
+          [
+            "Dispatch",
+            "Taobao uses successful electronic dispatch."
+          ],
+          [
+            "Receipt",
+            "Microsoft uses different wording for two storage services."
+          ],
+          [
+            "Remedy",
+            "Douyin describes action after receipt without specifying a wait here."
+          ]
+        ]
+      },
+      "questions": [
+        "Q01",
+        "Q31",
+        "Q06"
+      ]
+    },
+    {
+      "slug": "deadlines",
+      "notes": [
+        "Q26",
+        "Q27",
+        "Q28"
+      ],
+      "cases": [
+        "finding.activity",
+        "finding.closure",
+        "finding.trial"
+      ],
+      "zh-CN": {
+        "tag": "期限与例外",
+        "title": "订阅今天到期，两年从哪天算？",
+        "lead": "上次登录是三年前。此后三年，你一直付着订阅费。今天订阅刚到期，你还有多久可以登录？",
+        "opening": "如果从上次登录起算，两年早过了。如果从订阅结束起算，今天才刚开始。微软的例子提醒我们，读期限时，要先找出是谁按下了计时键。淘宝的生效日、Apple 的首次开播，也藏着类似的问题。",
+        "closing": "读到一个期限，圈出动作和起点。还要看有没有另一个时钟同时在走。主账号保活未必保住每项服务，按时开播也要看第二个截止点。",
+        "compare": [
+          [
+            "起点",
+            "微软的登录日与到期日可能相隔数年。"
+          ],
+          [
+            "边界",
+            "淘宝写的“生效前”和“自生效日起”相差一天。"
+          ],
+          [
+            "重计",
+            "Apple 租片开播后，另有 48 小时的观看期。"
+          ]
+        ]
+      },
+      "en": {
+        "tag": "Time limits and exceptions",
+        "title": "My subscription ends today. When do my two years start?",
+        "lead": "You last signed in three years ago. You paid for a subscription the whole time. It ends today. How long do you have to sign in?",
+        "opening": "Count from the last login and the deadline has passed. Count from expiry and the window has just opened. The same question about a starting event appears in a Taobao amendment and an Apple rental.",
+        "closing": "Circle the action and its starting event. Then check for another clock. A main account and individual services can have different deadlines, just as starting and finishing a movie do.",
+        "compare": [
+          [
+            "Start",
+            "Microsoft login and expiry can be years apart."
+          ],
+          [
+            "Boundary",
+            "Taobao distinguishes before a change from the day it takes effect."
+          ],
+          [
+            "Restart",
+            "Apple’s rental viewing window runs for 48 hours after first play."
+          ]
+        ]
+      },
+      "questions": [
+        "Q13",
+        "Q11",
+        "Q12",
+        "Q02",
+        "Q08"
+      ]
+    },
+    {
+      "slug": "licenses",
+      "notes": [
+        "Q14",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q21",
+        "Q22",
+        "Q25"
+      ],
+      "cases": [
+        "wechat",
+        "douyin"
+      ],
+      "zh-CN": {
+        "tag": "付款与使用权",
+        "title": "付了 70 元，谁能留下这部电影？",
+        "lead": "家人用自己的账号买了一部电影。标价 100 元，余额抵了 30 元，余下 70 元从你的卡上扣。后来他退出了家庭共享。",
+        "opening": "你还留着收据。他还留着购买记录。电影究竟跟谁走？把这张收据放在微信的备份、抖音的同步设置旁边，会发现一件共同的事。付款、复制和上传都只说明发生了某个动作，后面还能做什么得另找依据。金额只为举例。",
+        "closing": "先辨认操作的人和操作的对象，再看下一步需要的许可。付款人、购买人、能访问内容的人，可能是三个不同的角色。",
+        "compare": [
+          [
+            "付款",
+            "Apple 的组织者可能付款，却没有独立访问资格。"
+          ],
+          [
+            "备份",
+            "微信的软件副本和聊天记录各有条件。"
+          ],
+          [
+            "展示",
+            "抖音内容同步后，谁能看仍取决于展示规则。"
+          ]
+        ]
+      },
+      "en": {
+        "tag": "Payment and access",
+        "title": "You paid 70. Who keeps the movie?",
+        "lead": "A relative bought a movie for 100 using their account. Their credit covered 30. Your card covered the remaining 70. Then they left Family Sharing.",
+        "opening": "You have a receipt. They have the purchase in their history. Who gets to watch? WeChat backups and Douyin sync illustrate the same gap. Paying, copying and uploading each describe an action. The rights that follow need separate evidence. Prices are illustrative.",
+        "closing": "Identify who acted, what they acted on and the permission needed for the next step. Payer, purchaser and viewer can be three different people.",
+        "compare": [
+          [
+            "Payment",
+            "Apple’s organizer may pay without independent access."
+          ],
+          [
+            "Backup",
+            "WeChat software and conversations have different conditions."
+          ],
+          [
+            "Display",
+            "Sync on Douyin does not settle who can view a post."
+          ]
+        ]
+      },
+      "questions": [
+        "Q09",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q03",
+        "Q10"
+      ]
+    }
+  ],
+  "stories": {
+    "Q01": {
+      "zh-CN": {
+        "title": "关了门，信却送进门里",
+        "story": [
+          "假设淘宝依约回收了你的账户。原先能收站内信的入口，现在进不去了。随后平台只给这个账户发了一封终止协议的通知。",
+          "如果系统仍能成功投递，按第 8.2 条可能已算送达。可要是没有其他读取入口，用户就看不到。只要回收后根本投递不成功，或者还有能看的副本，这个例子就要重算。"
+        ]
+      },
+      "en": {
+        "title": "A letter behind a locked door"
+      }
+    },
+    "Q31": {
+      "zh-CN": {
+        "title": "网盘满了，邮箱也会停收？",
+        "story": [
+          "想象一下，收件箱还有空位，OneDrive 和微软总存储却都超了。按协议，只要总存储超额，Outlook.com 就可能收不到新邮件。",
+          "OneDrive 那一条写的是“未响应”整改通知，邮箱那一条谈到“收到”后仍未处理。如果警告早已通过短信送达，两种读法的差别就消失了。只有在通知被拦住又没有别的渠道时，差别才真正要紧。"
+        ]
+      },
+      "en": {
+        "title": "Space in the inbox, no incoming mail"
+      }
+    },
+    "Q06": {
+      "zh-CN": {
+        "title": "提醒刚到，倒计时就结束了吗？",
+        "story": [
+          "你半年没有登录也没有使用抖音。恰好满六个月时，条款里的“超过”还没发生。再往后，还要分清平台作了提示和你收到了提示。",
+          "假设周五晚上收到提醒，立刻收回账号和等到周末过完，留给你的机会完全不同。这一条没有给出具体等待时间。例子里的周末只用来说明差别。"
+        ]
+      },
+      "en": {
+        "title": "Time to read, but time to act?"
+      }
+    },
+    "Q13": {
+      "zh-CN": {
+        "title": "三年订阅结束后的第一个月",
+        "story": [
+          "把上次登录记作第 0 月，订阅到第 36 月结束。第 37 月再看，一种算法已经过期 13 个月，另一种还剩 23 个月。",
+          "前一种取最后登录日，后一种从订阅结束重新计算。若账号仍可用，你在第 50 月重新登录，两种读法的下一次截止点就都到了第 74 月。"
+        ]
+      },
+      "en": {
+        "title": "The first month after a three-year subscription"
+      }
+    },
+    "Q11": {
+      "zh-CN": {
+        "title": "账户锁了两年，里面还有钱",
+        "story": [
+          "假设账号被锁了两年零一天，里面还有没用完的余额。一条说超期锁定会导致关闭，另一条说余额还在就保持活跃。",
+          "两句话若都无条件适用，同一账号就要既活跃又不活跃。还要查清两种状态能不能同时出现、哪项保护优先。这里没有证据说钱已经损失。"
+        ]
+      },
+      "en": {
+        "title": "A long lock and an unspent balance"
+      }
+    },
+    "Q12": {
+      "zh-CN": {
+        "title": "每天读邮件，一年没打开网盘",
+        "story": [
+          "你每天都登录邮箱，却整年没进过 OneDrive。微软把两项服务的年度登录要求分开写，后果又把两者放在一起。",
+          "若分别计时，只有网盘受影响。若一项漏登就一起处理，连昨天还在看的邮箱也可能受影响。要分辨两种解释，就要查只漏登一项时如何处理。"
+        ]
+      },
+      "en": {
+        "title": "Daily email, a year away from the drive"
+      }
+    },
+    "Q02": {
+      "zh-CN": {
+        "title": "只差一个午夜",
+        "story": [
+          "淘宝新条款周一生效。你周日说了不同意，并从周一零时起停用。拒绝新条款和通过这一条退出旧协议，能同时做到吗？",
+          "按日看，从周一停用满足了第七条的时间要求。第 9.1 条的这条退出路径却写着生效前就要停用。其他退出方式仍可能可用。"
+        ]
+      },
+      "en": {
+        "title": "A midnight difference"
+      }
+    },
+    "Q08": {
+      "zh-CN": {
+        "title": "最后十小时才点播放",
+        "story": [
+          "距离 30 天租期结束只剩 10 小时。电影看到一半，你想明晚继续。届时虽然跨过第 30 天，却还在首次开播后的 48 小时内。",
+          "Apple 的使用指南支持开播后另算 48 小时。这给出了消除疑问的依据。暂停或重播都不会把这 48 小时重新开始计算。"
+        ]
+      },
+      "en": {
+        "title": "Ten hours left to press play"
+      }
+    },
+    "Q09": {
+      "zh-CN": {
+        "title": "收据在你手里，购买记录在家人那里",
+        "story": [
+          "把家庭组织者当成你自己。家人从自己的账号发起购买，你付了差额，也收到了票据。若只能通过家庭共享观看，对方一退出，你就可能看不了。",
+          "只改一个条件。假如你自己的账号也买过这部电影，即使失去共享入口，还能通过自己的许可访问。真正改变结果的是独立访问资格。"
+        ]
+      },
+      "en": {
+        "title": "Your receipt, their purchase history"
+      }
+    },
+    "Q04": {
+      "zh-CN": {
+        "title": "留一份安装包，还要再申请吗？",
+        "story": [
+          "你为使用微信只留一份软件备份，保留全部著作权信息。专门条款写明可以备份，通用限制却提到需要书面许可。",
+          "如果这份协议本身已经给了许可，两条就能相容。只有坚持还得另拿一份文件，才会出现冲突。多复制一份不在这个例子里。"
+        ]
+      },
+      "en": {
+        "title": "Does one backup need a second permission?"
+      }
+    },
+    "Q05": {
+      "zh-CN": {
+        "title": "装回微信，昨天的照片还在吗？",
+        "story": [
+          "你留好了软件安装包，卸载后再装回来，却找不到昨天收到的照片。安装包里没有你和朋友的聊天记录。",
+          "要找回照片，得另有能读的数据备份，或有办法从服务器取回。服务器上可能还有数据，也不能保证用户能拿回来。"
+        ]
+      },
+      "en": {
+        "title": "Reinstalled the app. Where are the photos?"
+      }
+    },
+    "Q07": {
+      "zh-CN": {
+        "title": "朋友可见的视频同步到了另一端",
+        "story": [
+          "一条视频只给朋友看。假设它同步到了另一个版本，而同事小林恰好在那边的默认观众里。小林能看到吗？",
+          "只知道视频同步过，还答不了。若两端都允许才展示，小林仍看不到。若只看目标端，结果可能反过来。还得查实际设置，没有证据表明视频已经泄露。"
+        ]
+      },
+      "en": {
+        "title": "A friends-only post travels to another app"
+      }
+    },
+    "Q03": {
+      "zh-CN": {
+        "title": "已经退款的订单还要再履行吗？",
+        "story": [
+          "一笔订单因约定的原因被关闭，钱也原路退回了。后来平台协议因另一件事终止，交易对方却要求继续履行。",
+          "如果把所有历史订单都算进去，这笔也在里面。若只看还没有履行完、仍然有效的义务，它就被排除了。这里还得排查有没有另行约定。"
+        ]
+      },
+      "en": {
+        "title": "Can a refunded order come back?"
+      }
+    },
+    "Q10": {
+      "zh-CN": {
+        "title": "五台电脑加六台设备，超限了吗？",
+        "story": [
+          "五台电脑把内容同步给六台其他设备。若后者只有五台同时登录，登录总数是十。第六台也登录，才变成十一。",
+          "内容同步过和现在正登录是两种计数。先确认播放时是否要求持续登录，才能判断十台的上限会不会限制同步设备。"
+        ]
+      },
+      "en": {
+        "title": "Five computers plus six other devices"
+      }
+    }
+  },
+  "keywords": {
+    "Q01": "站内信 送达 登录 阿里 支付宝 inbox login delivery Alipay",
+    "Q02": "变更 退出 修改 生效 change termination",
+    "Q03": "退款 关单 交易 refund cancelled order",
+    "Q04": "微信软件 版权 复制 授权 license copyright copy",
+    "Q05": "卸载 安装包 恢复 照片 messages chats uninstall restore",
+    "Q06": "冻结 六个月 补救 操作 warning freeze reminder",
+    "Q07": "朋友 视频 展示 观众 隐私 video audience privacy friends",
+    "Q08": "电影 30天 开播 48小时 movie playback expiry",
+    "Q09": "家庭共享 余额 收据 电影 付款 购买 Family Sharing receipt purchase movie",
+    "Q10": "电脑 设备上限 登录 数量 同步 device login computer",
+    "Q11": "保活 不活跃 余额 购买 long lock purchase balance inactivity",
+    "Q12": "邮箱 网盘 主账号 年度登录 Outlook.com OneDrive inbox",
+    "Q13": "保活 到期 两年 登录 subscription expiry 24 months",
+    "Q31": "网盘 停收 通知 邮件 短信 存储 空间 超额 邮箱 OneDrive Outlook.com email quota warning SMS"
+  }
+}

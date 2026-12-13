@@ -6,9 +6,9 @@ TermsWitness turns selected consumer agreement passages into small, inspectable 
 
 **Explore the [English review site](https://charlie-wang-03.github.io/terms-witness/)** or its [中文镜像](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · **Run the public check below**
 
-After building locally, open `site/zh-CN/index.html` or `site/index.html`. The reading edition opens with a report on undeliverable notices. Two more reports examine deadlines and the relationship between payment and access. Each compares everyday scenarios and links to the relevant clauses. Expand a proof only when you want to inspect the reasoning. The local edition can differ from the hosted site.
+After building locally, open `site/zh-CN/index.html` or `site/index.html`. Choose a company to follow a user journey across its agreements, or a topic to compare notice, time limits and access across services. Interactive examples let you change receipt, expiry and payment assumptions. The local edition can differ from the hosted site.
 
-Search the question library by service, keyword or depth. Use the rule index to follow a question back to the agreement and the source browser for selected verbatim excerpts. Official excerpts stay in their original language. Both languages of reader notes are the project's own interpretations.
+The question library searches the study and the six original cases together. In-depth answers live in the reports, short answers open in the library and the original cases retain their own pages. The company studies and topic indexes point to these same destinations. Use the rule index for individual interpretations and the source browser for selected original excerpts. The bilingual notes are the project's own interpretations.
 
 ## What is in this repository
 

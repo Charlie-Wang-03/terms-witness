@@ -86,11 +86,11 @@ def date_value(locale, value):
 def nav_links(locale, path, active):
     items = (
         ("index.html", "nav_home", "home"),
+        ("companies.html", "nav_companies", "companies"),
         ("reports.html", "nav_reports", "reports"),
         ("cases.html", "nav_cases", "cases"),
         ("rules.html", "nav_rules", "rules"),
         ("sources.html", "nav_sources", "sources"),
-        ("guide.html", "nav_guide", "guide"),
     )
     result = []
     for target, key, section in items:
@@ -135,6 +135,7 @@ def page(title, body, locale="en", path="index.html", active="home", description
         '<footer class="site-footer"><div class="shell footer-grid">'
         f'<div><strong>TermsWitness</strong><p>{h(t(locale, "footer_mission"))}</p></div>'
         f'<nav aria-label="{h(t(locale, "footer_nav"))}">'
+        f'<a href="{link(path, route(locale, "guide.html"))}">{h(t(locale, "nav_guide"))}</a>'
         f'<a href="{link(path, route(locale, "method.html"))}">{h(t(locale, "nav_method"))}</a>'
         f'<a href="{link(path, route(locale, "reproduce.html"))}">{h(t(locale, "nav_reproduce"))}</a>'
         f'<a href="{link(path, route(locale, "findings.html"))}">{h(t(locale, "nav_findings"))}</a>'
@@ -578,42 +579,16 @@ def china_versions():
     return {key: versions[case["source_version_id"]] for key, case in CHINA_CASES.items()}
 
 
-def china_case_card(locale, path, service, index):
-    ui = CHINA[locale]["ui"]
-    copy = CHINA[locale]["cases"][service]
-    version = china_versions()[service]
-    return (
-        f'<article class="case-row"><div class="row-index">{index:02d}<span class="row-line"></span></div>'
-        f'<div class="case-row-main"><div class="row-meta"><span>{h(copy["service_label"])}</span>'
-        f'<span class="status-badge status-draft">{h(ui["draft_label"])}</span></div>'
-        f'<h3><a href="{link(path, china_path(locale, service))}">{h(copy["title"])}</a></h3>'
-        f'<p>{h(copy["summary"])}</p><div class="row-links">'
-        f'<a href="{link(path, china_path(locale, service))}">{h(t(locale, "read_case"))} →</a>'
-        f'<a href="{link(path, route(locale, "sources.html"), source_anchor(version["id"]))}">{h(t(locale, "primary_source"))} ↗</a>'
-        '</div></div></article>'
-    )
-
-
-def all_case_cards(locale, path, findings, versions_by_id):
-    original = "".join(case_card(locale, path, finding, index, versions_by_id)
-                       for index, finding in enumerate(findings, 1))
-    research = "".join(china_case_card(locale, path, service, index)
-                       for index, service in enumerate(CHINA_CASES, len(findings) + 1))
-    return original + research
-
-
 def render_china_index(locale, path):
-    ui = CHINA[locale]["ui"]
-    cards = "".join(china_case_card(locale, path, service, index)
-                    for index, service in enumerate(CHINA_CASES, 1))
-    body = (
-        f'<section class="page-intro"><p class="eyebrow">{h(ui["eyebrow"])}</p>'
-        f'<h1>{h(ui["title"])}</h1><p class="lede">{h(ui["lead"])}</p></section>'
-        f'<div class="scope-banner"><strong>{h(ui["draft_title"])}</strong>'
-        f'<p>{h(ui["draft_body"])}</p></div>'
-        f'<div class="case-list case-list-large">{cards}</div>'
-    )
-    return page(ui["title"], body, locale, path, "cases")
+    # Preserve the original bookmark as a short regional directory.
+    from .reading import COMPANIES
+    title = CHINA[locale]["ui"]["title"]
+    links = "".join(
+        f'<a href="{link(path, route(locale, "companies/" + c["slug"] + ".html"))}">'
+        f'{h(c[locale]["name"])} · {h(c[locale]["title"])} →</a>'
+        for c in COMPANIES if c["slug"] in china_versions())
+    body = f'<h1>{h(title)}</h1><div class="more-links">{links}</div>'
+    return page(title, body, locale, path, "companies")
 
 
 def render_china_detail(locale, path, service):
@@ -801,7 +776,7 @@ def outputs():
     by_version = {item["id"]: item for item in versions}
     by_clause = {item["id"]: item for item in clauses}
     for locale in LOCALES:
-        result.update(reading.pages(locale, counts, versions, findings))
+        result.update(reading.pages(locale, findings))
         for name, render in (
             ("sources.html", lambda path: render_sources(locale, path, counts, versions, clauses, sources, findings)),
             ("china-platforms.html", lambda path: render_china_index(locale, path)),

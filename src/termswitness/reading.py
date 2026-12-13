@@ -14,13 +14,13 @@ def read(path):
 
 
 BOOK = json.loads(read(ROOT / "web/study.json"))
-REPORTS = BOOK["reports"]
+FEATURES = json.loads(read(ROOT / "web/features.json"))
+COMPANIES = FEATURES["companies"]
+REPORTS = FEATURES["reports"]
 DATA = json.loads(read(STUDY / "rules.json"))
 RULES = {r["id"]: r for r in DATA["rules"]}
 QUESTIONS = {q["id"]: q for q in json.loads(read(STUDY / "questions.json"))}
 SECTIONS = {qid: r for r in REPORTS for qid in r["questions"]}
-BRANDS = {"A": ("Apple", "Apple"), "T": ("淘宝", "Taobao"), "D": ("抖音", "Douyin"),
-          "M": ("微软", "Microsoft"), "P": ("微软", "Microsoft"), "W": ("微信", "WeChat")}
 SUPPORT = {
     "Q08": "https://support.apple.com/guide/tvapp/subscribe-to-and-buy-content-atvb8e391f3b/1.0/web/1.0",
     "Q09": "https://support.apple.com/en-us/102652",
@@ -54,8 +54,16 @@ def chinese_story(qid):
 
 
 class Reader:
-    def __init__(self, locale):
+    def __init__(self, locale, findings):
         self.locale = locale
+        self.originals = {
+            f["id"]: (site.reader(locale, f, "reader_title"), site.case_path(locale, f),
+                      f["agreement_version_ids"][0]) for f in findings
+        }
+        self.originals.update({
+            k: (site.CHINA[locale]["cases"][k]["title"], site.china_path(locale, k),
+                c["source_version_id"]) for k, c in site.CHINA_CASES.items()
+        })
         versions = {v["id"]: v for v in load_versions() + site.CHINA_EVIDENCE["source_versions"]}
         self.versions = {k: versions[vid] for k, vid in DATA["version_ids"].items()}
         self.copy = QUESTIONS if locale == "zh-CN" else BOOK["en"]["questions"]
@@ -71,10 +79,6 @@ class Reader:
             return self.href("reports/" + SECTIONS[qid]["slug"], qid)
         return self.href("cases", qid)
 
-    def brands(self, qid):
-        values = [self.say(*BRANDS[r[0]]) for r in QUESTIONS[qid]["rules"]]
-        return " · ".join(dict.fromkeys(values))
-
     def rule_text(self, rid):
         return BOOK[self.locale]["rules"][rid]
 
@@ -84,84 +88,152 @@ class Reader:
             article = article.translate(str.maketrans("一二三四七（）", "12347()"))
         return h(article)
 
-    def report_card(self, report, number):
-        data = report[self.locale]
-        sl = report["slug"]
-        count = len(report["questions"])
-        return (
-            f'<a class="issue" href="{self.href("reports/" + sl)}">'
-            f'<div class="issue-top"><span>№ {number:02d}</span>'
-            f'<span>{count} {self.say("个问题", "questions")} ↗</span></div>'
-            f'<h3>{h(data["title"])}</h3><p>{h(data["lead"])}</p></a>'
-        )
+    def company_for(self, key):
+        return next(item for item in COMPANIES if key in item["keys"])
 
-    def home(self, path, counts, versions, findings):
+    def company_link(self, company):
+        return self.href("companies/" + company["slug"])
+
+    def company_names(self, qid, links=False):
+        owners = dict.fromkeys(r[0] for r in QUESTIONS[qid]["rules"])
+        result = []
+        for company in COMPANIES:
+            if any(k in owners for k in company["keys"]):
+                label = h(company[self.locale]["name"])
+                if links:
+                    label = f'<a href="{self.company_link(company)}">{label}</a>'
+                result.append(label)
+        return " · ".join(result)
+
+    def home(self, path):
         self.path = path
-        lead = REPORTS[0][self.locale]
         say = self.say
-        cards = site.all_case_cards(self.locale, path, findings, {v["id"]: v for v in versions})
-        metrics = "".join(site.metric(n, label) for n, label in (
-            (len(self.versions), t(self.locale, "metric_sources")),
-            (len(RULES), say("条款解读", "Rule notes")),
-            (len(QUESTIONS), say("专题问题", "Study questions")),
-            (counts["cases"], t(self.locale, "metric_cases")),
-        ))
-        issues = "".join(self.report_card(r, i) for i, r in enumerate(REPORTS, 1))
-        title = h(lead["title"]).replace("，", "，<br>").replace("sent. ", "sent.<br>")
+        title = say("读懂你点过的同意", "What did you agree to?")
+        companies = "".join(
+            f'<a href="{self.company_link(c)}"><strong>{h(c[self.locale]["name"])}</strong>'
+            f'<span>{h(c[self.locale]["title"])}</span><b>→</b></a>' for c in COMPANIES)
+        topics = "".join(
+            f'<a href="{self.href("reports/" + r["slug"])}">'
+            f'<strong>{h(r[self.locale]["tag"])}</strong>'
+            f'<span>{h(r[self.locale]["title"])}</span><b>→</b></a>' for r in REPORTS)
         body = f"""
         <section class="cover">
           <div class="cover-copy">
-            <p class="overline">{say("公众报告", "Public report")} &nbsp; / &nbsp; 01
-            <span>{say("通知与补救", "Notices and remedies")}</span></p>
-            <h1>{title}</h1><p class="standfirst">{h(lead["lead"])}</p>
-            <div class="actions"><a class="read-on" href="{self.href("reports/notices")}">
-            {say("阅读专题", "Read the report")} <span>→</span></a>
-            <a href="{self.href("cases")}">{say("浏览问题库", "Browse questions")} ↗</a></div>
+            <p class="overline">{say("条款见证", "TermsWitness")} <span>{say("企业协议公众读本", "Consumer agreements")}</span></p>
+            <h1>{say("点了“同意”，", "After you click")}<br>{say("然后呢？", "“I agree”")}</h1>
+            <p class="standfirst">{say("换手机，聊天记录还在吗？替家人买的电影，以后谁能看？从你用的服务出发，或把几家公司的约定放在一起读。", "Will your chats follow you to a new phone? Who keeps the movie you paid for? Follow one service or compare how different agreements handle the same problem.")}</p>
+            <div class="actions"><a class="read-on" href="{self.href("companies")}">{say("按企业读", "By company")} →</a>
+            <a class="read-on secondary" href="{self.href("reports")}">{say("按专题读", "By topic")} →</a></div>
           </div>
           <img src="{link(path, 'assets/cover.svg')}" alt="" width="620" height="420">
         </section>
-        <section class="shelf"><div class="spread">
-        <h2>{say("深读协议", "In-depth reports")}</h2>
-        <a href="{self.href("reports")}">{say("全部专题", "All reports")} →</a></div>
-        <div class="issues">{issues}</div></section>
-        <section class="shelf"><div class="spread"><h2>{say("从一个问题开始", "Start with a question")}</h2>
-        <a href="{self.href("cases")}">{say("全部问题", "Question library")} →</a></div>
-        {self.picks(["Q05", "Q13", "Q09", "Q07"])}</section>
-        <div class="spread"><h2>{say("基础案例", "Original case studies")}</h2>
-        <a href="{self.href("guide")}">{say("第一次阅读？", "New here?")} →</a></div>
-        <div class="case-list originals">{cards}</div>
-        <section class="shelf"><div class="spread"><h2>{say("关于条款见证", "About TermsWitness")}</h2>
-        <a href="{self.href("method")}">{say("研究方法", "Our method")} →</a></div>
-        <p class="standfirst">{say("我们把企业用户协议放进具体的生活场景，逐条核对原文，再改变一个条件，看结论会不会跟着变。所有案例均为研究草稿，仍待独立复核。", "We read consumer agreements through everyday examples, trace the clauses and change one fact at a time. All cases are research drafts awaiting independent review.")}</p>
-        <dl class="metrics">{metrics}</dl></section>"""
-        return page(lead["title"], body, self.locale, path, "home", lead["lead"])
-
-    def picks(self, ids):
-        return '<div class="picks">' + "".join(
-            f'<a href="{self.question_link(qid)}"><span>{self.brands(qid)}</span>'
-            f'<strong>{h(self.copy[qid]["question"])}</strong><b>→</b></a>' for qid in ids
-        ) + '</div>'
+        <div class="directory-pair">
+          <section><h2>{say("企业深读", "Company studies")}</h2>{companies}</section>
+          <section><h2>{say("行业专题", "Across companies")}</h2>{topics}
+          <a class="lookup-link" href="{self.href("cases")}">{say("已经有具体问题？搜索全部案例", "Have a question? Search the cases")} →</a></section>
+        </div>"""
+        return page(title, body, self.locale, path, "home")
 
     def reports(self):
         self.path = route(self.locale, "reports.html")
         say = self.say
-        title = say("公众报告", "Public reports")
-        body = f"""<header class="page-intro"><p class="eyebrow">TermsWitness</p>
-        <h1>{title}</h1><p class="lede">{say("从六份企业协议中挑出值得追问的场景。先看例子，再试着改变条件，最后查阅原文和推理。", "Everyday dilemmas drawn from six agreements. Follow a scenario, change a condition, then inspect the clauses and reasoning.")}</p></header>"""
+        title = say("行业专题", "Across companies")
+        body = f"""<header class="page-intro"><p class="eyebrow">{say("按专题读", "By topic")}</p>
+        <h1>{title}</h1><p class="lede">{say("同一件事，换个平台会怎样？每篇选一个容易忽略的条件，对照不同企业的写法。样本只覆盖所列协议，不能据此推断整个行业都存在同一问题。", "What changes when you switch services? Each story compares one recurring question across selected agreements. These examples do not establish an industry-wide practice.")}</p></header>"""
         for i, report in enumerate(REPORTS, 1):
-            body += ('<section class="issue-line">' + self.report_card(report, i)
-                     + self.picks(report["questions"]) + '</section>')
+            d = report[self.locale]
+            brands = dict.fromkeys(self.company_names(qid) for qid in report["questions"])
+            body += f"""<a class="feature-row" href="{self.href('reports/' + report['slug'])}">
+              <span class="folio">{i:02d}</span><div><div class="kicker">{h(d["tag"])} · {" / ".join(brands)}</div>
+              <h2>{h(d["title"])}</h2><p>{h(d["lead"])}</p></div><b>→</b></a>"""
         return page(title, body, self.locale, self.path, "reports")
+
+    def companies(self):
+        self.path = route(self.locale, "companies.html")
+        title = self.say("企业深读", "Company studies")
+        body = f"""<header class="page-intro"><p class="eyebrow">{self.say("按企业读", "By company")}</p>
+        <h1>{title}</h1><p class="lede">{self.say("选一家你常用的服务。顺着一次换机、一笔购买或一个账号的去留，把散落在协议各处的条件串起来。", "Pick a service you use. Follow a phone change, a purchase or an account decision across clauses that rarely appear together.")}</p></header>"""
+        for c in COMPANIES:
+            d = c[self.locale]
+            body += f"""<a class="feature-row firm" href="{self.company_link(c)}">
+            <strong>{h(d["name"])}</strong><div><h2>{h(d["title"])}</h2>
+            <p>{h(d["lead"])}</p></div><b>→</b></a>"""
+        return page(title, body, self.locale, self.path, "companies")
+
+    def short_links(self, ids):
+        return "".join(f'<a href="{self.question_link(qid)}">{h(self.copy[qid]["question"])} →</a>'
+                       for qid in ids)
+
+    def case_links(self, ids):
+        return "".join(f'<a href="{link(self.path, self.originals[k][1])}">{h(self.originals[k][0])} →</a>'
+                       for k in ids)
+
+    def contrast(self, company):
+        data = company["contrast"]
+        links = []
+        for row in data["rows"]:
+            rid = row["rid"]
+            if rid[0] not in company["keys"]:
+                raise ValueError("Comparison refers to another company's agreement")
+            item = row[self.locale]
+            links.append(f'<div><dt>{h(item["title"])}</dt><dd>{h(item["text"])} '
+                         f'<a href="{self.href("rules", rid)}">{self.article(rid)} ↗</a></dd></div>')
+        return (f'<section class="close-read"><h2>{h(data[self.locale])}</h2>'
+                f'<dl>{"".join(links)}</dl></section>')
+
+    def company(self, company):
+        self.path = route(self.locale, "companies/" + company["slug"] + ".html")
+        d = company[self.locale]
+        say = self.say
+        keys = company["keys"]
+        versions = [self.versions[k] for k in keys]
+        covered = {step["qid"] for step in company["steps"]}
+        remaining = [qid for qid, q in QUESTIONS.items()
+                     if qid not in covered and any(r[0] in keys for r in q["rules"])]
+        cases = [k for k, (_, _, vid) in self.originals.items()
+                 if any(v["id"] == vid for v in versions)]
+        documents = "".join(
+            f'<a href="{self.href("sources", site.source_anchor(v["id"]))}">'
+            f'{h(source_name(self.locale, v))} ↗</a>' for v in versions)
+        context = "".join(
+            f'<li><a href="#step-{i}">{h(step[self.locale]["stage"])}</a></li>'
+            for i, step in enumerate(company["steps"], 1))
+        blocks = ""
+        for i, step in enumerate(company["steps"], 1):
+            detail = step[self.locale]
+            qid = step["qid"]
+            section = SECTIONS.get(qid)
+            destination = (section[self.locale]["tag"] if section else
+                           say("问题简答", "Short answer"))
+            blocks += f"""<section class="company-step" id="step-{i}">
+            <p class="kicker">{i:02d} / {h(detail["stage"])}</p>
+            <h2>{h(detail["title"])}</h2><p>{h(detail["text"])}</p>
+            <a href="{self.question_link(qid)}"><small>{h(destination)}</small>
+            {h(self.copy[qid]["question"])} →</a></section>"""
+        body = f"""<header class="article-header">
+          <a href="{self.href("companies")}">← {say("企业深读", "Companies")}</a>
+          <p class="company-name">{h(d["name"])}</p><h1>{h(d["title"])}</h1>
+          <p class="lede">{h(d["lead"])}</p><ol class="waypoints">{context}</ol></header>
+          <div class="reader-layout"><aside class="reader-toc"><strong>{say("本篇依据", "Agreements")}</strong>
+          <nav>{documents}</nav><p class="small-note">{say("研究草稿，依据 2026 年 12 月 11 日留存版本。", "Research draft using the 11 December 2026 captures.")}</p></aside>
+          <article class="article-body longform">{blocks}
+          <p class="takeaway">{h(d["end"])}</p>{self.contrast(company)}
+          <h2>{say("继续查阅", "Further reading")}</h2>
+          <div class="more-links">{self.short_links(remaining)}{self.case_links(cases)}</div>
+          </article></div>"""
+        return page(d["name"] + " · " + d["title"], body, self.locale, self.path,
+                    "companies", d["lead"])
 
     def filters(self, items, questions):
         say = self.say
-        opts = {self.say(*v): self.say(*v) for v in BRANDS.values()} if questions else {
+        opts = {h(c[self.locale]["name"]): h(c[self.locale]["name"]) for c in COMPANIES} if questions else {
             k: h(source_name(self.locale, v)) for k, v in self.versions.items()}
         options = "".join(f'<option value="{k}">{v}</option>' for k, v in opts.items())
-        stage = (f'<label>{say("深度", "Format")}<select data-level>'
+        stage = (f'<label>{say("类型", "Format")}<select data-level>'
                  f'<option value="">{say("全部", "All")}</option>'
                  f'<option value="long">{say("深度分析", "In depth")}</option>'
-                 f'<option value="short">{say("初步解读", "Short notes")}</option></select></label>'
+                 f'<option value="short">{say("简答", "Short answers")}</option>'
+                 f'<option value="original">{say("基础案例", "Original cases")}</option></select></label>'
                  if questions else "")
         return f"""<div data-library>
         <div class="lookup" data-js hidden>
@@ -175,38 +247,54 @@ class Reader:
         {"".join(items)}</div>"""
 
     def rule_links(self, qid):
-        labels = []
+        # A passage can contribute several rules. Give each one a target under one heading.
+        groups = {}
         for rid in QUESTIONS[qid]["rules"]:
             name = source_name(self.locale, self.versions[rid[0]])
-            labels.append(f'<a class="rule-link" href="{self.href("rules", rid)}">'
-                          f'<strong>{h(name)} · {self.article(rid)} ↗</strong>'
-                          f'<span>{h(self.rule_text(rid))}</span></a>')
-        return "".join(labels)
+            groups.setdefault((name, self.article(rid)), []).append(rid)
+        rows = []
+        for (name, article), ids in groups.items():
+            label = f"{h(name)} · {article}"
+            if len(ids) == 1:
+                rows.append(f'<a href="{self.href("rules", ids[0])}">{label} →</a>')
+            else:
+                links = " ".join(f'<a href="{self.href("rules", rid)}">'
+                                 f'{self.say("解读", "Note")} {n}</a>'
+                                 for n, rid in enumerate(ids, 1))
+                rows.append(f'<span>{label} &nbsp; {links}</span>')
+        return "".join(rows)
 
-    def questions(self, path, findings, versions):
+    def questions(self, path):
         self.path = path
         say = self.say
         items = []
         for qid, q in self.copy.items():
-            long = qid in SECTIONS
-            owners = self.brands(qid)
-            stage = say("深度分析", "In depth") if long else say("初步解读", "Short note")
+            owners = self.company_names(qid)
             title = h(q["question"])
-            if long:
-                title = f'<a href="{self.question_link(qid)}">{title} →</a>'
-            items.append(f"""<article class="entry" id="{qid}" data-entry
-                data-owner="{owners}" data-level="{"long" if long else "short"}">
-                <div class="kicker">{owners} &nbsp; / &nbsp; {stage}</div>
-                <h2>{title}</h2><p>{h(q["analysis"])}</p>
-                <details><summary>{say("查看条款与待核实事项", "Clauses and open questions")}</summary>
-                <p>{h(q["follow_up"])}</p><div class="references">{self.rule_links(qid)}</div>
-                </details></article>""")
-        cards = site.all_case_cards(self.locale, path, findings, {v["id"]: v for v in versions})
+            if qid in SECTIONS:
+                kind = "long"
+                label = h(SECTIONS[qid][self.locale]["tag"])
+                content = f'<h2><a href="{self.question_link(qid)}">{title} →</a></h2>'
+            else:
+                kind = "short"
+                label = say("简答", "Short answer")
+                content = f"""<details data-answer="{qid}"><summary>{title}</summary>
+                  <p>{h(q["analysis"])}</p><p>{say("还需核实", "Check next")} · {h(q["follow_up"])}</p>
+                  <div class="references">{self.rule_links(qid)}</div></details>"""
+            aliases = FEATURES["keywords"].get(qid, "")
+            items.append(f"""<article class="entry question" id="{qid}" data-entry data-keywords="{h(aliases)}"
+                data-owner="{owners}" data-level="{kind}">
+                <div class="kicker">{owners} &nbsp; / &nbsp; {label}</div>{content}</article>""")
+        for key, (title, target, version) in self.originals.items():
+            service = next(k for k, v in self.versions.items() if v["id"] == version)
+            owner = h(self.company_for(service)[self.locale]["name"])
+            anchor = 'id="originals"' if key == next(iter(self.originals)) else ''
+            items.append(f"""<article class="entry question" {anchor} data-entry
+                data-owner="{owner}" data-level="original">
+                <div class="kicker">{owner} / {say("基础案例", "Original case")}</div>
+                <h2><a href="{link(self.path, target)}">{h(title)} →</a></h2></article>""")
         body = (site.intro(self.locale, "cases_eyebrow", "cases_title", "cases_lede")
-                + f'<a href="#originals">{say("另读基础案例", "See original cases separately")} ↓</a>'
-                + self.filters(items, True)
-                + f'<h2 id="originals">{say("基础案例", "Original cases")}</h2>'
-                + f'<div class="case-list originals">{cards}</div>')
+                + self.filters(items, True))
         return page(t(self.locale, "cases_title"), body, self.locale, path, "cases")
 
     def rules(self):
@@ -236,84 +324,108 @@ class Reader:
 
     def exercise(self, slug):
         say = self.say
-        name, premise, choices = {
-            "notices": (
-                say("换个渠道，会发生什么？", "Change the delivery route"),
-                say("微软存储和 OneDrive 都已超额。用户仍未清理或回复。", "Both storage limits are exceeded. The user has neither fixed the problem nor responded."),
-                [
-                    (say("只发到停收邮箱", "Blocked inbox only"), say("如果邮件被挡住，只有按发出计算的解释会触发后续处置。要求实际收到，就还缺一份送达证据。", "If the email is blocked, only a dispatch-based reading triggers further action. The receipt test still lacks evidence.")),
-                    (say("另有短信送达", "SMS received"), say("用户已经通过另一渠道收到通知。按发出和按收到计算的结果相同，但平台仍有选择权。", "The text message establishes receipt. Both tests are met. Further action is still discretionary.")),
-                    (say("停收前已收到", "Earlier receipt"), say("如果先前收到的通知确实针对本次超额，邮箱后来停收不会抹去该次收悉记录。", "A valid earlier warning for this overage still counts even if the inbox later stopped receiving mail.")),
-                ]),
-            "deadlines": (
-                say("两年的起点，会差多久？", "Which date starts the clock?"),
-                say("假设最后登录在第 0 月，订阅在第 36 月到期。没有其他保护条件。", "Last login at month 0. Subscription expires at month 36. No other protection applies."),
-                [
-                    (say("第 37 月", "Month 37"), say("从最后登录算，期限已过。从订阅结束算，还剩 23 个月。", "The last-login deadline has passed. Counting from expiry leaves 23 months.")),
-                    (say("第 60 月刚过", "Just after month 60"), say("若用户始终没再登录，两种算法此时都已到期。", "Without a later login, both deadlines have now passed.")),
-                    (say("第 50 月再登录", "Login at month 50"), say("假如账号仍可登录，两种算法的下一次截止点都移到第 74 月。", "If sign-in is still possible, the next deadline in both readings moves to month 74.")),
-                ]),
-            "licenses": (
-                say("谁为家庭购买付款？", "Who pays for a family purchase?"),
-                say("成年成员购买价格为 100 的共享内容。只考虑成员余额和组织者支付这两种来源。", "An adult member buys an eligible item for 100. Only member credit and the organizer’s payment method are available."),
-                [
-                    (say("余额 30", "30 in credit"), say("组织者支付 70，收到票据。成员离开家庭时，组织者仍可能失去访问权。", "The organizer pays 70 and gets a receipt. Access could still end when the member leaves.")),
-                    (say("余额 100", "100 in credit"), say("余额足额，组织者无需付款。仍须另看家庭关系和许可，才能判断日后能否访问。", "The member covers the price. Future access still depends on sharing and licenses.")),
-                    (say("另有独立许可", "Separate license"), say("余额仍为 30，组织者仍支付 70。已有独立许可时，成员离开不会单独切断这条访问路径。", "With 30 in credit the organizer still pays 70. A separate license preserves that independent access route.")),
-                ]),
-        }[slug]
-        rows = "".join(f'<details{" open" if i == 0 else ""}><summary>{label}</summary>'
-                       f'<p>{result}</p></details>' for i, (label, result) in enumerate(choices))
-        return f'<aside class="try"><h2>{name}</h2><p>{premise}</p>{rows}</aside>'
+        if slug == "notices":
+            return f"""<aside class="experiment" hidden data-demo="notices">
+            <h2>{say("你会把这封信算作已收到吗？", "Would you count this as received?")}</h2>
+            <p>{say("假设网盘和总存储都已超额，通知邮件被挡住了。用户还没有回复，也没有清理。试着换一个条件。", "Both quotas are exceeded. The email was blocked. The user has neither replied nor freed space. Change one fact.")}</p>
+            <fieldset><legend>{say("用户还收到过什么？", "What else reached the user?")}</legend>
+            <label><input type="radio" name="receipt" value="no" checked> {say("没有其他通知", "Nothing else")}</label>
+            <label><input type="radio" name="receipt" value="yes"> {say("另有短信送达", "A text arrived")}</label>
+            <label><input type="radio" name="receipt" value="early"> {say("停收前已收到本次通知", "This notice arrived earlier")}</label></fieldset>
+            <div class="route-map"><span>{say("已发出", "Sent")}</span><b>→</b>
+            <span data-receipt>{say("未收到", "Not received")}</span><b>→</b>
+            <span>{say("未回复", "No reply")}</span></div>
+            <output aria-live="polite"></output></aside>"""
+        if slug == "deadlines":
+            return f"""<aside class="experiment" hidden data-demo="deadlines">
+            <h2>{say("把订阅结束的日子往后挪", "Move the expiry date")}</h2>
+            <p>{say("假设订阅期间没再登录，也没有别的保护。下图比较两种算法的截止点。有效订阅期间仍有保护，越过第一条线不会自动关闭账号。", "Assume no later login or other exceptions. The bars show two deadlines. Passing the first while the subscription is active does not automatically close the account.")}</p>
+            <label>{say("订阅到期时，距上次登录已有", "Time from last login to expiry")}
+            <strong data-value>36</strong> {say("个月", "months")}
+            <input type="range" min="0" max="48" step="1" value="36"></label>
+            <div class="bar-label">{say("按上次登录算", "From login")}<b>{say("第 24 月", "Month 24")}</b></div>
+            <div class="bar"><i style="width:33.333%"></i></div>
+            <div class="bar-label">{say("按订阅结束算", "From expiry")}<b data-end></b></div>
+            <div class="bar shifted"><i data-fill></i></div>
+            <output aria-live="polite"></output></aside>"""
+        return f"""<aside class="experiment" hidden data-demo="licenses">
+        <h2>{say("谁付了这 100 元？", "Who paid the 100?")}</h2>
+        <p>{say("假设只有成员余额和组织者付款两种来源，交易成功。拖动余额，看付款和访问资格如何变化。", "Assume a successful purchase funded only by credit and the organizer. Move the slider to see who pays and who can watch.")}</p>
+        <label>{say("成员可用余额", "Member credit")} <strong data-value>30</strong>
+        <input type="range" min="0" max="100" step="1" value="30"></label>
+        <div class="bar-label"><b data-member></b><b data-payer></b></div>
+        <div class="bar split"><i data-fill></i></div>
+        <label><input type="checkbox" data-own> {say("组织者自己也买过这部电影", "The organizer also owns a separate copy")}</label>
+        <output aria-live="polite"></output></aside>"""
 
     def chapter(self, qid):
         q = self.copy[qid]
         say = self.say
         model = QUESTIONS[qid]["model"]
+        feature = FEATURES["stories"][qid][self.locale]
         if self.locale == "zh-CN":
-            story = chinese_story(qid)
+            story = feature["story"]
+            more = chinese_story(qid)
         else:
-            story = "".join(f"<p>{h(p)}</p>" for p in q["story"])
+            story = q["story"][:2]
+            more = "".join(f"<p>{h(p)}</p>" for p in q["story"][2:])
             if qid in SUPPORT:
-                story += f'<p><a href="{safe_url(SUPPORT[qid])}">Apple’s additional guidance ↗</a></p>'
+                more += f'<p><a href="{safe_url(SUPPORT[qid])}">Apple’s additional guidance ↗</a></p>'
         sources = dict.fromkeys(r[0] for r in QUESTIONS[qid]["rules"])
         originals = " ".join(f'<a href="{safe_url(self.versions[k]["official_url"])}">'
                              f'{h(source_name(self.locale, self.versions[k]))} ↗</a>' for k in sources)
-        return f"""<section class="chapter" id="{qid}">
-          <div class="kicker">{self.brands(qid)}</div><h2>{h(q["question"])}</h2>
-          {story}
+        return f"""<section class="chapter" id="{qid}" data-answer="{qid}">
+          <div class="kicker">{self.company_names(qid, links=True)}</div>
+          <h2>{h(feature["title"])}</h2>
+          {"".join(f"<p>{h(p)}</p>" for p in story)}
           <p class="open-check"><strong>{say("还需核实", "What to check")}</strong> {h(q["follow_up"])}</p>
-          <details><summary>{say("对照条款与原文", "Compare clauses and original terms")}</summary>
-          <p>{say("下列链接指向本项目的条款解读。", "These links open our rule notes.")}</p>
+          <details><summary>{say("展开研究原稿与依据", "Further analysis and sources")}</summary>
+          {more}<p>{say("条款解读", "Rule notes")}</p>
           <div class="references">{self.rule_links(qid)}</div>
           <p>{say("官方原文", "Official terms")}</p><div class="references">{originals}</div></details>
           <details><summary>{say("查看推理与证明", "Inspect reasoning and proof")}</summary>
-          <p>{h(q["analysis"])}</p><p>{say("以下推理只检验列明的假设。展开的代码来自本案例的 Lean 证明。", "The proof only tests the stated assumptions. This is the Lean source for this scenario.")}</p>
+          <p>{h(q["analysis"])}</p><p>{say("证明只检验列明假设下的推论。", "The proof tests the stated assumptions only.")}</p>
           <pre tabindex="0"><code>{h(LEAN[model].strip())}</code></pre>
           <a href="{self.href("reproduce")}">{say("如何复核", "How to reproduce")} →</a></details>
         </section>"""
 
-    def report(self, report, number):
+    def report(self, report):
         slug = report["slug"]
         self.path = route(self.locale, "reports/" + slug + ".html")
         say = self.say
         data = report[self.locale]
-        contents = "".join(f'<a data-toc-link href="#{qid}">{h(self.copy[qid]["question"])}</a>'
+        contents = "".join(f'<a data-toc-link href="#{qid}">{self.company_names(qid)} · '
+                           f'{h(FEATURES["stories"][qid][self.locale]["title"])}</a>'
                            for qid in report["questions"])
+        compare = "".join(f'<li><strong>{h(label)}</strong><span>{h(body)}</span></li>'
+                          for label, body in data["compare"])
         body = f"""<header class="article-header">
-        <a href="{self.href("reports")}">← {say("公众报告", "All reports")} &nbsp; / &nbsp; {number:02d}</a>
+        <a href="{self.href("reports")}">← {say("行业专题", "All topics")}</a> &nbsp; / &nbsp; {h(data["tag"])}
         <h1>{h(data["title"])}</h1><p class="lede">{h(data["lead"])}</p>
         <p class="small-note">{say("研究草稿 · 依据 2026 年 12 月 11 日留存版本。以下为假设场景，仍待独立复核。", "Research draft · Based on the 11 December 2026 captures. Hypothetical cases pending independent review.")}</p></header>
         <div class="reader-layout"><aside class="reader-toc"><strong>{say("本篇目录", "In this report")}</strong>
         <nav>{contents}</nav></aside><article class="article-body longform">
-        {self.exercise(slug)}{"".join(self.chapter(qid) for qid in report["questions"])}
-        <a class="read-on" href="{self.href("cases")}">{say("继续浏览问题", "Explore questions")} →</a>
+        <p class="opening">{h(data["opening"])}</p>
+        <ol class="compare-scenes">{compare}</ol>
+        {self.exercise(slug)}
+        {"".join(self.chapter(qid) for qid in report["questions"])}
+        <h2>{say("下次读到这样的条款", "Next time you see a clause like this")}</h2>
+        <p class="takeaway">{h(data["closing"])}</p>
+        <details><summary>{say("本专题的其他问题", "Related questions")}</summary>
+        <div class="more-links">{self.short_links(report["notes"])}{self.case_links(report["cases"])}</div></details>
         </article></div>"""
         return page(data["title"], body, self.locale, self.path, "reports", data["lead"])
 
 
-def pages(locale, counts, versions, findings):
-    reader = Reader(locale)
+def pages(locale, findings):
+    reader = Reader(locale, findings)
+    ids = [qid for report in REPORTS for qid in report["questions"] + report["notes"]]
+    if len(ids) != len(set(ids)) or set(ids) != QUESTIONS.keys():
+        raise ValueError("Each study question needs one topic")
+    for c in COMPANIES:
+        for step in c["steps"]:
+            if not any(r[0] in c["keys"] for r in QUESTIONS[step["qid"]]["rules"]):
+                raise ValueError("Company and question sources differ")
     if set(BOOK[locale]["rules"]) != RULES.keys() or BOOK["en"]["questions"].keys() != QUESTIONS.keys():
         raise ValueError("Study translations do not match the research records")
     modeled = {qid for qid, q in QUESTIONS.items() if "model" in q}
@@ -321,11 +433,13 @@ def pages(locale, counts, versions, findings):
         raise ValueError("Report chapters differ from modeled questions")
     result = {}
     for name, html in [
-        ("index", reader.home(route(locale, "index.html"), counts, versions, findings)),
-        ("cases", reader.questions(route(locale, "cases.html"), findings, versions)),
-        ("reports", reader.reports()), ("rules", reader.rules()),
+        ("index", reader.home(route(locale, "index.html"))),
+        ("cases", reader.questions(route(locale, "cases.html"))),
+        ("companies", reader.companies()), ("reports", reader.reports()), ("rules", reader.rules()),
     ]:
         result[route(locale, name + ".html")] = html
-    for i, report in enumerate(REPORTS, 1):
-        result[route(locale, "reports/" + report["slug"] + ".html")] = reader.report(report, i)
+    for company in COMPANIES:
+        result[route(locale, "companies/" + company["slug"] + ".html")] = reader.company(company)
+    for report in REPORTS:
+        result[route(locale, "reports/" + report["slug"] + ".html")] = reader.report(report)
     return result

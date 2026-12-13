@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Company and topic reading paths (2026-12-13)
+
+Started from clean `d0e8ccf` on main. The user requested a redesign for general readers with separate company studies and cross-company reports. Completed locally on `codex/company-and-topic-reading`. Five company studies follow individual services across their clauses. Three thematic reports compare notification, expiry and payment scenarios. Each study question has one answer location per language. The library indexes the 14 chapters, 17 inline answers and six original cases together. The previous report and case URLs remain available. No underlying model or evidence was changed.
+
+- **Reading checks.** Headless Edge 158 inspected 52 pages at widths 1366, 768 and 360. A first interaction check found that searching for OneDrive missed the English notice after removing the duplicated summary. Added search aliases and repeated the checks. Both languages passed the company and topic paths to the same chapter, rule lookup and return, language switching, three interactive examples, short-answer navigation, search, reset, mobile menu and proof display. See `artifacts/runs/reader-paths/browser.json` and the local preview images.
+- **Technical verification.** From the root on Windows, `python scripts/clean_gate.py` passed 16 steps including 29 tests with the private cache present. See `artifacts/runs/clean-20261213T052144232546Z/execution.json`. The existing full-source check passed in `artifacts/runs/release-20261213T052157011563Z/full_corpus.log`. Separately, `uv run --frozen --offline python research/phase2/check.py --full-source` checked 144 rule references, 119 distinct ranges and 42 declarations in `artifacts/runs/phase2-20261213T052203784707Z/execution.json`. uv warned about the local SSL certificate directory during the offline run.
+- **Review and publication.** The corporate comparisons and new reader text are drafts pending independent review. No company finding has been approved. No push, hosted CI or redeployment was performed. The previous hosted edition remains unchanged.
+
 ## Reading edition publication (2026-12-13)
 
 The user authorized pushing and deploying the reading edition as research drafts. Starting from clean `91fef1c` on `codex/public-research-site`, the three local research commits descend from remote main `865b330`. The repository is public. No company finding, legal opinion or independent review is approved by the publication request. The current delivery requires a fresh boundary audit, local verification, a fast-forward push, hosted checks, manual Pages dispatch from main and live content comparison.

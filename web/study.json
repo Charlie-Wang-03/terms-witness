@@ -1,59 +1,4 @@
 {
-  "reports": [
-    {
-      "slug": "notices",
-      "questions": [
-        "Q01",
-        "Q31",
-        "Q06"
-      ],
-      "zh-CN": {
-        "title": "通知发出了，你就能收到吗？",
-        "lead": "账户被收回，邮箱停止收信，提醒却还在路上。看看淘宝、微软和抖音如何界定通知与补救的时机。"
-      },
-      "en": {
-        "title": "A notice sent. A notice received?",
-        "lead": "A closed account, a full inbox and a warning in transit. Compare what Taobao, Microsoft and Douyin count as notice."
-      }
-    },
-    {
-      "slug": "deadlines",
-      "questions": [
-        "Q13",
-        "Q11",
-        "Q12",
-        "Q02",
-        "Q08"
-      ],
-      "zh-CN": {
-        "title": "同一个期限，从哪天算起？",
-        "lead": "从订阅到期、账号锁定到租片开播，起算日和例外如何改变结果？"
-      },
-      "en": {
-        "title": "When does the clock start?",
-        "lead": "A subscription expires, an account gets locked, a rental begins. Which dates and exceptions change the outcome?"
-      }
-    },
-    {
-      "slug": "licenses",
-      "questions": [
-        "Q09",
-        "Q04",
-        "Q05",
-        "Q07",
-        "Q03",
-        "Q10"
-      ],
-      "zh-CN": {
-        "title": "付了钱，就能一直用吗？",
-        "lead": "家庭共享、软件备份、跨平台同步与已退款订单，看看付款、许可和访问权如何分开。"
-      },
-      "en": {
-        "title": "Who keeps access after paying?",
-        "lead": "Follow the gaps between paying, holding a license and keeping access across family purchases, backups, sync and refunds."
-      }
-    }
-  ],
   "en": {
     "questions": {
       "Q01": {
@@ -270,7 +215,7 @@
         "follow_up": "Identify the reason, suspension state and timeline."
       },
       "Q31": {
-        "question": "What if a storage warning goes to a mailbox that cannot receive mail?",
+        "question": "What if a OneDrive warning goes to a mailbox that cannot receive mail?",
         "analysis": "A send-only reading can allow further action before the user gets a warning.",
         "follow_up": "Check earlier warnings, special delivery exceptions, fallback receipts and what counts as a response.",
         "story": [

@@ -108,7 +108,7 @@
       "source_version": "Source version",
       "cases_eyebrow": "Question library",
       "cases_title": "Explore the questions",
-      "cases_lede": "Find a topic by keyword or service. In-depth reports compare outcomes. Short notes identify what we still need to check.",
+      "cases_lede": "Filter by keyword, service or format. Open short answers here or follow a link to the relevant report section or original case.",
       "draft_banner_title": "Research drafts",
       "draft_banner_body": "No independent source-to-model review or legal assessment is complete. These observations are not findings of actual company conduct or defects.",
       "technical_path_title": "Want the source trail?",
@@ -208,8 +208,9 @@
       "chain_replay": "Independent replay",
       "record_title": "Registered case title",
       "research_excerpt": "Research source",
-      "nav_reports": "Reports",
-      "nav_rules": "Rule index"
+      "nav_reports": "Topics",
+      "nav_rules": "Rule index",
+      "nav_companies": "Companies"
     }
   },
   "zh-CN": {
@@ -246,7 +247,7 @@
       "light": "浅色",
       "dark": "深色",
       "nav_home": "首页",
-      "nav_cases": "问题库",
+      "nav_cases": "查问题",
       "nav_china": "中国平台研究",
       "nav_sources": "原文",
       "nav_method": "研究方法",
@@ -319,9 +320,9 @@
       "source_offset": "文本偏移量",
       "excerpt_hash": "摘录 SHA-256",
       "source_version": "来源版本",
-      "cases_eyebrow": "问题库",
-      "cases_title": "从问题读协议",
-      "cases_lede": "按关键词和平台查找。部分问题有完整的对照分析，其他条目给出初步解读和仍需查证的事实。",
+      "cases_eyebrow": "问题检索",
+      "cases_title": "你想查什么？",
+      "cases_lede": "按关键词、平台或类型筛选。简答可以直接展开，其他问题会带你到相应的专题段落或基础案例。",
       "draft_banner_title": "研究草稿",
       "draft_banner_body": "原文到模型的独立语义复核及法律评估尚未完成。这些观察不是对企业实际行为或缺陷的认定。",
       "technical_path_title": "想查看来源路径？",
@@ -421,8 +422,9 @@
       "chain_replay": "独立重放",
       "record_title": "登记的案例标题",
       "research_excerpt": "专题研究依据",
-      "nav_reports": "公众报告",
-      "nav_rules": "条款索引"
+      "nav_reports": "按专题",
+      "nav_rules": "条款索引",
+      "nav_companies": "按企业"
     },
     "clauses": {
       "clause.activity.exception.legal": {

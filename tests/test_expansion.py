@@ -27,10 +27,11 @@ class ExpansionTests(unittest.TestCase):
         for field in ("agreement_versions", "fragments", "formal_declarations", "approved_public_findings"):
             self.assertEqual(counts[field], baseline[field])
         for locale in site.LOCALES:
-            for name in ("index.html", "cases.html", "sources.html", "china/second-reading.html"):
+            for name in ("companies/taobao.html", "cases.html", "sources.html", "china/second-reading.html"):
                 self.assertIn("A &amp; B", pages[site.route(locale, name)])
-            self.assertIn(site.metric(counts["cases"], site.t(locale, "metric_cases")),
-                          pages[site.route(locale, "index.html")])
+            self.assertNotIn("A &amp; B", pages[site.route(locale, "index.html")])
+            self.assertEqual(pages[site.route(locale, "cases.html")].count('data-level="original"'),
+                             counts["cases"])
 
     def test_more_passages_and_broken_bindings(self):
         evidence = china.load()

@@ -58,6 +58,50 @@
   syncLanguageLinks();
   window.addEventListener('hashchange', syncLanguageLinks);
 
+  const demo = document.querySelector('[data-demo]');
+  if (demo) {
+    const zh = root.lang === 'zh-CN';
+    const pick = (cn, en) => zh ? cn : en;
+    const get = selector => demo.querySelector(selector);
+    const display = (selector, value) => { get(selector).textContent = value; };
+    function compare() {
+      if (demo.dataset.demo === 'notices') {
+        const receipt = get('input:checked').value;
+        const seen = receipt !== 'no';
+        display('[data-receipt]', seen ? pick('已收到', 'Received') : pick('未收到', 'Not received'));
+        demo.classList.toggle('received', seen);
+        display('output', {
+          no: pick('只看发出，可能已经算未响应。若要求收到，证据就还不够。', 'Dispatch alone could count as no response. A receipt requirement would still be unmet.'),
+          yes: pick('短信补上了收悉这一步。两种读法都满足通知条件，平台仍有权决定是否采取措施。', 'The text establishes receipt. Both readings satisfy the notice condition. Action remains discretionary.'),
+          early: pick('如果先前收到的是这次超额的整改通知，后来停收邮件也不改变已经收到的事实。', 'If the earlier notice covered this overage, losing email access later does not undo receipt.')
+        }[receipt]);
+        return;
+      }
+      const value = Number(get('input[type=range]').value);
+      display('[data-value]', value);
+      if (demo.dataset.demo === 'deadlines') {
+        const end = value + 24;
+        const remaining = Math.max(0, 24 - value);
+        display('[data-end]', pick('第 ' + end + ' 月', 'Month ' + end));
+        get('[data-fill]').style.width = (end / 72 * 100) + '%';
+        display('output', pick(
+          '到期时，按最后登录日计算还剩 ' + remaining + ' 个月。若从到期日重新算，还有 24 个月。两者相差 ' + (24 - remaining) + ' 个月。',
+          'At expiry, the login rule leaves ' + remaining + ' months. Restarting leaves 24 months, a difference of ' + (24 - remaining) + ' months.'));
+      } else {
+        display('[data-member]', pick('成员 ', 'Member ') + value);
+        display('[data-payer]', pick('组织者 ', 'Organizer ') + (100 - value));
+        get('[data-fill]').style.width = value + '%';
+        display('output', get('[data-own]').checked ?
+          pick('成员退出后，组织者仍有自己的观看资格。这条路径不依赖本次付款金额。', 'After the member leaves, the organizer has independent access regardless of this payment.') :
+          pick('如果只能靠共享观看，成员退出后，组织者可能失去访问权。改变付款比例，不能单独改变这个结果。', 'If sharing is the only route, access may end when the member leaves. Changing who paid cannot settle that outcome.'));
+      }
+    }
+    demo.addEventListener('input', compare);
+    window.addEventListener('pageshow', compare);
+    compare();
+    demo.hidden = false;
+  }
+
   const library = document.querySelector('[data-library]');
   if (library) {
     const find = selector => library.querySelector(selector);
@@ -65,7 +109,7 @@
     const service = find('select[data-owner]');
     const format = find('select[data-level]');
     const entries = Array.from(library.querySelectorAll('[data-entry]'), node => ({
-      node, text: node.textContent.toLowerCase(),
+      node, text: [node.textContent, node.dataset.keywords].join(' ').toLowerCase(),
       owners: node.dataset.owner.split(' · ')
     }));
     function update() {
@@ -87,10 +131,11 @@
     }
     function revealAnchor() {
       const target = document.getElementById(location.hash.slice(1));
-      if (target && target.matches('[data-entry]') && target.hidden) {
-        clearAll();
-        target.scrollIntoView();
-      }
+      if (!target || !target.matches('[data-entry]')) return;
+      if (target.hidden) clearAll();
+      const answer = target.querySelector('[data-answer]');
+      if (answer) answer.open = true;
+      target.scrollIntoView();
     }
     words.addEventListener('input', update);
     service.addEventListener('change', update);
