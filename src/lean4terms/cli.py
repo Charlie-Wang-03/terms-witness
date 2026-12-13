@@ -35,6 +35,10 @@ def main(argv=None):
     sub.add_parser("doctor")
     lookup = sub.add_parser("lookup", help="trace a document, version, clause or norm to Lean")
     lookup.add_argument("reference")
+    agreement = sub.add_parser("agreement", help="inspect a standalone Lean agreement")
+    agreement.add_argument("reference", help="edition alias, product, namespace or version")
+    agreement.add_argument("--clause", help="source number or @offset")
+    agreement.add_argument("--force", help="filter e.g. duty, claim, permission, ban, power, priority")
     inv = sub.add_parser("inventory", help="inspect retained editions and intersect source ranges")
     inv.add_argument("reference", nargs="?", help="edition path, alias, version ID or source ID")
     inv.add_argument("--clause", help="number, subitem or @character offset")
@@ -80,6 +84,15 @@ def main(argv=None):
     ver = corpus_sub.add_parser("verify")
     ver.add_argument("--mode", choices=("public", "full"), required=True)
     args = parser.parse_args(argv)
+    if args.command == "agreement":
+        from . import agreements
+        try:
+            result = agreements.inspect(args.reference, args.clause, args.force)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        except (ValueError, KeyError, OSError) as exc:
+            print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+            return 3
     if args.command == "inventory":
         from . import inventory
         try:

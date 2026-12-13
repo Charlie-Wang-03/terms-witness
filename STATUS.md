@@ -2,6 +2,12 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Standalone mainland user agreements (2026-12-13)
+
+Started from clean local 8059816. Both retained mainland main agreements now import independently. [Research notes and reproduction](research/inventory/agreements.md) distinguish the 280 body units (269 carrying rules and 11 with explanatory dispositions) from the 1,534 expanded records. These include alternatives, action combinations and descriptive effects. There are 47 external reference positions. Each encoded rule admits an abstract witness. Separate property checks touch 15 Doubao and 13 Douyin body units. The 33 new declarations and five migrated study witnesses passed axiom and declaration dependency checks. None of these counts measures completeness against all legal obligations.
+
+Root clean-20261213T112237144681Z and the index export under artifacts/runs/agreements/public (clean-20261213T112451147291Z) each passed 17 steps and 54 tests. The latter had no source cache. Its two compiled agreement exports matched the full-source run studies-20261213T112339829975Z byte for byte. Separate corpus full and china-platforms-20261213T112349762074Z also passed. In artifacts/runs/agreements/standalone only the 17 agreement files, three shared Lean modules and build metadata were needed to build both entries and run the example. No remote writes or publication. These are draft readings. Independent semantic review, external version bindings, validation of disputed readings and broader property coverage remain open.
+
 ## Agreement inventory (2026-12-13)
 
 Started from clean da131a5 on main. Local source inventory completed for the 77 catalog editions and the archived Microsoft agreement. All 1,329,199 extracted characters are partitioned into 10,964 units. Of 9,457 body units, 1,256 intersect existing selections and 8,201 do not. The 493 source records include overlapping selections and historical context. The [inventory guide](research/inventory/README.md) distinguishes these counts from proof coverage.

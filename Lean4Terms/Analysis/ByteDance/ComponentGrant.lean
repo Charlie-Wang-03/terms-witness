@@ -1,6 +1,7 @@
-import Lean4Terms.Foundations.Semantics
+import Lean4Terms.Corporations.ByteDance.Douyin.CN.UserAgreement.Effective20260220H12e8d0a1.Agreement
 
 namespace Lean4Terms.Analysis.ByteDance.ComponentGrant
+open Lean4Terms.Corporations.ByteDance.Douyin.CN.UserAgreement.Effective20260220H12e8d0a1
 
 -- For each component, test authority for the exact proposed onward use.
 -- H §5(1) supplies no onward grant. Independent authority must be checked separately.
@@ -10,7 +11,7 @@ structure Part where
   independentOnward : Bool
   embeddedOnly : Bool
 
-def authorized (p : Part) : Prop := p.own ∨ p.baseUse
+def authorized (p : Part) : Prop := componentBasis p.own p.baseUse
 def onward (p : Part) : Prop := p.own ∨ (p.baseUse ∧ p.independentOnward)
 def covers (workOnly : Bool) (p : Part) : Prop :=
   authorized p ∧ (onward p ∨ (workOnly ∧ p.embeddedOnly))
@@ -23,10 +24,10 @@ theorem witness :
     let music : Part := ⟨false,true,false,true⟩
     publish [music] true ∧ ¬ publish [music] false ∧ ¬ aiInput [music] ∧
     aiInput [⟨false,true,true,true⟩] := by
-  simp [publish, covers, authorized, onward, aiInput]
+  simp [publish, covers, authorized, componentBasis, onward, aiInput]
 
 theorem strict (xs : List Part) : publish xs false ↔ aiInput xs := by
-  unfold publish covers aiInput authorized onward
+  unfold publish covers aiInput authorized componentBasis onward
   grind
 
 theorem missing (xs : List Part) (h : publish xs true) :

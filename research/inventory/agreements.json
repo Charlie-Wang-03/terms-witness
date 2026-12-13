@@ -1,0 +1,145 @@
+{
+  "B": {
+    "module": "Lean4Terms.Analysis.ByteDance.DoubaoAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "personalLicense": [
+        "art2_11"
+      ],
+      "ownershipAndUse": [
+        "art9_1",
+        "art2_2",
+        "art9_2"
+      ],
+      "taskStages": [
+        "art2_5",
+        "art2_5_2444"
+      ],
+      "sharingAfterPermission": [
+        "art6_1_1",
+        "art6_3_4",
+        "art6_3_1"
+      ],
+      "inheritedException": [
+        "art5_1_2_1"
+      ],
+      "priorityNeedsEvidence": [
+        "paragraph_12856"
+      ],
+      "componentInput": [
+        "art9_3",
+        "inputBasis"
+      ],
+      "feeBound": [
+        "art11_7"
+      ],
+      "feeException": [
+        "art11_7"
+      ],
+      "adultPublisher": [
+        "art12_5"
+      ],
+      "privacyIsNotAnOrganizationalOverride": [
+        "art7_2"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "disclosureDifference": [
+        "art6_3_1",
+        "art6_3_4"
+      ],
+      "disclosureWitness": [
+        "art6_3_1",
+        "art6_3_4"
+      ]
+    },
+    "adapters": {
+      "ByteDance/InputRights": [
+        "inputBasis"
+      ]
+    }
+  },
+  "D": {
+    "module": "Lean4Terms.Analysis.ByteDance.DouyinAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "idleThreshold": [
+        "art3_12",
+        "pastAnniversary"
+      ],
+      "loginWithoutUse": [
+        "art3_12"
+      ],
+      "reminderStages": [
+        "art3_12"
+      ],
+      "closureExceptions": [
+        "art3_11"
+      ],
+      "transferWithoutPosting": [
+        "art10_3"
+      ],
+      "componentOrigin": [
+        "art10_2",
+        "componentBasis"
+      ],
+      "distinctDistribution": [
+        "art4_3_1",
+        "art4_2_1"
+      ],
+      "noGeneralDutyButComplaint": [
+        "art14_4",
+        "art6_2"
+      ],
+      "permanentEnds": [
+        "art12_2"
+      ],
+      "permanentWitness": [
+        "art12_2"
+      ],
+      "adultPublisher": [
+        "art13_2"
+      ],
+      "noticeAndAcceptance": [
+        "art15_1"
+      ],
+      "submissionBridge": [
+        "art10_3",
+        "submissionBasis"
+      ],
+      "destinationBridge": [
+        "art3_7",
+        "art3_9",
+        "syncBasis"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "historyDifference": [
+        "art3_12"
+      ],
+      "historyWitness": [
+        "art3_12"
+      ]
+    },
+    "adapters": {
+      "ByteDance/Reminder": [
+        "pastAnniversary"
+      ],
+      "ByteDance/ComponentGrant": [
+        "componentBasis"
+      ],
+      "ByteDance/BeforePublish": [
+        "submissionBasis"
+      ],
+      "ByteDance/Audience": [
+        "syncBasis"
+      ]
+    }
+  }
+}
