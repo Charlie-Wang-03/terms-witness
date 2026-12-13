@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Agreement inventory (2026-12-13)
+
+Started from clean da131a5 on main. Local source inventory completed for the 77 catalog editions and the archived Microsoft agreement. All 1,329,199 extracted characters are partitioned into 10,964 units. Of 9,457 body units, 1,256 intersect existing selections and 8,201 do not. The 493 source records include overlapping selections and historical context. The [inventory guide](research/inventory/README.md) distinguishes these counts from proof coverage.
+
+The mainland ByteDance group has 62 retained versions across 11 product entries. Existing ranges touch 1,012 of 6,636 body units. The two main agreements have 318 draft reading notes including headings and dates. Existing ranges touch 6 of 135 Doubao and 31 of 145 Douyin body units. Other editions have structural inventory only. No new Lean results or independent semantic review. Open work includes resolving external references, validating suspect numbering against page layout, and checking individual permissions, exceptions and obligations against actual model dependencies.
+
+Root public gate clean-20261213T105808046308Z and cache-free index export clean-20261213T105954154865Z under artifacts/runs/inventory/public both passed 17 steps including 51 tests. Metadata-only Markdown reports matched byte for byte. Local full-source studies-20261213T105857966144Z verified the inventory against retained sources, corpus full passed for its six editions and china-platforms-20261213T105900626252Z passed. The local reader round trip and eight lookup checks are logged in artifacts/runs/inventory/verification.json. The private captures and offline reader remain excluded. No push, deployment, third-party rights clearance or publication approval for this work.
+
 ## Main branch consolidation and publication review (2026-12-13)
 
 The maintainer authorized consolidation, push and manual Pages deployment of the research drafts and technical package. The sole remote branch was main at dabc4e5. All 16 other local tips were ancestors of or identical to eacb50b. Main fast-forwarded across the four research commits without rewriting history. Retire only verified merged local branch names after checking the published revision and site.

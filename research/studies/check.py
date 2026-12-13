@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from lean4terms import china, history, studies  # noqa: E402
+from lean4terms import china, history, inventory, studies  # noqa: E402
 from lean4terms.corpus import digest, extract, load_versions, rule_source  # noqa: E402
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -272,6 +272,10 @@ def main():
                full_source=args.full_source, exit_code=1)
     try:
         paths = [Path(__file__).resolve(), ROOT / "src/lean4terms/studies.py",
+                 ROOT / "src/lean4terms/inventory.py", ROOT / "src/lean4terms/partition.py",
+                 ROOT / "research/inventory/profiles.json",
+                 *(ROOT / "data/sources").glob("*.json"), *(ROOT / "data/clauses").glob("*.json"),
+                 *(ROOT / "data/findings").glob("*.json"),
                  ROOT / "src/lean4terms/history.py", ROOT / "lean-toolchain", ROOT / "lakefile.toml",
                  ROOT / "research/china-platforms/evidence.json", *HERE.rglob("*.json"),
                  *(ROOT / "data/versions").glob("*.json"), *(ROOT / "corpus").rglob("*.json"),
@@ -284,6 +288,7 @@ def main():
                               if i.get("supplements")}
         names = check_links()
         log["history"] = history.check(args.full_source)
+        log["inventory"] = inventory.audit(args.full_source)
         check_lean(names, folder, log)
         spans = {(rule_source(r["id"]), r["start"], r["end"]) for r in rules.values()}
         log["counts"] = dict(rules=len(rules), spans=len(spans), analyses=len(studies.ANALYSES),

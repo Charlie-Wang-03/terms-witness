@@ -1,0 +1,23 @@
+{
+  "version": "trae-renewal-cn-51afb20632141f94",
+  "text_sha256": "90663d0cc3e62096e6abcc348866bac3bca5fbaa5e921ac0cd3f2600aa6aaf88",
+  "length": 1899,
+  "binding": "2b6a4dbfc3079976e8c096c745c75393b759998bba4a04b498fb40d6149cf2d7",
+  "rows": [
+    [0, 467, "chrome", "", 0, "ceb36c5a8401ff7b3238371ad05ab8e413d968f93006dbbd414e27cf14da9e17"],
+    [467, 629, "paragraph", "", 0, "df7826f2d6a011a3bab9bf56e58d1bc25f283581c07522fa81876e179756c464"],
+    [629, 636, "paragraph", "", 0, "5109b2897dfdeacd4fd6ec05bd3449e6f29b71392b8337c04dd75b0fd49659c2"],
+    [636, 734, "paragraph", "", 0, "8f6982b90e3a32f6b944fa41c6be2b7eea326685e1b87f84dbea80106c24bb3b"],
+    [734, 1000, "paragraph", "", 0, "4bf30be83b8ba2b26ebbe1b8a010506943d6eb4c1687dc6301d646c803ae926d"],
+    [1000, 1205, "paragraph", "", 0, "f044d931f4a2dc41f95c71d591d90925cae8c2033fdda771d7eaa4718c65313a"],
+    [1205, 1256, "paragraph", "", 0, "2f9336408a8bc63f9ef2e860be5f742e1f6657125d39f182cc814ae973ebfda1"],
+    [1256, 1384, "paragraph", "", 0, "6c880c3747ee3524455800df02eb8ab0823fc850a16b5c4b1a549e89688b56e0"],
+    [1384, 1553, "paragraph", "", 0, "1922bf96dce2f9a0f12e80ce75b419539d3c506b0cdb28d3aece208e06b47d58"],
+    [1553, 1612, "paragraph", "", 0, "f32670cd8888d6f8b762caad1092c5d291714bef26ed04e6887480617ed258c1"],
+    [1612, 1630, "paragraph", "", 0, "1937fbfdb898a7e3c61abe84cf0ff55d29178d0e1673b99804d3f65d0d42208e"],
+    [1630, 1715, "item", "a.", 0, "11d70a32803e46280ab223beae2a9c8be7f4384a89318ee245bcc545531a8bd7"],
+    [1715, 1786, "item", "b.", 0, "0a09b83ae338cf49025e9d43a218b0fd2ddaf3b8058b2156f238286093f19b70"],
+    [1786, 1853, "paragraph", "", 0, "975cbe99100b2f48b3cb73ad128f398bef2765882aaf1ac4d4efdf1763e7d411"],
+    [1853, 1899, "chrome", "", 0, "70bb20e1d86e2c0b4545e370373a76dbc4b3af3d9fefea33e1aafedec8182995"]
+  ]
+}

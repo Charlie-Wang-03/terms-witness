@@ -1,0 +1,28 @@
+{
+  "version": "doubao-memory-cn-45ee59cebfebfa96",
+  "text_sha256": "002d9c4113ca0f97c07d4b68fd1fdd3c52ee6c0ee05280c03e834b64f785466c",
+  "length": 1563,
+  "binding": "8e592c7e4fa1ffa961f40eab478bf81275f341c0df2c4dde5bd6b607e0b2a34e",
+  "rows": [
+    [0, 8, "paragraph", "", 0, "2a56607bf50c0b80ce851f6d1594680cf66737849c3dfb274def631d1f92ad10"],
+    [8, 16, "heading", "", 0, "2a56607bf50c0b80ce851f6d1594680cf66737849c3dfb274def631d1f92ad10"],
+    [16, 149, "paragraph", "", 0, "9653203dd30006c6c74334ce0d8448d7d3b65a7a268588b79aeea43f39c09ce2"],
+    [149, 227, "paragraph", "", 0, "6792300ecba13306e5c1a4ac80094a927f441c7356d411b06492d85c82c36ee0"],
+    [227, 242, "number", "1.", 0, "c4b684481023ae36abece906f09b3d07bd2c7d20ee1d1c053c4b4a4f3a289687"],
+    [242, 452, "paragraph", "", 0, "f20ec05dbbfe4f5266a4dd472ebd2712f15064ed85db913aa8d6d74b96437f74"],
+    [452, 581, "paragraph", "", 0, "8599e744297948f909881c4ae21fbeeb0c5fd2c10611ffe212228294db72d00a"],
+    [581, 656, "paragraph", "", 0, "53a9001b6c4959154dbdbd7b46cb1d984eb4b7a1bc965ad21e55ccb3c69fe4eb"],
+    [656, 670, "number", "2.", 0, "f4184b723c8f48c8e89842cbcd93c4f855ae618f873692f0f2e907197135c161"],
+    [670, 792, "paragraph", "", 0, "ba0b48ea6d64b9debb63738d004acf5e95baff470d602ad7605d12c8b2a1341b"],
+    [792, 878, "paragraph", "", 0, "f2add1252baeacf67c71134091a1cc194def2320a990ce93fdf295029349a019"],
+    [878, 895, "number", "3.", 0, "5b2bc54a82a9f88c92f60acf96b73c49a372918310c74cdf22ab41d6069b90b0"],
+    [895, 1014, "paragraph", "", 0, "923de49e7df30ce6b3a3fe5940d61b3985853ba48ca9c66d0955b38c070dcf29"],
+    [1014, 1024, "number", "4.", 0, "9d3372db60f20313841c3710998242aa2b86009941e74d7e05d3f355476a66ac"],
+    [1024, 1054, "paragraph", "", 0, "d12e060aee06baa01f2009fc8791c1c026353e100ec33cada5337fd33ce4612c"],
+    [1054, 1206, "item", "(1)", 0, "488edbace83773771fbadbad4fb0c5c5051def7b2e6ff6bde7737fa3a3330852"],
+    [1206, 1289, "item", "(2)", 0, "0bacb6b297529ca26eb848b6f743cb5a9c39300fceeffdaa0a13b308aa22e92d"],
+    [1289, 1450, "paragraph", "", 0, "d914c3cac288062a34f5e13ea1519ff19ae5f907732ada663e06b586ccb49e45"],
+    [1450, 1459, "number", "5.", 0, "94d87e27ba81ed011f89222d6ee156865e50fbd9d20b2198f2b4df4b8ba09b31"],
+    [1459, 1563, "paragraph", "", 0, "25c6525f7c6edf6847b636b2b4cf20ef6b0bbcaedf7a5bfec6c01457eea47413"]
+  ]
+}

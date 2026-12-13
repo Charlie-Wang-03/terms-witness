@@ -35,6 +35,15 @@ def main(argv=None):
     sub.add_parser("doctor")
     lookup = sub.add_parser("lookup", help="trace a document, version, clause or norm to Lean")
     lookup.add_argument("reference")
+    inv = sub.add_parser("inventory", help="inspect retained editions and intersect source ranges")
+    inv.add_argument("reference", nargs="?", help="edition path, alias, version ID or source ID")
+    inv.add_argument("--clause", help="number, subitem or @character offset")
+    inv.add_argument("--unselected", action="store_true", help="only body units without a source range")
+    inv.add_argument("--check", action="store_true", help="omit the edition list")
+    inv.add_argument("--full-source", action="store_true", help="compare against local captures")
+    inv.add_argument("--regenerate", action="store_true", help="rebuild outlines from local captures")
+    inv.add_argument("--reader", action="store_true", help="write a private offline reader to .cache")
+    inv.add_argument("--markdown", action="store_true", help="print the metadata-only review sheet")
     analyze = sub.add_parser("analyze", help="search typed rulebooks and verify finite certificates in Lean")
     analyze.add_argument("--check", action="store_true", help="print the summary and local artifact path")
     analyze.add_argument("--replay", metavar="RESULTS", help="recompute and compare a saved results.json")
@@ -71,6 +80,15 @@ def main(argv=None):
     ver = corpus_sub.add_parser("verify")
     ver.add_argument("--mode", choices=("public", "full"), required=True)
     args = parser.parse_args(argv)
+    if args.command == "inventory":
+        from . import inventory
+        try:
+            result = inventory.query(args)
+            print(result if args.markdown else json.dumps(result, ensure_ascii=False, indent=2))
+            return 0
+        except (ValueError, KeyError, OSError) as exc:
+            print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+            return 3
     if args.command == "analyze":
         from . import analyzers
         try:

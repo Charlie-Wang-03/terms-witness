@@ -1,0 +1,30 @@
+{
+  "version": "coze-brandtransition-cn-2b0ffa25114e3a48",
+  "text_sha256": "4aef4f2e1e3be90b31ea6ad24d0c1b77a731444555935d71a5d64ef0b12b96ad",
+  "length": 1606,
+  "binding": "d76ef7dee8aec4b46207a61ed59a7ad0df8bbbc830ada09bce202ca6e979a3b8",
+  "rows": [
+    [0, 527, "chrome", "", 0, "b644b6dc07b8cbc476376dfa7bf497f0871e366c14f9aefed3d609c10340ac92"],
+    [527, 584, "number", "12", 0, "f8a0487d172aaa9ac55a0024b9b9a95082d9d9225442ea4ee54ccea67caeb91e"],
+    [584, 700, "paragraph", "", 0, "bac3b92d9769e0ccda8fe59e0f11002ce1db675cb7d6205ed22d132f7b1a3847"],
+    [700, 734, "paragraph", "", 0, "5a3d49c2f10be91e0bd646132249436cd8447f9939116dfc467bf628390380c5"],
+    [734, 745, "heading", "一、", 0, "347ad50def3fac852efc1ddee6b994217c0a85beb2bd6dba70d7dd39afb0719c"],
+    [745, 766, "paragraph", "", 0, "e90fd342ba93d77e696920cf6cb84742b57e7d869438d0c2097266cd536b21e4"],
+    [766, 854, "paragraph", "", 0, "4fab399d46dbdbe6addd4cb4ad53bc3167a2f830bb616619405f262e23030088"],
+    [854, 865, "heading", "二、", 0, "5b2ecfb2db87749ad45ac299b60907616b4d9fb339e974d82ffcb20dee841582"],
+    [865, 901, "paragraph", "", 0, "e9fc8413cb7533e6ce8bab7a82f2df37f19ac0f5f4cfc218307fcfbc988676f0"],
+    [901, 1001, "item", "", 1, "bb6651d25e4e5ff39d748e2aec5b6a9913c54c9e96f6d84cb4ef603aae30b741"],
+    [1001, 1055, "item", "", 1, "11bfa6637f77ee2bbd0a2a1c1e2cef87607764e37d5ae8edf16500ab62963388"],
+    [1055, 1111, "item", "", 2, "85c85e07917fed310f00dd295a65f15a972431fb54952de310e2bae394f4cf21"],
+    [1111, 1196, "item", "", 2, "79a278cb66a81596dd4ad73e2fcc4930b59d13b9718ff4b468460c1292453449"],
+    [1196, 1206, "heading", "三、", 0, "2297d4e5b5321aa2c6648b33c919fe4f88d3617eb41ee2846ca4eb5a0a16529a"],
+    [1206, 1270, "paragraph", "", 0, "ec00a15c1ec76cecd3fec3b5605b84b553fa60c38fdd9ef4a12cfbb4cc4981a4"],
+    [1270, 1282, "paragraph", "", 0, "d1e4e33adb923af4d6fa3c98a1b4c7a56a495a24b70d4e9d2c8f19cd85070861"],
+    [1282, 1313, "item", "", 1, "aca2c956e5db88973c8cf726898520c20009452b32f03da6154022d9789a8ad0"],
+    [1313, 1354, "item", "", 1, "84cd6cb085cb277f50748efe59469b47f37039c08d4997239402c9f26138ede7"],
+    [1354, 1462, "paragraph", "", 0, "f1e4e7140104688af39e2a1e749bfc49242486607109b67daccd20956292398d"],
+    [1462, 1495, "paragraph", "", 0, "eca680349af10f68b5bb3c6aba4b86a59c0841d791c31645b2b5eac34c4ab47e"],
+    [1495, 1518, "paragraph", "", 0, "666abe1974936ebdcab13bec0b529049ea629224c81ec644c2c96665b978ce25"],
+    [1518, 1606, "chrome", "", 0, "fb7e7c9cce72206c29b12f8d40c595f03d1c6cfda946c1e8eb80ba89a6e976ea"]
+  ]
+}

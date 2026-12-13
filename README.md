@@ -4,6 +4,8 @@
 
 [版本目录](research/studies/catalog.json) · [证据与模型指南](research/studies/README.md) · [企业规则](Lean4Terms/Corporations) · [分析与证明](Lean4Terms/Analysis)
 
+[协议全文盘点](research/inventory/README.md) · `uv run lean4terms inventory D --unselected` 列出抖音主协议中旧选段尚未触及的正文。可按条号、字符位置或证据编号反查。
+
 [通用分析器与重放指南](research/studies/analyzers.md) · `uv run lean4terms analyze --check` 检查规范冲突、目标可达性、共同履行及授权传递。
 
 [字节跳动产品组合研究](research/studies/matrix/README.md) 沿账号、交易、内容与数据四条路径，检查身份迁移、扣款顺序、分发许可和删除范围。美国版单列。
