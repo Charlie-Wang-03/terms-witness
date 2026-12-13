@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Cross-store research (2026-12-13)
+
+Started from clean `d21789e` on `codex/cross-store-research`. The user authorized push and deployment of research drafts, models and verification metadata, with no public comments.
+
+- **Research.** Added Steam, Epic Games and PlayStation. Seven US English documents provide 45 rule notes for seven comparisons and 28 new Lean claims. The [study](research/phase2/stores.md) separates refund clocks, time categories, actors, channels and spendable credit. In the gift example the store announcement resolves prior ownership. A conflict over silent expiry or pre-acceptance removal depends on equating the sender and original-method routes. The two supplementary Epic articles were readable online but local downloads returned HTTP 403. Their text was not archived or included in full verification. No transactions or interface outcomes were observed. Independent semantic review and legal assessment remain open.
+- **Verification.** From the repository root, `python scripts/clean_gate.py` passed all 16 steps including 35 tests in `artifacts/runs/clean-20261213T070330460435Z`. Local corpus verification passed in `artifacts/runs/release-20261213T070344973699Z`. The frozen offline `research/phase2/check.py --full-source` run verified 13 captured documents, 166 ranges, the historical comparison and 76 Lean declarations across 22 models in `artifacts/runs/phase2-20261213T070353399511Z`. The 39-question study remains separate from formal registry totals. Edge checked both languages, 320–1366 px, four beta-time inputs, expanded proofs, source links, search and review navigation.
+- **Publication.** Checked 21 prior commits, 203 tracked files, ignored and untracked paths, 75 site files and reuse of third-party materials. Publish original analysis, models, official links and metadata only. No new third-party excerpts or full responses. Local audit and hosting receipts belong in `artifacts/runs/store-study-20261213/`. Check the pushed revision and manual deployment separately. Priority evidence is a documented refund destination for an expired gift and an expiry date for returned reward credit.
+
 ## Agreement history (2026-12-13)
 
 Started from clean `7a13269` on `codex/agreement-history`. The user authorized pushing research drafts and verification metadata and deploying Pages, with no public comments.

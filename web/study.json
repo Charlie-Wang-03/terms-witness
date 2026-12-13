@@ -1,6 +1,76 @@
 {
   "en": {
     "questions": {
+      "Q33": {
+        "question": "Can two hours of beta testing block a pre-release refund?",
+        "analysis": "The tests differ exactly when non-beta time is below 120 minutes but total recorded time reaches 120.",
+        "follow_up": "Check whether beta and purchase share a record and whether the label survives testing.",
+        "story": [
+          "A PC pre-order has 120 recorded minutes, all beta testing. Steam excludes beta testing from its time limit. Epic explicitly requires less than two hours for beta versions.",
+          "Epic also lets buyers refund self-refundable pre-orders at any time before release. Does that refer only to the calendar? Treating it as a waiver of runtime changes the result.",
+          "On one eligible PC pre-order with disjoint minutes, 119 beta minutes pass both tests. At 120 ordinary early-access minutes neither passes. State that the calendar and runtime tests both apply and show the counted minutes. Steam may examine out-of-policy requests. Product bans, abuse and purchases elsewhere need separate checks. Epic general terms exclude the Store."
+        ]
+      },
+      "Q34": {
+        "question": "Does paying thirteen days early leave fourteen days after release?",
+        "analysis": "Release age under 336 hours and payment age over 336 separate the clocks even under opposite endpoint assumptions.",
+        "follow_up": "Verify payment, release, main preload, faults and how days are counted.",
+        "story": [
+          "You paid thirteen days before Friday’s noon release. At noon on Sunday, the game has been out for two days, but you paid fifteen days ago. Nothing has downloaded.",
+          "Steam and Epic start their pre-order windows at release. This PlayStation order uses payment. Even on Friday night, an automatic preload of the main game can matter.",
+          "The PlayStation policy gives earlier orders paid more than fourteen days ahead a pre-release route. For later orders, display time remaining at release as fourteen days less the lead time. Check the branch before subtracting. Exactly fourteen days depends on endpoint convention. Model hours are illustrative. Streaming counts, while an extra is distinct from the main product."
+        ]
+      },
+      "Q35": {
+        "question": "Who starts a gift refund and who gets paid?",
+        "analysis": "A silent expiry or pre-acceptance delisting without decline or duplicate ownership gives incompatible readings if every automatic return to the sender must use the original payment method.",
+        "follow_up": "Check whether expiry counts as decline, how delisting is handled and what happens when the original route works and no alternative was agreed.",
+        "story": [
+          "A friend redeems a Steam gift and plays for 50 minutes. Within the ordinary window the recipient initiates the refund, while the original buyer receives it.",
+          "Epic allows the recipient to decline. But what if the friend does nothing? The help page promises an automatic refund after fourteen days unclaimed. The policy’s list for automatic return to the payment method does not name expiry.",
+          "A store announcement confirms returns for prior ownership. Support also names removal before acceptance. Distinguish who receives the return from the route used. The policy favors the original method when possible and allows agreed alternatives. A separate route is logically possible, not proven available. List expiry and removal expressly in the gift rule. The proof shows the four cases can then be handled consistently. A Steam gift already redeemed is a different state."
+        ]
+      },
+      "Q36": {
+        "question": "Can you get a refund one day after the first charge?",
+        "analysis": "Trial time reduces the paid window. Steam tests both games and benefits even within the first 48 hours.",
+        "follow_up": "Identify the control used, trial acceptance time and benefits consumed.",
+        "story": [
+          "A seven-day PlayStation trial consumes half the initial fourteen days. A day into billing you can still request a refund. Use may reduce the amount. Stopping future payments normally keeps the subscription until the next due date.",
+          "For renewable Steam subscriptions, using a discount can defeat the unused-cycle test a day after renewal even without playing. Switching off renewal does not erase that use.",
+          "Sony section 8.11 reserves permitted access. The policy describes continuation when stopping future payments. Steam also distinguishes ending access from a separate request. Test a hypothetical fifteen-day trial against an unused Steam cycle at hour 24. Display the initial window remaining after trial and separately label the end of access. Exact endpoints are left open."
+        ]
+      },
+      "Q37": {
+        "question": "Can an untouched wallet top-up be refunded?",
+        "analysis": "Applying a deposit restriction to goods loses exactly those product opportunities where the item qualifies and the deposit does not.",
+        "follow_up": "Verify channel, usage of that deposit, product labels and mandatory exceptions.",
+        "story": [
+          "Yesterday you added funds directly on Steam and spent none. Reading only the no-refund wording misses the referral to the refund policy. Untouched Steam purchases of funds have a fourteen-day request window.",
+          "PlayStation explicitly excludes ordinary cancellation of top-ups. Epic distinguishes the balance itself from an eligible product bought with that balance.",
+          "Steam section 3.C refers to 3.I, which directs readers to the refund policy. On PlayStation 8.5 preserves policy exceptions but the wallet paragraph still excludes cancellation. Epic EULA section 9 is general. We test the published operational route separately without assuming a legal priority. Ask which object is being returned before applying the relevant conditions."
+        ]
+      },
+      "Q38": {
+        "question": "Can you spend returned rewards on the cheaper game?",
+        "analysis": "Under a real price cut, the modeled shortfall is positive exactly when the new price is positive and the original credit expired without an effective extension.",
+        "follow_up": "Check actual credit expiry, extensions, sale duration and mixed payment allocation.",
+        "story": [
+          "You bought a game entirely with Epic Rewards near expiry. The price falls from 20 to 15. You qualify and receive 20 back in rewards, but the original rewards expired before the return.",
+          "If expired credit is unspendable and no extension is granted, the cheaper purchase still needs 15. A usable extension removes the gap. This does not show Epic denied one.",
+          "Steam and Epic describe qualifying sale repurchases without treating them as abuse. PlayStation requires independent eligibility. Neither a sale nor the absence of abuse alone qualifies an order. Epic section 11.2 distinguishes previously spent rewards from rewards earned on this transaction. Guarantee validity through a real repurchase opportunity. The proof holds price and stock fixed and models no cap overflow or cash value."
+        ]
+      },
+      "Q39": {
+        "question": "Can you return a bundle if each game is under two hours?",
+        "analysis": "Separate counters miss exactly the pairs where each is under 120 minutes but their sum is at least 120.",
+        "follow_up": "Verify bundle type, transfers, refund labels, restricted consumables and fault exceptions.",
+        "story": [
+          "The first game has 70 minutes, the second 50. Each is under two hours. Together they reach the strict limit for Steam bundles and Epic pre-purchase bundles containing released games.",
+          "Change 50 to 49 and the time check passes. PlayStation promotional digital bundles can instead fail as soon as any component starts downloading or streaming, even before play.",
+          "Steam requires no transfers. Epic requires an eligible label. Assume a covered two-item order and check any checkout exclusions separately. For PlayStation assume the fourteen-day window and no faults. Display remaining combined time after the first item with a strict comparison. No rounding or simultaneous-use rule is inferred."
+        ]
+      },
       "Q01": {
         "question": "Can Taobao serve notice after taking back the account?",
         "analysis": "A message can count as delivered even if the reader can no longer sign in, provided the inbox still accepts mail.",
@@ -237,6 +307,51 @@
       }
     },
     "rules": {
+      "S01": "Ordinary games use a two-week purchase window and less than two hours played.",
+      "S02": "Requests outside the usual rules may still be considered.",
+      "S03": "The fourteen days start at release. Early and advance play count toward two hours, except beta testing.",
+      "S04": "For unplayable pre-orders, requests can be made before release. The standard window starts at release.",
+      "S05": "Steam-purchased wallet funds can be submitted for refund within fourteen days if untouched.",
+      "S06": "Within 48 hours of purchase or automatic renewal, the current cycle must be unused. Playing or using benefits such as discounts counts.",
+      "S07": "Cancellation stops renewal and keeps access through this billing cycle.",
+      "S08": "Combined use must be under two hours with no transfer. Check the checkout notice for restricted items.",
+      "S09": "For a redeemed gift the recipient initiates within the ordinary limits and the original buyer gets the money.",
+      "S10": "Abuse can stop refunds. A purchase just before a sale followed by a refund request and immediate discounted repurchase is not treated as abuse.",
+      "S11": "Outside purchases and a VAC ban on the game exclude the Steam route.",
+      "V01": "The wallet no-refund rule expressly defers to section 3.I.",
+      "V02": "The agreement directs refund requests to the refund policy and preserves statutory rights.",
+      "V03": "Stopping use, closing the account or asking to end access does not itself earn a refund.",
+      "E01": "Epic checkout is covered. Purchases elsewhere follow the actual point of sale.",
+      "E02": "Labels distinguish self-service, support and ineligible purchases. Gifts are listed as non-refundable.",
+      "E03": "Refundable PC or Mac orders use fourteen days from purchase or release for pre-orders, with recorded runtime under two hours.",
+      "E04": "Product bans and violations exclude refunds. Abuse may also disqualify a request.",
+      "E05": "Self-refundable pre-orders have a pre-release route. Standard terms apply after release and some orders lack self-service.",
+      "E06": "Early access and beta versions require under two hours recorded.",
+      "E07": "Pre-purchase bundles with released games require a refundable label and under two hours across products. Check consumables.",
+      "E08": "A still-eligible recent purchase may be refunded and immediately repurchased at the sale price without counting as abuse.",
+      "E09": "The sender cannot request a refund. Decline triggers a return. Automatic return to the payment method requires decline or ownership with inability to accept.",
+      "E12": "Refund to the original payment method when possible. Another method may be agreed.",
+      "E10": "Eligible purchases paid from the balance can be refunded. Balance itself is generally non-refundable and cannot be cashed out.",
+      "E11": "Rewards return to the rewards balance. Extending expired rewards is discretionary.",
+      "L01": "The general no-refund language preserves express exceptions in the agreement and legal requirements.",
+      "L02": "Unused rewards normally expire after 25 months. Separately deposited user funds do not expire.",
+      "L03": "Refunds paid back in rewards carry a discretionary expiry extension.",
+      "L04": "A separate fourteen-day rule addresses rewards earned by a purchase, distinct from spending prior rewards.",
+      "K01": "General Epic terms expressly exclude the Epic Games Store.",
+      "N01": "Wallet deposits are non-refundable and non-transferable except where required by law.",
+      "N02": "Final sale is subject to the agreement and current cancellation policy.",
+      "N03": "Charged at order, with parts potentially unavailable until release.",
+      "N04": "A price drop does not confer a refund unless the purchase independently qualifies.",
+      "N05": "Subscription cancellation ends access subject to permission from PlayStation.",
+      "N06": "Trials convert unless otherwise stated. Cancel before expiry to avoid the charge.",
+      "C01": "Within fourteen days and before download or streaming starts, with a fault exception.",
+      "C02": "For untouched main content, payment more than fourteen days early gives a pre-release route. Otherwise count fourteen days from payment.",
+      "C03": "Starting the main download, including preload, or streaming closes the ordinary route. Check faults and automatic downloads separately.",
+      "C04": "Within fourteen days no component may have started downloading or streaming. Faults are separate.",
+      "C05": "An initial fourteen-day request window permits use but may involve a proportional deduction.",
+      "C06": "The fourteen days start at trial order acceptance and include the trial.",
+      "C07": "Stopping future payments keeps the subscription until the next due date and does not refund past charges.",
+      "C08": "Wallet top-ups cannot be cancelled or refunded under this policy.",
       "T01": "Alibaba platforms include the Taobao family and other named services. The list is open.",
       "T02": "Applicable supplementary agreements have equal effect.",
       "T03": "Each user may use one Taobao account.",
@@ -387,6 +502,51 @@
   },
   "zh-CN": {
     "rules": {
+      "S01": "普通游戏，购买后两周内且游玩不足两小时，进入常规退款范围。",
+      "S02": "常规条件不满足，仍可申请，平台会查看，不保证批准。",
+      "S03": "发售前购买，十四天从发售开始，抢先或提前游玩计时，Beta 测试除外。",
+      "S04": "预购且发售前不可玩，发售前可随时申请，发售后按常规时限。",
+      "S05": "通过 Steam 购买的钱包资金，购买后十四天内且整笔未使用，可以申请退款。",
+      "S06": "首次购买或自动续费后 48 小时内，本周期未用过订阅才能按这条申请。玩过游戏或用过折扣都算使用。",
+      "S07": "取消有效订阅，停止自动续费，本周期结束前仍可访问。",
+      "S08": "整包退款，未转移任何项目且合计使用不足两小时，特殊不可退项目另查结账提示。",
+      "S09": "礼物已兑换，仍受常规十四天和两小时限制，由收礼人发起，款项退给原购买人。",
+      "S10": "Valve 可因疑似滥用停止提供退款。促销前刚买，申请退款后立即以折扣价重买，不算滥用。",
+      "S11": "Steam 不退站外购买。某款游戏受 VAC 封禁会失去该游戏的退款资格。",
+      "V01": "钱包充值，不退不转的一般规则明确保留第 3.I 条。",
+      "V02": "第 3.I 条把申请引向退款政策，另保留法定权利。",
+      "V03": "停止使用、销户或要求终止访问，本身都不产生退款资格。",
+      "E01": "商店购买，限 Epic 结账，外部支付按实际购买渠道处理。",
+      "E02": "商品标注，区分自助可退、可退和不可退，礼物购买通常不走主动退款。",
+      "E03": "可退或自助可退的电脑产品，购买后十四天，预购从发售算，记录的运行时间须不足两小时。",
+      "E04": "被相关产品封禁或违反其条款会失去退款资格。认定滥用也可能影响退款。",
+      "E05": "标为自助可退的预购，发售前可自助申请，发售后按常规处理，另有反滥用限制。",
+      "E06": "预购的抢先或测试版本，记录的运行时间须不足两小时。",
+      "E07": "含已发售游戏的预购包，需有可退标记且所有产品合计运行不足两小时，含消耗品时查标记。",
+      "E08": "近期购买降价且仍符合退款条件，可退后立即重购，不视为滥用。",
+      "E09": "送礼人不能主动申请。自动退至支付方式的条件列有拒收和已拥有且无法接受。拒收会触发退款。",
+      "E12": "可行时按原支付方式退款，也可协商以其他方式退回。",
+      "E10": "使用账号余额，商品符合条件可以申请，余额本身通常不退且不可兑现金。",
+      "E11": "奖励金支付的产品获退款，退回奖励余额，原奖励已到期时可酌情延期。",
+      "L01": "支付与协议终止，一般不退，保留协议明示及法律要求的例外。",
+      "L02": "未使用的奖励金，未另说明时自赚取后二十五个月到期，用户另存的款项不过期。",
+      "L03": "奖励付款商品已获退款，款项回到奖励账户，延长到期日由平台决定。",
+      "L04": "因购买赚得的奖励，另有十四天限制，须与用旧奖励支付商品区分。",
+      "K01": "Epic 通用服务条款明确排除游戏商城。",
+      "N01": "钱包充值，除法律要求外不退不转。",
+      "N02": "商店购买，一般不退，明确保留协议及现行取消政策例外。",
+      "N03": "预购或组合包，下单时收费，部分产品可能到发售才可用。",
+      "N04": "购后降价本身不产生退款资格，另行符合取消政策的除外。",
+      "N05": "订阅取消后通常不能再访问订阅内容，平台允许继续访问的除外。",
+      "N06": "试用期满，未另约定时转付费，避免扣款须提前取消。",
+      "C01": "普通数字游戏，十四天内且未开始下载或串流，故障另计。",
+      "C02": "主产品未开始下载或串流时，提前超过十四天付款的限发售前取消。提前十四天以内付款的从付款算十四天。",
+      "C03": "主产品开始预载、下载或串流会影响退款，故障除外。留意自动下载，附赠内容和主体分开看。",
+      "C04": "数字促销组合包，十四天内，任一部分已开始下载或串流即不适用常规退款，故障另计。",
+      "C05": "首次订阅，初始交易十四天内可申请，使用后可能按比例扣减。",
+      "C06": "试用转付费，十四天从接受试用订单开始，试用占用期限。",
+      "C07": "关闭未来扣款，持续到下次付款到期，此操作本身不退已付款。",
+      "C08": "根据商店取消政策，钱包充值不可取消或退款。",
       "T01": "认定登录活动时，阿里平台的范围还包括 1688 等服务，列举并未穷尽。",
       "T02": "适用的补充协议也属于双方约定，和主协议具有同等效力。",
       "T03": "每位用户限用一个淘宝平台账户。",

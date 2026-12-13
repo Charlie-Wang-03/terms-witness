@@ -84,6 +84,17 @@
     const get = selector => demo.querySelector(selector);
     const display = (selector, value) => { get(selector).textContent = value; };
     function compare() {
+      if (demo.dataset.demo === 'refunds') {
+        const beta = Number(get('input').value);
+        const early = 120 - beta;
+        display('[data-value]', beta);
+        display('[data-early]', early);
+        display('output', early < 120
+          ? pick(`Steam 计 ${early} 分钟，未到上限。Epic 计 120 分钟，刚好不满足“不足两小时”。`,
+                 `Steam counts ${early} ${early === 1 ? 'minute' : 'minutes'}, under the limit. Epic counts 120, missing the strict cutoff.`)
+          : pick('两边都计 120 分钟，均未通过时长检查。', 'Both count 120 minutes. Neither passes the time check.'));
+        return;
+      }
       if (demo.dataset.demo === 'notices') {
         const receipt = get('input:checked').value;
         const seen = receipt !== 'no';

@@ -20,7 +20,9 @@ The question library searches the study and the six original cases together. In-
 
 **[微软协议换版试算](https://charlie-wang-03.github.io/terms-witness/zh-CN/versions.html)** · [Compare the 2025 and 2026 editions](https://charlie-wang-03.github.io/terms-witness/versions.html). Try the same redemptions against two annual limits. The [comparison notes](research/versions/README.md) explain how to trace an affected question or screen a later local snapshot.
 
-**[六份协议交叉研究 · 中文研究稿](research/phase2/README.md)** supplies the three public-facing draft reports. The website presents its 32 questions, including 15 modeled scenarios, and 146 rule notes separately from the six original cases. The study has its own evidence checks and remains outside the registry and coverage totals below.
+**[没玩满两小时，为什么还退不了？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/refunds.html)** · [Digital refunds](https://charlie-wang-03.github.io/terms-witness/reports/refunds.html). Compare Steam, Epic Games and PlayStation on beta time, preloading, bundles, gifts, subscriptions, wallet deposits and expiring refund credit. The [study notes](research/phase2/stores.md) link seven captured documents and distinguish two additional online sources for the gift example.
+
+The [first six documents](research/phase2/README.md) and the store study feed four thematic reports. The site presents 39 questions, including 22 modeled scenarios, and 191 rule notes separately from the six original cases. These studies have their own evidence checks and remain outside the registry and coverage totals below.
 
 The [generated report](reports/implementation.md) and `uv run tw coverage` give combined totals and separate counts for the formal registry and [China platform research](research/china-platforms/README.md). A case can share sources and models with other cases. Shared versions and declarations count once within their collection. Coverage describes selected passages only. China drafts remain outside the approved findings list.
 
@@ -38,6 +40,8 @@ python scripts/clean_gate.py --require-no-private-cache
 This is the same public acceptance entry point used by CI. After the initial dependency install, it runs offline, checks source metadata and structured records, regenerates and compares baselines, runs Z3 and Lean checks, builds the report and site, runs tests, and writes step logs under ignored `artifacts/runs/`.
 
 For a local checkout containing the ignored full-response cache, run `python scripts/clean_gate.py` and `uv run tw corpus verify --mode full`. The latter checks both collections against local captures. The public check works without that cache. The local release summary records cache availability separately.
+
+For the thematic reports, run `uv run --frozen --offline python research/phase2/check.py` to audit mapped proofs and evidence links. Adding `--full-source` checks the thirteen primary captures plus the archived Microsoft PDF using the [local extraction procedure](research/versions/README.md). Supplementary links without captures are outside that check.
 
 ## How to read the result
 

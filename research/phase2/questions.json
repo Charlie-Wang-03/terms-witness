@@ -550,5 +550,213 @@
       "divergence",
       "repair"
     ]
+  },
+  {
+    "id": "Q33",
+    "question": "预购游戏测试了两小时，发售前还能退吗？",
+    "rules": [
+      "S01",
+      "S02",
+      "S03",
+      "S10",
+      "S11",
+      "V02",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "K01"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "只比较时长，差异恰在其他计时不足 120 分钟、加上测试却达到 120 分钟时。",
+    "follow_up": "确认测试版本和预购商品是否共用记录，查自助可退标签在测试后是否保留。",
+    "model": "BetaTime",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "inclusion",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q34",
+    "question": "提前十三天付款，发售后还剩十四天吗？",
+    "rules": [
+      "S03",
+      "S04",
+      "E03",
+      "N02",
+      "N03",
+      "C02",
+      "C03"
+    ],
+    "assessment": "期限缺口",
+    "analysis": "即使按对付款起算最宽、对发售起算最严的端点，发售不到 336 小时且付款已过 336 小时，两个期限仍分开。",
+    "follow_up": "确认付款和正式发售时间、主产品预载记录、故障例外以及平台采用的日界线。",
+    "model": "Preorder",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "preload",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q35",
+    "question": "送出的游戏想退，谁能发起，钱回到谁那里？",
+    "rules": [
+      "S01",
+      "S09",
+      "E02",
+      "E09",
+      "E12"
+    ],
+    "assessment": "解释敏感",
+    "analysis": "到期未领或接受前下架，既未拒收也不满足重复拥有条件时，若自动退给送礼人一定等于自动原路退回，政策与帮助说明无法同时满足。区分接收人和渠道可消除这个逻辑矛盾。",
+    "follow_up": "核对超期是否视同拒收、下架是否走独立流程，以及原支付渠道可用且未同意改道时实际怎样退款。",
+    "model": "GiftRoute",
+    "rewrite_checks": [
+      "repair",
+      "expanded"
+    ],
+    "theorems": [
+      "witness",
+      "tension",
+      "separateChannels",
+      "expanded",
+      "repair",
+      "routes"
+    ],
+    "supplements": [
+      {
+        "url": "https://store.epicgames.com/news/gifting-now-available-on-egs",
+        "section": "How Gifting Works",
+        "checked_on": "2026-12-13",
+        "symbol": "explained",
+        "scope": "ownership"
+      },
+      {
+        "url": "https://www.epicgames.com/help/c-32735058/c-36403860/epic-games-store-a26291732",
+        "section": "Gift refund exceptions",
+        "checked_on": "2026-12-13",
+        "symbol": "explained",
+        "scope": "expiry and delisting"
+      }
+    ]
+  },
+  {
+    "id": "Q36",
+    "question": "试用转付费后第一天取消，能拿回钱吗？",
+    "rules": [
+      "V02",
+      "V03",
+      "S06",
+      "S07",
+      "N02",
+      "N05",
+      "N06",
+      "C05",
+      "C06",
+      "C07"
+    ],
+    "assessment": "期限与访问",
+    "analysis": "试用时长会缩短付费后的剩余窗口。对于 Steam，在 48 小时以内也须检查游戏与会员权益使用。",
+    "follow_up": "核实按钮是停止未来付款、终止访问还是另行申请退款，检查试用订单时间和权益使用。",
+    "model": "Renewal",
+    "rewrite_checks": [
+      "repair",
+      "cutoff"
+    ],
+    "theorems": [
+      "witness",
+      "lostWindow",
+      "opposite",
+      "repair",
+      "cutoff"
+    ]
+  },
+  {
+    "id": "Q37",
+    "question": "写着余额不退，刚充值也绝对不能申请吗？",
+    "rules": [
+      "V01",
+      "V02",
+      "S05",
+      "E10",
+      "L01",
+      "N01",
+      "N02",
+      "C08"
+    ],
+    "assessment": "排除误报",
+    "analysis": "把充值限制直接复制到商品，会漏掉商品符合条件而充值本身不符合的全部情形。",
+    "follow_up": "核对充值渠道、该笔资金是否动用、商品标签和当地适用的强制例外。",
+    "model": "Wallet",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "wrongObject",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q38",
+    "question": "游戏降价后退了再买，退回的奖励金还能用吗？",
+    "rules": [
+      "S01",
+      "S10",
+      "E03",
+      "E08",
+      "E11",
+      "L02",
+      "L03",
+      "L04",
+      "N02",
+      "N04",
+      "C01"
+    ],
+    "assessment": "执行空白",
+    "analysis": "在全额奖励支付、价格确有下降的模型中，重购仍需补款恰在新价大于零、旧奖励过期且没有有效延期时。",
+    "follow_up": "查退回奖励的实际有效期、自动延期承诺、退款到账时促销是否继续，以及混合支付如何拆分。",
+    "model": "Reprice",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ]
+  },
+  {
+    "id": "Q39",
+    "question": "组合包里每款都没玩够两小时，可以整包退吗？",
+    "rules": [
+      "S08",
+      "E07",
+      "C04"
+    ],
+    "assessment": "排除误报",
+    "analysis": "分开计算会漏掉两项都不足 120 分钟但总和至少 120 分钟的组合。",
+    "follow_up": "确认是否整包申请、已转移项目、可退标记、不可退消耗品和故障例外。",
+    "model": "BundleTime",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "gap",
+      "repair"
+    ]
   }
 ]

@@ -1,7 +1,7 @@
 import Std
 
 /-!
-Six captured agreements. Each namespace isolates one question in questions.json.
+Captured agreements and policies. Each namespace isolates one question in questions.json.
 Predicates state local triggers, never an exhaustive account of legal entitlements.
 The proposed wording in README.md is tested separately from the captured text.
 -/
@@ -458,5 +458,306 @@ theorem repair (o p addO addP x y : Nat) :
   omega
 
 end Rewards
+
+/-!
+US storefront examples, scoped to the named policy tests in stores.md.
+Passing a test does not assert payment, approval, or actual interface behavior.
+All time inputs are nonnegative elapsed units, with no clock rounding.
+-/
+
+-- A common strict runtime threshold. Each policy supplies its own counted minutes.
+def belowTwoHours (minutes : Nat) : Prop := minutes < 120
+
+namespace BetaTime
+
+-- Pre-release, eligible PC order. No overlap between beta and other early play.
+def steam (early _beta : Nat) := belowTwoHours early
+def epic (early beta : Nat) := belowTwoHours (early + beta)
+
+-- Alternative reading of "any time": the self-service label alone suffices.
+def broad (selfService beforeRelease : Bool) :=
+  selfService = true ∧ beforeRelease = true
+
+def clarified (selfService beforeRelease : Bool) (early beta : Nat) :=
+  broad selfService beforeRelease ∧ epic early beta
+
+theorem witness :
+    steam 0 120 ∧ ¬ epic 0 120 ∧ epic 0 119 ∧ ¬ steam 120 0 ∧
+    broad true true ∧ ¬ clarified true true 0 120 ∧ clarified true true 0 119 := by
+  unfold steam clarified broad epic belowTwoHours
+  decide
+
+theorem gap (e b : Nat) :
+    (steam e b ∧ ¬ epic e b) ↔ e < 120 ∧ 120 ≤ e + b := by
+  unfold steam epic belowTwoHours
+  omega
+
+theorem inclusion (e b : Nat) (h : epic e b) : steam e b := by
+  unfold epic belowTwoHours at h
+  unfold steam belowTwoHours
+  omega
+
+theorem repair (e b : Nat) (s r : Bool) :
+    (broad s r ∧ ¬ clarified s r e b) ↔ broad s r ∧ 120 ≤ e + b := by
+  unfold clarified epic belowTwoHours
+  grind
+
+end BetaTime
+
+namespace Preorder
+
+-- Post-release request. Both clocks use whole elapsed hours for this sensitivity test.
+-- lead = payment to release. age = release to request. Main product only, no fault.
+def within (inclusive : Bool) (hours : Nat) :=
+  hours < 336 ∨ (inclusive = true ∧ hours = 336)
+
+def releaseClock (inclusive : Bool) (age : Nat) := within inclusive age
+def paymentClock (inclusive : Bool) (lead age : Nat) (started : Bool) :=
+  lead ≤ 336 ∧ within inclusive (lead + age) ∧ started = false
+
+def preview (inclusive : Bool) (lead age : Nat) (started : Bool) :=
+  started = false ∧ lead ≤ 336 ∧
+    (age < 336 - lead ∨ (inclusive = true ∧ age = 336 - lead))
+
+theorem witness :
+    releaseClock false 48 ∧ ¬ paymentClock true 312 48 false ∧
+    paymentClock false 312 12 false ∧ ¬ paymentClock true 312 12 true ∧
+    paymentClock true 336 0 false ∧ ¬ paymentClock false 336 0 false ∧
+    ¬ paymentClock true 337 0 false := by
+  unfold releaseClock paymentClock within
+  decide
+
+theorem gap (l a : Nat) :
+    (releaseClock false a ∧ ¬ paymentClock true l a false) ↔
+    a < 336 ∧ 336 < l + a := by
+  simp [releaseClock, paymentClock, within]
+  omega
+
+theorem preload (l a : Nat) (i : Bool) :
+    (paymentClock i l a false ∧ ¬ paymentClock i l a true) ↔
+    l ≤ 336 ∧ within i (l + a) := by
+  simp [paymentClock]
+
+theorem repair (l a : Nat) (s i : Bool) :
+    preview i l a s ↔ paymentClock i l a s := by
+  unfold preview paymentClock within
+  cases i <;> cases s <;> simp <;> omega
+
+end Preorder
+
+namespace GiftRoute
+
+-- Redeemed Steam gift, or an Epic gift still awaiting acceptance.
+-- Compare who can cause a return to the sender, keeping each lifecycle distinct.
+inductive Actor where
+  | sender | recipient
+  deriving DecidableEq
+
+def steam (actor : Actor) (inWindow : Bool) (minutes : Nat) :=
+  inWindow = true ∧ belowTwoHours minutes ∧ actor = .recipient
+
+def epicDecline (actor : Actor) (pending : Bool) :=
+  pending = true ∧ actor = .recipient
+
+-- E09 constrains an automatic return to the payment method, not every return to sender.
+def methodBound (original decline owns cannotAccept : Bool) :=
+  original = true → decline = true ∨ (owns = true ∧ cannotAccept = true)
+
+-- Supplementary store and help descriptions. Assume the gift was not accepted.
+def explained (decline duplicate expired delisted : Bool) :=
+  decline = true ∨ duplicate = true ∨ expired = true ∨ delisted = true
+
+def compatible (original sender d o c e r : Bool) :=
+  methodBound original d o c ∧ (original = true → sender = true) ∧
+  (explained d (o && c) e r → sender = true)
+
+theorem witness :
+    steam .recipient true 50 ∧ ¬ steam .sender true 50 ∧
+    ¬ steam .recipient true 120 ∧ epicDecline .recipient true ∧
+    ¬ epicDecline .sender true ∧ ¬ epicDecline .recipient false ∧
+    compatible true true false true true false false ∧
+    compatible false true false false false true false ∧
+    ¬ compatible true true false false false true false ∧
+    ¬ compatible false false false true true false false := by
+  simp [steam, belowTwoHours, epicDecline, compatible, methodBound, explained]
+
+-- Add a stronger assumption that every return goes back to the original method.
+theorem tension (d o c e r : Bool) :
+    (¬ ∃ paid, compatible paid paid d o c e r) ↔
+    (e = true ∨ r = true) ∧ d = false ∧ ¬ (o = true ∧ c = true) := by
+  simp [Bool.exists_bool, compatible, methodBound, explained]
+  grind
+
+theorem separateChannels (d o c e r : Bool) :
+    compatible (d || (o && c)) (d || (o && c) || e || r) d o c e r := by
+  simp [compatible, methodBound, explained]
+  grind
+
+-- Proposed wording adds expiry and delisting to the permitted original-method routes.
+theorem expanded (d o c e r : Bool) :
+    ∃ paid : Bool, (explained d (o && c) e r → paid = true) ∧
+      (paid = true → d = true ∨ (o = true ∧ c = true) ∨ e = true ∨ r = true) := by
+  refine ⟨d || (o && c) || e || r, ?_⟩
+  simp [explained]
+  grind
+
+-- Proposed receipt separates the actor from the refund destination.
+def receipt (trigger : Actor → Prop) (actor payee : Actor) :=
+  trigger actor ∧ payee = .sender
+
+theorem repair (trigger : Actor → Prop) (onlyRecipient : ∀ a, trigger a → a = .recipient)
+    (a p : Actor) (h : receipt trigger a p) : a ≠ p := by
+  have ha := onlyRecipient a h.1
+  rw [ha, h.2]
+  decide
+
+theorem routes :
+    (∀ a, steam a true 50 → a = .recipient) ∧
+    (∀ a, epicDecline a true → a = .recipient) ∧
+    receipt (fun a => steam a true 50) .recipient .sender ∧
+    receipt (fun a => epicDecline a true) .recipient .sender := by
+  unfold receipt steam epicDecline belowTwoHours
+  simp
+
+end GiftRoute
+
+namespace Renewal
+
+-- Inside the stated windows. Equality at 48 or 336 hours is not resolved here.
+def steam (cycleHours : Nat) (played benefitUsed : Bool) :=
+  cycleHours < 48 ∧ played = false ∧ benefitUsed = false
+
+def sony (trialHours paidHours : Nat) := trialHours + paidHours < 336
+
+def remaining (trialHours : Nat) := 336 - trialHours
+
+-- Stop future billing versus immediate termination. No concurrent grounds for cutoff.
+def stillCovered (stopNow : Bool) (now due : Nat) := stopNow = false ∧ now < due
+
+theorem witness :
+    steam 24 false false ∧ ¬ steam 24 false true ∧ sony 168 24 ∧
+    ¬ sony 360 24 ∧ sony 168 167 ∧ ¬ sony 168 169 ∧
+    stillCovered false 24 720 ∧ ¬ stillCovered true 24 720 ∧
+    ¬ stillCovered false 720 720 := by
+  unfold steam sony stillCovered
+  decide
+
+theorem lostWindow (t h : Nat) :
+    (h < 336 ∧ ¬ sony t h) ↔ h < 336 ∧ remaining t ≤ h := by
+  unfold sony remaining
+  omega
+
+theorem opposite (t h : Nat) (p b : Bool) :
+    (sony t h ∧ ¬ steam h p b) ↔
+    t + h < 336 ∧ (48 ≤ h ∨ p = true ∨ b = true) := by
+  cases p <;> cases b <;> simp [sony, steam]
+
+theorem repair (t h : Nat) : sony t h ↔ h < remaining t := by
+  unfold sony remaining
+  omega
+
+theorem cutoff (n d : Nat) :
+    (stillCovered false n d ∧ ¬ stillCovered true n d) ↔ n < d := by
+  simp [stillCovered]
+
+end Renewal
+
+namespace Wallet
+
+-- Only a voluntary route to reverse the deposit itself, not a purchase with credit.
+inductive Store where
+  | valve | epic | sony
+  deriving DecidableEq
+
+def exceptionRoute (shop : Store) (direct untouched timely : Bool) :=
+  shop = .valve ∧ direct = true ∧ untouched = true ∧ timely = true
+
+inductive Object where
+  | deposit | product
+  deriving DecidableEq
+
+def screen (obj : Object) (depositTest itemTest : Prop) :=
+  (obj = .deposit ∧ depositTest) ∨ (obj = .product ∧ itemTest)
+
+theorem witness :
+    exceptionRoute .valve true true true ∧ ¬ exceptionRoute .valve true false true ∧
+    ¬ exceptionRoute .sony true true true ∧ ¬ exceptionRoute .epic true true true ∧
+    screen .product (exceptionRoute .epic true true true) True ∧
+    ¬ screen .deposit (exceptionRoute .epic true true true) True := by
+  unfold screen exceptionRoute
+  decide
+
+theorem wrongObject (d p : Prop) :
+    (screen .product d p ∧ ¬ screen .deposit d p) ↔ p ∧ ¬ d := by
+  simp [screen]
+
+theorem repair (shop : Store) (d u t : Bool) (item : Prop) :
+    screen .deposit (exceptionRoute shop d u t) item ↔
+    shop = .valve ∧ d = true ∧ u = true ∧ t = true := by
+  simp [screen, exceptionRoute]
+
+end Wallet
+
+namespace Reprice
+
+-- Same item, positive price drop, voluntary refund route, balances below the cap.
+-- Face-value units, wholly paid from one source. No mixed tender or cash equivalence.
+def usable (face : Nat) (expired extended : Bool) :=
+  if expired && !extended then 0 else face
+
+def shortfall (face sale : Nat) (expired extended : Bool) :=
+  sale - usable face expired extended
+
+-- A sale alone creates no new route. Rebuy still needs a qualifying refund.
+def rebuy (eligible : Bool) (credit price : Nat) :=
+  eligible = true ∧ price ≤ credit
+
+theorem witness :
+    shortfall 20 15 true false = 15 ∧ shortfall 20 15 true true = 0 ∧
+    shortfall 20 15 false false = 0 ∧ ¬ rebuy false 20 15 ∧
+    rebuy true 20 15 ∧ ¬ rebuy true (usable 20 true false) 15 := by
+  unfold shortfall usable rebuy
+  decide
+
+theorem gap (f p : Nat) (e x : Bool) (discount : p < f) :
+    0 < shortfall f p e x ↔ 0 < p ∧ e = true ∧ x = false := by
+  cases e <;> cases x <;> simp [shortfall, usable] <;> omega
+
+-- Proposed usable-at-credit guarantee, conditional on eligibility and availability.
+theorem repair (f p : Nat) (e : Bool) (h : p ≤ f) :
+    rebuy true (usable f e e) p := by
+  cases e <;> simp [rebuy, usable, h]
+
+end Reprice
+
+namespace BundleTime
+
+-- Two items. Availability of a refund for the bundle is established separately.
+def combined (a b : Nat) := belowTwoHours (a + b)
+def separate (a b : Nat) := belowTwoHours a ∧ belowTwoHours b
+def steam (a b : Nat) (transferred : Bool) := combined a b ∧ transferred = false
+def epic (a b : Nat) (marked : Bool) := combined a b ∧ marked = true
+def sony (startedA startedB : Bool) := startedA = false ∧ startedB = false
+
+theorem witness :
+    separate 70 50 ∧ ¬ combined 70 50 ∧ combined 70 49 ∧
+    steam 70 49 false ∧ ¬ steam 70 49 true ∧
+    epic 70 49 true ∧ ¬ epic 70 49 false ∧
+    steam 0 0 false ∧ epic 0 0 true ∧ ¬ sony false true ∧ sony false false := by
+  unfold steam epic sony combined separate belowTwoHours
+  decide
+
+theorem gap (a b : Nat) :
+    (separate a b ∧ ¬ combined a b) ↔ a < 120 ∧ b < 120 ∧ 120 ≤ a + b := by
+  unfold separate combined belowTwoHours
+  omega
+
+theorem repair (a b : Nat) (transfer marked : Bool) :
+    (steam a b transfer ∧ epic a b marked) ↔
+    transfer = false ∧ marked = true ∧ b < 120 - a := by
+  unfold steam epic combined belowTwoHours
+  grind
+
+end BundleTime
 
 end TermsWitness.Research.Phase2

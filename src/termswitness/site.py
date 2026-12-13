@@ -174,7 +174,7 @@ def case_card(locale, path, finding, number, versions_by_id):
     )
 
 
-def source_document(locale, path, version, clauses, sources, findings):
+def source_document(locale, path, version, clauses, sources, findings, *, metadata_only=False):
     name = source_name(locale, version)
     fragment_rows = []
     for passage in CHINA_EVIDENCE["passages"]:
@@ -224,27 +224,42 @@ def source_document(locale, path, version, clauses, sources, findings):
             f'<div><dt>{h(t(locale, "excerpt_hash"))}</dt><dd><code>{h(source["excerpt_sha256"])}</code></dd></div>'
             f'<div><dt>{h(t(locale, "source_version"))}</dt><dd><code>{h(version["id"])}</code></dd></div></dl></details></article>'
         )
+    group = "" if metadata_only else " data-source-group"
+    scope = h(version["id"]) if metadata_only else h(t(locale, "document_scope"))
     past = ""
     if version.get("agreement_id") in ("microsoft-msa-us", "microsoft-activity-policy"):
         text = "查看新旧协议与政策时间线" if locale == "zh-CN" else "Compare editions and policy dates"
         past = f'<a href="{link(path, route(locale, "versions.html"), version["id"])}">{text} →</a>'
     return (
-        f'<section class="source-group" id="{h(source_anchor(version["id"]))}" data-source-group>'
+        f'<section class="source-group" id="{h(source_anchor(version["id"]))}"{group}>'
         '<div class="source-group-head"><div>'
         f'<p class="eyebrow">{h(version["country_version"])} · {h(version["language"].upper())}</p>'
-        f'<h2>{h(name)}</h2><p>{h(t(locale, "document_scope"))}</p></div>'
+        f'<h2>{h(name)}</h2><p>{scope}</p></div>'
         f'<a href="{safe_url(version["official_url"])}" rel="noreferrer">{h(t(locale, "official_page"))} ↗</a></div>'
         f'{past}<div class="date-grid">'
         f'<div><span>{h(t(locale, "observed"))}</span><strong>{h(version["observed_at"][:10])}</strong></div>'
         f'<div><span>{h(t(locale, "published"))}</span><strong>{date_value(locale, version["published_on"])}</strong></div>'
         f'<div><span>{h(t(locale, "effective"))}</span><strong>{date_value(locale, version["effective_on"])}</strong></div>'
-        f'<div><span>{h(t(locale, "updated"))}</span><strong>{date_value(locale, version["last_updated_on"])}</strong></div></div>'
+        f'<div><span>{h(t(locale, "updated"))}</span><strong>{date_value(locale, version["last_updated_on"] or version.get("last_updated_month"))}</strong></div></div>'
         f'<details class="record-details source-hashes"><summary>{h(t(locale, "show_hashes"))}</summary><dl>'
         f'<div><dt>{h(t(locale, "raw_hash"))}</dt><dd><code>{h(version["raw_sha256"])}</code></dd></div>'
         f'<div><dt>{h(t(locale, "normalized_hash"))}</dt><dd><code>{h(version["normalized_sha256"])}</code></dd></div>'
         '</dl></details>'
         f'<div class="fragment-list">{"".join(fragment_rows)}</div></section>'
     )
+
+
+def storefront_sources(locale, path):
+    from .reading import STORES
+
+    zh = locale == "zh-CN"
+    title = "游戏商店协议与政策" if zh else "Game store agreements and policies"
+    note = ("以下文件提供官方链接和留存信息。选段位置见条款索引，本站不转载原文。"
+            if zh else "Official links and capture details. See the rule index for ranges. No excerpts here.")
+    rows = [source_document(locale, path, v, [], {}, [], metadata_only=True) for v in STORES]
+    return (f'<section id="stores"><h2>{title}</h2><p>{note} '
+            f'<a href="{link(path, route(locale, "rules.html"))}">{"条款索引" if zh else "Rule index"} →</a></p>'
+            f'<div class="source-groups">{"".join(rows)}</div></section>')
 
 
 def render_sources(locale, path, counts, versions, clauses, sources, findings):
@@ -256,6 +271,7 @@ def render_sources(locale, path, counts, versions, clauses, sources, findings):
     )
     body = (
         intro(locale, "sources_eyebrow", "sources_title", "sources_lede")
+        + f'<a href="#stores">{"游戏商店协议与政策" if locale == "zh-CN" else "Game store agreements and policies"} ↓</a>'
         + '<div class="source-directory">'
         + "".join(
             f'<a href="{link(path, path, source_anchor(v["id"]))}"><span>{i:02d}</span>'
@@ -281,6 +297,7 @@ def render_sources(locale, path, counts, versions, clauses, sources, findings):
         f'</div><p class="filter-hint">{h(t(locale, "search_hint"))}</p></section>'
         f'<div class="source-groups">{groups}</div>'
         f'<p class="empty-state" data-filter-empty hidden>{h(t(locale, "no_matches"))}</p>'
+        + storefront_sources(locale, path)
     )
     return page(t(locale, "sources_title"), body, locale, path, "sources")
 

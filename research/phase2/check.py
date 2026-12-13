@@ -1,4 +1,4 @@
-"""Verify the six-agreement study. Only --full-source reads private captures."""
+"""Verify cross-agreement studies. Only --full-source reads private captures."""
 import argparse
 import json
 import re
@@ -6,6 +6,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -22,17 +23,34 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check_rules(data, full):
+def check_rules(data, full, stores):
     versions = {v["id"]: v for v in load_versions() + china.load()["source_versions"]}
+    for v in stores:
+        vid = v["id"]
+        url = urlsplit(v["official_url"])
+        require(url.scheme == "https" and url.netloc in
+                {"store.steampowered.com", "legal.epicgames.com", "www.playstation.com"}
+                and v["retrieval_url"] == v["official_url"]
+                and v["country_version"] == "US" and v["language"] == "en", vid + " scope")
+        require(vid not in versions and vid in data["version_ids"].values()
+                and re.fullmatch("[a-z0-9-]+", vid)
+                and vid == v["agreement_id"] + "-" + v["raw_sha256"][:16]
+                and v["normalizer"] == "htmlparser_text_nfc_v1"
+                and datetime.fromisoformat(v["observed_at"]).tzinfo and v["date_evidence"]
+                and all(re.fullmatch("[a-f0-9]{64}", v[k + "_sha256"]) and v[k + "_bytes"] > 0
+                        for k in ("raw", "normalized")), vid + " version")
+        versions[vid] = v
     texts, rules, sources = {}, {}, {}
     for key, vid in data["version_ids"].items():
         v = versions[vid]
         sources[key] = {k: v[k] for k in ("id", "raw_sha256", "normalized_sha256")}
         if full:
             raw = (ROOT / ".cache/sources" / (vid + ".html")).read_bytes()
-            require(digest(raw) == v["raw_sha256"], vid + " raw")
+            require(len(raw) == v["raw_bytes"] and digest(raw) == v["raw_sha256"], vid + " raw")
             texts[key] = extract(raw)
-            require(digest(texts[key].encode()) == v["normalized_sha256"], vid + " normalized")
+            saved = (ROOT / ".cache/sources" / (vid + ".txt")).read_bytes()
+            require(saved == texts[key].encode() and len(saved) == v["normalized_bytes"]
+                    and digest(saved) == v["normalized_sha256"], vid + " normalized")
     for r in data["rules"]:
         rid, lo, hi = r["id"], r["start"], r["end"]
         require(re.fullmatch(r"[A-Z]\d+", rid) and rid not in rules, rid)
@@ -63,6 +81,12 @@ def check_links(questions, rules, lean):
         if "model" in q:
             model = q["model"]
             require(model not in models and "witness" in q["theorems"], key + " model")
+            for ref in q.get("supplements", []):
+                body = lean.split("namespace " + model + "\n", 1)[-1].split("end " + model, 1)[0]
+                require(urlsplit(ref["url"]).netloc in {"store.epicgames.com", "www.epicgames.com"}
+                        and ref["url"].startswith("https://") and ref["section"] and ref["scope"]
+                        and datetime.fromisoformat(ref["checked_on"])
+                        and ("def " + ref["symbol"] + " ") in body, key + " online supplement")
             models.add(model)
             names.update(PREFIX + model + "." + n for n in q["theorems"])
     require(not re.search(r"\b(sorry|admit|native_decide|axiom|unsafe|extern)\b", lean),
@@ -108,10 +132,13 @@ def main():
                full_source=args.full_source, exit_code=1)
     try:
         inputs = {f: (HERE / f).read_bytes() for f in
-                  ("rules.json", "questions.json", "Interactions.lean", "check.py")}
+                  ("rules.json", "questions.json", "Interactions.lean", "check.py",
+                   "store-versions.json", "stores.md")}
         log["inputs"] = {k: digest(v) for k, v in inputs.items()}
-        rules, log["sources"] = check_rules(json.loads(inputs["rules.json"]), args.full_source)
+        rules, log["sources"] = check_rules(json.loads(inputs["rules.json"]), args.full_source,
+                                            json.loads(inputs["store-versions.json"]))
         questions = json.loads(inputs["questions.json"])
+        log["online_only"] = {q["id"]: q["supplements"] for q in questions if q.get("supplements")}
         lean = inputs["Interactions.lean"].decode().replace("\r\n", "\n")
         names, models = check_links(questions, rules, lean)
         log["history"] = history.check(args.full_source)

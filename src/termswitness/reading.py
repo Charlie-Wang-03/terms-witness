@@ -1,4 +1,4 @@
-"""Reader-facing reports and indexes built from the six-agreement study."""
+"""Reader-facing reports and indexes built from the cross-agreement studies."""
 import json
 import re
 
@@ -18,6 +18,7 @@ FEATURES = json.loads(read(ROOT / "web/features.json"))
 COMPANIES = FEATURES["companies"]
 REPORTS = FEATURES["reports"]
 DATA = json.loads(read(STUDY / "rules.json"))
+STORES = json.loads(read(STUDY / "store-versions.json"))
 RULES = {r["id"]: r for r in DATA["rules"]}
 QUESTIONS = {q["id"]: q for q in json.loads(read(STUDY / "questions.json"))}
 SECTIONS = {qid: r for r in REPORTS for qid in r["questions"]}
@@ -27,9 +28,13 @@ SUPPORT = {
 }
 # Keep the original Chinese narrative, including its limits, alongside the translations.
 CHAPTERS = dict(re.findall(r"^### [^\n]+（(Q\d+)）\n(.*?)(?=^##|\Z)",
-                           read(STUDY / "README.md"), re.M | re.S))
+                           read(STUDY / "README.md") + "\n" + read(STUDY / "stores.md"), re.M | re.S))
+PROOF_TEXT = read(STUDY / "Interactions.lean")
 LEAN = dict(re.findall(r"^namespace (\w+)\n(.*?)^end \1$",
-                       read(STUDY / "Interactions.lean"), re.M | re.S))
+                       PROOF_TEXT, re.M | re.S))
+for name, proof in LEAN.items():
+    if "belowTwoHours" in proof:
+        LEAN[name] = re.search(r"^def belowTwoHours .*", PROOF_TEXT, re.M)[0] + "\n" + proof
 
 
 def chinese_story(qid):
@@ -64,7 +69,7 @@ class Reader:
             k: (site.CHINA[locale]["cases"][k]["title"], site.china_path(locale, k),
                 c["source_version_id"]) for k, c in site.CHINA_CASES.items()
         })
-        versions = {v["id"]: v for v in load_versions() + site.CHINA_EVIDENCE["source_versions"]}
+        versions = {v["id"]: v for v in load_versions() + site.CHINA_EVIDENCE["source_versions"] + STORES}
         self.versions = {k: versions[vid] for k, vid in DATA["version_ids"].items()}
         self.copy = QUESTIONS if locale == "zh-CN" else BOOK["en"]["questions"]
 
@@ -145,7 +150,8 @@ class Reader:
         <h1>{title}</h1><p class="lede">{say("同一件事，换个平台会怎样？每篇选一个容易忽略的条件，对照不同企业的写法。样本只覆盖所列协议，不能据此推断整个行业都存在同一问题。", "What changes when you switch services? Each story compares one recurring question across selected agreements. These examples do not establish an industry-wide practice.")}</p></header>"""
         for i, report in enumerate(REPORTS, 1):
             d = report[self.locale]
-            brands = dict.fromkeys(self.company_names(qid) for qid in report["questions"])
+            brands = dict.fromkeys(brand for qid in report["questions"]
+                                   for brand in self.company_names(qid).split(" · "))
             body += f"""<a class="feature-row" href="{self.href('reports/' + report['slug'])}">
               <span class="folio">{i:02d}</span><div><div class="kicker">{h(d["tag"])} · {" / ".join(brands)}</div>
               <h2>{h(d["title"])}</h2><p>{h(d["lead"])}</p></div><b>→</b></a>"""
@@ -198,6 +204,7 @@ class Reader:
         documents = "".join(
             f'<a href="{self.href("sources", site.source_anchor(v["id"]))}">'
             f'{h(source_name(self.locale, v))} ↗</a>' for v in versions)
+        dates = " · ".join(sorted({v["observed_at"][:10] for v in versions}))
         if company["slug"] == "microsoft":
             documents += f'<a href="{self.href("versions")}">{say("新旧协议对照", "Compare editions")} →</a>'
         context = "".join(
@@ -220,7 +227,7 @@ class Reader:
           <p class="company-name">{h(d["name"])}</p><h1>{h(d["title"])}</h1>
           <p class="lede">{h(d["lead"])}</p><ol class="waypoints">{context}</ol></header>
           <div class="reader-layout"><aside class="reader-toc"><strong>{say("本篇依据", "Agreements")}</strong>
-          <nav>{documents}</nav><p class="small-note">{say("研究草稿，依据 2026 年 12 月 11 日留存版本。", "Research draft using the 11 December 2026 captures.")}</p></aside>
+          <nav>{documents}</nav><p class="small-note">{say("研究草稿 · 留存日期", "Research draft · Captured")} {h(dates)}</p></aside>
           <article class="article-body longform">{blocks}
           <p class="takeaway">{h(d["end"])}</p>{self.contrast(company)}
           <h2>{say("继续查阅", "Further reading")}</h2>
@@ -331,7 +338,7 @@ class Reader:
             <p>{h(self.rule_text(rid))}</p><div class="references">{links}</div>
             <details><summary>{say("核对出处", "Check source")}</summary>
             <a href="{safe_url(v["official_url"])}">{say("官方协议", "Official terms")} ↗</a> ·
-            <a href="{self.href("sources", site.source_anchor(v["id"]))}">{say("版本与节选", "Version and excerpts")}</a>
+            <a href="{self.href("sources", site.source_anchor(v["id"]))}">{say("版本与出处", "Version and source")}</a>
             <p>{say("留存日期", "Captured")} {h(v["observed_at"][:10])} ·
             {say("规范化原文字位", "Normalized character range")} [{r["start"]}, {r["end"]})</p>
             <code>{h(r["span_sha256"])}</code></details></article>""")
@@ -342,6 +349,14 @@ class Reader:
 
     def exercise(self, slug):
         say = self.say
+        if slug == "refunds":
+            return f"""<aside class="experiment" hidden data-demo="refunds">
+            <h2>{say("同样玩了两小时，有多少算测试？", "Two hours played. How much was beta testing?")}</h2>
+            <p>{say("假设直接预购的电脑游戏还未发售，Epic 标为自助可退，按测试版也受时长限制的读法比较。只看时长。", "Direct PC pre-orders before release. Assume Epic self-service and apply the beta restriction. Compare time only.")}</p>
+            <label>{say("Beta 测试分钟数", "Beta minutes")} <strong data-value>120</strong>
+            <input type="range" min="0" max="120" value="120"></label>
+            <p>{say("其余提前游玩分钟数", "Other early minutes")} <b data-early>0</b></p>
+            <output aria-live="polite"></output></aside>"""
         if slug == "notices":
             return f"""<aside class="experiment" hidden data-demo="notices">
             <h2>{say("你会把这封信算作已收到吗？", "Would you count this as received?")}</h2>
@@ -389,9 +404,13 @@ class Reader:
             more = "".join(f"<p>{h(p)}</p>" for p in q["story"][2:])
             if qid in SUPPORT:
                 more += f'<p><a href="{safe_url(SUPPORT[qid])}">Apple’s additional guidance ↗</a></p>'
+            for ref in QUESTIONS[qid].get("supplements", []):
+                more += f'<p><a href="{safe_url(ref["url"])}">Epic · {h(ref["section"])} ↗</a></p>'
         sources = dict.fromkeys(r[0] for r in QUESTIONS[qid]["rules"])
         originals = " ".join(f'<a href="{safe_url(self.versions[k]["official_url"])}">'
                              f'{h(source_name(self.locale, self.versions[k]))} ↗</a>' for k in sources)
+        if QUESTIONS[qid].get("supplements"):
+            originals += f'<p>{say("另有在线补充说明，未留存完整快照，详见研究原稿。", "The linked store and help articles were read online only. No complete captures.")}</p>'
         return f"""<section class="chapter" id="{qid}" data-answer="{qid}">
           <div class="kicker">{self.company_names(qid, links=True)}</div>
           <h2>{h(feature["title"])}</h2>
@@ -413,15 +432,18 @@ class Reader:
         self.path = route(self.locale, "reports/" + slug + ".html")
         say = self.say
         data = report[self.locale]
-        contents = "".join(f'<a data-toc-link href="#{qid}">{self.company_names(qid)} · '
-                           f'{h(FEATURES["stories"][qid][self.locale]["title"])}</a>'
-                           for qid in report["questions"])
+        contents = ""
+        for qid in report["questions"]:
+            brands = self.company_names(qid)
+            label = "" if " · " in brands else brands + " · "
+            contents += (f'<a data-toc-link href="#{qid}">{label}'
+                         f'{h(FEATURES["stories"][qid][self.locale]["title"])}</a>')
         compare = "".join(f'<li><strong>{h(label)}</strong><span>{h(body)}</span></li>'
                           for label, body in data["compare"])
         body = f"""<header class="article-header">
         <a href="{self.href("reports")}">← {say("行业专题", "All topics")}</a> &nbsp; / &nbsp; {h(data["tag"])}
         <h1>{h(data["title"])}</h1><p class="lede">{h(data["lead"])}</p>
-        <p class="small-note">{say("研究草稿 · 主要依据 2026 年 12 月 11 日留存版本。历史比较另标来源。以下为假设场景，各题分别标明复核状态。", "Research draft · Based primarily on the 11 December 2026 captures. Historical comparisons identify earlier sources separately. Hypothetical cases with individual review status.")}</p></header>
+        <p class="small-note">{say("研究草稿 · 假设场景。各题列出复核状态，留存日期见条款出处。", "Research draft · Hypothetical cases. Each question shows review status. See source records for capture dates.")}</p></header>
         <div class="reader-layout"><aside class="reader-toc"><strong>{say("本篇目录", "In this report")}</strong>
         <nav>{contents}</nav></aside><article class="article-body longform">
         <p class="opening">{h(data["opening"])}</p>
@@ -430,10 +452,16 @@ class Reader:
         {"".join(self.chapter(qid) for qid in report["questions"])}
         <h2>{say("下次读到这样的条款", "Next time you see a clause like this")}</h2>
         <p class="takeaway">{h(data["closing"])}</p>
-        <details><summary>{say("本专题的其他问题", "Related questions")}</summary>
-        <div class="more-links">{self.short_links(report["notes"])}{self.case_links(report["cases"])}</div></details>
+        {self.related(report)}
         </article></div>"""
         return page(data["title"], body, self.locale, self.path, "reports", data["lead"])
+
+    def related(self, report):
+        links = self.short_links(report["notes"]) + self.case_links(report["cases"])
+        if not links:
+            return ""
+        return f"""<details><summary>{self.say("本专题的其他问题", "Related questions")}</summary>
+        <div class="more-links">{links}</div></details>"""
 
 
 def pages(locale, findings):

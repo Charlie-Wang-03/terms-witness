@@ -1,5 +1,40 @@
 {
   "tasks": {
+    "Q33": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q34": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q35": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q36": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q37": {
+      "skill": "law",
+      "time": "30",
+      "kind": "reading"
+    },
+    "Q38": {
+      "skill": "product",
+      "time": "30",
+      "kind": "source"
+    },
+    "Q39": {
+      "skill": "reader",
+      "time": "5",
+      "kind": "example"
+    },
     "Q01": {"skill": "product", "time": "30", "kind": "source", "issue": 1,"scene": {"rules": ["T06", "T20"],"zh-CN": "账号被回收后，假设站内信仍能投递。用户只能登录后读信。", "en": "After reclamation, suppose the inbox still accepts messages but reading one requires sign-in."}},
     "Q02": {"skill": "law", "time": "30", "kind": "reading"},
     "Q03": {"skill": "law", "time": "30", "kind": "exception"},

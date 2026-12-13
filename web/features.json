@@ -1,6 +1,261 @@
 {
   "companies": [
     {
+      "slug": "steam",
+      "keys": "VS",
+      "zh-CN": {
+        "name": "Steam",
+        "title": "还没正式开玩，两小时已经用完了？",
+        "lead": "从预购到组合包，能不能申请退款，取决于那两小时究竟记在哪儿。",
+        "end": "先把订单和计时记录放在一起。即使不在一般条件内，仍可以请平台查看，结果并无保证。"
+      },
+      "en": {
+        "name": "Steam",
+        "title": "Can two hours run out before launch?",
+        "lead": "From pre-orders to bundles, the time that matters depends on how play is recorded.",
+        "end": "Compare the order with the time record. Steam can still look at a request outside the ordinary rules. The outcome is open."
+      },
+      "steps": [
+        {
+          "qid": "Q37",
+          "zh-CN": {
+            "stage": "付款时",
+            "title": "第一笔钱还在钱包里",
+            "text": "直接充值后改变主意，先查这笔钱有没有动过。订户协议的钱包段专门保留了退款政策入口。"
+          },
+          "en": {
+            "stage": "At checkout",
+            "title": "Before spending",
+            "text": "If you reconsider a direct deposit, check whether any part was spent. The wallet rule points to a specific refund route."
+          }
+        },
+        {
+          "qid": "Q33",
+          "zh-CN": {
+            "stage": "接下来",
+            "title": "同一款游戏，两种提前体验",
+            "text": "正式发售前参加 Beta 测试，和购买抢先体验后进入游戏，记录的分钟数可能不同。"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Before launch",
+            "text": "Beta participation and early access can produce different counted minutes even for the same title."
+          }
+        },
+        {
+          "qid": "Q39",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "两款游戏合看一块表",
+            "text": "买下组合包后，只查最常玩的那款可能漏掉另一款已经使用的时间。"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "After buying a bundle",
+            "text": "Your most-played title alone cannot tell you the combined usage across a bundle."
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "S06",
+            "zh-CN": {
+              "title": "没玩过游戏",
+              "text": "用过会员折扣也可能算本周期已使用。"
+            },
+            "en": {
+              "title": "No play",
+              "text": "A used membership discount can count as use."
+            }
+          },
+          {
+            "rid": "S07",
+            "zh-CN": {
+              "title": "取消续订",
+              "text": "本周期的访问可以继续，退款要另查。"
+            },
+            "en": {
+              "title": "No renewal",
+              "text": "Current access continues. A refund is a separate question."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
+      "slug": "epic",
+      "keys": "ELK",
+      "zh-CN": {
+        "name": "Epic Games",
+        "title": "退款到账，为什么还得再掏钱？",
+        "lead": "一款游戏降价了。先查谁收的钱，再看商品能不能退，最后追踪退回的奖励金。",
+        "end": "原价、退款金额和今天能用的余额，有时是三个不同的数字。"
+      },
+      "en": {
+        "name": "Epic Games",
+        "title": "Why pay again after a refund?",
+        "lead": "A game goes on sale. Check who took the payment, whether the item qualifies and what happens to the returned rewards.",
+        "end": "Original price, refunded amount and spendable credit can be three different numbers."
+      },
+      "steps": [
+        {
+          "qid": "Q37",
+          "zh-CN": {
+            "stage": "付款时",
+            "title": "先核对收据",
+            "text": "登录了 Epic 账号，不代表用的是商城结账。外部商店收款时，要查那个渠道的规则。"
+          },
+          "en": {
+            "stage": "At checkout",
+            "title": "Check the receipt",
+            "text": "Signing in with Epic does not establish Epic checkout. The actual seller matters."
+          }
+        },
+        {
+          "qid": "Q35",
+          "zh-CN": {
+            "stage": "接下来",
+            "title": "谁收到了游戏？",
+            "text": "同样是你付款，作为礼物发出去以后，朋友拒收和你主动要求退钱是两条不同路径。"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Who got the game?",
+            "text": "Sending a gift separates a friend’s decision to decline it from your own request for money back."
+          }
+        },
+        {
+          "qid": "Q38",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "再看奖励到期日",
+            "text": "若用的是临近到期的奖励金，收到退款后还要核对新余额何时失效。"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "Check the expiry",
+            "text": "If you paid with rewards close to expiry, look for a new usable date after the refund."
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "K01",
+            "zh-CN": {
+              "title": "通用服务条款",
+              "text": "正文明确把商城排除在适用范围外。"
+            },
+            "en": {
+              "title": "General terms",
+              "text": "The scope expressly excludes the Store."
+            }
+          },
+          {
+            "rid": "L02",
+            "zh-CN": {
+              "title": "两种余额",
+              "text": "用户另存的资金与奖励金的默认有效期不同。"
+            },
+            "en": {
+              "title": "Two balances",
+              "text": "Deposited funds and rewards have different expiry rules."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
+      "slug": "playstation",
+      "keys": "NC",
+      "zh-CN": {
+        "name": "PlayStation",
+        "title": "没打开游戏，退款窗口怎么关了？",
+        "lead": "周五发售，周日才有空玩。回头看时，付款时间和自动下载设置都可能影响结果。",
+        "end": "还原顺序时，记下付款、预载、发售和提出申请的时刻。订阅则从最初接受试用的那一天查起。"
+      },
+      "en": {
+        "name": "PlayStation",
+        "title": "Never played. Already too late?",
+        "lead": "The game launches Friday. You have time on Sunday. Payment timing and automatic downloads may both matter.",
+        "end": "Keep payment, preload, launch and request dates separate. For a trial, start at acceptance."
+      },
+      "steps": [
+        {
+          "qid": "Q34",
+          "zh-CN": {
+            "stage": "付款时",
+            "title": "预购时已经付款",
+            "text": "离发售还有几天？两个不同的提前付款区间，对应不同的退款期限。"
+          },
+          "en": {
+            "stage": "At checkout",
+            "title": "Payment before release",
+            "text": "How far away is release? Two lead times can mean different deadlines."
+          }
+        },
+        {
+          "qid": "Q39",
+          "zh-CN": {
+            "stage": "接下来",
+            "title": "下载可能先于游玩",
+            "text": "看看主游戏有没有自动预载。数字促销组合包还要逐一查每个组件。"
+          },
+          "en": {
+            "stage": "Next",
+            "title": "Downloads can precede play",
+            "text": "Check main-game preload. For a digital promotional bundle, inspect each component."
+          }
+        },
+        {
+          "qid": "Q36",
+          "zh-CN": {
+            "stage": "最后",
+            "title": "下次不扣款和退回已付款",
+            "text": "停止续订后还可以用到什么时候？另行申请退回订阅费时，还得查首次交易。"
+          },
+          "en": {
+            "stage": "Finally",
+            "title": "Stopping the next payment",
+            "text": "When does access end? A request for money back takes you to the initial transaction."
+          }
+        }
+      ],
+      "contrast": {
+        "rows": [
+          {
+            "rid": "N02",
+            "zh-CN": {
+              "title": "一般购买",
+              "text": "先看最终销售规则保留了哪些取消政策例外。"
+            },
+            "en": {
+              "title": "Final sales",
+              "text": "Check which cancellation exceptions are preserved."
+            }
+          },
+          {
+            "rid": "C06",
+            "zh-CN": {
+              "title": "免费试用",
+              "text": "开始收费不会让十四天期限重新起算。"
+            },
+            "en": {
+              "title": "Free trial",
+              "text": "Billing does not restart the fourteen days."
+            }
+          }
+        ],
+        "zh-CN": "容易混淆的条件",
+        "en": "Read these conditions separately"
+      }
+    },
+    {
       "slug": "microsoft",
       "keys": "MP",
       "zh-CN": {
@@ -483,6 +738,62 @@
   ],
   "reports": [
     {
+      "slug": "refunds",
+      "notes": [],
+      "cases": [],
+      "questions": [
+        "Q33",
+        "Q34",
+        "Q39",
+        "Q35",
+        "Q36",
+        "Q37",
+        "Q38"
+      ],
+      "zh-CN": {
+        "tag": "数字商品退款",
+        "title": "没玩满两小时，为什么还退不了？",
+        "lead": "同一个周末，三个人想退游戏。一个只参加了测试，一个没打开过游戏，一个只玩了两款各一小时。他们要查的记录完全不同。",
+        "opening": "先把三张收据摊开。下面比较美国成年个人用户直接购买的数字商品，假设没有故障、封禁、违规或滥用。这里只检验所列政策条件，实际到账和法定权利另查。",
+        "closing": "提交申请前，核对付款渠道、商品类型、起算时刻和谁能操作。获准退款后，还有最后一个问题，退回来的钱什么时候能用？",
+        "compare": [
+          [
+            "Steam",
+            "先分清 Beta 测试、抢先体验和整包使用时间。"
+          ],
+          [
+            "Epic Games",
+            "检查商品标签，再看记录的运行时间。"
+          ],
+          [
+            "PlayStation",
+            "找到付款日期，还要查下载有没有开始。"
+          ]
+        ]
+      },
+      "en": {
+        "tag": "Digital refunds",
+        "title": "Under two hours, still no refund?",
+        "lead": "One buyer tried a beta. Another never opened the game. A third played two titles for an hour each. Which records matter?",
+        "opening": "Compare direct purchases by adult US customers. Assume no fault, ban, violation or abuse. We test specific policy conditions. Actual payment and statutory rights are separate questions.",
+        "closing": "Check the seller, product, starting time and who can act. After approval, ask one last question. When can the returned funds be spent?",
+        "compare": [
+          [
+            "Steam",
+            "Separate beta, early access and combined bundle use."
+          ],
+          [
+            "Epic Games",
+            "Check the label and recorded runtime."
+          ],
+          [
+            "PlayStation",
+            "Look for payment and the start of downloading."
+          ]
+        ]
+      }
+    },
+    {
       "slug": "notices",
       "notes": [
         "Q15",
@@ -675,6 +986,90 @@
     }
   ],
   "stories": {
+    "Q33": {
+      "zh-CN": {
+        "title": "Beta 的第 120 分钟",
+        "story": [
+          "你预购了一款电脑游戏，参加了两小时测试，正式版还没开服。Steam 把 Beta 测试排除在两小时之外。Epic 的测试版条款要求记录的运行时间不足两小时。",
+          "麻烦在于，Epic 同一页还说，标了自助可退的预购在发售前随时可以退。“随时”如果只说日期，运行时间仍要查。如果连时长也免查，同一订单会得到相反答案。"
+        ]
+      },
+      "en": {
+        "title": "Minute 120 of a beta"
+      }
+    },
+    "Q34": {
+      "zh-CN": {
+        "title": "游戏刚发售，退款期却快到了",
+        "story": [
+          "假设周五中午发售，你在十三天前的中午付了全款，一直没下载。到周日中午，只过了两个发售日，却已付款十五天。",
+          "Steam 和 Epic 的预购期限从发售算。PlayStation 这笔预购从付款算，到周日已过期。即便周五晚上就想取消，主游戏如果已经自动预载，也可能过不了另一关。"
+        ]
+      },
+      "en": {
+        "title": "Two days since release, fifteen since payment"
+      }
+    },
+    "Q35": {
+      "zh-CN": {
+        "title": "付款的人，未必能按退款键",
+        "story": [
+          "你送出一款游戏。朋友已经在 Steam 兑换，玩了 50 分钟。即使还在普通退款期内，也要朋友发起，钱才按这条路径退给你。",
+          "在 Epic，朋友没点拒收，只是十四天没领。帮助页说钱会自动退给你。可退款政策列举自动退到支付方式的情形时，写了拒收和重复拥有，没单列过期。钱退给谁、从哪条路径退，就成了两个问题。"
+        ]
+      },
+      "en": {
+        "title": "The buyer may need the recipient"
+      }
+    },
+    "Q36": {
+      "zh-CN": {
+        "title": "不再扣钱、退回这笔钱、还能继续玩",
+        "story": [
+          "PlayStation 的例子里，七天试用已经用掉十四天期限的一半。扣费后一天仍可申请，已经使用可能影响金额。只关闭下次续费，通常仍能用到下个付款日。",
+          "Steam 的可续订服务另算。自动续费后一天，即使没开过游戏，用过会员折扣也会影响本周期的退款申请。按时关闭续费不能抹去这笔使用记录。"
+        ]
+      },
+      "en": {
+        "title": "Stop billing, request money back or end access?"
+      }
+    },
+    "Q37": {
+      "zh-CN": {
+        "title": "先看退的是余额还是商品",
+        "story": [
+          "昨天你在 Steam 直接买了一笔钱包资金，一分没用。只读订户协议里的“不退”，会错过它指向的另一条规定。退款政策给这类资金留了十四天的申请窗口。",
+          "同一笔假设充值换到 PlayStation，取消政策明确不接受。Epic 还区分两件事，余额本身通常不退，用余额买的合格商品却可以申请。"
+        ]
+      },
+      "en": {
+        "title": "A top-up and a purchase are different objects"
+      }
+    },
+    "Q38": {
+      "zh-CN": {
+        "title": "原价 20，现价 15，还差 15？",
+        "story": [
+          "你用即将到期的 Epic 奖励金买了游戏。游戏从 20 降到 15，你符合退款条件，平台也已把 20 退回奖励余额。但原来的奖励在退款前到期了。",
+          "如果到期后不能再花、平台也没延期，账户虽有这笔退款，重买时仍差 15。若延期到足够重买，缺口就消失。这个例子没有假设平台真的拒绝延期。"
+        ]
+      },
+      "en": {
+        "title": "Was 20, now 15, still short 15?"
+      }
+    },
+    "Q39": {
+      "zh-CN": {
+        "title": "70 分钟加 50 分钟",
+        "story": [
+          "第一款玩了 70 分钟，第二款玩了 50 分钟。单看每款都没到两小时，合计却正好到了。Steam 整包与 Epic 含已发售游戏的预购包都要看合计，刚好两小时也过不了。",
+          "把第二款改成 49 分钟，时长这一关就过了。PlayStation 数字促销包看的是另一件事，哪怕一秒没玩，任一部分开始下载或串流就可能影响退款。"
+        ]
+      },
+      "en": {
+        "title": "Seventy minutes plus fifty"
+      }
+    },
     "Q01": {
       "zh-CN": {
         "title": "关了门，信却送进门里",
@@ -857,6 +1252,13 @@
     }
   },
   "keywords": {
+    "Q33": "预购 beta 内测 试玩 两小时 游戏 Epic Steam",
+    "Q34": "预付 发售 预载 下载 自动 预购 preorder PlayStation Steam Epic",
+    "Q35": "礼物 赠送 送礼 收礼 付款人 gift Steam Epic",
+    "Q36": "试用 扣费 自动续订 订阅 取消 折扣 trial renewal Steam PlayStation",
+    "Q37": "钱包 充值 余额 退款 不退 wallet Steam Epic PlayStation",
+    "Q38": "降价 促销 重购 奖励金 过期 退款 rewards sale Epic Steam PlayStation",
+    "Q39": "组合包 捆绑 总时长 运行时间 bundle Steam Epic PlayStation",
     "Q01": "站内信 送达 登录 阿里 支付宝 inbox login delivery Alipay",
     "Q02": "变更 退出 修改 生效 change termination",
     "Q03": "退款 关单 交易 refund cancelled order",

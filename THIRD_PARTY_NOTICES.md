@@ -6,6 +6,8 @@ The Microsoft Services Agreement, Microsoft account activity policy, Apple Media
 
 Historical agreement comparisons in `research/versions/` use source links, factual metadata, locators and project analysis. The earlier Microsoft PDF and extracted text stay in ignored `.cache/versions/`. Rechecking that file locally uses Poppler's external pdftotext tool, which is not bundled.
 
+Steam, Epic Games and PlayStation agreements, refund policies and supplementary articles belong to their respective owners. The cross-store study publishes independently written summaries and models, links, capture metadata and range digests. Complete responses and extracted text remain in ignored local storage. Two online articles informing the gift example have links only.
+
 Runtime dependencies pinned in `uv.lock`: `z3-solver==4.15.4.0`, `jsonschema==4.25.1`, and their locked transitive dependencies. Lean `leanprover/lean4:v4.36.0` supplies Std. Consult each upstream package for its own license before distribution; the TermsWitness license does not replace those licenses.
 
 The handoff PoC, original design documents, and original research inputs are retained in a private local archive and are not part of this public tree. This repository publishes the independently built root project and its selected, short source excerpts.
