@@ -669,7 +669,8 @@
         "Q05",
         "Q07",
         "Q03",
-        "Q10"
+        "Q10",
+        "Q32"
       ]
     }
   ],
@@ -684,6 +685,18 @@
       },
       "en": {
         "title": "A letter behind a locked door"
+      }
+    },
+    "Q32": {
+      "zh-CN": {
+        "title": "60 万积分，为什么换个商品就不超额了？",
+        "story": [
+          "假设今年累计兑换 60 万分。按 2025 年版，超过了 55 万的年上限。换成 2026 年版，若全用来换微软自营产品，就在 155 万分以内。若全换授权第三方的产品，没提额就仍然超了。",
+          "要是两边各换 30 万呢？按类别分开算，两边都够用。只看全年总数就可能误拦。即便额度足够，项目还可能下架，或有年龄和地区限制。"
+        ]
+      },
+      "en": {
+        "title": "Same 600,000 points, different result?"
       }
     },
     "Q31": {
@@ -857,6 +870,7 @@
     "Q11": "保活 不活跃 余额 购买 long lock purchase balance inactivity",
     "Q12": "邮箱 网盘 主账号 年度登录 Outlook.com OneDrive inbox",
     "Q13": "保活 到期 两年 登录 subscription expiry 24 months",
+    "Q32": "微软 积分 兑换 上限 版本 限额 Microsoft Rewards points limit cap",
     "Q31": "网盘 停收 通知 邮件 短信 存储 空间 超额 邮箱 OneDrive Outlook.com email quota warning SMS"
   }
 }

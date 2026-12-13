@@ -11,6 +11,7 @@ class Progress(Reader):
         s = self.say
         links = "".join(f'<a href="{self.href(key)}">{label} →</a>' for key, label in [
             ("progress", s("研究进展", "Progress")), ("changes", s("修订记录", "Decision log")),
+            ("versions", s("协议变更", "Agreement history")),
             ("review-guide", s("复核指南", "Review guide")), ("review", s("参与复核", "Review a question"))
         ] if key != name)
         return f"""<header class="page-intro progress-head">
@@ -59,7 +60,7 @@ class Progress(Reader):
             (s("复核仍有争议", "Open disputes"), disputed, "study",
              s("只计已记录且未解决的复核分歧。研究中比较多种读法另算。", "Unresolved review disagreements only. Comparing readings in a model does not count.")),
             (s("需重新复核", "Recheck needed"), stale, "study",
-             s("已记决定的协议版本发生变化，或人审所据的研究材料已改变。尚未自动跟踪企业网站。", "Recorded versions or independently reviewed inputs have changed. We do not monitor company sites automatically."))]
+             s("旧版判断依赖的规则有变，或既有决定的依据已变化。版本对照限已留存材料。", "A rule behind an earlier reading or evidence behind a decision changed. Comparisons use saved editions only."))]
         documents = len(set(DATA["version_ids"].values()))
         body += f"""<section class="study-scope"><h2>{s("跨协议研究", "Cross-agreement study")}</h2>
           <p>{s(f"从 {documents} 份文件整理出 {len(RULES)} 条规则解读，沿着 {len(QUESTIONS)} 个问题做研究。各项可能重叠，不能相加，也不能推算整份协议的覆盖率。", f"{len(RULES)} rule notes from {documents} documents inform {len(QUESTIONS)} questions. Counts can overlap and do not measure coverage of entire agreements.")}</p>
@@ -98,7 +99,7 @@ class Progress(Reader):
         return f"""<section class="track" id="directions"><h2>{s("接下来查什么", "Research priorities")}</h2>
           <p>{s("先看影响付款与账号访问的问题。有新反证时，优先重看受影响的判断。", "We prioritize payment and account access, and reopen readings challenged by new evidence.")}</p>
           <div class="research-priorities">{cards}</div>
-          <p>{s("下一步会对照条款更新，再检验其他服务能否复用同一组条件。", "Next, compare changed terms and test whether the same conditions hold across services.")}
+          <p><a href="{self.href("versions")}">{s("微软积分规则改了，旧判断还成立吗？", "Do the old Microsoft Rewards examples still hold?")} →</a> ·
           <a href="{REPO_URL}/discussions/categories/ideas">{s("提议研究方向", "Suggest a topic")} ↗</a></p></section>"""
 
     def changes(self):

@@ -1417,6 +1417,28 @@
       "span_sha256": "be311627b8ccb59a47fce55f6c0113ef72577ce295d0698384586881b9aa03eb"
     },
     {
+      "id": "M24",
+      "article": "14.m.ix",
+      "modality": "上限",
+      "actor": "奖励计划参与者",
+      "when": "按自然年累计兑换且没有更高额度",
+      "effect": "微软自营按 155 万分、授权第三方按 55 万分分别计，微软可酌情提高相应限额",
+      "start": 76342,
+      "end": 76731,
+      "span_sha256": "311dcf8828ec5fc9ca65d18402a42bec86ae52cf1c337390476653d0d33255e0"
+    },
+    {
+      "id": "M25",
+      "article": "14.m.ix",
+      "modality": "权限",
+      "actor": "Microsoft",
+      "when": "具体兑换项目",
+      "effect": "可更新或撤下项目，相关兑换条件可包括年龄或地区限制",
+      "start": 75662,
+      "end": 75983,
+      "span_sha256": "249632682423476cc98d023f14137a2fcb40bb10deb69749700d192f39e35e2c"
+    },
+    {
       "id": "P01",
       "article": "Opening",
       "modality": "权力",

@@ -1,0 +1,243 @@
+{
+  "archive": {
+    "id": "microsoft-msa-us-b4dc5a2cca1bef8a",
+    "agreement_id": "microsoft-msa-us",
+    "country_version": "US",
+    "language": "en",
+    "official_url": "https://www.microsoft.com/content/dam/microsoft/mlsd/documents/servicesagreement/MSA_2025_en-us.pdf",
+    "published_on": "2025-07-30",
+    "effective_on": "2025-09-30",
+    "last_updated_on": null,
+    "date_evidence": "Publication and effective dates on page 1. No separate update date identified.",
+    "observed_at": "2026-12-13T14:27:18.6186439+08:00",
+    "raw_sha256": "b4dc5a2cca1bef8ab17b09d6052a9ce7f88ade060dda2d94460475fcc3e7749e",
+    "raw_bytes": 462083,
+    "normalized_sha256": "e1cebd498460abd0d098f0e19d7c004c3a77c6f8b60eabfb1ee310db83564317",
+    "normalized_bytes": 116243,
+    "normalizer": "pdftotext 25.02.0 -enc UTF-8 -eol unix",
+    "redistribution": "private_raw_cache"
+  },
+  "current": "microsoft-msa-us-87c0e478edb2583b",
+  "linked_policy": "microsoft-activity-policy-c9f0d74c96f3faf3",
+  "updates": "https://www.microsoft.com/en-us/servicesagreement/updates",
+  "prior_ranges": {
+    "M01": {
+      "start": 10003,
+      "end": 10115,
+      "span_sha256": "f85469b7726c2cb602ab4410b0062f69fecc04114502ef6fdd66b20b2e3c45dd",
+      "page": 4,
+      "folded_sha256": "d323d110070acab8c35fa4debbce898e1e4efe205cb603018e6beb8b55732010"
+    },
+    "M02": {
+      "start": 10116,
+      "end": 10544,
+      "span_sha256": "4ab342a39894fab801f5f4fdb94a517786586cee7dc12b88ca8fde6abc4fe0f1",
+      "page": 4,
+      "folded_sha256": "4c2e422213718879fbeb6c119abd662526981655be30fe6d6f652cc3834fe1e7"
+    },
+    "M03": {
+      "start": 10724,
+      "end": 10962,
+      "span_sha256": "5dabd8adb5b2716fc3c596f2bccfaacee04f1214150983817d31dc316dce94aa",
+      "page": 5,
+      "folded_sha256": "f44102087bc5de285d17642428e490bb5ae10d8e740d1963a6ea74124322f14e"
+    },
+    "M04": {
+      "start": 10980,
+      "end": 11371,
+      "span_sha256": "985519730694f0e4ac61cdf9e8b5a4aa2c26c7c34f68b1885b71636814c4091d",
+      "page": 5,
+      "folded_sha256": "e0a46d45639bcaea58e7405454737c5f010305afc19f488f7ecddf8dd6cbd328"
+    },
+    "M05": {
+      "start": 11035,
+      "end": 11487,
+      "span_sha256": "57ae57407df00ed7d89b5dbafc497c624ffb860a8e195463d82747e8a8ba2a0e",
+      "page": 5,
+      "folded_sha256": "533b685b052c66b443a5504134c7299dbded247320c5d4dfed9e63411a7d5d6a"
+    },
+    "M06": {
+      "start": 11568,
+      "end": 11750,
+      "span_sha256": "af278425cd3dc7bc6b1561089923fd8553fb6f57556597e0e60d4481707dbc56",
+      "page": 5,
+      "folded_sha256": "9cc7618ca217d8d3666a42f8025c926fd713e18b98eb80d728774f9135e8df6b"
+    },
+    "M07": {
+      "start": 11568,
+      "end": 11750,
+      "span_sha256": "af278425cd3dc7bc6b1561089923fd8553fb6f57556597e0e60d4481707dbc56",
+      "page": 5,
+      "folded_sha256": "9cc7618ca217d8d3666a42f8025c926fd713e18b98eb80d728774f9135e8df6b"
+    },
+    "M08": {
+      "start": 11751,
+      "end": 12087,
+      "span_sha256": "3ceb9910750433a03795cb28481ad4238cf26e368e8efc7da4209a846a895e26",
+      "page": 5,
+      "folded_sha256": "d0470b9fcd96ba63cd8946a18b097cec9a1485cdf99d78c438588601ef03c570"
+    },
+    "M09": {
+      "start": 12971,
+      "end": 13067,
+      "span_sha256": "408621723179a2d294978f7e44aab5b46345a0bb311a845ce98e879a310a92da",
+      "page": 5,
+      "folded_sha256": "408621723179a2d294978f7e44aab5b46345a0bb311a845ce98e879a310a92da"
+    },
+    "M10": {
+      "start": 13158,
+      "end": 13384,
+      "span_sha256": "8e3209f46e19678af46b66b2b9dfa204026c54a56c36f52df1ec0741317e4e13",
+      "page": 5,
+      "folded_sha256": "f6cfee0baa264672172ce077cb6ee81c3d42a5bc799a2b5b9a2f5be15e6cf951"
+    },
+    "M11": {
+      "start": 13496,
+      "end": 13580,
+      "span_sha256": "3f9c2c2911995fc5102129db987a374d3235616b5aa92ff145a5a412e061a6cd",
+      "page": 5,
+      "folded_sha256": "4bbb1a4a7da203769ea706d6947f8b4130a4cbce80468ac2b08dd603a581fc69"
+    },
+    "M12": {
+      "start": 13581,
+      "end": 13753,
+      "span_sha256": "9c29586ef39318a97aec9203679f0770ee1b01aab92954c63c93d508ce82874f",
+      "page": 5,
+      "folded_sha256": "8be58e3a97443d682ce4201f793b773145d9e4044efd093320e87100d047a7b7"
+    },
+    "M13": {
+      "start": 13754,
+      "end": 14017,
+      "span_sha256": "a00fe7ae5e3ad1519a4da38c8c9a5038f8589c6607b48f8cce2ba4470e8a95cd",
+      "page": 5,
+      "folded_sha256": "e6b921325214c78436f93c6fa18d1c9ace9f3c392aaedbfc65250e5ada977356"
+    },
+    "M14": {
+      "start": 14018,
+      "end": 14200,
+      "span_sha256": "3c2061228e19fecdf2c1d8fdf8bf814b5a2a05565df6f30844d650cb6dbec8e2",
+      "page": 5,
+      "folded_sha256": "4184399f71d31ae9f647308cf0f500866b710cca5f0b7cd0e05badd5af05115d"
+    },
+    "M15": {
+      "start": 15409,
+      "end": 15772,
+      "span_sha256": "8b1b0c19d30c2d519a90a5bd32b1ec56eebbdcfa65a070e38fd3c6d0c8a414cd",
+      "page": 6,
+      "folded_sha256": "7f3da9d0b02bdfdd8a2756b6590eab17a43e239e03ee6972c5ce071fc40e9b41"
+    },
+    "M16": {
+      "start": 15773,
+      "end": 15963,
+      "span_sha256": "0eb6770a5da8cb27ffb954a78cf956f3cae26a098dd68a801ff202765ff6b293",
+      "page": 6,
+      "folded_sha256": "c7bb51abff05e43e5bf08a5176ea1469d78158dd174ae04a827daa109af55a94"
+    },
+    "M17": {
+      "start": 41589,
+      "end": 41885,
+      "span_sha256": "b47b701fef98f73224b70532a57684aab9a0cd5fa330096355b805c830c06a01",
+      "page": 13,
+      "folded_sha256": "12cf2c5fd6a1a7a01ff61cafc42920c9a9e03a9e1cf612305e864716674b08dd"
+    },
+    "M18": {
+      "start": 47473,
+      "end": 47752,
+      "span_sha256": "faeb6e0ec2bf1189c4a55769379eba1180377058923b7e48aec26e3787400520",
+      "page": 15,
+      "folded_sha256": "f57b697beea01bff05a9526fad5bf2fd5b9b915b7eb88fdd830c441235c7974c"
+    },
+    "M19": {
+      "start": 18216,
+      "end": 18631,
+      "span_sha256": "7c50c459ef6c9c3e25bf87a02eb297361e11010fee40e891c6e1c5de442eca3f",
+      "page": 7,
+      "folded_sha256": "f1c26c508c4e703e8e494f6d3d91dc28b4261944e2f4462edac5ceaf415b3289"
+    },
+    "M20": {
+      "start": 18632,
+      "end": 18727,
+      "span_sha256": "602ab5de9955008ab5b045c9cdce33c27b741fc2548a72c2644e1df377b9682e",
+      "page": 7,
+      "folded_sha256": "602ab5de9955008ab5b045c9cdce33c27b741fc2548a72c2644e1df377b9682e"
+    },
+    "M21": {
+      "start": 68623,
+      "end": 69099,
+      "span_sha256": "3f674532c5c7f5899e91135346439805647f97f481ec28534329de764191b917",
+      "page": 21,
+      "folded_sha256": "cf2077ba9ce8f89537661883fad1fef85fd41eabe91483840eb1951c6184e7de"
+    },
+    "M22": {
+      "start": 69539,
+      "end": 69853,
+      "span_sha256": "203b915382787da69c50152c750eba36fd715b76e90e6a9141beb803fc8cbd5f",
+      "page": 21,
+      "folded_sha256": "3167b6d971ce8961fab22f8b1bfdf100cb8ec6085f00321e442f6ceb191cfe44"
+    },
+    "M23": {
+      "start": 69539,
+      "end": 70035,
+      "span_sha256": "95b101b2e6c0d43a2f659710390a8c0848df201270c8d153bbfc336460305ace",
+      "page": 21,
+      "folded_sha256": "be311627b8ccb59a47fce55f6c0113ef72577ce295d0698384586881b9aa03eb"
+    },
+    "M24": {
+      "start": 77846,
+      "end": 77930,
+      "span_sha256": "7440aac6383f80d24cf5f6c36589d919d6b414426d560ebc5b49699e5c9250e9",
+      "page": 24,
+      "folded_sha256": "b2b7a278b2232815134bc2965134af2799cf434197de755d1033642892c2651f"
+    },
+    "M25": {
+      "start": 77166,
+      "end": 77487,
+      "span_sha256": "0d3782f96663de4789c3e85022d6ec044f362148001e5ddd3871bb4710807f08",
+      "page": 24,
+      "folded_sha256": "249632682423476cc98d023f14137a2fcb40bb10deb69749700d192f39e35e2c"
+    }
+  },
+  "context": {
+    "scope": [
+      {
+        "start": 1731,
+        "end": 1762,
+        "span_sha256": "d3a42cf275245772231f8267ed0fcf217042c6dc11f20042f805d0556378a3d4",
+        "page": 1,
+        "folded_sha256": "89684901f5b60ace73f1c4f130ac865cefa7073a7a071d3d2afec4e7c9bc92ce"
+      },
+      {
+        "start": 2663,
+        "end": 2786,
+        "span_sha256": "f8f2bbe11bcd4d517357ca09e74817117b8976633083525ad5fef82ae3f9dd99"
+      }
+    ],
+    "digital": [
+      {
+        "start": 67459,
+        "end": 67524,
+        "span_sha256": "b3d24f2b0b179f203ac0f62211f7248f16a3e5d8d2d94713b2da44758f34cf1b",
+        "page": 21,
+        "folded_sha256": "b3d24f2b0b179f203ac0f62211f7248f16a3e5d8d2d94713b2da44758f34cf1b"
+      },
+      {
+        "start": 65872,
+        "end": 65919,
+        "span_sha256": "7bd00e6909a7428bd61358dc0c2182206ec09b15822052cb683645f9a958cd4b"
+      }
+    ]
+  },
+  "replay": {
+    "Q32": {
+      "rule": "M24",
+      "old_test": "oldCap",
+      "new_test": "splitCap",
+      "checks": [
+        "witness",
+        "preserved",
+        "divergence",
+        "repair"
+      ]
+    }
+  }
+}

@@ -214,6 +214,17 @@
         "analysis": "The voluntary suspension option does not extend automatically to enforcement or inactivity closures.",
         "follow_up": "Identify the reason, suspension state and timeline."
       },
+      "Q32": {
+        "question": "Does redeeming 600,000 Microsoft Rewards points in a year always exceed the limit?",
+        "analysis": "Without increases, the old test fails but the separate caps pass exactly when the total exceeds 550,000, Microsoft redemptions stay at or below 1,550,000 and authorized third-party redemptions at or below 550,000.",
+        "follow_up": "Check the category, any increase and how redemptions earlier in the transition year count.",
+        "story": [
+          "Suppose your calendar-year redemptions add up to 600,000 points. The 2025 agreement put them over the limit. Under the 2026 wording, using them all for Microsoft products can fit. Using them all for authorized third-party products still exceeds the default cap.",
+          "What about 300,000 of each? Counting separately puts both within their limits. A combined counter would flag the same total. Even within the limits, an offer may disappear or have eligibility conditions.",
+          "Section 14.m.ix distinguishes two categories. We read the annual limits separately and compare the same totals without assuming a reset. A separate combined ceiling would change the result. Every combination within the old cap fits the new limits in this model.",
+          "Proposed wording: show each category, applicable limit, amount already used and proposed points. Flag any previous excess first. Otherwise check the request against the remainder. This matches checking the new totals. Actual availability, balances, increases and eligibility are unverified."
+        ]
+      },
       "Q31": {
         "question": "What if a OneDrive warning goes to a mailbox that cannot receive mail?",
         "analysis": "A send-only reading can allow further action before the user gets a warning.",
@@ -354,6 +365,8 @@
       "M21": "Over-limit OneDrive storage and failure to respond to a cleanup or upgrade notice may lead to closure and content deletion or disabled access.",
       "M22": "Exceeding either mailbox or Microsoft storage quota stops sending and receiving until resolved.",
       "M23": "After receipt without an adequate fix Microsoft may delete or disable access to content.",
+      "M24": "Default yearly caps are 1,550,000 points for Microsoft and 550,000 for authorized third parties. Microsoft may increase them.",
+      "M25": "Microsoft may change or withdraw offers. Age or region conditions can apply.",
       "P01": "Microsoft may close for other grounds under the service agreement.",
       "P02": "Microsoft reserves the right to close inactive accounts.",
       "P03": "Two years without sign-in ordinarily leads to inactive status.",
@@ -502,6 +515,8 @@
       "M21": "OneDrive 存储超额且未响应清理或升级通知时，微软可关闭账号，并删除内容或停用内容访问。",
       "M22": "Outlook.com 邮箱或微软存储有一项超额，就会影响收发邮件，直至清理或充分扩容。",
       "M23": "收到超额通知后仍未清理或取得足够空间，微软可删除内容或停用访问。",
+      "M24": "按自然年，自营和授权第三方的默认兑换上限分别为 155 万分和 55 万分，微软可提高限额。",
+      "M25": "微软可调整或撤下兑换项目，项目可设年龄或地区条件。",
       "P01": "微软可依据服务协议允许的其他事由关闭账号。",
       "P02": "微软保留关闭不活跃账号的权利。",
       "P03": "没有适用例外时，两年内未登录会被视为不活跃。",

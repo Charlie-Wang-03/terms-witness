@@ -50,6 +50,12 @@ def main(argv=None):
     site_build = site_sub.add_parser("build")
     site_build.add_argument("--check", action="store_true")
     sub.add_parser("coverage")
+    history = sub.add_parser("versions")
+    modes = history.add_subparsers(dest="action", required=True)
+    modes.add_parser("check").add_argument("--full-source", action="store_true")
+    scan = modes.add_parser("scan")
+    scan.add_argument("document", choices=["M", "P"])
+    scan.add_argument("file")
     release = sub.add_parser("release-check")
     release.add_argument("--local", action="store_true", required=True)
     corpus = sub.add_parser("corpus")
@@ -62,6 +68,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return doctor()
+    if args.command == "versions":
+        from . import history
+        try:
+            result = (history.check(args.full_source) if args.action == "check"
+                      else history.scan(args.document, args.file))
+            print(json.dumps(result, indent=2))
+            return 0
+        except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as exc:
+            print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+            return 3
     if args.command == "validate":
         from .validation import validate
         try:

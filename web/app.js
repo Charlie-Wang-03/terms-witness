@@ -1,5 +1,24 @@
 (() => {
   const root = document.documentElement;
+  const limits = document.querySelector('[data-limits]');
+  if (limits) {
+    const inputs = [...limits.querySelectorAll('input')];
+    const [oldCap, splitCap] = limits.querySelectorAll('output');
+    const zh = root.lang === 'zh-CN';
+    const result = over => over ? (zh ? '超额' : 'Over limit') : (zh ? '在限内' : 'Within limit');
+    function compare() {
+      const [own, partner] = inputs.map(input => input.valueAsNumber);
+      if (inputs.some(i => !i.validity.valid || !Number.isSafeInteger(i.valueAsNumber))) {
+        oldCap.textContent = splitCap.textContent = zh ? '请输入非负整数' : 'Enter whole, nonnegative points';
+        return;
+      }
+      oldCap.textContent = result(own + partner > 550000);
+      splitCap.textContent = result(own > 1550000 || partner > 550000);
+    }
+    limits.hidden = false;
+    limits.addEventListener('input', compare);
+    compare();
+  }
   const themeButtons = [...document.querySelectorAll('[data-theme-toggle]')];
   const themeOrder = ['system', 'light', 'dark'];
   let theme = 'system';

@@ -529,5 +529,26 @@
       "gap",
       "repair"
     ]
+  },
+  {
+    "id": "Q32",
+    "question": "同一年兑换 60 万微软积分，一定超额吗？",
+    "rules": [
+      "M24",
+      "M25"
+    ],
+    "assessment": "版本差异",
+    "analysis": "在两档分别累计且没有提额的读法下，旧版总额超限而新版未超限，恰好发生在总计超过 55 万、自营不超过 155 万且授权第三方不超过 55 万时。",
+    "follow_up": "核实兑换对象归类、是否获准提高限额，以及换版当年已经用掉的积分如何计入。",
+    "model": "Rewards",
+    "rewrite_checks": [
+      "repair"
+    ],
+    "theorems": [
+      "witness",
+      "preserved",
+      "divergence",
+      "repair"
+    ]
   }
 ]

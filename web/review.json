@@ -30,6 +30,7 @@
     "Q28": {"skill": "lean", "time": "half", "kind": "model", "issue": 7},
     "Q29": {"skill": "product", "time": "30", "kind": "example"},
     "Q30": {"skill": "law", "time": "30", "kind": "exception"},
+    "Q32": {"skill": "reader", "time": "5", "kind": "example", "scene": {"rules": ["M24", "M25"], "zh-CN": "同一个自然年，微软自营和授权第三方各兑换了 30 万分。", "en": "In one calendar year, 300,000 points went to Microsoft products and 300,000 to authorized third parties."}},
     "Q31": {"skill": "product", "time": "30", "kind": "source", "issue": 8,"scene": {"rules": ["M19", "M22"],"zh-CN": "邮箱还有空间，总存储却超了。整改邮件只发到了这个邮箱。", "en": "The mailbox has space but total storage is over quota. A notice goes only to that mailbox."}}
   },
   "credits": []

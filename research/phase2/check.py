@@ -10,7 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from termswitness import china  # noqa: E402
+from termswitness import china, history  # noqa: E402
 from termswitness.corpus import digest, extract, load_versions  # noqa: E402
 
 PREFIX = "TermsWitness.Research.Phase2."
@@ -114,6 +114,7 @@ def main():
         questions = json.loads(inputs["questions.json"])
         lean = inputs["Interactions.lean"].decode().replace("\r\n", "\n")
         names, models = check_links(questions, rules, lean)
+        log["history"] = history.check(args.full_source)
         check_lean(lean, names, folder, log)
         spans = {(r["id"][0], r["start"], r["end"]) for r in rules.values()}
         log["counts"] = dict(rules=len(rules), spans=len(spans), questions=len(questions),

@@ -21,7 +21,7 @@ def main():
     root = args.checkout.resolve()
     if not (root / ".git").exists() or not (root / "uv.lock").exists():
         raise SystemExit("not a project checkout")
-    source_cache_present = (root / ".cache/sources").exists()
+    source_cache_present = any((root / ".cache" / name).exists() for name in ("sources", "versions"))
     if args.require_no_private_cache and source_cache_present:
         raise SystemExit("private source cache present")
     run_dir = root / "artifacts/runs" / ("clean-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))

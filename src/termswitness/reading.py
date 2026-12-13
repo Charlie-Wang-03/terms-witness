@@ -198,6 +198,8 @@ class Reader:
         documents = "".join(
             f'<a href="{self.href("sources", site.source_anchor(v["id"]))}">'
             f'{h(source_name(self.locale, v))} ↗</a>' for v in versions)
+        if company["slug"] == "microsoft":
+            documents += f'<a href="{self.href("versions")}">{say("新旧协议对照", "Compare editions")} →</a>'
         context = "".join(
             f'<li><a href="#step-{i}">{h(step[self.locale]["stage"])}</a></li>'
             for i, step in enumerate(company["steps"], 1))
@@ -274,6 +276,8 @@ class Reader:
         status = self.say(*reviews.STATUS[reviews.status(qid)])
         log = (f'<a href="{self.href("changes", qid)}">{self.say("修订记录", "Decision history")} →</a> · '
                if reviews.history(qid) else "")
+        if qid in reviews.PAIR["replay"]:
+            log += f'<a href="{self.href("versions")}">{self.say("按两版试算", "Compare both limits")} →</a> · '
         return (f'<p class="review-state">{status} · {log}<a class="review-link" href="{self.href("review", qid)}">'
                 f'{self.say("补充依据或指出遗漏", "Add evidence or flag an omission")} →</a></p>'
                 + credit_line(self.locale, qid))
@@ -417,7 +421,7 @@ class Reader:
         body = f"""<header class="article-header">
         <a href="{self.href("reports")}">← {say("行业专题", "All topics")}</a> &nbsp; / &nbsp; {h(data["tag"])}
         <h1>{h(data["title"])}</h1><p class="lede">{h(data["lead"])}</p>
-        <p class="small-note">{say("研究草稿 · 依据 2026 年 12 月 11 日留存版本。以下为假设场景，各题分别标明复核状态。", "Research draft · Based on the 11 December 2026 captures. Hypothetical cases. Review status is shown per question.")}</p></header>
+        <p class="small-note">{say("研究草稿 · 主要依据 2026 年 12 月 11 日留存版本。历史比较另标来源。以下为假设场景，各题分别标明复核状态。", "Research draft · Based primarily on the 11 December 2026 captures. Historical comparisons identify earlier sources separately. Hypothetical cases with individual review status.")}</p></header>
         <div class="reader-layout"><aside class="reader-toc"><strong>{say("本篇目录", "In this report")}</strong>
         <nav>{contents}</nav></aside><article class="article-body longform">
         <p class="opening">{h(data["opening"])}</p>

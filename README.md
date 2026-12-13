@@ -18,7 +18,9 @@ The question library searches the study and the six original cases together. In-
 
 ## What is in this repository
 
-**[六份协议交叉研究 · 中文研究稿](research/phase2/README.md)** supplies the three public-facing draft reports. The website presents its 31 questions, including 14 modeled scenarios, and 144 rule notes separately from the six original cases. The study has its own evidence checks and remains outside the registry and coverage totals below.
+**[微软协议换版试算](https://charlie-wang-03.github.io/terms-witness/zh-CN/versions.html)** · [Compare the 2025 and 2026 editions](https://charlie-wang-03.github.io/terms-witness/versions.html). Try the same redemptions against two annual limits. The [comparison notes](research/versions/README.md) explain how to trace an affected question or screen a later local snapshot.
+
+**[六份协议交叉研究 · 中文研究稿](research/phase2/README.md)** supplies the three public-facing draft reports. The website presents its 32 questions, including 15 modeled scenarios, and 146 rule notes separately from the six original cases. The study has its own evidence checks and remains outside the registry and coverage totals below.
 
 The [generated report](reports/implementation.md) and `uv run tw coverage` give combined totals and separate counts for the formal registry and [China platform research](research/china-platforms/README.md). A case can share sources and models with other cases. Shared versions and declarations count once within their collection. Coverage describes selected passages only. China drafts remain outside the approved findings list.
 

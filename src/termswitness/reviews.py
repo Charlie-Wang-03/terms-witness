@@ -6,6 +6,7 @@ from datetime import date
 
 from .reading import BOOK, CHAPTERS, DATA, FEATURES, LEAN, QUESTIONS, RULES, STUDY, read
 from .site import REPO_URL
+from .history import PAIR
 
 EVENTS = json.loads(read(STUDY / "reviews.json"))
 STATUS = {
@@ -25,7 +26,8 @@ FIELDS = {
 
 
 def versions(qid):
-    return list(dict.fromkeys(DATA["version_ids"][r[0]] for r in QUESTIONS[qid]["rules"]))
+    prior = [PAIR["archive"]["id"]] if qid in PAIR["replay"] else []
+    return prior + list(dict.fromkeys(DATA["version_ids"][r[0]] for r in QUESTIONS[qid]["rules"]))
 
 
 def fingerprint(qid):
@@ -34,6 +36,9 @@ def fingerprint(qid):
     parts = [versions(qid), q, [RULES[r] for r in q["rules"]], LEAN.get(q.get("model")),
              CHAPTERS.get(qid), FEATURES["stories"].get(qid), BOOK["en"]["questions"][qid],
              [[book["rules"][rid] for rid in q["rules"]] for book in BOOK.values()]]
+    if qid in PAIR["replay"]:
+        parts.extend([PAIR["archive"], PAIR["replay"][qid],
+                      [PAIR["prior_ranges"][r] for r in q["rules"] if r.startswith("M")]])
     return hashlib.sha256(json.dumps(parts, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -78,7 +83,7 @@ def history(qid):
 def status(qid):
     rows = history(qid)
     if not rows:
-        return "waiting"
+        return "stale" if qid in PAIR["replay"] else "waiting"
     latest = rows[-1]
     if set(latest["versions"]) != set(versions(qid)):
         return "stale"

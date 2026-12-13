@@ -224,13 +224,17 @@ def source_document(locale, path, version, clauses, sources, findings):
             f'<div><dt>{h(t(locale, "excerpt_hash"))}</dt><dd><code>{h(source["excerpt_sha256"])}</code></dd></div>'
             f'<div><dt>{h(t(locale, "source_version"))}</dt><dd><code>{h(version["id"])}</code></dd></div></dl></details></article>'
         )
+    past = ""
+    if version.get("agreement_id") in ("microsoft-msa-us", "microsoft-activity-policy"):
+        text = "查看新旧协议与政策时间线" if locale == "zh-CN" else "Compare editions and policy dates"
+        past = f'<a href="{link(path, route(locale, "versions.html"), version["id"])}">{text} →</a>'
     return (
         f'<section class="source-group" id="{h(source_anchor(version["id"]))}" data-source-group>'
         '<div class="source-group-head"><div>'
         f'<p class="eyebrow">{h(version["country_version"])} · {h(version["language"].upper())}</p>'
         f'<h2>{h(name)}</h2><p>{h(t(locale, "document_scope"))}</p></div>'
         f'<a href="{safe_url(version["official_url"])}" rel="noreferrer">{h(t(locale, "official_page"))} ↗</a></div>'
-        '<div class="date-grid">'
+        f'{past}<div class="date-grid">'
         f'<div><span>{h(t(locale, "observed"))}</span><strong>{h(version["observed_at"][:10])}</strong></div>'
         f'<div><span>{h(t(locale, "published"))}</span><strong>{date_value(locale, version["published_on"])}</strong></div>'
         f'<div><span>{h(t(locale, "effective"))}</span><strong>{date_value(locale, version["effective_on"])}</strong></div>'
@@ -753,9 +757,10 @@ def validate_presentation(clauses, findings, interpretations, versions):
 
 
 def outputs():
-    from . import community, progress, reading, reviews
+    from . import community, history, progress, reading, reviews, version_page
 
     validate()
+    comparison = history.check()
     reviews.validate(reviews.EVENTS)
     counts = calculate(CHINA_EVIDENCE)
     versions = load_versions()
@@ -779,6 +784,7 @@ def outputs():
         result.update(reading.pages(locale, findings))
         research = progress.Progress(locale, findings)
         result[route(locale, "progress.html")] = research.dashboard(counts)
+        result[route(locale, "versions.html")] = version_page.render(research, comparison)
         result[route(locale, "changes.html")] = research.changes()
         result[route(locale, "review-guide.html")] = research.guidance()
         participation = community.Community(locale, findings)

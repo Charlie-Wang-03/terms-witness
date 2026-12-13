@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Agreement history (2026-12-13)
+
+Started from clean `7a13269` on `codex/agreement-history`. The user authorized pushing research drafts and verification metadata and deploying Pages, with no public comments.
+
+- **Research.** Compared the archived US English 2025 Microsoft Services Agreement with the 2026 capture. Of 25 rule notes, 21 differed only in spacing, two matched exactly, one changed Xbox capitalization and one changed the annual redemption test. Q32 alone needs a new reading of the old limit. Its four Lean claims test examples, preservation, divergence and a proposed display. Q31 keeps the same conditional example. The linked activity policy lacks a contemporaneous 2025 capture. Retain Q13's editorial record and leave independent review pending.
+- **Checks.** From the repository root, `python scripts/clean_gate.py` passed all 16 steps and 35 tests in `artifacts/runs/clean-20261213T063646956797Z`. The local corpus check passed in `artifacts/runs/release-20261213T063700909803Z`. The frozen offline `research/phase2/check.py --full-source` run re-extracted the historical PDF, verified the source ranges and audited 48 declarations across 15 models in `artifacts/runs/phase2-20261213T063708894766Z`. Edge checked both locales, 320–1366 px, calculator boundaries and links to evidence, decisions and tasks.
+- **Publication.** Checked 20 prior commits, 201 tracked files, ignored and untracked paths and 67 site files against sensitive data and complete captures. Third-party excerpts remain unchanged. Publish only project analysis, code and metadata. The prior PDF and extracted text remain private. Technical checks do not grant legal or finding approval. Verify the pushed revision and manual Pages deployment separately. Local audit, baseline scans and hosting receipts belong under `artifacts/runs/versions-20261213/`.
+
 ## Research transparency and independent review (2026-12-13)
 
 Started from clean `a9f387e` on `codex/research-transparency`. The user authorized the public progress view, research directions, revision records, guidance, push, deployment and focused requests on existing issues. All eight issues lacked comments at intake. No external opinions were available. The user confirmed that independent reviews should stay pending.

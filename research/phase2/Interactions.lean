@@ -420,4 +420,43 @@ theorem repair (t : Event) (h : suspended t) :
 
 end Quota
 
+namespace Rewards
+
+-- One calendar year. The two amounts are totals including the proposed redemption.
+-- Extra allowance means an actual increase, never an inference from silence.
+def oldCap (own partner : Nat) := own + partner ≤ 550000
+def splitCap (own partner extraOwn extraPartner : Nat) :=
+  own ≤ 1550000 + extraOwn ∧ partner ≤ 550000 + extraPartner
+
+theorem witness :
+    ¬ oldCap 600000 0 ∧ splitCap 600000 0 0 0 ∧
+    ¬ splitCap 0 600000 0 0 ∧ splitCap 0 600000 0 50000 ∧
+    splitCap 300000 300000 0 0 ∧ ¬ oldCap 300000 300000 ∧
+    splitCap 1550000 550000 0 0 ∧ ¬ splitCap 1550001 0 0 0 := by
+  unfold splitCap oldCap
+  decide
+
+theorem preserved (o p x y : Nat) (h : oldCap o p) : splitCap o p x y := by
+  unfold oldCap at h
+  unfold splitCap
+  omega
+
+theorem divergence (o p : Nat) :
+    (splitCap o p 0 0 ∧ ¬ oldCap o p) ↔
+    o ≤ 1550000 ∧ p ≤ 550000 ∧ 550000 < o + p := by
+  unfold oldCap splitCap
+  omega
+
+-- Proposed per-category display. Truncated subtraction alone hides prior excess.
+def display (used request limit : Nat) :=
+  used ≤ limit ∧ request ≤ limit - used
+
+theorem repair (o p addO addP x y : Nat) :
+    (display o addO (1550000 + x) ∧ display p addP (550000 + y)) ↔
+    splitCap (o + addO) (p + addP) x y := by
+  unfold display splitCap
+  omega
+
+end Rewards
+
 end TermsWitness.Research.Phase2

@@ -129,7 +129,7 @@ class Community(Reader):
                       proof="proof" if research.get("theorems") else "model" if research.get("model") else "none")
         attrs = " ".join(f'data-{k}="{h(v)}"' for k, v in values.items())
         labels = {k: options[k][1][v] for k, v in values.items() if k != "owner"}
-        versions = " / ".join(self.versions[k]["id"] for k in keys)
+        versions = " / ".join(reviews.versions(qid))
         context = versions + " · " + ", ".join(f'{rid} ({RULES[rid]["article"]})' for rid in refs)
         path = self.question_link(qid)
         url = SITE_URL + route(self.locale, path)

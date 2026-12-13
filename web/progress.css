@@ -1,4 +1,13 @@
 /* Progress and decisions */
+.editions {overflow-wrap:anywhere}
+.editions>h2:not(:first-of-type) {margin-top:2.5rem}
+.editions h3 {margin:0 0 .6rem;font-size:1.15rem}
+.editions code {display:block;font-size:.85rem;white-space:normal}
+.limit-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.limit-pair+.limit-pair {border-top:1px solid var(--line);padding-top:1rem;margin-top:1.25rem}
+.limit-pair input {display:block;width:100%;min-width:0;margin-top:.45rem;font-size:1.2rem;padding:.55rem;background:var(--paper);color:inherit;border:1px solid var(--muted)}
+.limit-pair output {display:block;font:700 1.55rem/1.6 var(--title);color:var(--accent)}
+@media(max-width:540px){.limit-pair {grid-template-columns:minmax(0,1fr)}}
 .progress-head {padding-bottom:1.6rem;margin-bottom:1.8rem}
 .progress-head .review-actions,.research-links {margin:1.25rem 0 0}
 .study-scope h2,.track h2,.log-entry h2 {font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.6rem}
