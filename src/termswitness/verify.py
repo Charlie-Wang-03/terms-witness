@@ -13,29 +13,34 @@ def verify():
     validate(require_evidence=False)
     registry = json.loads((ROOT / "proofs/registry.json").read_text(encoding="utf-8"))["declarations"]
     names = [x["name"] for x in registry]
-    if len(names) < 12 or len(names) != len(set(names)):
-        raise ValueError("empty, short or duplicate proof registry")
+    if not names or len(names) != len(set(names)):
+        raise ValueError("empty or duplicate proof registry")
     source_files = sorted({"TermsWitness.lean"} | {entry["file"] for entry in registry} |
                           {path.relative_to(ROOT).as_posix() for path in (ROOT / "TermsWitness").rglob("*.lean")})
     for path in source_files:
         content = (ROOT / path).read_text(encoding="utf-8")
         if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe|extern)\b", content):
             raise ValueError("forbidden proof construct in " + path)
+    registered = {(entry["file"], entry["name"]) for entry in registry}
     discovered = set()
-    for entry in registry:
-        text = (ROOT / entry["file"]).read_text(encoding="utf-8")
-        short = entry["name"].split(".")[-1]
-        if not re.search(r"^theorem\s+" + re.escape(short) + r"\b", text, re.M):
-            raise ValueError("missing theorem in mapped file: " + entry["name"])
-        discovered.add(entry["name"])
     for path in source_files:
         if "/Models/" not in path and "/Generated/Witnesses" not in path:
             continue
-        text = (ROOT / path).read_text(encoding="utf-8")
-        namespace = "Generated" if "Generated" in path else "Trial" if "Apple" in path else "Activity" if "Activity" in path else "Closure"
-        for short in re.findall(r"^theorem\s+(\w+)", text, re.M):
-            if f"TermsWitness.{namespace}.{short}" not in discovered:
-                raise ValueError("unregistered formal theorem: " + short)
+        scopes = []
+        for line in (ROOT / path).read_text(encoding="utf-8").splitlines():
+            match = re.match(r"^\s*(namespace|section|end|theorem)\b\s*([\w.]*)", line)
+            if not match:
+                continue
+            kind, ident = match.groups()
+            if kind == "theorem":
+                discovered.add((path, ".".join([s for s in scopes if s] + [ident])))
+            elif kind == "end":
+                if scopes:
+                    scopes.pop()
+            else:
+                scopes.append(ident if kind == "namespace" else "")
+    if discovered != registered:
+        raise ValueError("missing or unregistered formal theorem: " + str(sorted(discovered ^ registered)))
     audit_path = ROOT / "TermsWitness/AxiomAudit.lean"
     audit_names = re.findall(r"^#print axioms (TermsWitness\.\S+)", audit_path.read_text(encoding="utf-8"), re.M)
     if len(audit_names) != len(names) or set(audit_names) != set(names):

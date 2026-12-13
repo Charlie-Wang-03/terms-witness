@@ -86,9 +86,11 @@
     "data/sources/activity.locked.branch.json",
     "data/clauses/activity.exception.legal.json",
     "data/sources/activity.exception.legal.json",
-    "data/interpretations/interpretation.microsoft.activity.json"
+    "data/interpretations/interpretation.microsoft.activity.json",
+    "data/agreements/microsoft-activity-policy.json",
+    "data/counterexamples/activity.json"
   ],
-  "dependency_sha256": "9c05e2119c618666c24dcba80d7b270dbd6400bbab908e00b57cc6bf3a648627",
+  "dependency_sha256": "3dd6c81883404d3916a66d12a4e0519e0107ae09411c6fe4cae06f4032901c58",
   "status_axes": {
     "proof": "kernel_checked",
     "semantic": "unreviewed",

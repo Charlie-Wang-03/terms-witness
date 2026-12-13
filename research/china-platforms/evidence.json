@@ -169,5 +169,51 @@
       "end": 8670,
       "excerpt_sha256": "19f4f95d7ff00188026b13e82c5ceb362a3a747a1635440412d56537f3c45166"
     }
+  ],
+  "cases": [
+    {
+      "id": "taobao",
+      "source_version_id": "taobao-cn-a381792eb5d0cab2",
+      "lean_module": "Taobao",
+      "passage_ids": [
+        "taobao.definition-ali-platform",
+        "taobao.recovery-power",
+        "taobao.recovery-effect",
+        "taobao.recovery-inactivity",
+        "taobao.recovery-business"
+      ],
+      "query_ids": [
+        "taobao_cross_platform",
+        "taobao_power_not_duty"
+      ]
+    },
+    {
+      "id": "wechat",
+      "source_version_id": "wechat-cn-1c2f271f23ae9484",
+      "lean_module": "WeChat",
+      "passage_ids": [
+        "wechat.qr-login",
+        "wechat.multiple-versions",
+        "wechat.single-device"
+      ],
+      "query_ids": [
+        "wechat_scope_divergence",
+        "wechat_global_qr_impossible"
+      ]
+    },
+    {
+      "id": "douyin",
+      "source_version_id": "douyin-cn-12e8d0a130a2dae1",
+      "lean_module": "Douyin",
+      "passage_ids": [
+        "douyin.nonpublic-content",
+        "douyin.automatic-sync",
+        "douyin.content-grant",
+        "douyin.promotional-use"
+      ],
+      "query_ids": [
+        "douyin_nonpublic_grant"
+      ]
+    }
   ]
 }

@@ -1,7 +1,5 @@
 """Structural and cross-reference checks for the current production subset."""
 import json
-import re
-from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from .corpus import ROOT, load_versions, verify as verify_corpus
 from .corpus import digest
@@ -12,6 +10,22 @@ from .canonical import build as build_canonical, render as render_canonical, _id
 
 def records(directory):
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / directory).glob("*.json"))]
+
+
+def indexed(rows, kind, key="id"):
+    result = {row[key]: row for row in rows}
+    if not rows or len(result) != len(rows) or not all(result):
+        raise ValueError("missing or duplicate " + kind)
+    return result
+
+
+def check_domain(model, conditions):
+    domain = conditions.get(model["domain_condition_id"])
+    facts = model.get("domain_witness")
+    sig = {k: (v["sort"], v["unit"]) for k, v in model["input_signature"].items()}
+    if (not domain or domain["model_id"] != model["id"] or not isinstance(facts, dict)
+            or not facts.keys() <= sig.keys() or evaluate(domain["value"], facts, sig) is not True):
+        raise ValueError("model domain lacks satisfying fixture: " + model["id"])
 
 
 def check_priority(norms):
@@ -94,35 +108,33 @@ def check_canonical_business(dataset, models):
 def validate(require_evidence=True):
     schema = json.loads((ROOT / "schemas/records.schema.json").read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
-    example = json.loads((ROOT / "examples/records.json").read_text(encoding="utf-8"))
-    Draft202012Validator(schema, format_checker=FormatChecker()).validate(example)
+    schema_example = json.loads((ROOT / "examples/records.json").read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(schema_example)
     source = verify_corpus("public")
     versions = {v["id"] for v in load_versions()}
     clauses = records("clauses")
-    if len(clauses) < 12 or len({c["id"] for c in clauses}) != len(clauses):
-        raise ValueError("missing or duplicate clauses")
+    clause_ids = set(indexed(clauses, "clause"))
     for c in clauses:
         if c["agreement_version_id"] not in versions or c["interpretation_status"] not in ("unreviewed", "reviewed", "disputed", "rejected", "stale"):
             raise ValueError("invalid clause reference or state")
     registry = json.loads((ROOT / "models/registry.json").read_text(encoding="utf-8"))
     models = registry["models"]
-    if len(models) != 3 or len({m["id"] for m in models}) != 3:
-        raise ValueError("three distinct models required")
+    model_by_id = indexed(models, "model")
+    interpretation_ids = set(indexed(records("interpretations"), "interpretation"))
+    bound = [i for m in models for i in m["interpretation_ids"]]
+    if set(bound) != interpretation_ids or len(bound) != len(set(bound)):
+        raise ValueError("interpretation must map to one model")
     for m in models:
         if m["source_version_id"] not in versions or not (ROOT / (m["lean_module"].replace(".", "/") + ".lean")).exists():
             raise ValueError("model source or Lean module missing")
-    model_by_id = {m["id"]: m for m in models}
     source_ids = {s["id"] for s in records("sources")}
-    conditions = {c["id"]: c for c in records("conditions")}
-    exceptions = {e["id"]: e for e in records("exceptions")}
+    conditions = indexed(records("conditions"), "condition")
+    exceptions = indexed(records("exceptions"), "exception")
     norms = records("norms")
-    norm_ids = {n["id"] for n in norms}
-    if len(conditions) < 5 or len(exceptions) < 3 or len(norms) < 3 or len(norm_ids) != len(norms):
-        raise ValueError("IR record coverage missing or duplicate")
+    norm_ids = set(indexed(norms, "norm"))
     check_priority(norms)
     for m in models:
-        if m["domain_condition_id"] not in conditions:
-            raise ValueError("model domain missing")
+        check_domain(m, conditions)
     for c in conditions.values():
         model = model_by_id[c["model_id"]]
         sig = {k: (v["sort"], v["unit"]) for k, v in model["input_signature"].items()}
@@ -140,45 +152,63 @@ def validate(require_evidence=True):
             raise ValueError("invalid norm modality")
         if n["modality"] == "timing_condition" and n["definition_nature"] != "timing_criterion":
             raise ValueError("timing criterion misclassified")
-    domains = {"apple.trial.deadline": {"cancel_second": 0, "trial_end_second": 86400},
-               "microsoft.activity": {"pastTwoYears": True, "activeSubscription": False, "otherException": False},
-               "microsoft.closure": {"elapsed": 0, "window": 30}}
-    for m in models:
-        sig = {k: (v["sort"], v["unit"]) for k, v in m["input_signature"].items()}
-        if evaluate(conditions[m["domain_condition_id"]]["value"], domains[m["id"]], sig) is not True:
-            raise ValueError("model domain lacks satisfying fixture")
     properties = records("properties")
-    interpretation_ids = {i["id"] for i in records("interpretations")}
-    if len(properties) < 3 or any(p["model_id"] not in model_by_id or p["interpretation_id"] not in interpretation_ids for p in properties):
-        raise ValueError("property binding missing")
+    by_query = indexed(properties, "property query", "query_id")
     proof = json.loads((ROOT / "proofs/registry.json").read_text(encoding="utf-8"))["declarations"]
-    if len(proof) < 12 or len({p["name"] for p in proof}) != len(proof):
-        raise ValueError("insufficient or duplicate proof declarations")
-    ids = {m["id"] for m in models}
+    by_name = indexed(proof, "proof declaration", "name")
+    by_artifact = indexed(proof, "proof mapping", "proof_artifact_id")
+    if {p["model_id"] for p in proof} != set(model_by_id):
+        raise ValueError("proof coverage differs from registered models")
     for p in proof:
-        if p["model_id"] not in ids or p["source_version_id"] not in versions or not (ROOT / p["file"]).exists():
-            raise ValueError("proof mapping missing")
-    artifacts = {a["id"]: a for a in records("proof_artifacts")}
-    if len(artifacts) != len(proof):
+        model = model_by_id[p["model_id"]]
+        if (p["source_version_id"] != model["source_version_id"]
+                or p["interpretation_id"] not in model["interpretation_ids"]
+                or not (ROOT / p["file"]).is_file()):
+            raise ValueError("proof mapping missing: " + p["name"])
+    for prop in properties:
+        theorem = by_name.get(prop["theorem_name"])
+        if (not theorem or theorem["model_id"] != prop["model_id"]
+                or prop["interpretation_id"] not in model_by_id[prop["model_id"]]["interpretation_ids"]):
+            raise ValueError("property binding missing")
+    artifacts = indexed(records("proof_artifacts"), "proof artifact")
+    if artifacts.keys() != by_artifact.keys():
         raise ValueError("proof artifact coverage missing")
     for p in proof:
         artifact = artifacts.get(p["proof_artifact_id"])
-        if artifact is None or artifact["theorem_name"] != p["name"] or (require_evidence and artifact["source_sha256"] != digest((ROOT / p["file"]).read_bytes())):
+        if (artifact["source_file"] != p["file"] or artifact["theorem_name"] != p["name"]
+                or artifact["source_version_id"] != p["source_version_id"]
+                or artifact["interpretation_id"] != p["interpretation_id"]
+                or (require_evidence and artifact["source_sha256"] != digest((ROOT / p["file"]).read_bytes()))):
             raise ValueError("proof artifact stale or mismapped: " + p["name"])
         log = ROOT / artifact["execution_log"]
         if require_evidence and (not log.exists() or digest(log.read_bytes()) != artifact["execution_sha256"]):
             raise ValueError("proof execution attestation missing or changed")
     findings = records("findings")
-    if len(findings) != 3 or len({f["id"] for f in findings}) != 3:
-        raise ValueError("three distinct case observations required")
-    counterexamples = {c["id"] for c in records("counterexamples")}
+    indexed(findings, "case observation")
+    counterexamples = indexed(records("counterexamples"), "counterexample")
+    results = json.loads((ROOT / "smt/results.json").read_text(encoding="utf-8"))["results"]
+    queries = indexed(results, "solver query")
+    for example in counterexamples.values():
+        prop = by_query.get(example["query_id"])
+        query = queries.get(example["query_id"])
+        witness = by_name.get(example["lean_witness"])
+        if (not prop or not witness or witness["model_id"] != prop["model_id"]
+                or not query or query["status"] != "sat" or query["query_sha256"] != example["query_sha256"]
+                or query["values"] != example["assignments"]):
+            raise ValueError("counterexample mapping differs: " + example["id"])
     reviews = records("reviews")
-    clause_ids = {c["id"] for c in clauses}
     for f in findings:
         axes = f["status_axes"]
         if axes["proof"] not in ("pending", "solver_only", "kernel_checked", "failed", "stale") or axes["semantic"] not in ("unreviewed", "reviewed", "disputed", "rejected", "stale") or axes["legal"] not in ("not_applicable", "not_assessed", "professional_review_pending", "professionally_reviewed", "disputed", "stale") or axes["publication"] not in ("draft", "internal_review", "approved", "published", "withdrawn", "superseded"):
             raise ValueError("invalid four-axis status")
-        if not set(f["clause_ids"]) <= clause_ids or f["counterexample_id"] not in counterexamples or not set(f["proof_artifact_ids"]) <= set(artifacts):
+        model = model_by_id.get(f["model_id"])
+        example = counterexamples.get(f["counterexample_id"])
+        if (not model or not f["clause_ids"] or not set(f["clause_ids"]) <= clause_ids
+                or model["source_version_id"] not in f["agreement_version_ids"]
+                or not set(f["interpretation_ids"]) <= set(model["interpretation_ids"])
+                or not example or by_query[example["query_id"]]["model_id"] != model["id"]
+                or not f["proof_artifact_ids"] or any(by_artifact.get(a, {}).get("model_id") != model["id"]
+                                                      for a in f["proof_artifact_ids"])):
             raise ValueError("finding reference missing")
         if require_evidence and evidence_state(f) != "current":
             raise ValueError("finding evidence stale: " + f["id"])
@@ -193,5 +223,5 @@ def validate(require_evidence=True):
         raise ValueError("canonical production baseline missing or differs")
     check_canonical_business(canonical, models)
     return {"status": "passed", "source": source, "clauses": len(clauses), "models": len(models), "registered_declarations": len(proof),
-            "observations": len(findings), "schema_example_records": len(example["records"]),
+            "observations": len(findings), "schema_example_records": len(schema_example["records"]),
             "canonical_production_records": len(canonical["records"]), "scope": "15-kind canonical production schema and cross-reference checks; independent semantic review pending"}

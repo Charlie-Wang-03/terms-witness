@@ -6,5 +6,14 @@
   "language": "en",
   "source_role": "primary_agreement",
   "current_version_id": "microsoft-msa-us-87c0e478edb2583b",
-  "user_type": "adult_personal_consumer"
+  "user_type": "adult_personal_consumer",
+  "title": "Microsoft Services Agreement, US",
+  "agreement_type": "terms_and_conditions",
+  "product": "Microsoft Services Agreement; personal account voluntary closure",
+  "excluded_cases": [
+    "Business accounts",
+    "Other services and closure grounds",
+    "Unassessed legal overlays"
+  ],
+  "reviewed_url": "https://www.microsoft.com/en-us/servicesagreement"
 }

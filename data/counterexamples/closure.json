@@ -15,5 +15,10 @@
     "elapsed is an exact abstract day coordinate",
     "login means completed authentication and restoration requirements",
     "local request IDs invalidate old timers"
-  ]
+  ],
+  "expected_evaluation": {
+    "baseline": "false",
+    "mutant": "true"
+  },
+  "mutation_description": null
 }

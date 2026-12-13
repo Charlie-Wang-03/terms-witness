@@ -8,20 +8,33 @@ import z3
 from .corpus import ROOT, digest
 
 
+def comparison_values(name, v):
+    """Evaluate both readings from the candidate facts, independently of Z3."""
+    if name == "A_boundary":
+        cutoff = v["cancel"] + 86400
+        return cutoff <= v["ending"], cutoff < v["ending"]
+    if name in ("B_omitted_exception", "B_premises_satisfiable"):
+        return (v["pastTwoYears"] and not v["activeSubscription"] and not v["otherException"],
+                v["pastTwoYears"])
+    if name == "C_endpoint":
+        return v["elapsed"] < v["window"], v["elapsed"] <= v["window"]
+    raise ValueError("unknown SAT query " + name)
+
+
 def replay(result):
-    v = result["values"]
-    name = result["id"]
     if result["status"] != "sat":
         return True
+    name, v = result["id"], result["values"]
+    baseline, mutant = comparison_values(name, v)
     if name == "A_boundary":
-        return v["cancel"] >= 0 and v["ending"] == 86400 and v["cancel"] + 86400 <= v["ending"] and not (v["cancel"] + 86400 < v["ending"])
+        return v["cancel"] >= 0 and v["ending"] == 86400 and baseline and not mutant
     if name == "B_omitted_exception":
-        return v["pastTwoYears"] is True and v["activeSubscription"] is True and v["otherException"] is False and not (v["pastTwoYears"] and not v["activeSubscription"] and not v["otherException"])
+        return mutant is True and v["activeSubscription"] is True and v["otherException"] is False and not baseline
     if name == "B_premises_satisfiable":
-        return v["pastTwoYears"] is True and v["activeSubscription"] is False and v["otherException"] is False
+        return baseline is True and v["activeSubscription"] is False and v["otherException"] is False
     if name == "C_endpoint":
-        return v["window"] == 30 and v["elapsed"] >= 0 and ((v["elapsed"] < v["window"]) != (v["elapsed"] <= v["window"]))
-    raise ValueError("unknown SAT query " + name)
+        return v["window"] == 30 and v["elapsed"] >= 0 and baseline != mutant
+    raise ValueError("missing replay conditions for " + name)
 
 
 def render_witnesses(a, b, c):
@@ -113,4 +126,7 @@ def run(check=False):
         baseline.parent.mkdir(parents=True, exist_ok=True)
         baseline.write_text(expected, encoding="utf-8", newline="\n")
         lean_path.write_text(witness, encoding="utf-8", newline="\n")
-    return {"status": "passed", "check": check, "run_dir": str(run_dir), "sat": 4, "unsat": 3, "replayed_sat": 4, "lean_witnesses_pending_build": 3}
+    sat = sum(r["status"] == "sat" for r in results)
+    return {"status": "passed", "check": check, "run_dir": str(run_dir),
+            "sat": sat, "unsat": len(results) - sat, "replayed_sat": sat,
+            "lean_witnesses_pending_build": sum(line.startswith("theorem ") for line in witness.splitlines())}

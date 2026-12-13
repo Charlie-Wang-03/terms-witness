@@ -6,5 +6,14 @@
   "language": "en",
   "source_role": "primary_agreement",
   "current_version_id": "apple-media-us-991f0f7cd3050171",
-  "user_type": "adult_personal_consumer"
+  "user_type": "adult_personal_consumer",
+  "title": "Apple Media Services Terms and Conditions, US",
+  "agreement_type": "terms_and_conditions",
+  "product": "Apple Media Services free trial before first paid charge",
+  "excluded_cases": [
+    "Paid renewals",
+    "Third-party billing",
+    "Unassessed legal overlays"
+  ],
+  "reviewed_url": "https://www.apple.com/legal/internet-services/itunes/us/terms.html"
 }

@@ -7,5 +7,7 @@
   "theorem_name": "TermsWitness.Closure.endpoint_sensitive",
   "property_family": "interpretation_comparison",
   "origin": "model_or_external_audit",
-  "status": "kernel_checked_model_only"
+  "status": "kernel_checked_model_only",
+  "canonical_family": "boundary_equivalence",
+  "time_unit": "days"
 }

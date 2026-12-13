@@ -4,6 +4,7 @@ from html import escape
 from pathlib import Path
 from unittest.mock import patch
 from termswitness import reporting, site
+from termswitness.coverage import calculate
 from termswitness.evidence import state
 from termswitness.validation import records
 
@@ -38,11 +39,14 @@ class PublicationTests(unittest.TestCase):
 
     def test_bilingual_site_keeps_source_text_and_case_status(self):
         rendered = site.outputs()  # Also checks every generated local link and anchor.
-        self.assertEqual(len([name for name in rendered if name.endswith(".html")]), 30)
+        pages = {p for p in rendered if p.endswith(".html") and not p.startswith("zh-CN/")}
+        self.assertTrue({"index.html", "cases.html", "sources.html", "guide.html", "method.html",
+                         "findings.html", "contribute.html", "reproduce.html", "china-platforms.html"} <= pages)
+        self.assertEqual({"zh-CN/" + p for p in pages}, {p for p in rendered if p.startswith("zh-CN/")})
+        counts = calculate()
         self.assertIn("glossary-grid", rendered["guide.html"])
         self.assertIn("glossary-grid", rendered["zh-CN/guide.html"])
         self.assertIn('aria-label="页脚导航"', rendered["zh-CN/index.html"])
-        self.assertIn('01 / 公众阅读', rendered["zh-CN/index.html"])
         sources = {item["id"]: item for item in records("sources")}
         clauses = {item["id"]: item for item in records("clauses")}
         interpretations = {item["id"]: item for item in records("interpretations")}
@@ -52,13 +56,18 @@ class PublicationTests(unittest.TestCase):
             self.assertIn(excerpt, rendered["sources.html"])
             self.assertIn(excerpt, rendered["zh-CN/sources.html"])
         for prefix in ("", "zh-CN/"):
+            source_page = rendered[prefix + "sources.html"]
+            self.assertEqual(source_page.count(" data-fragment "), counts["fragments"]["declared"])
+            self.assertEqual(source_page.count(" data-source-group>"), counts["agreement_versions"])
+            for passage in site.CHINA_EVIDENCE["passages"]:
+                self.assertIn(escape(passage["excerpt"]), source_page)
             for name in ("index.html", "cases.html"):
                 page = rendered[prefix + name]
-                self.assertEqual(page.count('<article class="case-row">'), 6)
-                for service in site.CHINA_ORDER:
+                self.assertEqual(page.count('<article class="case-row">'), len(records("findings")) + len(site.CHINA_CASES))
+                for service in site.CHINA_CASES:
                     self.assertIn(f'china/{service}.html', page)
                 self.assertNotIn('href="china-platforms.html"', page)
-        for service in site.CHINA_ORDER:
+        for service in site.CHINA_CASES:
             version = site.china_versions()[service]
             for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
                 detail = rendered[f"{prefix}china/{service}.html"]
@@ -68,10 +77,10 @@ class PublicationTests(unittest.TestCase):
                 self.assertIn('aria-current="page"', detail)
                 self.assertIn(version["official_url"].replace("&", "&amp;"), detail)
                 for passage in site.CHINA_EVIDENCE["passages"]:
-                    if passage["source_version_id"] == version["id"]:
+                    if passage["id"] in site.CHINA_CASES[service]["passage_ids"]:
                         self.assertIn(escape(passage["excerpt"], quote=True), detail)
         for finding in records("findings"):
-            slug = finding["id"].rsplit(".", 1)[-1]
+            slug = site.case_slug(finding)
             for prefix, language in (("", "en"), ("zh-CN/", "zh-CN")):
                 detail = rendered[f"{prefix}cases/{slug}.html"]
                 presentation = site.EDITORIAL[language]["cases"][finding["id"]]
@@ -89,7 +98,7 @@ class PublicationTests(unittest.TestCase):
                 for name, value in witnesses[finding["counterexample_id"]]["assignments"].items():
                     self.assertIn(f"<code>{name}</code>", detail)
                     self.assertIn(f"<code>{str(value).lower()}</code>", detail)
-            self.assertIn(site.COPY["zh-CN"]["cases"][finding["id"]]["scenario"],
+            self.assertIn(escape(site.COPY["zh-CN"]["cases"][finding["id"]]["scenario"]),
                           rendered[f"zh-CN/cases/{slug}.html"])
 
 

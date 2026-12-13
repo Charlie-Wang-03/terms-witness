@@ -2,6 +2,12 @@
 
 本文件约束本仓库内所有 Agent 工作。用户在当前会话中的明确指令优先。当前状态以 `STATUS.md` 与根工程运行日志为准。
 
+## 研究优先
+
+TermsWitness 系统研究企业用户协议、软件许可、隐私政策及关联规则。优先阅读原文、形式化具体规则、寻找并排除反例、验证改写方案、撰写公众能读懂的研究。重点关注规则冲突、解释歧义、权利不对称和执行空白。排除误报也是成果，不设漏洞数量目标。
+
+首批 MVP 已结束。后续工作按当前授权的研究问题推进。仅当研究扩展、证据可靠性或内容交付有具体需要时才改工程、增加测试或依赖。避免无关维护和重复登记。公众页面先写场景、依据、结论和限制，复现细节供按需查阅。
+
 ## 1. 首先执行
 
 1. 阅读 `README.md`、`STATUS.md`、`CONTRIBUTING.md` 与 `THIRD_PARTY_NOTICES.md`。
@@ -13,11 +19,11 @@
 
 - 仓库建议名 `terms-witness`，Lean 命名空间 `TermsWitness`，CLI `tw`。
 - 优先开发环境：WSL2 Ubuntu；不在 Windows 与 WSL 间共享 `.venv`、`.lake` 或工具链缓存。
-- Lean `leanprover/lean4:v4.36.0`，仅用该版本随附的 Std；MVP 不引入 Mathlib。
+- Lean `leanprover/lean4:v4.36.0`，仅用该版本随附的 Std，不引入 Mathlib。
 - Python 3.12，`uv` 管理；`z3-solver==4.15.4.0`、`jsonschema==4.25.1`；传递依赖由 `uv.lock` 锁定。
 - CLI 用 `argparse`；测试用 `unittest`；页面用标准库静态生成、显式 HTML 转义。文件数据用 UTF-8 JSON，无数据库、运行时 LLM API、微服务或前端框架。
-- Microsoft + Apple；美国英文协议版本；成年个人消费者。3 份协议、3 个已选案例见 `README.md` 和 `models/registry.json`。不同州强制法不可隐含合并。
-- F6 法律合规检查在 MVP 中只提供结构和审查接口；不作实际违法判断。
+- 当前研究涵盖美国英文与中国大陆中文协议的成年个人用户。按协议、版本、地区、产品和用户分别确定范围，保留来源与审查状态。不得隐含合并不同州或地区的强制法。首批企业和案例不设为上限。
+- F6 法律合规检查只提供结构和审查接口，不作实际违法判断。
 
 ## 3. 证据与语义纪律
 
@@ -47,12 +53,13 @@
 - 人工事实来源：`data/` 中经审查的数据、`TermsWitness/Models/` 和 `TermsWitness/Core/` 中手写语义。
 - `TermsWitness/Generated/`、生成的报告/页面索引和 SMT 输出只由确定性生成器改写，不手工修补。
 - 生成器默认只把已审查 IR 变成声明、参数、来源映射和见证；不从自由文本推断法律含义。
-- 正式模型固定在 `TermsWitness/Models/Apple/Deadline.lean`、`TermsWitness/Models/Microsoft/Activity.lean`、`TermsWitness/Models/Microsoft/Closure.lean`；模型 registry 为 `models/registry.json`，公理审计为 `TermsWitness/AxiomAudit.lean`，CI 为 `.github/workflows/ci.yml`。
+- 正式模型置于 `TermsWitness/Models/`，按 `models/registry.json`、`proofs/registry.json` 与 `TermsWitness/AxiomAudit.lean` 对应核验。中国平台专题从 `research/china-platforms/evidence.json` 关联短引、案例与手写模型，由同目录的 `check.py` 核验。两组共同浏览、分组核算，专题不会自动升级为正式发现。
+- 按记录关系、来源和证明覆盖验证完整性。不得用当前条目总数、页面数、行列数或固定文章步数作为扩展上限。新增研究需要相应的真实模型、证据与检查，展示层不得自行补造结论。
 - `schemas/`、proof registry 与数据变更要同步验证；同一事实只保留一个权威字段，其他产物派生。
 
 ## 6. 工作方式
 
-1. 按 M0–M7 顺序推进；阶段内可做必要的可逆修改，无需反复请求常规确认。
+1. M0–M7 为历史建设记录。按当前任务推进，可做必要的可逆修改，无需反复请求常规确认。
 2. 每阶段先实现实际代码和数据，再运行该阶段验收；失败时修复后重跑相关检查。
 3. 本地 public 总验收统一使用 `python scripts/clean_gate.py`；无私有语料的干净 checkout 与 CI 使用 `python scripts/clean_gate.py --require-no-private-cache`。首次安装依赖先执行 `uv sync --frozen`。
 4. 记录命令、工作目录、版本、退出码、起止时间、输入摘要和输出日志；只报告实际执行结果。
@@ -69,8 +76,8 @@
 - `.cache/` 中完整原文及未经审查材料不入 Git。公开内容仅含许可允许的短引用、自建模型、元数据和核验信息。
 - `public` 验证通过只意味着公开材料和证明包自洽；不得宣传为完整原始响应已核验。`full` 需要本地真实完整语料及许可/语义审查。
 - 证明、语义、法律、公开发布状态分别记录。重要公开发现必须经过独立语义复核、需要时的专业法律复核以及人工发布批准。
-- 三个案例定位为编码边界测试、遗漏例外误报测试和解释敏感性测试；不得改写为企业已经违法或存在已确认可利用漏洞。
+- 保留首批美国案例的编码边界、遗漏例外误报和解释敏感性定位。研究草稿、已排除的误报和经独立复核的问题分别说明，不能改写为企业已经违法或存在已确认可利用漏洞。
 
 ## 8. 完成判定
 
-分别报告三个门槛：public 技术闭环、full 完整来源、公开发布批准。仅在要求的公开技术 gate 通过、日志可复现时声明“MVP 技术闭环完成”；full 缺失允许继续本地工程，但只能记为缺失/阻塞，不得称完整来源验证通过；公开发布仍需单独批准。仅创建目录、占位 Schema、示例代码或无执行记录的报告不构成技术完成。最终实施报告分别说明三门槛、真实测试、证据等级与剩余问题。
+按任务报告实际新增或核对的研究内容、证据等级与剩余问题。分别说明 public 技术验收、full 完整来源核验和公开发布批准。只据本次日志报告通过，注明实际验证的材料范围。full 缺失时可继续本地研究，公开发布仍需单独批准。

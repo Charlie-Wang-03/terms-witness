@@ -6,6 +6,7 @@ from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urlparse
 
+from . import china
 from .corpus import ROOT, digest, load_versions
 from .coverage import calculate
 from .validation import records, validate
@@ -16,8 +17,8 @@ LOCALES = ("en", "zh-CN")
 COPY = json.loads((ROOT / "web/locale.json").read_text(encoding="utf-8"))
 EDITORIAL = json.loads((ROOT / "web/editorial.json").read_text(encoding="utf-8"))
 CHINA = json.loads((ROOT / "web/china_research.json").read_text(encoding="utf-8"))
-CHINA_EVIDENCE = json.loads((ROOT / "research/china-platforms/evidence.json").read_text(encoding="utf-8"))
-CHINA_ORDER = ("taobao", "wechat", "douyin")
+CHINA_EVIDENCE = china.load()
+CHINA_CASES = {case["id"]: case for case in CHINA_EVIDENCE["cases"]}
 CASE_ORDER = {"finding.trial": 0, "finding.activity": 1, "finding.closure": 2}
 
 
@@ -47,7 +48,7 @@ def reader(locale, finding, field):
 
 
 def source_name(locale, version):
-    return COPY[locale]["source_names"][version["agreement_id"]]
+    return COPY[locale]["source_names"][version.get("agreement_id") or version["service"]]
 
 
 def label(locale, value):
@@ -64,7 +65,7 @@ def link(current, target, fragment=None):
 
 
 def case_slug(finding):
-    slug = finding["id"].rsplit(".", 1)[-1]
+    slug = finding["id"].removeprefix("finding.").replace(".", "-")
     if not re.fullmatch(r"[a-z0-9_-]+", slug):
         raise ValueError("unsafe case slug")
     return slug
@@ -215,14 +216,38 @@ def render_home(locale, path, counts, versions, findings):
     return page(t(locale, "home_title"), body, locale, path, "home")
 
 
-def source_document(locale, path, version, clauses, sources):
+def source_document(locale, path, version, clauses, sources, findings):
     name = source_name(locale, version)
     fragment_rows = []
+    for passage in CHINA_EVIDENCE["passages"]:
+        if passage["source_version_id"] != version["id"]:
+            continue
+        related = [key for key, case in CHINA_CASES.items() if passage["id"] in case["passage_ids"]]
+        links = " ".join(f'<a href="{link(path, china_path(locale, key))}">'
+                         f'{h(CHINA[locale]["cases"][key]["title"])} →</a>' for key in related)
+        search = " ".join([name, passage["id"], passage["clause"], passage["excerpt"]]
+                          + [CHINA[locale]["cases"][key]["title"] for key in related])
+        fragment_rows.append(
+            f'<article class="fragment-row" id="{h(passage["id"])}" data-fragment '
+            f'data-search="{h(search.lower())}" data-modeled="research">'
+            f'<div class="fragment-head"><strong>{h(passage["clause"])}</strong>'
+            f'<span class="status-badge">{h(t(locale, "research_excerpt"))}</span></div>'
+            f'<blockquote lang="zh-CN">“{h(passage["excerpt"])}”</blockquote>'
+            f'<div class="fragment-footer"><span>{h(t(locale, "review_state"))}: '
+            f'{h(label(locale, "unreviewed"))}</span>{links}</div>'
+            f'<details class="record-details"><summary>{h(t(locale, "source_location"))}</summary>'
+            f'<dl><div><dt>{h(t(locale, "source_offset"))}</dt>'
+            f'<dd>{h(passage["start"])}–{h(passage["end"])}</dd></div>'
+            f'<div><dt>{h(t(locale, "excerpt_hash"))}</dt><dd><code>{h(passage["excerpt_sha256"])}</code></dd></div>'
+            f'<div><dt>{h(t(locale, "source_version"))}</dt><dd><code>{h(version["id"])}</code></dd></div></dl></details></article>'
+        )
     for clause in sorted(clauses, key=lambda x: sources[x["source_reference_id"]]["locator"]["start"]):
         source = sources[clause["source_reference_id"]]
         paraphrase = localized(locale, "clauses", clause, "paraphrase")
-        search = " ".join((clause["id"], source["excerpt"], paraphrase))
-        case_href = route(locale, f'cases/{clause["case"]}.html')
+        search = " ".join((name, clause["id"], source["excerpt"], paraphrase))
+        links = " ".join(f'<a href="{link(path, case_path(locale, f))}">'
+                         f'{h(reader(locale, f, "reader_title"))} →</a>'
+                         for f in findings if clause["id"] in f["clause_ids"])
         fragment_rows.append(
             f'<article class="fragment-row" id="{h(clause["id"])}" data-fragment '
             f'data-search="{h(search.lower())}" data-modeled="{str(clause["modeled"]).lower()}">'
@@ -234,7 +259,7 @@ def source_document(locale, path, version, clauses, sources):
             f'{h(paraphrase)}</p>'
             '<div class="fragment-footer">'
             f'<span>{h(t(locale, "review_state"))}: {h(label(locale, clause["interpretation_status"]))}</span>'
-            f'<a href="{link(path, case_href)}">{h(t(locale, "view_case"))} →</a></div>'
+            f'{links}</div>'
             f'<details class="record-details"><summary>{h(t(locale, "source_location"))}</summary>'
             f'<dl><div><dt>{h(t(locale, "source_offset"))}</dt>'
             f'<dd>{h(source["locator"]["start"])}–{h(source["locator"]["end"])}</dd></div>'
@@ -260,10 +285,11 @@ def source_document(locale, path, version, clauses, sources):
     )
 
 
-def render_sources(locale, path, counts, versions, clauses, sources):
+def render_sources(locale, path, counts, versions, clauses, sources, findings):
+    versions = versions + CHINA_EVIDENCE["source_versions"]
     options = "".join(f'<option value="{h(v["id"])}">{h(source_name(locale, v))}</option>' for v in versions)
     groups = "".join(
-        source_document(locale, path, v, [c for c in clauses if c["agreement_version_id"] == v["id"]], sources)
+        source_document(locale, path, v, [c for c in clauses if c["agreement_version_id"] == v["id"]], sources, findings)
         for v in versions
     )
     body = (
@@ -287,6 +313,7 @@ def render_sources(locale, path, counts, versions, clauses, sources):
         f'{h(t(locale, "filter_model"))}<select data-source-modeled>'
         f'<option value="">{h(t(locale, "all_fragments"))}</option>'
         f'<option value="true">{h(t(locale, "modeled"))}</option>'
+        f'<option value="research">{h(t(locale, "research_excerpt"))}</option>'
         f'<option value="false">{h(t(locale, "not_modeled"))}</option></select></label>'
         f'<button class="button button-outline filter-clear" type="button" data-filter-clear>{h(t(locale, "clear_filters"))}</button>'
         f'</div><p class="filter-hint">{h(t(locale, "search_hint"))}</p></section>'
@@ -332,20 +359,20 @@ def comparison(locale, finding):
     data = EDITORIAL[locale]["cases"][finding["id"]]["comparison"]
     if data["display"] == "timeline":
         rows = "".join(
-            f'<li class="{"boundary-row" if index == 1 else ""}"><span class="timeline-point">{index + 1:02d}</span>'
+            f'<li class="{"boundary-row" if index == data.get("highlight_row") else ""}"><span class="timeline-point">{index + 1:02d}</span>'
             f'<div><h3>{h(row[0])}</h3><div class="visual-results">'
             + "".join(f'<span><small>{h(data["headers"][col])}</small><strong>{h(row[col])}</strong></span>'
-                      for col in (1, 2)) + '</div></div></li>'
+                      for col in range(1, len(row))) + '</div></div></li>'
             for index, row in enumerate(data["rows"])
         )
         visual = (f'<figure class="boundary-figure"><ol class="boundary-timeline">{rows}</ol>'
                   f'<figcaption>{h(data["caption"])}</figcaption></figure>')
     elif data["display"] == "branch":
         rows = "".join(
-            f'<li class="{"boundary-row" if index == 1 else ""}"><h3>{h(row[0])}</h3>'
+            f'<li class="{"boundary-row" if index == data.get("highlight_row") else ""}"><h3>{h(row[0])}</h3>'
             f'<div class="visual-results">'
             + "".join(f'<span><small>{h(data["headers"][col])}</small><strong>{h(row[col])}</strong></span>'
-                      for col in (1, 2)) + '</div></li>'
+                      for col in range(1, len(row))) + '</div></li>'
             for index, row in enumerate(data["rows"])
         )
         visual = (f'<figure class="boundary-figure branch-figure"><p class="branch-rule">'
@@ -354,7 +381,7 @@ def comparison(locale, finding):
     else:
         headers = "".join(f'<th scope="col">{h(value)}</th>' for value in data["headers"])
         rows = "".join(
-            f'<tr class="{"boundary-row" if index == 1 else ""}">'
+            f'<tr class="{"boundary-row" if index == data.get("highlight_row") else ""}">'
             + "".join(f'<th scope="row">{h(value)}</th>' if col == 0 else f'<td>{h(value)}</td>'
                       for col, value in enumerate(row)) + '</tr>'
             for index, row in enumerate(data["rows"])
@@ -424,6 +451,13 @@ def render_case_detail(locale, path, finding, versions, clauses, sources,
         for axis in ("proof", "semantic", "legal", "publication")
     )
     proof_rows = "".join(f'<li><code>{h(ident)}</code></li>' for ident in finding["proof_artifact_ids"])
+    sections = [("overview", "toc_overview")]
+    compare = ""
+    if "comparison" in EDITORIAL[locale]["cases"][finding["id"]]:
+        sections.append(("comparison", "toc_comparison"))
+        compare = (f'<section id="comparison"><p class="eyebrow">{h(t(locale, "toc_comparison"))}</p>'
+                   f'<h2>{h(t(locale, "comparison_title"))}</h2>{comparison(locale, finding)}</section>')
+    sections.extend([("scope", "toc_scope"), ("trace", "toc_trace"), ("status", "toc_status")])
     model_path = model["lean_module"].replace(".", "/") + ".lean"
     model_url = safe_url(REPO_URL + "/blob/main/" + model_path)
     body = (
@@ -435,22 +469,19 @@ def render_case_detail(locale, path, finding, versions, clauses, sources,
         f'<div class="article-status"><span class="status-badge status-draft">{h(label(locale, finding["status_axes"]["publication"]))}</span>'
         f'<span>{h(t(locale, "case_disclaimer"))}</span></div></div>'
         '<div class="reader-layout">'
-        + toc(locale, path, (("overview", "toc_overview"), ("comparison", "toc_comparison"),
-                              ("scope", "toc_scope"), ("trace", "toc_trace"),
-                              ("status", "toc_status")))
+        + toc(locale, path, sections)
         + '<article class="article-body">'
-        f'<section id="overview"><p class="eyebrow">01 / {h(t(locale, "toc_overview"))}</p>'
+        f'<section id="overview"><p class="eyebrow">{h(t(locale, "toc_overview"))}</p>'
         f'<h2>{h(t(locale, "walkthrough_title"))}</h2>{walkthrough(locale, finding)}'
         f'<div class="registered-observation"><p class="eyebrow">{h(t(locale, "registered_observation"))}</p>'
         f'<p>{h(scenario)}</p></div></section>'
-        f'<section id="comparison"><p class="eyebrow">02 / {h(t(locale, "toc_comparison"))}</p>'
-        f'<h2>{h(t(locale, "comparison_title"))}</h2>{comparison(locale, finding)}</section>'
-        f'<section id="scope"><p class="eyebrow">03 / {h(t(locale, "toc_scope"))}</p>'
+        + compare
+        + f'<section id="scope"><p class="eyebrow">{h(t(locale, "toc_scope"))}</p>'
         f'<h2>{h(t(locale, "case_assumptions"))}</h2><ul class="body-list">'
         + "".join(f'<li>{h(item)}</li>' for item in assumptions)
         + f'</ul><aside class="limit-note"><strong>{h(t(locale, "case_limitation"))}</strong>'
           f'<p>{h(limitation)}</p></aside></section>'
-        f'<section id="trace"><p class="eyebrow">04 / {h(t(locale, "toc_trace"))}</p>'
+        f'<section id="trace"><p class="eyebrow">{h(t(locale, "toc_trace"))}</p>'
         f'<h2>{h(t(locale, "technical_trace"))}</h2>'
         f'<p>{h(t(locale, "technical_trace_intro"))}</p>'
         + evidence_chain(locale, path, finding, version, clauses, sources,
@@ -470,7 +501,7 @@ def render_case_detail(locale, path, finding, versions, clauses, sources,
         f'<h3>{h(t(locale, "case_proofs"))}</h3><ul>{proof_rows}</ul>'
         f'<h3>{h(t(locale, "case_fingerprint"))}</h3><p><code>{h(finding["dependency_sha256"])}</code></p>'
         '</div></details></section>'
-        f'<section id="status"><p class="eyebrow">05 / {h(t(locale, "toc_status"))}</p>'
+        f'<section id="status"><p class="eyebrow">{h(t(locale, "toc_status"))}</p>'
         f'<h2>{h(t(locale, "status_axes"))}</h2><dl class="status-grid">{statuses}</dl>'
         f'<p class="small-note">{h(t(locale, "status_note"))}</p></section>'
         '</article></div>'
@@ -570,6 +601,7 @@ def render_reproduce(locale, path):
 
 
 def render_findings(locale, path, findings):
+    count = len(findings) + len(CHINA_CASES)
     approved = [f for f in findings if f["status_axes"]["publication"] in ("approved", "published")
                 and f["actual_company_defect_claim"]]
     if approved:
@@ -578,7 +610,7 @@ def render_findings(locale, path, findings):
     else:
         content = (
             '<div class="empty-publication"><span>0</span>'
-            f'<h2>{h(t(locale, "no_findings_title"))}</h2><p>{h(t(locale, "no_findings_body"))}</p>'
+            f'<h2>{h(t(locale, "no_findings_title"))}</h2><p>{h(t(locale, "no_findings_body").format(count=count))}</p>'
             f'<a class="button button-outline" href="{link(path, route(locale, "cases.html"))}">'
             f'{h(t(locale, "view_draft_cases"))} →</a></div>'
         )
@@ -604,7 +636,8 @@ def china_path(locale, service):
 
 
 def china_versions():
-    return {version["service"]: version for version in CHINA_EVIDENCE["source_versions"]}
+    versions = {v["id"]: v for v in CHINA_EVIDENCE["source_versions"]}
+    return {key: versions[case["source_version_id"]] for key, case in CHINA_CASES.items()}
 
 
 def china_case_card(locale, path, service, index):
@@ -618,7 +651,7 @@ def china_case_card(locale, path, service, index):
         f'<h3><a href="{link(path, china_path(locale, service))}">{h(copy["title"])}</a></h3>'
         f'<p>{h(copy["summary"])}</p><div class="row-links">'
         f'<a href="{link(path, china_path(locale, service))}">{h(t(locale, "read_case"))} →</a>'
-        f'<a href="{safe_url(version["official_url"])}">{h(t(locale, "primary_source"))} ↗</a>'
+        f'<a href="{link(path, route(locale, "sources.html"), source_anchor(version["id"]))}">{h(t(locale, "primary_source"))} ↗</a>'
         '</div></div></article>'
     )
 
@@ -627,14 +660,14 @@ def all_case_cards(locale, path, findings, versions_by_id):
     original = "".join(case_card(locale, path, finding, index, versions_by_id)
                        for index, finding in enumerate(findings, 1))
     research = "".join(china_case_card(locale, path, service, index)
-                       for index, service in enumerate(CHINA_ORDER, len(findings) + 1))
+                       for index, service in enumerate(CHINA_CASES, len(findings) + 1))
     return original + research
 
 
 def render_china_index(locale, path):
     ui = CHINA[locale]["ui"]
     cards = "".join(china_case_card(locale, path, service, index)
-                    for index, service in enumerate(CHINA_ORDER, 1))
+                    for index, service in enumerate(CHINA_CASES, 1))
     body = (
         f'<section class="page-intro"><p class="eyebrow">{h(ui["eyebrow"])}</p>'
         f'<h1>{h(ui["title"])}</h1><p class="lede">{h(ui["lead"])}</p></section>'
@@ -650,7 +683,7 @@ def render_china_detail(locale, path, service):
     copy = CHINA[locale]["cases"][service]
     version = china_versions()[service]
     passages = [p for p in CHINA_EVIDENCE["passages"]
-                if p["source_version_id"] == version["id"]]
+                if p["id"] in CHINA_CASES[service]["passage_ids"]]
     excerpts = "".join(
         f'<li><strong>{h(p["clause"])}</strong> <blockquote lang="zh-CN">'
         f'{h(p["excerpt"])}</blockquote></li>' for p in passages
@@ -660,7 +693,7 @@ def render_china_detail(locale, path, service):
         for label, field in (("observed", "observed_at"), ("effective", "effective_on"),
                              ("updated", "last_updated_on"))
     )
-    module = {"taobao": "Taobao", "wechat": "WeChat", "douyin": "Douyin"}[service]
+    module = CHINA_CASES[service]["lean_module"]
     model_url = REPO_URL + "/blob/main/research/china-platforms/" + module + ".lean"
     check_url = REPO_URL + "/blob/main/research/china-platforms/check.py"
     body = (
@@ -693,6 +726,8 @@ class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if values.get("id"):
+            if values["id"] in self.ids:
+                raise ValueError("duplicate page anchor: " + values["id"])
             self.ids.add(values["id"])
         if tag in ("a", "link") and values.get("href"):
             self.urls.append(values["href"])
@@ -720,6 +755,18 @@ def validate_links(result):
                 raise ValueError("broken site link in " + name + ": " + url)
             if parts.fragment and (target not in parsed or parts.fragment not in parsed[target].ids):
                 raise ValueError("broken site anchor in " + name + ": " + url)
+
+
+def validate_comparison(data, ident):
+    if data["display"] not in ("timeline", "branch", "table"):
+        raise ValueError("unknown comparison layout: " + ident)
+    headers, rows = data["headers"], data["rows"]
+    if (len(headers) < 2 or not all(headers) or not rows or not data["caption"] or not data["reading"]
+            or (data["display"] == "branch" and not data.get("visual_intro"))
+            or any(len(row) != len(headers) or not all(row) for row in rows)):
+        raise ValueError("incomplete reader comparison: " + ident)
+    if "highlight_row" in data and (type(data["highlight_row"]) is not int or data["highlight_row"] not in range(len(rows))):
+        raise ValueError("unknown comparison row: " + ident)
 
 
 def validate_presentation(clauses, findings, interpretations, versions):
@@ -755,59 +802,48 @@ def validate_presentation(clauses, findings, interpretations, versions):
                     raise ValueError("missing reader text: " + locale + "." + finding["id"] + "." + key)
             if entry["lead_clause_id"] not in finding["clause_ids"]:
                 raise ValueError("reader source is outside case: " + finding["id"])
-            comparison_data = entry["comparison"]
-            if comparison_data["display"] not in ("timeline", "branch", "table"):
-                raise ValueError("unknown comparison layout: " + finding["id"])
-            if len(comparison_data["headers"]) != 3 or len(comparison_data["rows"]) != 3:
-                raise ValueError("reader comparison must be a three-point comparison: " + finding["id"])
-            if any(len(row) != 3 or not all(row) for row in comparison_data["rows"]):
-                raise ValueError("incomplete reader comparison: " + finding["id"])
-            if len(entry["walkthrough"]) != 3 or any(not step["title"] or not step["body"]
-                                                      for step in entry["walkthrough"]):
+            if "comparison" in entry:
+                validate_comparison(entry["comparison"], finding["id"])
+            if not entry["walkthrough"] or any(not step["title"] or not step["body"]
+                                               for step in entry["walkthrough"]):
                 raise ValueError("incomplete case walkthrough: " + finding["id"])
         guide = EDITORIAL[locale]["guide"]
-        if len(guide["worked_steps"]) != 4 or len(guide["glossary"]) != 7:
+        if not guide["worked_steps"] or not guide["glossary"]:
             raise ValueError("incomplete reader guide: " + locale)
-        if (len(guide["start_paragraphs"]) != 2 or len(guide["limits_paragraphs"]) != 2
+        if (not guide["start_paragraphs"] or not guide["limits_paragraphs"]
                 or any(not paragraph for paragraph in guide["start_paragraphs"] + guide["limits_paragraphs"])):
             raise ValueError("incomplete guide explanation: " + locale)
         if any(not step["title"] or not step["body"] for step in guide["worked_steps"]):
             raise ValueError("incomplete worked example: " + locale)
         if any(not item["term"] or not item["meaning"] for item in guide["glossary"]):
             raise ValueError("incomplete glossary: " + locale)
-        for version in versions:
-            if version["agreement_id"] not in COPY[locale]["source_names"]:
-                raise ValueError("missing source display name: " + version["agreement_id"])
+        for version in versions + CHINA_EVIDENCE["source_versions"]:
+            if not source_name(locale, version):
+                raise ValueError("missing source display name: " + version["id"])
     for finding in findings:
         english = EDITORIAL["en"]["cases"][finding["id"]]
         chinese = EDITORIAL["zh-CN"]["cases"][finding["id"]]
-        if (english["lead_clause_id"], english["comparison"]["display"]) != (
-                chinese["lead_clause_id"], chinese["comparison"]["display"]):
+        if (english["lead_clause_id"] != chinese["lead_clause_id"]
+                or ("comparison" in english) != ("comparison" in chinese)):
             raise ValueError("reader case structure differs by language: " + finding["id"])
 
     if set(CHINA) != set(LOCALES):
         raise ValueError("China research languages differ")
     if set(CHINA["en"]["ui"]) != set(CHINA["zh-CN"]["ui"]):
         raise ValueError("China research interface keys differ")
-    source_versions = china_versions()
-    if set(source_versions) != set(CHINA_ORDER):
-        raise ValueError("China research source coverage differs")
     for locale in LOCALES:
-        if set(CHINA[locale]["cases"]) != set(CHINA_ORDER):
+        if set(CHINA[locale]["cases"]) != set(CHINA_CASES):
             raise ValueError("China research case coverage differs: " + locale)
         if not all(CHINA[locale]["ui"].values()):
             raise ValueError("China research interface text missing: " + locale)
-        for service in CHINA_ORDER:
+        for service in CHINA_CASES:
             if not all(CHINA[locale]["cases"][service].values()):
                 raise ValueError("China research case text missing: " + service)
-            if not any(p["source_version_id"] == source_versions[service]["id"]
-                       for p in CHINA_EVIDENCE["passages"]):
-                raise ValueError("China research excerpt missing: " + service)
 
 
 def outputs():
     validate()
-    counts = calculate()
+    counts = calculate(CHINA_EVIDENCE)
     versions = load_versions()
     clauses = records("clauses")
     sources = {s["id"]: s for s in records("sources")}
@@ -825,7 +861,7 @@ def outputs():
     for locale in LOCALES:
         for name, render in (
             ("index.html", lambda path: render_home(locale, path, counts, versions, findings)),
-            ("sources.html", lambda path: render_sources(locale, path, counts, versions, clauses, sources)),
+            ("sources.html", lambda path: render_sources(locale, path, counts, versions, clauses, sources, findings)),
             ("cases.html", lambda path: render_cases(locale, path, findings, versions)),
             ("china-platforms.html", lambda path: render_china_index(locale, path)),
             ("guide.html", lambda path: render_guide(locale, path, findings)),
@@ -838,9 +874,11 @@ def outputs():
             result[path] = render(path)
         for finding in findings:
             path = case_path(locale, finding)
+            if path in result:
+                raise ValueError("duplicate case URL: " + path)
             result[path] = render_case_detail(locale, path, finding, by_version, by_clause, sources,
                                               interpretations, counterexamples, models)
-        for service in CHINA_ORDER:
+        for service in CHINA_CASES:
             path = china_path(locale, service)
             result[path] = render_china_detail(locale, path, service)
     validate_links(result)

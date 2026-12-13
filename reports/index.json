@@ -1,20 +1,36 @@
 {
   "coverage": {
-    "scope": "15 selected semantic fragments from three US English documents; no whole-agreement percentage",
-    "agreement_versions": 3,
-    "canonical_records": 92,
+    "scope": "Selected US and mainland China excerpts and cases. No whole-agreement percentage.",
+    "by_collection": {
+      "registry": {
+        "agreement_versions": 3,
+        "fragments": 15,
+        "cases": 3,
+        "formal_declarations": 26
+      },
+      "china_research": {
+        "agreement_versions": 3,
+        "fragments": 12,
+        "cases": 3,
+        "formal_declarations": 9
+      }
+    },
+    "agreement_versions": 6,
     "fragments": {
-      "declared": 15,
-      "source_located": 15,
+      "declared": 27,
+      "source_located": 27
+    },
+    "cases": 6,
+    "formal_declarations": 35,
+    "registry_details": {
+      "canonical_records": 92,
       "structured": 15,
       "candidate_interpretation": 15,
       "modeled": 9,
-      "independently_reviewed": 0
+      "independently_reviewed": 0,
+      "lean_sat_witnesses": 3,
+      "independent_semantic_reviews": 0
     },
-    "cases": 3,
-    "formal_declarations": 26,
-    "lean_sat_witnesses": 3,
-    "independent_semantic_reviews": 0,
     "approved_public_findings": 0
   },
   "versions": [
@@ -77,6 +93,115 @@
       "normalizer": "htmlparser_text_nfc_v1",
       "redistribution": "private_raw_cache",
       "source_role": "primary_agreement"
+    },
+    {
+      "id": "taobao-cn-a381792eb5d0cab2",
+      "service": "taobao",
+      "official_url": "https://terms.alicdn.com/legal-agreement/terms/TD/TD201609301342_19559.html",
+      "retrieval_url": "https://terms.alicdn.com/legal-agreement/terms/TD/TD201609301342_19559.html",
+      "observed_at": "2026-12-11T14:35:45.717568+00:00",
+      "language": "zh-CN",
+      "country_version": "CN",
+      "published_on": null,
+      "effective_on": "2025-09-02",
+      "last_updated_on": null,
+      "date_evidence": "Official page label",
+      "raw_sha256": "a381792eb5d0cab2b1ef9529d9163ba915dc2943cae2b31b47bd97dccb74fbab",
+      "normalized_sha256": "5d09d4d122e259e64512e13d431deaf4c562c6e9b9528f80f8561bab34756e13",
+      "raw_bytes": 120859,
+      "normalized_bytes": 37176,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache"
+    },
+    {
+      "id": "wechat-cn-1c2f271f23ae9484",
+      "service": "wechat",
+      "official_url": "https://weixin.qq.com/agreement?lang=zh_CN",
+      "retrieval_url": "https://weixin.qq.com/agreement?lang=zh_CN",
+      "observed_at": "2026-12-11T14:35:45.841728+00:00",
+      "language": "zh-CN",
+      "country_version": "CN",
+      "published_on": null,
+      "effective_on": null,
+      "last_updated_on": null,
+      "date_evidence": "No date label found in captured official page; dates unknown",
+      "raw_sha256": "1c2f271f23ae94842a182fe46ede24e6353b068eb5765934da9c52e51187fce3",
+      "normalized_sha256": "82fb04a2631afba32034cf03eced7d4c75ba816f8ad80df8e932bbfae09af7c5",
+      "raw_bytes": 45267,
+      "normalized_bytes": 34921,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache"
+    },
+    {
+      "id": "douyin-cn-12e8d0a130a2dae1",
+      "service": "douyin",
+      "official_url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448",
+      "retrieval_url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448&ug_source=yd_dy_hjrjy",
+      "observed_at": "2026-12-11T14:37:08.170982+00:00",
+      "language": "zh-CN",
+      "country_version": "CN",
+      "published_on": null,
+      "effective_on": "2026-02-20",
+      "last_updated_on": "2026-02-13",
+      "date_evidence": "Official page label",
+      "raw_sha256": "12e8d0a130a2dae1d6f52c9bc18c4ea572ae1366c21b083936310b780b9cf2c7",
+      "normalized_sha256": "c74c25b5e99e476e8a0030678f00ec5c5516927acb409aca87829564b8a24c29",
+      "raw_bytes": 53326,
+      "normalized_bytes": 38874,
+      "normalizer": "htmlparser_text_nfc_v1",
+      "redistribution": "private_raw_cache"
+    }
+  ],
+  "china_research": [
+    {
+      "id": "taobao",
+      "source_version_id": "taobao-cn-a381792eb5d0cab2",
+      "lean_module": "Taobao",
+      "passage_ids": [
+        "taobao.definition-ali-platform",
+        "taobao.recovery-power",
+        "taobao.recovery-effect",
+        "taobao.recovery-inactivity",
+        "taobao.recovery-business"
+      ],
+      "query_ids": [
+        "taobao_cross_platform",
+        "taobao_power_not_duty"
+      ],
+      "title": "How far does an account recovery reach?",
+      "publication": "draft"
+    },
+    {
+      "id": "wechat",
+      "source_version_id": "wechat-cn-1c2f271f23ae9484",
+      "lean_module": "WeChat",
+      "passage_ids": [
+        "wechat.qr-login",
+        "wechat.multiple-versions",
+        "wechat.single-device"
+      ],
+      "query_ids": [
+        "wechat_scope_divergence",
+        "wechat_global_qr_impossible"
+      ],
+      "title": "What does “one device” limit?",
+      "publication": "draft"
+    },
+    {
+      "id": "douyin",
+      "source_version_id": "douyin-cn-12e8d0a130a2dae1",
+      "lean_module": "Douyin",
+      "passage_ids": [
+        "douyin.nonpublic-content",
+        "douyin.automatic-sync",
+        "douyin.content-grant",
+        "douyin.promotional-use"
+      ],
+      "query_ids": [
+        "douyin_nonpublic_grant"
+      ],
+      "title": "Do nonpublic posts enter the content grant?",
+      "publication": "draft"
     }
   ],
   "observations": [
@@ -90,7 +215,7 @@
         "legal": "not_assessed",
         "publication": "draft"
       },
-      "dependency_sha256": "9c05e2119c618666c24dcba80d7b270dbd6400bbab908e00b57cc6bf3a648627"
+      "dependency_sha256": "3dd6c81883404d3916a66d12a4e0519e0107ae09411c6fe4cae06f4032901c58"
     },
     {
       "id": "finding.closure",
@@ -102,7 +227,7 @@
         "legal": "not_assessed",
         "publication": "draft"
       },
-      "dependency_sha256": "e4e8361f7125175549c95832847b15612e47e47e856eaee54f6929552d2463cf"
+      "dependency_sha256": "2a6bf6c4dd9096977688d97509ef53a081df7ef531895340b0f730ab5a85c51f"
     },
     {
       "id": "finding.trial",
@@ -114,7 +239,7 @@
         "legal": "not_assessed",
         "publication": "draft"
       },
-      "dependency_sha256": "e0bdcbd33c13a919abc1457f791828957d043799fc941d904c01027811649571"
+      "dependency_sha256": "a3d6f1e9969ffe6f0138d8a8222c86e96012296b535461f5caed3f62e8e2afa2"
     }
   ]
 }

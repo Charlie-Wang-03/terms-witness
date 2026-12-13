@@ -91,9 +91,11 @@
     "data/clauses/msa.closure.retention.json",
     "data/sources/msa.closure.retention.json",
     "data/interpretations/interpretation.microsoft.closure.exclusive.json",
-    "data/interpretations/interpretation.microsoft.closure.inclusive.json"
+    "data/interpretations/interpretation.microsoft.closure.inclusive.json",
+    "data/agreements/microsoft-msa-us.json",
+    "data/counterexamples/closure.json"
   ],
-  "dependency_sha256": "e4e8361f7125175549c95832847b15612e47e47e856eaee54f6929552d2463cf",
+  "dependency_sha256": "2a6bf6c4dd9096977688d97509ef53a081df7ef531895340b0f730ab5a85c51f",
   "status_axes": {
     "proof": "kernel_checked",
     "semantic": "unreviewed",

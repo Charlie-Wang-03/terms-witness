@@ -7,5 +7,7 @@
   "theorem_name": "TermsWitness.Trial.exact_boundary",
   "property_family": "synthetic_mutation_negative_control",
   "origin": "model_or_external_audit",
-  "status": "kernel_checked_model_only"
+  "status": "kernel_checked_model_only",
+  "canonical_family": "boundary_equivalence",
+  "time_unit": "seconds"
 }

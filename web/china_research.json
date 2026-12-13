@@ -2,7 +2,7 @@
   "en": {
     "ui": {
       "eyebrow": "CHINA PLATFORM RESEARCH",
-      "title": "Three new terms questions",
+      "title": "Mainland China agreement questions",
       "lead": "Taobao, WeChat, and Douyin have been examined through selected mainland Chinese agreement clauses and small formal models. These are research drafts awaiting independent source-to-model review.",
       "draft_title": "Interpretation review pending",
       "draft_label": "Research draft",
@@ -52,7 +52,7 @@
   "zh-CN": {
     "ui": {
       "eyebrow": "中国平台条款研究",
-      "title": "三项新的条款问题",
+      "title": "中国大陆平台的协议问题",
       "lead": "从淘宝、微信、抖音面向中国大陆用户的协议中选取具体条款，建立小型形式模型。这些研究草稿仍待独立的原文到模型语义复核。",
       "draft_title": "解释尚待复核",
       "draft_label": "研究草稿",

@@ -120,7 +120,16 @@ def main(argv=None):
     if args.command == "corpus":
         from . import corpus as module
         try:
-            result = module.import_file(args.agreement, args.file, args.retrieval_url, args.observed_at) if args.corpus_command == "import" else module.verify(args.mode)
+            if args.corpus_command == "import":
+                result = module.import_file(args.agreement, args.file, args.retrieval_url, args.observed_at)
+            else:
+                from . import china
+                registry = module.verify(args.mode)
+                research = china.check_sources(china.load(), args.mode == "full")
+                result = {"status": "passed", "mode": args.mode,
+                          "versions": registry["versions"] + research["versions"],
+                          "clauses": registry["clauses"] + research["passages"],
+                          "registry": registry, "china_research": research}
             print(json.dumps(result, indent=2))
             return 0
         except (ValueError, OSError, UnicodeError) as exc:

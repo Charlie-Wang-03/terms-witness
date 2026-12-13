@@ -1,4 +1,4 @@
-"""Check the three China-platform research models and their public source metadata."""
+"""Check the China-platform research models and their public source metadata."""
 from __future__ import annotations
 
 import argparse
@@ -7,68 +7,17 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timezone
-from hashlib import sha256
 from pathlib import Path
 
 import z3
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from termswitness.corpus import extract  # noqa: E402
+from termswitness import china  # noqa: E402
+from termswitness.corpus import digest  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-SERVICES = ("taobao", "wechat", "douyin")
-
-
-def digest(data: bytes) -> str:
-    return sha256(data).hexdigest()
-
-
-def check_sources(full: bool) -> dict:
-    record = json.loads((HERE / "evidence.json").read_text(encoding="utf-8"))
-    versions = record["source_versions"]
-    passages = record["passages"]
-    if {v["service"] for v in versions} != set(SERVICES) or len(versions) != 3:
-        raise ValueError("exactly three distinct official source versions required")
-    by_id = {v["id"]: v for v in versions}
-    if len(by_id) != 3 or len({p["id"] for p in passages}) != len(passages):
-        raise ValueError("duplicate source or passage ID")
-    if len(passages) != 12:
-        raise ValueError("selected clause coverage changed")
-    for v in versions:
-        expected_hosts = {"taobao": "terms.alicdn.com", "wechat": "weixin.qq.com",
-                          "douyin": "www.douyin.com"}
-        if not v["official_url"].startswith("https://" + expected_hosts[v["service"]] + "/"):
-            raise ValueError("official source host mismatch")
-        if v["language"] != "zh-CN" or v["country_version"] != "CN":
-            raise ValueError("source locale mismatch")
-        if any(not re.fullmatch(r"[0-9a-f]{64}", v[k]) for k in
-               ("raw_sha256", "normalized_sha256")):
-            raise ValueError("source digest malformed")
-        if v["service"] == "wechat" and any(v[k] is not None for k in
-                                            ("published_on", "effective_on", "last_updated_on")):
-            raise ValueError("unlabeled WeChat date must remain unknown")
-        if full:
-            cache = ROOT / ".cache/sources" / (v["id"] + ".html")
-            raw = cache.read_bytes()
-            normalized = extract(raw).encode("utf-8")
-            if (len(raw), digest(raw), len(normalized), digest(normalized)) != (
-                v["raw_bytes"], v["raw_sha256"],
-                v["normalized_bytes"], v["normalized_sha256"]
-            ):
-                raise ValueError("private capture differs: " + v["service"])
-            text = normalized.decode("utf-8")
-            for p in passages:
-                if p["source_version_id"] == v["id"] and text[p["start"]:p["end"]] != p["excerpt"]:
-                    raise ValueError("clause locator differs: " + p["id"])
-    for p in passages:
-        if p["source_version_id"] not in by_id or not p["clause"]:
-            raise ValueError("unmapped passage")
-        if digest(p["excerpt"].encode("utf-8")) != p["excerpt_sha256"]:
-            raise ValueError("passage digest differs: " + p["id"])
-    return {"status": "passed", "versions": 3, "passages": len(passages),
-            "full_private_capture_checked": full}
 
 
 def solve(name: str, constraints: list, variables: list, expected: str) -> dict:
@@ -131,28 +80,20 @@ def check_models() -> list[dict]:
     return [taobao, no_duty, wechat, impossible, douyin]
 
 
-def check_lean(run_dir: Path) -> dict:
+def check_lean(run_dir: Path, record: dict) -> dict:
     dependencies = {}
-    for service, module in (("taobao", "Taobao"), ("wechat", "WeChat"),
-                            ("douyin", "Douyin")):
+    for module in china.modules(record):
         path = HERE / (module + ".lean")
-        source = path.read_text(encoding="utf-8")
-        if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe|extern)\b", source):
-            raise ValueError("forbidden Lean construct: " + module)
-        names = set(re.findall(r"^theorem\s+(\w+)", source, re.M))
-        audited = set(re.findall(r"^#print axioms TermsWitness\.Research\.\w+\.(\w+)",
-                                 source, re.M))
-        if not names or names != audited:
-            raise ValueError("theorem audit coverage differs: " + module)
+        names = china.theorem_names(module)
         proc = subprocess.run(["lake", "env", "lean", path.relative_to(ROOT).as_posix()],
                               cwd=ROOT, text=True, encoding="utf-8", errors="replace",
                               capture_output=True)
         raw_log = proc.stdout + proc.stderr
-        (run_dir / (service + ".raw.log")).write_text(raw_log, encoding="utf-8")
-        (run_dir / (service + ".log")).write_text(
+        (run_dir / (module + ".raw.log")).write_text(raw_log, encoding="utf-8")
+        (run_dir / (module + ".log")).write_text(
             raw_log.replace(str(ROOT), "<checkout>"), encoding="utf-8")
         if proc.returncode:
-            raise RuntimeError(f"Lean {module} failed: {run_dir / (service + '.log')}")
+            raise RuntimeError(f"Lean {module} failed: {run_dir / (module + '.log')}")
         found = {}
         for name, _, listed in re.findall(
             r"'TermsWitness\.Research\." + module +
@@ -175,10 +116,16 @@ def main() -> int:
     run_dir = ROOT / "artifacts/runs" / ("china-platforms-" +
         datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     run_dir.mkdir(parents=True, exist_ok=False)
-    payload = {"status": "passed", "sources": check_sources(args.full_source),
-               "z3": {"version": z3.get_version_string(), "results": check_models(),
+    record = china.load()
+    sources = china.check_sources(record, args.full_source)
+    results = check_models()
+    queries = {q for case in record["cases"] for q in case["query_ids"]}
+    if len(results) != len(queries) or queries != {r["id"] for r in results}:
+        raise ValueError("China query coverage differs")
+    payload = {"status": "passed", "sources": sources,
+               "z3": {"version": z3.get_version_string(), "results": results,
                       "independent_python_replay": "passed"},
-               "lean_axioms": check_lean(run_dir),
+               "lean_axioms": check_lean(run_dir, record),
                "scope": "bounded interpretation models; no company defect or legal conclusion"}
     (run_dir / "execution.json").write_text(json.dumps(payload, indent=2) + "\n",
                                               encoding="utf-8", newline="\n")

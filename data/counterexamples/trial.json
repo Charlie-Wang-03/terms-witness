@@ -13,5 +13,10 @@
     "US English adult personal consumer",
     "Apple Media Services subscription free trial before first paid charge",
     "cancel is an effective event, measured in integer seconds from trial start"
-  ]
+  ],
+  "expected_evaluation": {
+    "baseline": "true",
+    "mutant": "false"
+  },
+  "mutation_description": "Strict cutoff comparison"
 }

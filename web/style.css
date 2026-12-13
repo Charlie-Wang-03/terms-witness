@@ -58,7 +58,8 @@ pre{overflow:auto;background:var(--ink);color:var(--bg);padding:1.35rem;border-r
 .button-outline:hover{background:var(--wash)}
 
 .portal-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:4.5rem;padding:6.5rem 0 5rem;align-items:center}
-.hero-copy h1{max-width:11ch;margin:1.4rem 0 1.6rem}
+.hero-copy h1{max-width:15ch;margin:1.4rem 0 1.6rem;text-wrap:balance;font-size:clamp(2.6rem,5vw,5.1rem)}
+.hero-copy h1:lang(zh-CN){max-width:9em;line-height:1.28;font-size:clamp(2.1rem,4.6vw,4.5rem)}
 .hero-copy .lede{max-width:54ch}
 .hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.1rem}
 .guide-link{display:inline-block;margin-top:1.1rem;font-size:.82rem;font-weight:700}
@@ -145,7 +146,7 @@ pre{overflow:auto;background:var(--ink);color:var(--bg);padding:1.35rem;border-r
 .fragment-row blockquote{margin:.8rem 0;padding-left:1.1rem;border-left:2px solid var(--gold);font-family:Georgia,"Noto Serif SC",serif;font-size:1.18rem;line-height:1.6}
 .fragment-interpretation{font-size:.88rem;margin:.2rem 0}
 .fragment-interpretation strong{color:var(--accent)}
-.fragment-footer{display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.72rem}
+.fragment-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.72rem}
 .fragment-footer a{font-weight:700}
 .record-details{margin-top:.5rem}
 .record-details summary{color:var(--accent);font-size:.76rem;font-weight:700;cursor:pointer}

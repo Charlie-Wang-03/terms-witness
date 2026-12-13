@@ -26,7 +26,11 @@
         }
       },
       "domain_condition_id": "condition.trial.domain",
-      "smt_adapter_id": "A"
+      "smt_adapter_id": "A",
+      "domain_witness": {
+        "cancel_second": 0,
+        "trial_end_second": 86400
+      }
     },
     {
       "id": "microsoft.activity",
@@ -53,7 +57,12 @@
         }
       },
       "domain_condition_id": "condition.activity.domain",
-      "smt_adapter_id": "B"
+      "smt_adapter_id": "B",
+      "domain_witness": {
+        "pastTwoYears": true,
+        "activeSubscription": false,
+        "otherException": false
+      }
     },
     {
       "id": "microsoft.closure",
@@ -85,7 +94,11 @@
         }
       },
       "domain_condition_id": "condition.closure.domain",
-      "smt_adapter_id": "C"
+      "smt_adapter_id": "C",
+      "domain_witness": {
+        "elapsed": 0,
+        "window": 30
+      }
     }
   ]
 }

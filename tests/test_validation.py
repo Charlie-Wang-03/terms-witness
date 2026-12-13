@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from jsonschema import Draft202012Validator, FormatChecker
-from termswitness.canonical import build
+from termswitness.canonical import DIRECTORIES, build
 from termswitness.corpus import ROOT
 from termswitness.validation import check_priority, check_canonical_business, records, validate
 from termswitness.ir import infer
@@ -10,12 +10,12 @@ from termswitness.ir import infer
 
 class ValidationTests(unittest.TestCase):
     def test_current_production_graph(self):
-        self.assertEqual(validate()["observations"], 3)
+        self.assertEqual(validate()["observations"], len(records("findings")))
 
     def test_canonical_schema_and_reference_failures(self):
         dataset = build()
         schema = json.loads((ROOT / "schemas/records.schema.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(dataset["records"]), 92)
+        self.assertEqual(len(dataset["records"]), sum(len(records(d)) for d in DIRECTORIES))
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(dataset)
         models = json.loads((ROOT / "models/registry.json").read_text(encoding="utf-8"))["models"]
         broken = copy.deepcopy(dataset)

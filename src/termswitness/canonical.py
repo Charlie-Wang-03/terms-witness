@@ -8,6 +8,7 @@ field names and generated witness IDs without changing their actual bindings.
 """
 import json
 from .corpus import ROOT, load_versions
+from .search import comparison_values
 
 
 DIRECTORIES = ("companies", "agreements", "versions", "clauses", "sources",
@@ -21,18 +22,9 @@ def _read(directory):
 
 
 def _scope(agreement):
-    if agreement == "apple-media-us":
-        product = "Apple Media Services free trial before first paid charge"
-        excluded = ["Paid renewals", "Third-party billing", "Unassessed legal overlays"]
-    elif agreement == "microsoft-activity-policy":
-        product = "Microsoft personal account activity policy; selected inactivity trigger"
-        excluded = ["Locked accounts", "Other closure grounds", "Separate Outlook and OneDrive rules"]
-    else:
-        product = "Microsoft Services Agreement; personal account voluntary closure"
-        excluded = ["Business accounts", "Other services and closure grounds", "Unassessed legal overlays"]
     return {"jurisdiction_ids": ["jurisdiction.us.document_locale"], "language": "en-US",
-            "products": [product], "user_type": "individual_consumer", "billing_channel": "unspecified",
-            "excluded_cases": excluded}
+            "products": [agreement["product"]], "user_type": "individual_consumer", "billing_channel": "unspecified",
+            "excluded_cases": agreement["excluded_cases"]}
 
 
 def _model_ref(model_id):
@@ -82,12 +74,9 @@ def build():
     for a in data["agreements"]:
         company = a["company_id"]
         result.append({**_base("agreement", a, "source_metadata"), "company_id": company,
-                       "title": {"apple-media-us": "Apple Media Services Terms and Conditions, US",
-                                 "microsoft-msa-us": "Microsoft Services Agreement, US",
-                                 "microsoft-activity-policy": "Microsoft account activity policy"}[a["id"]],
-                       "agreement_type": "account_policy" if a["id"] == "microsoft-activity-policy" else "terms_and_conditions",
+                       "title": a["title"], "agreement_type": a["agreement_type"],
                        "legal_role": "support_guidance" if a["source_role"] == "referenced_policy" else "contractual_terms",
-                       "language": "en-US", "default_scope": _scope(a["id"]),
+                       "language": "en-US", "default_scope": _scope(a),
                        "canonical_source_reference_id": source_by_version[a["current_version_id"]][0]["id"]})
     for v in versions.values():
         cache = ".cache/sources/" + v["id"]
@@ -138,7 +127,7 @@ def build():
                        "guard_condition_id": n["guard_condition_id"], "exception_ids": n["exception_ids"],
                        "overrides_norm_ids": n["overrides_norm_ids"], "priority_basis": n["priority_basis"],
                        "priority_source_reference_ids": [],
-                       "scope": _scope(model_to_agreement[n["model_id"]]),
+                       "scope": _scope(by["agreements"][model_to_agreement[n["model_id"]]]),
                        "binding_status": "candidate", "definition_nature": n["definition_nature"]})
     for c in data["conditions"]:
         result.append({**_base("condition", c), "model_ref": _model_ref(c["model_id"]),
@@ -167,13 +156,13 @@ def build():
                        "review_status": i["review_status"], "notes": "Independent semantic review pending."})
     for p in data["properties"]:
         result.append({**_base("verification_property", p), "name": p["id"],
-                       "property_family": "boundary_equivalence" if p["model_id"] != "microsoft.activity" else "safety",
+                       "property_family": p["canonical_family"],
                        "model_ref": _model_ref(p["model_id"]), "registry_key": p["query_id"].lower(),
-                       "scope": _scope(model_to_agreement[p["model_id"]]), "quantification": "forall", "domain_description": model_by_id[p["model_id"]]["scope"],
+                       "scope": _scope(by["agreements"][model_to_agreement[p["model_id"]]]), "quantification": "forall", "domain_description": model_by_id[p["model_id"]]["scope"],
                        "formal_statement": p["theorem_name"] + " (see proof registry and Lean source)", "claim_expr": None,
                        "origin": "project_audit_standard", "source_reference_ids": model_sources[p["model_id"]],
                        "interpretation_ids": [p["interpretation_id"]], "assumption_ids": [],
-                       "search_bounds": {"time_min": None, "time_max": None, "time_unit": "seconds" if p["model_id"] == "apple.trial.deadline" else "days", "max_trace_steps": None},
+                       "search_bounds": {"time_min": None, "time_max": None, "time_unit": p["time_unit"], "max_trace_steps": None},
                        "status": "registered"})
     for c in data["counterexamples"]:
         p = next(p for p in data["properties"] if p["query_id"] == c["query_id"])
@@ -182,19 +171,21 @@ def build():
         for field, value in c["assignments"].items():
             sig = signature.get(field) or signature.get(_ident(field))
             assignments.append({"field": _ident(field), "sort": sig["sort"] if sig else ("bool" if isinstance(value, bool) else "int"),
-                                "value": value, "unit": sig["unit"] if sig and sig["unit"] else ("seconds" if isinstance(value, int) and not isinstance(value, bool) and p["model_id"] == "apple.trial.deadline" else None)})
-        expected = {"apple.trial.deadline": {"baseline": "true", "mutant": "false"},
-                    "microsoft.activity": {"baseline": "false", "mutant": "true"},
-                    "microsoft.closure": {"baseline": "false", "mutant": "true"}}[p["model_id"]]
+                                "value": value, "unit": sig["unit"] if sig else None})
+        expected = c["expected_evaluation"]
+        baseline, mutant = comparison_values(c["query_id"], c["assignments"])
+        observed = {"baseline": str(baseline).lower(), "mutant": str(mutant).lower()}
+        if observed != expected:
+            raise ValueError("counterexample evaluation differs: " + c["id"])
         result.append({**_base("counterexample", c), "property_id": p["id"], "model_ref": _model_ref(p["model_id"]),
                        "interpretation_id": p["interpretation_id"],
-                       "scenario_type": "synthetic_mutation_negative_control" if p["model_id"] == "apple.trial.deadline" else "hypothetical_scenario",
+                       "scenario_type": "synthetic_mutation_negative_control" if c["mutation_description"] else "hypothetical_scenario",
                        "assignments": assignments, "trace": [],
-                       "expected_evaluation": expected, "observed_evaluation": expected.copy(), "solver_result": "sat",
+                       "expected_evaluation": expected, "observed_evaluation": observed, "solver_result": "sat",
                        "replay_status": c["replay_status"],
                        "proof_artifact_ids": [_ident(a["id"]) for a in data["proof_artifacts"] if a["theorem_name"] == c["lean_witness"]],
                        "plain_language_scenario": "; ".join(c["scope"]), "assumption_ids": [],
-                       "mutation_description": "Strict cutoff comparison" if p["model_id"] == "apple.trial.deadline" else None})
+                       "mutation_description": c["mutation_description"]})
     for f in data["findings"]:
         company = by["agreements"][model_to_agreement[f["model_id"]]]["company_id"]
         result.append({**_base("finding", f), "company_id": company,
