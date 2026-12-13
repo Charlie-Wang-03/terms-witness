@@ -2,6 +2,10 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Cross-company holdout (2026-12-13)
+
+Started from clean local main 90caaf1. Local-only frozen-engine experiment with two mainland and two US agreements. Protocol fixed before source inspection. Collection, independent input lock, first pass and review pending. No publication authorized.
+
 ## Relational discovery on compiled agreements (2026-12-13)
 
 Started from clean local main at 1ba8e34. Scope is local derivation, comparison and verification on the eight compiled mainland agreements. No remote changes or publication authorized. See [research and reproducibility notes](research/studies/derivation.md).
