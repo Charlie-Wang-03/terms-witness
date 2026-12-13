@@ -14,6 +14,7 @@
     "analysis": "若回收后仍能投递且没有其他读取路径，发送成功可以与不可读并存。",
     "follow_up": "核实回收后站内投递是否成功、有无强制外部副本与免登录入口。",
     "model": "Inbox",
+    "rewrite_checks": ["repaired", "fallback"],
     "theorems": [
       "witness",
       "repaired",
@@ -35,6 +36,7 @@
     "analysis": "已提前明拒时，按日计算只有生效日停用会分开两种效果。",
     "follow_up": "核实生效时刻、停用认定及其他退出途径。",
     "model": "Refusal",
+    "rewrite_checks": ["limits"],
     "theorems": [
       "witness",
       "difference",
@@ -54,6 +56,7 @@
     "analysis": "只有把历史订单全数纳入且不排除已解除订单，才出现重复履行压力。",
     "follow_up": "核对补充规则能否重开订单，及相对方请求的有效对象。",
     "model": "Orders",
+    "rewrite_checks": ["narrow"],
     "theorems": [
       "witness",
       "narrow"
@@ -74,6 +77,7 @@
     "analysis": "若一般复制限制要求额外文件，合规备份同时落入许可和禁止。把明示授权计入即可化解该交集。",
     "follow_up": "核实书面许可定义、复制时点与知识产权条款的适用对象。",
     "model": "Backup",
+    "rewrite_checks": ["exactChange"],
     "theorems": [
       "witness",
       "exactChange"
@@ -115,6 +119,7 @@
     "analysis": "已发与已收使程序条件分离，收到后允许多久补救也未量化。",
     "follow_up": "核实送达凭证、等待期限及另有违规事由时的处理。",
     "model": "Reminder",
+    "rewrite_checks": ["safe"],
     "theorems": [
       "witness",
       "safe"
@@ -135,6 +140,7 @@
     "analysis": "同步、同步授权与展示权限是三个条件。把两端可见范围取交集可防无授权扩张。",
     "follow_up": "核对目标产品的特别规则、账号映射及重新授权记录。",
     "model": "Audience",
+    "rewrite_checks": ["blocked", "noExpansion", "consentLimit"],
     "theorems": [
       "witness",
       "blocked",
@@ -174,6 +180,7 @@
     "analysis": "余额抵扣后由组织者付款，不保证获得独立访问资格。",
     "follow_up": "核实是否另有购买、独立许可或成员自己的支付方式。",
     "model": "Family",
+    "rewrite_checks": ["completeWarning"],
     "theorems": [
       "witness",
       "receiptBoundary",
@@ -218,6 +225,7 @@
     "analysis": "锁定优先与例外优先只在长锁、仍受保护且未另行保留时改变关闭结果。",
     "follow_up": "核实锁定定义、例外能否共存、关闭归因与余额处理。",
     "model": "Locked",
+    "rewrite_checks": ["conflictRegion", "purchaseProtected"],
     "theorems": [
       "witness",
       "collision",
@@ -240,6 +248,7 @@
     "analysis": "分别检查和一起关闭只对已登录的那一项产生不同预测，主账号保活无法消歧。",
     "follow_up": "核实两项服务关闭粒度、单独条款和有效登录事件。",
     "model": "Annual",
+    "rewrite_checks": ["difference", "sameWhenAligned"],
     "theorems": [
       "witness",
       "difference",
@@ -257,14 +266,17 @@
       "P08"
     ],
     "assessment": "期限分歧",
-    "analysis": "若订阅跨过普通截止点，两种读法可相差整整两年。再次登录后差异消失。",
+    "analysis": "第 24 月与第 60 月相隔 36 个月。到第 36 月订阅结束时，前一种算法已无剩余时间，后一种还剩 24 个月。到期后重新登录可消除分歧。",
     "follow_up": "索取到期提示中的明确截止日及更长要约条款。",
     "model": "Expiry",
+    "rewrite_checks": ["grace", "subsequentLogin", "deadlineAndWindow"],
     "theorems": [
       "witness",
       "difference",
       "subsequentLogin",
-      "grace"
+      "grace",
+      "deadlineAndWindow",
+      "windowExamples"
     ]
   },
   {
@@ -464,7 +476,7 @@
       "M05"
     ],
     "assessment": "排除误报",
-    "analysis": "提供家庭同意的成人可处于不活跃但不关闭的状态。",
+    "analysis": "若不活跃的成人账号为仍活跃的未成年人账号提供了同意，政策明确保护成人账号免于仅因不活跃而关闭。孩子账号关闭或转为普通账号时，要重新判断。账号仍开放不能证明它活跃。",
     "follow_up": "核实同意关系、关联账号状态和终止事件。"
   },
   {
@@ -511,6 +523,7 @@
     "analysis": "若把 OneDrive 的未响应解释为发出即可，受限邮箱是唯一投递路径时可出现未收到却满足处置条件。Outlook.com 的后续处置明确要求收到。",
     "follow_up": "核实超额前通知、服务邮件豁免、备用渠道回执以及未响应定义。",
     "model": "Quota",
+    "rewrite_checks": ["repair"],
     "theorems": [
       "witness",
       "gap",

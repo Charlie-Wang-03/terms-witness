@@ -89,8 +89,7 @@ def nav_links(locale, path, active):
         ("companies.html", "nav_companies", "companies"),
         ("reports.html", "nav_reports", "reports"),
         ("cases.html", "nav_cases", "cases"),
-        ("rules.html", "nav_rules", "rules"),
-        ("sources.html", "nav_sources", "sources"),
+        ("progress.html", "nav_progress", "progress"),
         ("contribute.html", "nav_contribute", "contribute"),
     )
     result = []
@@ -137,6 +136,8 @@ def page(title, body, locale="en", path="index.html", active="home", description
         f'<div><strong>TermsWitness</strong><p>{h(t(locale, "footer_mission"))}</p></div>'
         f'<nav aria-label="{h(t(locale, "footer_nav"))}">'
         f'<a href="{link(path, route(locale, "guide.html"))}">{h(t(locale, "nav_guide"))}</a>'
+        f'<a href="{link(path, route(locale, "rules.html"))}">{h(t(locale, "nav_rules"))}</a>'
+        f'<a href="{link(path, route(locale, "sources.html"))}">{h(t(locale, "nav_sources"))}</a>'
         f'<a href="{link(path, route(locale, "method.html"))}">{h(t(locale, "nav_method"))}</a>'
         f'<a href="{link(path, route(locale, "reproduce.html"))}">{h(t(locale, "nav_reproduce"))}</a>'
         f'<a href="{link(path, route(locale, "findings.html"))}">{h(t(locale, "nav_findings"))}</a>'
@@ -752,9 +753,10 @@ def validate_presentation(clauses, findings, interpretations, versions):
 
 
 def outputs():
-    from . import community, reading
+    from . import community, progress, reading, reviews
 
     validate()
+    reviews.validate(reviews.EVENTS)
     counts = calculate(CHINA_EVIDENCE)
     versions = load_versions()
     clauses = records("clauses")
@@ -766,7 +768,7 @@ def outputs():
     validate_presentation(clauses, findings, list(interpretations.values()), versions)
     result = {
         "assets/style.css": "\n".join((ROOT / "web" / f).read_text(encoding="utf-8")
-                                      for f in ("style.css", "reading.css", "review.css")),
+                                      for f in ("style.css", "reading.css", "review.css", "progress.css")),
         "assets/cover.svg": (ROOT / "web/cover.svg").read_text(encoding="utf-8"),
         "assets/app.js": "\n".join((ROOT / "web" / f).read_text(encoding="utf-8")
                                     for f in ("app.js", "review.js")),
@@ -775,6 +777,10 @@ def outputs():
     by_clause = {item["id"]: item for item in clauses}
     for locale in LOCALES:
         result.update(reading.pages(locale, findings))
+        research = progress.Progress(locale, findings)
+        result[route(locale, "progress.html")] = research.dashboard(counts)
+        result[route(locale, "changes.html")] = research.changes()
+        result[route(locale, "review-guide.html")] = research.guidance()
         participation = community.Community(locale, findings)
         for name, render_community in (("contribute", participation.landing), ("review", participation.queue),
                                        ("contributors", participation.credits)):

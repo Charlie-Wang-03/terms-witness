@@ -1,16 +1,46 @@
 import tempfile
+from copy import deepcopy
 import unittest
 from html import escape
 from pathlib import Path
 from unittest.mock import patch
 from termswitness import reporting, site
-from termswitness import community, reading
+from termswitness import community, reading, reviews
 from termswitness.coverage import calculate
 from termswitness.evidence import state
 from termswitness.validation import records
 
 
 class PublicationTests(unittest.TestCase):
+    def test_review_requires_a_matching_human_decision(self):
+        event = deepcopy(reviews.EVENTS[0])
+        qid = event["question"]
+        with patch.object(reviews, "EVENTS", [event]), patch.object(reviews, "REPO_URL", "https://example.invalid"):
+            event.update(origin="editorial", decision="retain")
+            event.pop("review", None)
+            self.assertEqual(reviews.status(qid), "waiting")
+            event["origin"] = "independent"
+            with self.assertRaisesRegex(ValueError, "independent"):
+                reviews.validate([event])
+            for lang in site.LOCALES:
+                event[lang].update(opinion="test opinion", interests="fixture only")
+            event["review"] = dict(permalink="https://example.invalid/issues/1#issuecomment-1",
+                                   inputs=reviews.fingerprint(qid), human=True, not_author=True,
+                                   interests_checked=True, source_checked=True, public_consent=True)
+            reviews.validate([event])
+            self.assertEqual(reviews.status(qid), "done")
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                reviews.validate([event, event])
+            with patch.dict(event["review"], not_author=False):
+                with self.assertRaisesRegex(ValueError, "independent"):
+                    reviews.validate([event])
+            with patch.dict(reading.QUESTIONS[qid], analysis="changed"):
+                self.assertEqual(reviews.status(qid), "stale")
+            event["decision"] = "dispute"
+            self.assertEqual(reviews.status(qid), "disputed")
+            event["versions"] = ["obsolete"]
+            self.assertEqual(reviews.status(qid), "stale")
+
     def test_review_links_and_credit_consent(self):
         rendered = site.outputs()
         for locale in site.LOCALES:

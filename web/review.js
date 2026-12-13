@@ -30,8 +30,12 @@
       if (!verdict.reportValidity()) return;
       reason.setCustomValidity(reason.value.trim() ? '' : say('请写一句理由或给出来源。', 'Add a reason or source.'));
       if (!reason.reportValidity()) return;
-      note.value = [editor.dataset.target, find('[data-context]').textContent,
-        verdict.value, reason.value.trim()].join('\n');
+      const lines = [editor.dataset.target, find('[data-context]').textContent, verdict.value, reason.value.trim()];
+      const disclosure = find('[data-disclosure]').value.trim();
+      const mapping = find('[data-mapping]').value.trim();
+      if (disclosure) lines.push(say('参与及利益声明', 'Disclosure') + ' · ' + disclosure);
+      if (mapping) lines.push(say('条款与前提', 'Terms and assumptions') + ' · ' + mapping);
+      note.value = lines.join('\n');
       preview.hidden = false;
       note.focus();
     });

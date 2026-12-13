@@ -86,7 +86,7 @@
         "follow_up": "Check separate licenses, purchase eligibility and payment sources.",
         "story": [
           "An adult member initiates an eligible purchase costing 100. Their credit covers 30. Assume the organizer pays the remaining 70 and gets a receipt.",
-          "The member’s departure may end the organizer’s shared access. Who paid and who holds an independent license can differ.",
+          "The member’s departure may end shared access. A separate entitlement that still works on this device can preserve viewing. A past purchase alone does not establish present access.",
           "Warn when the organizer will pay and has no independent access. With these two funding sources this catches exactly the exposed payers. Full member credit eliminates that payment."
         ]
       },
@@ -121,10 +121,10 @@
       },
       "Q13": {
         "question": "When does the two-year clock start after a subscription ends?",
-        "analysis": "Counting from expiry can shift the deadline by up to two years compared with a last-login rule after expiry.",
+        "analysis": "Months 24 and 60 are 36 months apart. At expiry in month 36, the two clocks leave 0 and 24 months respectively. A later sign-in aligns them.",
         "follow_up": "Check the date shown at expiry and any longer paid offer.",
         "story": [
-          "The last sign-in was month 0 and a subscription lasted through month 36. At month 37 the ordinary deadline has passed, but an expiry-based window still has 23 months left.",
+          "The last sign-in was month 0 and the subscription ended at month 36. The deadlines at months 24 and 60 are 36 months apart. Protection during the subscription leaves a difference of 24 months at expiry.",
           "The two readings differ after the ordinary deadline but before two anniversaries from expiry. A fresh login at month 50 moves both deadlines to month 74.",
           "Count from the later of the last login and subscription end. This guarantees the full window after expiry, assuming no other exceptions or long lock."
         ]
@@ -201,7 +201,7 @@
       },
       "Q28": {
         "question": "Is an open account necessarily active?",
-        "analysis": "An inactive consenting adult’s account may stay open because of a family relationship.",
+        "analysis": "If an inactive adult account has granted consent for an active minor account, the policy protects the adult account from inactivity closure. Reassess when the minor account closes or converts to a standard account. Staying open does not imply activity.",
         "follow_up": "Check consent and the listed end events."
       },
       "Q29": {
@@ -367,7 +367,7 @@
       "P11": "Unused account credit including gift card funds keeps the account active.",
       "P12": "Local unclaimed-property rules may require remitting unspent gift card balances.",
       "P13": "An outstanding sum Microsoft owes in connection with the account protects its status.",
-      "P14": "A consenting adult’s inactive account may remain open while the linked minor’s account qualifies, until listed end events.",
+      "P14": "An inactive adult account that granted consent for an active minor account is protected from inactivity closure until a listed end event.",
       "P15": "Microsoft reserves the option to retain active status or keep an inactive account open under law or other arrangements.",
       "P16": "Recent purchases and activity may take up to 30 days to appear on the status page."
     }
@@ -515,7 +515,7 @@
       "P11": "账号内还有未用余额时，包括已入账的礼品卡余额，账号保持活跃。",
       "P12": "若当地把礼品卡视为无人认领财产，微软会依当地法律处理未用余额。",
       "P13": "微软仍欠付与账号关联的款项时，账号保持活跃。",
-      "P14": "为活跃未成年账号提供同意的成年人，即使账号不活跃，也可保留到政策列明的终止情形出现。",
+      "P14": "为仍活跃的未成年人账号提供同意的成人账号，即使不活跃，也不会仅因此被关闭，保护持续到政策列明的终止情形出现。",
       "P15": "依据适用法规或另行提供的安排，微软保留维持活跃或不关闭不活跃账号的权利。",
       "P16": "近期购买或其他活动可能要过最多三十天才会反映在状态页上。"
     }

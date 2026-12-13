@@ -57,6 +57,26 @@ The common gate checks the original collections and the thematic study. `uv run 
 
 ## Maintaining the review queue
 
-Keep one entry per study question in `web/review.json`. Use an existing question ID, a skill, effort and task type. Optional scenes cite only rules already linked to that question. Add the verified GitHub issue number after checking for duplicates. The queue displays editorial progress (`waiting`, `active`, `disputed`, `done`) separately from proof status. Link the public rationale on the task before changing progress. A comment or a closed issue cannot confer approval.
+Keep one entry per study question in `web/review.json`. Use an existing question ID, a skill, effort and task type. Optional scenes cite only rules already linked to that question. Add the verified GitHub issue number after checking for duplicates. Do not edit review status here. The queue, question and progress page read the same decision history.
 
 For an accepted contribution with explicit site consent, add a record to `credits` with `name`, `zh-CN` and `en` descriptions of the work and `consent` set to true. Include `question` to link a study question. Omit it for project-wide work. Verify permission first. Never commit private correspondence. Remove the entry if consent is withdrawn. The question and contributor page share the record.
+
+## 独立复核与维护者操作
+
+1. 先搜问题编号、协议版本和同义说法。将重复线索链接到原帖，保留各自来源与不同解释。优先核对有具体反例的意见以及付款、账号访问问题。对照[复核指南](https://charlie-wang-03.github.io/terms-witness/zh-CN/review-guide.html)，确认人审者未参与原分析，已说明利益关系和工具使用。存在影响独立性的关系，保留线索并另请无关人员复核。
+2. 逐条核实官方版本、定义、适用对象、例外、期限和模型前提。记录一个可成立的例子与一个改变判断的对照。保存原作者和异议方的不同理由。意见不完整时向原帖询问，材料不足就维持待复核。匿名转述须经同意，私下回复或不能公开核对的材料不直接计入公开独立人审。
+3. 在 `research/phase2/reviews.json` 按时间追加决定，保留旧记录。写明此前提交和原文行、版本、对应规则和实际复验的命题。两种语言均记录原判断、证据、影响、复验结果和决定理由。原稿由 `base` 与 `previous` 定位。已核实的新材料改变模型或解释时，请复核人再确认修改后的内容。不要把旧意见迁到新输入上。
+4. 运行专题核对及公开验收。改写只关联实际检验该改写的命题，不能凭存在证明就记入。涉及登记案例时，另按原登记流程处理。公开后回到原帖，给出依据、结果、修订记录和正文链接，说明哪些条件仍未确定，邀请异议。署名另征同意。
+
+## Recording an independent opinion
+
+An independent reviewer compares the official version with definitions, scope, exceptions, timing and assumptions. Verify authorship, interests, assistance and permission to publish. Resolve duplicates by linking threads, keep dissent, check counterexamples, and reply with evidence, the decision and a link to the revised or retained reading. Keep private messages outside Git.
+
+Append dated decisions in `research/phase2/reviews.json`. Use `editorial` for project checks. Only use `independent` after human verification. Record bilingual `opinion` and `interests` summaries and a `review` object with the original GitHub issue comment `permalink`, the reviewed `inputs` digest, and explicit attestations `human`, `not_author`, `interests_checked`, `source_checked`, `public_consent`. A link alone cannot establish independence. Keep the public summary free of personal details. Record the specific version IDs and the earlier file with its GitHub line range. Check the exact revision the reviewer examined before computing its digest.
+
+```sh
+uv run python -c "from termswitness.reviews import fingerprint, versions; print(versions('Q13'), fingerprint('Q13'))"
+uv run python research/phase2/check.py
+```
+
+Use `investigate` for ongoing work and `dispute` to preserve unresolved disagreements. Only independent `revise` or `retain` decisions matching the current evidence count as completed. Changes to the versions or reviewed inputs prompt a recheck. Never refresh a digest to make an earlier review appear current. Editorial decisions remain pending for human review. Neither a closed thread nor a study decision approves a company claim or a legal conclusion.

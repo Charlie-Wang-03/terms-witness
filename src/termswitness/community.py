@@ -2,6 +2,7 @@
 import json
 from urllib.parse import urlencode
 
+from . import reviews
 from .reading import COMPANIES, FEATURES, QUESTIONS, REPORTS, RULES, Reader, read
 from .site import REPO_URL, ROOT, SITE_URL, h, page, route, safe_url
 
@@ -107,9 +108,7 @@ class Community(Reader):
                 "source": s("查依据", "Find sources"), "reading": s("辨含义", "Interpret"),
                 "exception": s("找例外", "Check exceptions"), "example": s("举反例", "Test a case"),
                 "model": s("建模型", "Model")}),
-            "status": (s("复核进展", "Review"), {
-                "waiting": s("待复核", "Pending"), "active": s("复核中", "In review"),
-                "disputed": s("有分歧", "Disputed"), "done": s("已复核", "Reviewed")}),
+            "status": (s("复核进展", "Review"), {k: s(*v) for k, v in reviews.STATUS.items()}),
             "proof": (s("模型与证明", "Proof"), {
                 "none": s("尚未建模", "Not modeled"), "model": s("仅有模型", "Model only"),
                 "proof": s("附条件证明", "Proof under assumptions")}),
@@ -126,7 +125,7 @@ class Community(Reader):
         thread = spec.get("issue")
         values = dict(owner=" ".join(dict.fromkeys(self.company_for(k)["slug"] for k in keys)),
                       topic=topic["slug"], skill=spec["skill"], time=spec["time"], kind=spec["kind"],
-                      status=spec.get("status", "waiting"), thread="yes" if thread else "no",
+                      status=reviews.status(qid), thread="yes" if thread else "no",
                       proof="proof" if research.get("theorems") else "model" if research.get("model") else "none")
         attrs = " ".join(f'data-{k}="{h(v)}"' for k, v in values.items())
         labels = {k: options[k][1][v] for k, v in values.items() if k != "owner"}
@@ -153,6 +152,8 @@ class Community(Reader):
             ("现有依据支持分析", "Evidence supports this reading"), ("证据还不够", "Insufficient evidence"),
             ("有模型或反例建议", "Model or counterexample")])
         public = s("GitHub 公开可见。请勿粘贴个人信息、截图、内部资料或协议全文。", "GitHub is public. No personal data, screenshots, confidential material or full terms.")
+        log = (f'<p><a href="{self.href("changes", qid)}">{s("查看修订记录", "Decision history")} →</a></p>'
+               if reviews.history(qid) else "")
         return f"""<details class="review-task" id="{qid}" {attrs} data-task
           data-quick="{int(bool(scene))}" data-keywords="{h(FEATURES['keywords'].get(qid, ''))}">
           <summary><span class="kicker">{self.company_names(qid)} · {labels['topic']} · {labels['time']}</span>
@@ -164,6 +165,7 @@ class Community(Reader):
           <h3>{s("从这几句读起", "Start with these rule notes")}</h3>
           <ul>{notes}</ul><p class="small-note">{s("以上是项目解读。点击条号核对原文。", "These are paraphrases. Follow the section links to check sources.")}</p>
           <a href="{path}">{s("读研究正文和完整依据", "Read the study and evidence")} →</a>
+          {log}
           <details><summary>{s("协议版本与条款位置", "Versions and locators")}</summary>
           <p class="small-note" data-context>{h(context)}</p><div class="references">{self.rule_links(qid)}</div></details></div>
           <div><h3>{s("请帮忙查一件事", "What to check")}</h3><p>{h(q["follow_up"])}</p>
@@ -171,6 +173,14 @@ class Community(Reader):
           <label>{s("你的判断", "Your view")}<select data-verdict><option value="">{s("请选择", "Choose one")}</option>{verdicts}</select></label>
           <label>{s("为什么？写下理由或公开依据", "Give a reason or public source")}
           <textarea rows="3" maxlength="1800" autocomplete="off" data-reason placeholder="{s("例如，假如用户还收到一条短信……", "What if the reader also received a text?")}"></textarea></label>
+          <details class="check-opinion"><summary>{s("独立复核说明（可选）", "Independent review details (optional)")}</summary>
+          <p>{s("请说明依据和仍有分歧的地方。复制后亲自检查，只有维护者核实并记录决定后才计入进度。", "Explain your sources and disagreements. Check before sharing. Maintainers must verify the evidence and record a decision before it counts.")}</p>
+          <label>{s("参与过原分析吗？有何利益关系或工具辅助？是否同意公开转述？", "Prior involvement, interests, tool use and consent to public summary")}
+          <textarea data-disclosure rows="2" maxlength="500" autocomplete="off"></textarea></label>
+          <label>{s("定义、例外、时间和模型前提如何对应原文？", "Definitions, exceptions, timing and model assumptions")}
+          <textarea data-mapping rows="3" maxlength="1400" autocomplete="off"></textarea></label>
+          <p><a href="{self.href("review-guide")}" target="_blank" rel="noopener">{s("查看复核指南", "Review guide")} ↗</a></p>
+          </details>
           <button type="button" class="button button-primary" data-prepare>{s("整理我的意见", "Prepare note")}</button>
           <div data-preview hidden><label>{s("待转交的文字", "Text to share")}<textarea rows="6" readonly></textarea></label>
           <button type="button" class="button button-outline" data-copy>{s("复制意见", "Copy note")}</button>
@@ -181,6 +191,8 @@ class Community(Reader):
     def queue(self):
         if TASKS.keys() != QUESTIONS.keys():
             raise ValueError("Review tasks and study questions differ")
+        if any("status" in item for item in TASKS.values()):
+            raise ValueError("Review progress must come from evidence")
         self.path = route(self.locale, "review.html")
         s = self.say
         title = s("公众复核中心", "Public review")
@@ -196,7 +208,8 @@ class Community(Reader):
           <h1>{title}</h1>
           <p class="lede">{s("选一道熟悉的问题，找一句能改变判断的依据。已有认领帖可直接回复，也可以只做其中一步。", "Choose a familiar question. Find a clause that could change the answer. You can help with just one step.")}</p>
           <div class="review-actions"><button type="button" data-start hidden class="button button-primary">{s("随机试三题", "Try three at random")} →</button>
-          <a href="{REPO_URL}/issues?q=is%3Aissue+label%3A%22help+wanted%22">{s("查看认领帖", "Task threads")} ↗</a></div></header>
+          <a href="{REPO_URL}/issues?q=is%3Aissue+label%3A%22help+wanted%22">{s("查看认领帖", "Task threads")} ↗</a>
+          <a href="{self.href("review-guide")}">{s("独立复核指南", "Review guide")} →</a></div></header>
           <p class="review-hint">{s("意见仅在本页整理，离开前请复制。没有账号可转交给邀请人。有账号请粘贴到原帖或表单，确认后再公开。", "Notes stay on this page. Copy before leaving. Share with a collaborator or paste into GitHub and confirm there.")}</p>
           <div class="lookup review-filters" data-filters hidden>
           <label>{s("关键词", "Keyword")}<input type="search" placeholder="{s("试试“备份”", "Try “backup”")}"></label>

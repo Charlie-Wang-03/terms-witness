@@ -26,6 +26,11 @@ body:
       description: "可粘贴网站整理的意见。说明例外会怎样改变结论。 Paste your note and explain what changes."
     validations:
       required: true
+  - type: textarea
+    id: independence
+    attributes:
+      label: "独立复核补充说明（可选） / Optional independent review"
+      description: "写明原分析参与情况、利益关系、工具辅助、例外和时间条件，说明是否同意公开转述。 Disclose involvement, interests, tools, exceptions, timing and consent to public summary."
   - type: input
     id: credit
     attributes:

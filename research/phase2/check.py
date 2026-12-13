@@ -56,6 +56,10 @@ def check_links(questions, rules, lean):
                 ("question", "assessment", "analysis", "follow_up")), key)
         ids.add(key)
         require(q["rules"] and set(q["rules"]) <= rules.keys(), key + " sources")
+        if "rewrite_checks" in q:
+            checks = q["rewrite_checks"]
+            require("model" in q and checks and set(checks) <= set(q["theorems"]) - {"witness"},
+                    key + " rewrite checks")
         if "model" in q:
             model = q["model"]
             require(model not in models and "witness" in q["theorems"], key + " model")

@@ -1,0 +1,51 @@
+/* Progress and decisions */
+.progress-head {padding-bottom:1.6rem;margin-bottom:1.8rem}
+.progress-head .review-actions,.research-links {margin:1.25rem 0 0}
+.study-scope h2,.track h2,.log-entry h2 {font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.6rem}
+.study-scope>p,.track>p,.measure p:not(.fraction),.research-priorities p:not(.kicker),.review-state {color:var(--muted)}
+.measures,.research-priorities {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:1.75rem 0}
+.measure,.research-priorities>div {padding:1.5rem;background:var(--paper)}
+.measure h3,.track h3,.review-steps h3 {font:700 1.18rem/1.5 var(--title);margin:0 0 .45rem}
+.fraction {font:600 2.65rem/1.25 var(--title);color:var(--accent);margin-bottom:.5rem;font-variant-numeric:tabular-nums}
+.fraction span {font-size:1.3rem;color:var(--muted)}
+.measure p:not(.fraction),.measure details,.research-priorities p:not(.kicker) {font-size:.95rem}
+.measure ul {padding-left:1.15rem}
+.measure li {margin:.75rem 0}
+.measure small {display:block;color:var(--muted)}
+.measure summary,.log-entry summary,.check-opinion summary {cursor:pointer;color:var(--accent);font-weight:600}
+.track,.log-entry {padding:1.6rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1.3rem}
+.track-line {display:grid;grid-template-columns:1fr 1.3fr 1.4fr;align-items:center;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.track-line a {font-weight:650}
+.track-line meter {width:100%;height:1rem;accent-color:var(--accent)}
+.track-line span {text-align:right;font-size:.94rem}
+.track .small-note {margin:.6rem 0}
+.research-links {padding-bottom:2rem}
+.log-entry {max-width:54rem;margin-inline:auto}
+.log-entry h3 {font-size:1rem;color:var(--rust);line-height:1.6}
+.log-entry section {margin:1.3rem 0;background:var(--paper);padding:1.5rem}
+.log-entry dl {display:grid;grid-template-columns:minmax(6rem,1fr) 4fr;gap:.85rem 1.15rem;margin-bottom:1.5rem}
+.log-entry dt {font-weight:650}
+.log-entry dd {margin:0}
+.log-entry details,.check-opinion {margin:1rem 0 0;font-size:.94rem}
+.check-opinion {margin-bottom:1rem}
+.check-opinion p,.log-entry details p {margin-top:.7rem}
+.review-steps {padding-left:1.5rem}
+.review-steps li {margin-bottom:1.5rem;padding-left:.6rem}
+.review-steps li::marker {color:var(--rust);font-weight:bold}
+@media(max-width:930px){
+  .measures {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .research-priorities {grid-template-columns:minmax(0,1fr)}
+  .track-line {grid-template-columns:1fr auto;gap:.3rem}
+  .track-line meter {grid-column:1/-1;grid-row:2}
+}
+@media(max-width:650px){
+  .measures,.log-entry dl,.track-line {grid-template-columns:minmax(0,1fr)}
+  .track-line span {text-align:left}
+  .log-entry dl {gap:.4rem}
+  .log-entry dd {margin-bottom:.8rem}
+  .log-entry section,.measure {padding:1rem}
+  .measure h3 {float:left;margin-right:1rem;line-height:2}
+  .fraction {font-size:1.7rem;text-align:right}
+  .fraction span {font-size:1rem}
+  .measure p:not(.fraction) {clear:both}
+}

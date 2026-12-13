@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Research transparency and independent review (2026-12-13)
+
+Started from clean `a9f387e` on `codex/research-transparency`. The user authorized the public progress view, research directions, revision records, guidance, push, deployment and focused requests on existing issues. All eight issues lacked comments at intake. No external opinions were available. The user confirmed that independent reviews should stay pending.
+
+- **Research.** Corrected the distinction between dates and time remaining in Q13, including two new Lean proofs. Narrowed Q09 to currently usable viewing rights. Retained the Q28 false-alarm exclusion with explicit conditions. All three decisions are editorial. The study links 11 proposed changes to specific claims across 14 modeled questions. Its 10 screening exclusions remain separate from independent human review, legal review and publication approval.
+- **Checks.** At the repository root, `python scripts/clean_gate.py` passed all 16 steps including 31 tests in `artifacts/runs/clean-20261213T061851559030Z`. The local full corpus check passed in `artifacts/runs/release-20261213T061911269987Z`. The offline study check with `--full-source` matched 144 rule references, 119 ranges and 44 declarations in `artifacts/runs/phase2-20261213T061922218469Z`. Edge checked both languages, 320–1366 px, question and decision links, review drafts and the 0, 12, 24, 36 and 48 month examples.
+- **Publication scope.** Reviewed project-authored summaries, proofs, task invitations and presentation. No new third-party excerpts, complete captures or changes to the source registry. Only research drafts are authorized. Audit the candidate and verify the manual Pages deployment before linking the revision notes from the original issues. Local audit, hosting and feedback receipts belong under `artifacts/runs/transparency-20261213/`.
+
 ## Open contributions and public review (2026-12-13)
 
 Started from clean `14160d6` on `codex/open-review`. The user authorized the public collaboration tools, tasks, push and Pages deployment. Reviewed 18 commits, 182 tracked files, ignored paths, source boundaries and task texts before opening the channels. No new independent review, company finding or legal assessment is implied.

@@ -1,0 +1,103 @@
+[
+  {
+    "question": "Q13",
+    "previous": "web/study.json#L122-L129",
+    "date": "2026-12-13",
+    "origin": "editorial",
+    "base": "a9f387e8443b80c623fc951d6381db9381c00662",
+    "versions": [
+      "microsoft-msa-us-87c0e478edb2583b",
+      "microsoft-activity-policy-c9f0d74c96f3faf3"
+    ],
+    "decision": "revise",
+    "rules": [
+      "M04",
+      "P07",
+      "P08"
+    ],
+    "checks": [
+      "deadlineAndWindow",
+      "windowExamples"
+    ],
+    "zh-CN": {
+      "before": "英文摘要把截止点的差距写成最多两年。中文摘要也没有分清截止点与到期后的剩余时间。",
+      "evidence": "活动政策分开规定有效订阅和到期后登录。把最后登录记作第 0 月，订阅在第 36 月结束。",
+      "impact": "第 24 月和第 60 月相隔 36 个月。订阅到期时，前者已过，后者还剩 24 个月。",
+      "recheck": "重新计算相隔 12、24、36 个月的例子。Lean 检验了任意月份下的两个差值。",
+      "reason": "修订摘要和互动图。到期后多出的时间上限是 24 个月。仍需官方材料确认实际起算点。"
+    },
+    "en": {
+      "before": "The summary put a two-year cap on the difference without distinguishing the dates from time remaining.",
+      "evidence": "The policy treats an active subscription and a sign-in after expiry separately. Set last sign-in to month 0 and expiry to month 36.",
+      "impact": "Months 24 and 60 are 36 months apart. At expiry the clocks leave 0 and 24 months.",
+      "recheck": "Recalculated 12, 24 and 36 months. Lean checks both differences for arbitrary month indices.",
+      "reason": "Correct the summary and interactive chart. The extra time remaining is capped at 24 months. The actual starting event still needs confirmation."
+    }
+  },
+  {
+    "question": "Q09",
+    "previous": "web/features.json#L773-L780",
+    "date": "2026-12-13",
+    "origin": "editorial",
+    "base": "a9f387e8443b80c623fc951d6381db9381c00662",
+    "versions": [
+      "apple-media-us-991f0f7cd3050171"
+    ],
+    "decision": "revise",
+    "rules": [
+      "A20",
+      "A23",
+      "A24"
+    ],
+    "checks": [
+      "witness",
+      "completeWarning"
+    ],
+    "zh-CN": {
+      "before": "旧例子把组织者以前买过电影，直接当成现在能独立观看。",
+      "evidence": "M 节分别谈付款来源、成员离开和内容资格。模型输入是当下的独立访问资格。",
+      "impact": "即使曾经购买，也要确认许可仍有效、当前设备能用。代付本身不能回答这个问题。",
+      "recheck": "成员余额 30、价格 100，组织者补 70。固定付款，只切换独立访问资格，检查风险提示是否随之变化。",
+      "reason": "收窄示例和勾选项。提示只覆盖代付且没有独立访问资格的情形，仍无法预测真实播放结果。"
+    },
+    "en": {
+      "before": "The old example treated a previous purchase as sufficient for playback today.",
+      "evidence": "Section M separates funding, departure and eligibility. The model takes current independent access as its input.",
+      "impact": "A prior purchase still requires a valid entitlement usable on the device. Paying the balance does not settle this.",
+      "recheck": "For a price of 100 and credit of 30 the organizer pays 70. Hold payment fixed and vary independent access to check the warning.",
+      "reason": "Narrow the example and checkbox. The warning covers payers without independent access. It cannot predict actual playback."
+    }
+  },
+  {
+    "question": "Q28",
+    "previous": "research/phase2/questions.json#L457-L469",
+    "date": "2026-12-13",
+    "origin": "editorial",
+    "base": "a9f387e8443b80c623fc951d6381db9381c00662",
+    "versions": [
+      "microsoft-activity-policy-c9f0d74c96f3faf3",
+      "microsoft-msa-us-87c0e478edb2583b"
+    ],
+    "decision": "retain",
+    "rules": [
+      "P03",
+      "P14",
+      "P15"
+    ],
+    "checks": [],
+    "zh-CN": {
+      "before": "初筛排除了“账号仍开放就一定活跃”的推断。",
+      "evidence": "活动政策的家庭账号条款明确讨论了不活跃的成人账号为活跃的未成年人账号提供同意的情况。",
+      "impact": "在这个前提下，成人账号不因不活跃而关闭。其他关闭理由仍需另看。",
+      "recheck": "对照家庭关系有效、孩子账号关闭和转为普通账号三种情况。保护结束也不能推出立即关闭。这里只核对文本。",
+      "reason": "维持误报排除，补明适用前提。仍欢迎核对同意生效与终止的时间。"
+    },
+    "en": {
+      "before": "Screening rejected the inference that an open account must be active.",
+      "evidence": "The family rule expressly covers an inactive adult account that granted consent for an active minor account.",
+      "impact": "Inactivity alone does not close that adult account while protected. Other grounds are separate.",
+      "recheck": "Compared ongoing consent with closure or conversion of the minor account. Ending protection does not imply immediate closure. Text check only.",
+      "reason": "Retain the exclusion and clarify its scope. The timing of consent and termination still merits review."
+    }
+  }
+]

@@ -85,8 +85,8 @@
         display('[data-end]', pick('第 ' + end + ' 月', 'Month ' + end));
         get('[data-fill]').style.width = (end / 72 * 100) + '%';
         display('output', pick(
-          '到期时，按最后登录日计算还剩 ' + remaining + ' 个月。若从到期日重新算，还有 24 个月。两者相差 ' + (24 - remaining) + ' 个月。',
-          'At expiry, the login rule leaves ' + remaining + ' months. Restarting leaves 24 months, a difference of ' + (24 - remaining) + ' months.'));
+          '两个截止点相隔 ' + value + ' 个月。订阅到期时，两种算法分别还剩 ' + remaining + ' 和 24 个月，重新起算多出 ' + (24 - remaining) + ' 个月。',
+          'The deadlines are ' + value + ' months apart. At expiry the clocks leave ' + remaining + ' and 24 months. Restarting adds ' + (24 - remaining) + ' months.'));
       } else {
         display('[data-member]', pick('成员 ', 'Member ') + value);
         display('[data-payer]', pick('组织者 ', 'Organizer ') + (100 - value));

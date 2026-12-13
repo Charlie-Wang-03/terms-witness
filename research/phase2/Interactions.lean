@@ -358,6 +358,21 @@ theorem grace (n l e : Nat) (h : n < e + 24) : ¬ resetClock n l e := by
   unfold resetClock
   omega
 
+-- Natural subtraction clips time already elapsed at expiry to zero.
+abbrev remaining (deadline expiry : Nat) := deadline - expiry
+
+theorem deadlineAndWindow (login expiry : Nat) :
+    (max login expiry + 24) - (login + 24) = expiry - login ∧
+    remaining (max login expiry + 24) expiry - remaining (login + 24) expiry =
+      min (expiry - login) 24 := by
+  unfold remaining
+  omega
+
+theorem windowExamples :
+    remaining 36 12 - remaining 24 12 = 12 ∧
+    remaining 48 24 - remaining 24 24 = 24 ∧
+    60 - 24 = 36 ∧ remaining 60 36 - remaining 24 36 = 24 := by decide
+
 end Expiry
 
 namespace Quota

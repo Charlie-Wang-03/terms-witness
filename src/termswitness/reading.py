@@ -269,8 +269,12 @@ class Reader:
 
     def review_link(self, qid):
         from .community import credit_line
+        from . import reviews
 
-        return (f'<p><a class="review-link" href="{self.href("review", qid)}">'
+        status = self.say(*reviews.STATUS[reviews.status(qid)])
+        log = (f'<a href="{self.href("changes", qid)}">{self.say("修订记录", "Decision history")} →</a> · '
+               if reviews.history(qid) else "")
+        return (f'<p class="review-state">{status} · {log}<a class="review-link" href="{self.href("review", qid)}">'
                 f'{self.say("补充依据或指出遗漏", "Add evidence or flag an omission")} →</a></p>'
                 + credit_line(self.locale, qid))
 
@@ -365,7 +369,7 @@ class Reader:
         <input type="range" min="0" max="100" step="1" value="30"></label>
         <div class="bar-label"><b data-member></b><b data-payer></b></div>
         <div class="bar split"><i data-fill></i></div>
-        <label><input type="checkbox" data-own> {say("组织者自己也买过这部电影", "The organizer also owns a separate copy")}</label>
+        <label><input type="checkbox" data-own> {say("组织者另有当前可用的独立观看资格", "The organizer has a separate, usable viewing entitlement")}</label>
         <output aria-live="polite"></output></aside>"""
 
     def chapter(self, qid):
@@ -413,7 +417,7 @@ class Reader:
         body = f"""<header class="article-header">
         <a href="{self.href("reports")}">← {say("行业专题", "All topics")}</a> &nbsp; / &nbsp; {h(data["tag"])}
         <h1>{h(data["title"])}</h1><p class="lede">{h(data["lead"])}</p>
-        <p class="small-note">{say("研究草稿 · 依据 2026 年 12 月 11 日留存版本。以下为假设场景，仍待独立复核。", "Research draft · Based on the 11 December 2026 captures. Hypothetical cases pending independent review.")}</p></header>
+        <p class="small-note">{say("研究草稿 · 依据 2026 年 12 月 11 日留存版本。以下为假设场景，各题分别标明复核状态。", "Research draft · Based on the 11 December 2026 captures. Hypothetical cases. Review status is shown per question.")}</p></header>
         <div class="reader-layout"><aside class="reader-toc"><strong>{say("本篇目录", "In this report")}</strong>
         <nav>{contents}</nav></aside><article class="article-body longform">
         <p class="opening">{h(data["opening"])}</p>
