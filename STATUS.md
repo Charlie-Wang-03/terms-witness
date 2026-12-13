@@ -2,6 +2,14 @@
 
 Updated 2026-12-13. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Public research site, phase 3 (2026-12-13)
+
+Started from clean `69573a6` on `codex/six-agreement-study`. The user requested the public research redesign. Completed locally on `codex/public-research-site`. The reading edition includes three bilingual reports, 14 modeled scenarios with optional proofs, 17 shorter notes, 144 bilingual rule summaries, and the six original cases. Each report includes a comparison of alternative outcomes. The original 27 excerpts remain available separately. Study data, proof sources and approval states are unchanged.
+
+- **Public technical check.** From the root, `python scripts/clean_gate.py` passed all 16 steps including 28 tests and site generation with 40 pages and three assets. See `artifacts/runs/clean-20261213T044335582811Z/execution.json`. This was a Windows run with the local private cache present. Hosted CI and a cache-free checkout were not run.
+- **Reader checks.** Headless Edge checked every generated page at widths 1366, 768 and 360. The first pass exposed an English navigation overflow at 768. After adjusting the mobile breakpoint the repeat found no horizontal overflow. Both languages passed navigation, filtering and reset checks, including the path from the notice report to the Microsoft storage rule and back, a language switch retaining the question anchor, and opening proof details. Local results and sample screenshots are in `artifacts/runs/site-phase3/`.
+- **Full source and publication.** The existing corpus check passed in `artifacts/runs/release-20261213T044348615425Z/full_corpus.log`. The separate `uv run --frozen --offline python research/phase2/check.py --full-source` matched six captures, 119 ranges and 144 rule references and checked 42 Lean declarations in `artifacts/runs/phase2-20261213T044355326211Z/execution.json`. The offline run warned about the local SSL certificate directory. Independent review of interpretations and translations, any necessary legal assessment and release approval are pending. No remote write or deployment was performed. Next, review the reader drafts before any separate publication decision.
+
 ## Six-agreement study, phase 2 (2026-12-13)
 
 Started from clean `ffeadff` on `codex/research-expansion`. Work is local on `codex/six-agreement-study`. The user authorized cross-clause analysis of the existing six snapshots, candidate rules and questions, formal models, counterexamples and proposed wording tests. No publication or external submission is in scope. The initial full check matched the six captures and 27 prior excerpts.

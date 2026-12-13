@@ -52,6 +52,56 @@
     targets.forEach(target => observer.observe(target));
   }
 
+  function syncLanguageLinks() {
+    document.querySelectorAll('.language-switch').forEach(a => { a.hash = location.hash; });
+  }
+  syncLanguageLinks();
+  window.addEventListener('hashchange', syncLanguageLinks);
+
+  const library = document.querySelector('[data-library]');
+  if (library) {
+    const find = selector => library.querySelector(selector);
+    const words = find('[data-words]');
+    const service = find('select[data-owner]');
+    const format = find('select[data-level]');
+    const entries = Array.from(library.querySelectorAll('[data-entry]'), node => ({
+      node, text: node.textContent.toLowerCase(),
+      owners: node.dataset.owner.split(' · ')
+    }));
+    function update() {
+      const terms = words.value.toLowerCase().trim().split(/\s+/);
+      let shown = 0;
+      for (const {node, text, owners} of entries) {
+        node.hidden = !terms.every(term => text.includes(term))
+          || (service.value !== '' && !owners.includes(service.value))
+          || (format && format.value !== '' && format.value !== node.dataset.level);
+        if (!node.hidden) shown++;
+      }
+      find('[data-total]').textContent = shown;
+      find('[data-none]').hidden = shown > 0;
+    }
+    function clearAll() {
+      words.value = service.value = '';
+      if (format) format.value = '';
+      update();
+    }
+    function revealAnchor() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && target.matches('[data-entry]') && target.hidden) {
+        clearAll();
+        target.scrollIntoView();
+      }
+    }
+    words.addEventListener('input', update);
+    service.addEventListener('change', update);
+    if (format) format.addEventListener('change', update);
+    find('[data-reset]').addEventListener('click', () => { clearAll(); words.focus(); });
+    window.addEventListener('hashchange', revealAnchor);
+    window.addEventListener('pageshow', () => { update(); revealAnchor(); });
+    find('[data-js]').hidden = false;
+    update();
+  }
+
   const panel = document.querySelector('[data-source-filter]');
   if (panel) {
     const query = panel.querySelector('[data-source-query]');

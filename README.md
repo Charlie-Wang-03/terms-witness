@@ -6,11 +6,13 @@ TermsWitness turns selected consumer agreement passages into small, inspectable 
 
 **Explore the [English review site](https://charlie-wang-03.github.io/terms-witness/)** or its [中文镜像](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · **Run the public check below**
 
-Start with the [beginner guide](https://charlie-wang-03.github.io/terms-witness/guide.html) or pick a question about subscriptions, accounts, device licenses or content sharing. In a local build, the bilingual source browser searches both US and mainland China documents. Each excerpt links to related cases. Official excerpts stay in their original language. The explanations are the project's own interpretations.
+After building locally, open `site/zh-CN/index.html` or `site/index.html`. The reading edition opens with a report on undeliverable notices. Two more reports examine deadlines and the relationship between payment and access. Each compares everyday scenarios and links to the relevant clauses. Expand a proof only when you want to inspect the reasoning. The local edition can differ from the hosted site.
+
+Search the question library by service, keyword or depth. Use the rule index to follow a question back to the agreement and the source browser for selected verbatim excerpts. Official excerpts stay in their original language. Both languages of reader notes are the project's own interpretations.
 
 ## What is in this repository
 
-**[六份协议交叉研究 · 中文研究稿](research/phase2/README.md)** examines notice after loss of access, competing inactivity rules, software backups, shared purchases and other questions across the same six versions. This separate study tests proposed wording in Lean. Its candidate rules and proofs are outside the site and registry totals below.
+**[六份协议交叉研究 · 中文研究稿](research/phase2/README.md)** supplies the three public-facing draft reports. The website presents its 31 questions, including 14 modeled scenarios, and 144 rule notes separately from the six original cases. The study has its own evidence checks and remains outside the registry and coverage totals below.
 
 The [generated report](reports/implementation.md) and `uv run tw coverage` give combined totals and separate counts for the formal registry and [China platform research](research/china-platforms/README.md). A case can share sources and models with other cases. Shared versions and declarations count once within their collection. Coverage describes selected passages only. China drafts remain outside the approved findings list.
 

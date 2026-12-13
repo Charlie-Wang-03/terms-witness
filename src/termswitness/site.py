@@ -86,10 +86,11 @@ def date_value(locale, value):
 def nav_links(locale, path, active):
     items = (
         ("index.html", "nav_home", "home"),
+        ("reports.html", "nav_reports", "reports"),
         ("cases.html", "nav_cases", "cases"),
-        ("guide.html", "nav_guide", "guide"),
+        ("rules.html", "nav_rules", "rules"),
         ("sources.html", "nav_sources", "sources"),
-        ("method.html", "nav_method", "method"),
+        ("guide.html", "nav_guide", "guide"),
     )
     result = []
     for target, key, section in items:
@@ -114,7 +115,7 @@ def page(title, body, locale="en", path="index.html", active="home", description
         '<!doctype html>\n'
         f'<html lang="{h(locale)}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<meta name="description" content="{h(desc)}"><meta name="theme-color" content="#f4f7fc">'
+        f'<meta name="description" content="{h(desc)}"><meta name="theme-color" content="#faf9f3">'
         f'<link rel="canonical" href="{safe_url(SITE_URL + path)}">'
         f'<link rel="alternate" hreflang="{h(other)}" href="{safe_url(SITE_URL + counterpart)}">'
         f'<link rel="stylesheet" href="{link(path, "assets/style.css")}">'
@@ -125,7 +126,7 @@ def page(title, body, locale="en", path="index.html", active="home", description
         '<header class="site-header"><div class="shell header-inner">'
         f'<a class="brand" href="{link(path, route(locale, "index.html"))}" aria-label="TermsWitness">'
         '<span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>'
-        f'<span class="brand-word">TERMS<span>WITNESS</span><small>{h(t(locale, "brand_subtitle"))}</small></span></a>'
+        f'<span class="brand-word">{h("条款见证" if locale == "zh-CN" else "TermsWitness")}<small>{h("TermsWitness" if locale == "zh-CN" else t(locale, "brand_subtitle"))}</small></span></a>'
         f'<nav class="desktop-nav" aria-label="{h(t(locale, "primary_nav"))}">{nav}{language}{theme}</nav>'
         f'<details class="mobile-nav"><summary>{h(t(locale, "menu"))}</summary>'
         f'<nav aria-label="{h(t(locale, "primary_nav"))}">{nav}{language}{theme}</nav></details>'
@@ -134,6 +135,7 @@ def page(title, body, locale="en", path="index.html", active="home", description
         '<footer class="site-footer"><div class="shell footer-grid">'
         f'<div><strong>TermsWitness</strong><p>{h(t(locale, "footer_mission"))}</p></div>'
         f'<nav aria-label="{h(t(locale, "footer_nav"))}">'
+        f'<a href="{link(path, route(locale, "method.html"))}">{h(t(locale, "nav_method"))}</a>'
         f'<a href="{link(path, route(locale, "reproduce.html"))}">{h(t(locale, "nav_reproduce"))}</a>'
         f'<a href="{link(path, route(locale, "findings.html"))}">{h(t(locale, "nav_findings"))}</a>'
         f'<a href="{link(path, route(locale, "contribute.html"))}">{h(t(locale, "nav_contribute"))}</a>'
@@ -167,53 +169,6 @@ def case_card(locale, path, finding, number, versions_by_id):
         f'<a href="{link(path, route(locale, "sources.html"), source_anchor(source["id"]))}">'
         f'{h(t(locale, "primary_source"))} ↗</a></div></div></article>'
     )
-
-
-def render_home(locale, path, counts, versions, findings):
-    metrics = (
-        metric(counts["agreement_versions"], t(locale, "metric_sources"))
-        + metric(counts["fragments"]["declared"], t(locale, "metric_fragments"))
-        + metric(counts["cases"], t(locale, "metric_cases"))
-        + metric(counts["formal_declarations"], t(locale, "metric_proofs"))
-    )
-    steps = "".join(
-        f'<li><span>{number:02d}</span><strong>{h(t(locale, title))}</strong>'
-        f'<small>{h(t(locale, detail))}</small></li>'
-        for number, title, detail in (
-            (1, "trace_source", "trace_source_detail"),
-            (2, "trace_interpret", "trace_interpret_detail"),
-            (3, "trace_model", "trace_model_detail"),
-            (4, "trace_witness", "trace_witness_detail"),
-        )
-    )
-    versions_by_id = {v["id"]: v for v in versions}
-    cases = all_case_cards(locale, path, findings, versions_by_id)
-    body = (
-        '<section class="portal-hero"><div class="hero-copy">'
-        f'<p class="eyebrow">{h(t(locale, "home_eyebrow"))}</p>'
-        f'<h1>{h(t(locale, "home_title"))}</h1>'
-        f'<p class="lede">{h(t(locale, "home_lede"))}</p>'
-        '<div class="hero-actions">'
-        f'<a class="button button-primary" href="{link(path, route(locale, "cases.html"))}">{h(t(locale, "public_path"))} →</a>'
-        f'<a class="button button-outline" href="{link(path, route(locale, "sources.html"))}">{h(t(locale, "research_path"))} →</a></div>'
-        f'<a class="guide-link" href="{link(path, route(locale, "guide.html"))}">'
-        f'{h(t(locale, "guide_home_link"))} →</a>'
-        f'</div><div class="hero-diagram" aria-label="{h(t(locale, "trace_heading"))}">'
-        f'<p class="diagram-caption">{h(t(locale, "trace_heading"))}</p><ol>{steps}</ol></div></section>'
-        f'<dl class="metrics">{metrics}</dl>'
-        f'<section class="path-grid" aria-label="{h(t(locale, "reading_paths"))}">'
-        f'<a class="path-card" href="{link(path, route(locale, "cases.html"))}"><span class="path-number">01 / {h(t(locale, "public_label"))}</span>'
-        f'<h2>{h(t(locale, "public_title"))}</h2><p>{h(t(locale, "public_desc"))}</p><span class="path-arrow">→</span></a>'
-        f'<a class="path-card" href="{link(path, route(locale, "method.html"))}"><span class="path-number">02 / {h(t(locale, "research_label"))}</span>'
-        f'<h2>{h(t(locale, "research_title"))}</h2><p>{h(t(locale, "research_desc"))}</p><span class="path-arrow">→</span></a></section>'
-        '<section class="editorial-section"><div class="section-head">'
-        f'<div><p class="eyebrow">{h(t(locale, "selected_work"))}</p><h2>{h(t(locale, "selected_cases"))}</h2></div>'
-        f'<p>{h(t(locale, "selected_cases_note"))}</p></div><div class="case-list">{cases}</div></section>'
-        '<aside class="boundary-note"><span class="note-rule"></span>'
-        f'<div><strong>{h(t(locale, "boundary_title"))}</strong><p>{h(t(locale, "boundary_text"))}</p></div>'
-        f'<a href="{link(path, route(locale, "method.html"))}">{h(t(locale, "read_method"))} →</a></aside>'
-    )
-    return page(t(locale, "home_title"), body, locale, path, "home")
 
 
 def source_document(locale, path, version, clauses, sources, findings):
@@ -252,7 +207,7 @@ def source_document(locale, path, version, clauses, sources, findings):
             f'<article class="fragment-row" id="{h(clause["id"])}" data-fragment '
             f'data-search="{h(search.lower())}" data-modeled="{str(clause["modeled"]).lower()}">'
             '<div class="fragment-head">'
-            f'<code>{h(clause["id"])}</code>'
+            f'<strong>{h(t(locale, "primary_source"))} · {len(fragment_rows) + 1:02d}</strong>'
             f'<span class="status-badge">{h(t(locale, "modeled") if clause["modeled"] else t(locale, "not_modeled"))}</span></div>'
             f'<blockquote lang="en">“{h(source["excerpt"])}”</blockquote>'
             f'<p class="fragment-interpretation"><strong>{h(t(locale, "candidate_interpretation"))}</strong> '
@@ -273,7 +228,7 @@ def source_document(locale, path, version, clauses, sources, findings):
         f'<h2>{h(name)}</h2><p>{h(t(locale, "document_scope"))}</p></div>'
         f'<a href="{safe_url(version["official_url"])}" rel="noreferrer">{h(t(locale, "official_page"))} ↗</a></div>'
         '<div class="date-grid">'
-        f'<div><span>{h(t(locale, "observed"))}</span><strong>{h(version["observed_at"])}</strong></div>'
+        f'<div><span>{h(t(locale, "observed"))}</span><strong>{h(version["observed_at"][:10])}</strong></div>'
         f'<div><span>{h(t(locale, "published"))}</span><strong>{date_value(locale, version["published_on"])}</strong></div>'
         f'<div><span>{h(t(locale, "effective"))}</span><strong>{date_value(locale, version["effective_on"])}</strong></div>'
         f'<div><span>{h(t(locale, "updated"))}</span><strong>{date_value(locale, version["last_updated_on"])}</strong></div></div>'
@@ -321,22 +276,6 @@ def render_sources(locale, path, counts, versions, clauses, sources, findings):
         f'<p class="empty-state" data-filter-empty hidden>{h(t(locale, "no_matches"))}</p>'
     )
     return page(t(locale, "sources_title"), body, locale, path, "sources")
-
-
-def render_cases(locale, path, findings, versions):
-    by_id = {v["id"]: v for v in versions}
-    cards = all_case_cards(locale, path, findings, by_id)
-    body = (
-        intro(locale, "cases_eyebrow", "cases_title", "cases_lede")
-        + '<div class="scope-banner">'
-        f'<strong>{h(t(locale, "draft_banner_title"))}</strong><p>{h(t(locale, "draft_banner_body"))}</p></div>'
-        f'<div class="case-list case-list-large">{cards}</div>'
-        '<div class="reading-path-callout">'
-        f'<h2>{h(t(locale, "technical_path_title"))}</h2>'
-        f'<p>{h(t(locale, "technical_path_body"))}</p>'
-        f'<a href="{link(path, route(locale, "sources.html"))}">{h(t(locale, "browse_sources"))} →</a></div>'
-    )
-    return page(t(locale, "cases_title"), body, locale, path, "cases")
 
 
 def toc(locale, path, items):
@@ -401,7 +340,6 @@ def evidence_chain(locale, path, finding, version, clauses, sources, interpretat
         f'<li>{h(localized(locale, "interpretations", interpretations[ident], "summary"))}</li>'
         for ident in finding["interpretation_ids"]
     )
-    model_url = safe_url(REPO_URL + "/blob/main/" + model["lean_module"].replace(".", "/") + ".lean")
     assignments = "".join(
         f'<div><dt><code>{h(name)}</code></dt><dd><code>{h(json.dumps(value))}</code></dd></div>'
         for name, value in counterexample["assignments"].items()
@@ -411,20 +349,19 @@ def evidence_chain(locale, path, finding, version, clauses, sources, interpretat
         f'<li><span class="chain-number">01</span><div><h3>{h(t(locale, "chain_source"))}</h3>'
         f'<blockquote lang="en">“{h(source["excerpt"])}”</blockquote>'
         f'<p>{h(source_name(locale, version))} · {h(t(locale, "observed"))}: '
-        f'{h(version["observed_at"])}</p>'
+        f'{h(version["observed_at"][:10])}</p>'
         f'<a href="{link(path, route(locale, "sources.html"), clause["id"])}">'
         f'{h(t(locale, "chain_open_source"))} →</a></div></li>'
         f'<li><span class="chain-number">02</span><div><h3>{h(t(locale, "chain_interpretation"))}</h3>'
         f'<ul>{interpretation_rows}</ul><p class="chain-note">{h(t(locale, "chain_review_note"))}</p></div></li>'
         f'<li><span class="chain-number">03</span><div><h3>{h(t(locale, "chain_model"))}</h3>'
-        f'<p>{h(display["model_reading"])}</p><a href="{model_url}">{h(t(locale, "chain_open_model"))} '
-        f'<code>{h(model["id"])}</code> ↗</a></div></li>'
+        f'<p>{h(display["model_reading"])}</p></div></li>'
         f'<li><span class="chain-number">04</span><div><h3>{h(t(locale, "chain_witness"))}</h3>'
         f'<p>{h(display["witness_reading"])}</p>'
-        f'<dl class="witness-values">{assignments}</dl>'
+        f'<details><summary>{h(t(locale, "case_query"))}</summary><dl class="witness-values">{assignments}</dl>'
         f'<p class="chain-note">{h(t(locale, "chain_replay"))}: '
         f'{h(label(locale, counterexample["replay_status"]))} · '
-        f'<code>{h(counterexample["lean_witness"])}</code></p></div></li>'
+        f'<code>{h(counterexample["lean_witness"])}</code></p></details></div></li>'
         '</ol>'
     )
 
@@ -473,8 +410,8 @@ def render_case_detail(locale, path, finding, versions, clauses, sources,
         + '<article class="article-body">'
         f'<section id="overview"><p class="eyebrow">{h(t(locale, "toc_overview"))}</p>'
         f'<h2>{h(t(locale, "walkthrough_title"))}</h2>{walkthrough(locale, finding)}'
-        f'<div class="registered-observation"><p class="eyebrow">{h(t(locale, "registered_observation"))}</p>'
-        f'<p>{h(scenario)}</p></div></section>'
+        f'<details class="registered-observation"><summary>{h(t(locale, "registered_observation"))}</summary>'
+        f'<p>{h(scenario)}</p></details></section>'
         + compare
         + f'<section id="scope"><p class="eyebrow">{h(t(locale, "toc_scope"))}</p>'
         f'<h2>{h(t(locale, "case_assumptions"))}</h2><ul class="body-list">'
@@ -502,7 +439,7 @@ def render_case_detail(locale, path, finding, versions, clauses, sources,
         f'<h3>{h(t(locale, "case_fingerprint"))}</h3><p><code>{h(finding["dependency_sha256"])}</code></p>'
         '</div></details></section>'
         f'<section id="status"><p class="eyebrow">{h(t(locale, "toc_status"))}</p>'
-        f'<h2>{h(t(locale, "status_axes"))}</h2><dl class="status-grid">{statuses}</dl>'
+        f'<details><summary>{h(t(locale, "status_axes"))}</summary><dl class="status-grid">{statuses}</dl></details>'
         f'<p class="small-note">{h(t(locale, "status_note"))}</p></section>'
         '</article></div>'
     )
@@ -590,7 +527,8 @@ def render_reproduce(locale, path):
         f'<p>{h(t(locale, "public_gate_body"))}</p>'
         f'<p>{h(t(locale, "run_logs"))}: <code>artifacts/runs/</code>.</p></section>'
         '<section>'
-        f'<h2>{h(t(locale, "full_gate_title"))}</h2><pre><code>uv run tw corpus verify --mode full</code></pre>'
+          f'<h2>{h(t(locale, "full_gate_title"))}</h2><pre><code>uv run tw corpus verify --mode full\n'
+          'uv run --frozen --offline python research/phase2/check.py --full-source</code></pre>'
         f'<p>{h(t(locale, "full_gate_body"))}</p></section>'
         '<section>'
         f'<h2>{h(t(locale, "read_code_title"))}</h2>'
@@ -731,7 +669,7 @@ class Links(HTMLParser):
             self.ids.add(values["id"])
         if tag in ("a", "link") and values.get("href"):
             self.urls.append(values["href"])
-        if tag == "script" and values.get("src"):
+        if tag in ("script", "img") and values.get("src"):
             self.urls.append(values["src"])
 
 
@@ -842,6 +780,8 @@ def validate_presentation(clauses, findings, interpretations, versions):
 
 
 def outputs():
+    from . import reading
+
     validate()
     counts = calculate(CHINA_EVIDENCE)
     versions = load_versions()
@@ -853,16 +793,17 @@ def outputs():
     models = {item["id"]: item for item in json.loads((ROOT / "models/registry.json").read_text(encoding="utf-8"))["models"]}
     validate_presentation(clauses, findings, list(interpretations.values()), versions)
     result = {
-        "assets/style.css": (ROOT / "web/style.css").read_text(encoding="utf-8"),
+        "assets/style.css": "\n".join((ROOT / "web" / f).read_text(encoding="utf-8")
+                                      for f in ("style.css", "reading.css")),
+        "assets/cover.svg": (ROOT / "web/cover.svg").read_text(encoding="utf-8"),
         "assets/app.js": (ROOT / "web/app.js").read_text(encoding="utf-8"),
     }
     by_version = {item["id"]: item for item in versions}
     by_clause = {item["id"]: item for item in clauses}
     for locale in LOCALES:
+        result.update(reading.pages(locale, counts, versions, findings))
         for name, render in (
-            ("index.html", lambda path: render_home(locale, path, counts, versions, findings)),
             ("sources.html", lambda path: render_sources(locale, path, counts, versions, clauses, sources, findings)),
-            ("cases.html", lambda path: render_cases(locale, path, findings, versions)),
             ("china-platforms.html", lambda path: render_china_index(locale, path)),
             ("guide.html", lambda path: render_guide(locale, path, findings)),
             ("findings.html", lambda path: render_findings(locale, path, findings)),

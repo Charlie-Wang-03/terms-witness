@@ -1,0 +1,578 @@
+{
+  "reports": [
+    {
+      "slug": "notices",
+      "questions": [
+        "Q01",
+        "Q31",
+        "Q06"
+      ],
+      "zh-CN": {
+        "title": "通知发出了，你就能收到吗？",
+        "lead": "账户被收回，邮箱停止收信，提醒却还在路上。看看淘宝、微软和抖音如何界定通知与补救的时机。"
+      },
+      "en": {
+        "title": "A notice sent. A notice received?",
+        "lead": "A closed account, a full inbox and a warning in transit. Compare what Taobao, Microsoft and Douyin count as notice."
+      }
+    },
+    {
+      "slug": "deadlines",
+      "questions": [
+        "Q13",
+        "Q11",
+        "Q12",
+        "Q02",
+        "Q08"
+      ],
+      "zh-CN": {
+        "title": "同一个期限，从哪天算起？",
+        "lead": "从订阅到期、账号锁定到租片开播，起算日和例外如何改变结果？"
+      },
+      "en": {
+        "title": "When does the clock start?",
+        "lead": "A subscription expires, an account gets locked, a rental begins. Which dates and exceptions change the outcome?"
+      }
+    },
+    {
+      "slug": "licenses",
+      "questions": [
+        "Q09",
+        "Q04",
+        "Q05",
+        "Q07",
+        "Q03",
+        "Q10"
+      ],
+      "zh-CN": {
+        "title": "付了钱，就能一直用吗？",
+        "lead": "家庭共享、软件备份、跨平台同步与已退款订单，看看付款、许可和访问权如何分开。"
+      },
+      "en": {
+        "title": "Who keeps access after paying?",
+        "lead": "Follow the gaps between paying, holding a license and keeping access across family purchases, backups, sync and refunds."
+      }
+    }
+  ],
+  "en": {
+    "questions": {
+      "Q01": {
+        "question": "Can Taobao serve notice after taking back the account?",
+        "analysis": "A message can count as delivered even if the reader can no longer sign in, provided the inbox still accepts mail.",
+        "follow_up": "Check for a forced external copy, a route without sign-in or a rejected delivery.",
+        "story": [
+          "Suppose the account has no verified Alipay link, no sign-in to any Alibaba platform for six consecutive months and no unexpired business. Taobao may reclaim it. Reclamation blocks sign-in. Ending the agreement by notice is a separate choice.",
+          "An accurate address does little good if the only message lands behind the lost login. This example fails if delivery itself fails. Postal and court notices have different rules.",
+          "After reclamation require delivery to a readable channel independent of the account. That preserves ordinary inbox delivery beforehand and allows a later external copy. It proves accessibility, not actual reading."
+        ]
+      },
+      "Q02": {
+        "question": "Can I reject a change on the day it takes effect?",
+        "analysis": "Stopping on the effective date can avoid the change yet miss one route to end the agreement.",
+        "follow_up": "Check the precise effective time and the alternative exit procedures.",
+        "story": [
+          "Imagine objecting the day before and stopping at midnight on the effective date. The amendment clause allows stopping from that date. The separate termination route requires stopping before it.",
+          "With advance refusal and no return to the service, the two tests differ on exactly one day. Account cancellation and other exit routes may still apply.",
+          "Allow cessation and express refusal by the effective day, with no use after the change. This preserves earlier exits under the day-based assumptions."
+        ]
+      },
+      "Q03": {
+        "question": "Can a cancelled order come back after the agreement ends?",
+        "analysis": "An all-orders reading can include an order already discharged. A pending-orders reading excludes it.",
+        "follow_up": "Check reopening rules and which orders a counterparty may invoke.",
+        "story": [
+          "Assume valid grounds, actual closure and a refund, with no contrary rule. Later, the agreement ends for a separate reason and the other party demands performance.",
+          "One provision ends the duties on closure. Another refers to orders created during the agreement. Reading the latter literally across the entire order history would bring this one back.",
+          "Limit continued performance to outstanding obligations. This removes discharged orders in the example while preserving requests on pending ones. Prior liability and settlement are separate."
+        ]
+      },
+      "Q04": {
+        "question": "Does one WeChat backup need another written permit?",
+        "analysis": "The answer turns on whether the agreement itself counts as written permission.",
+        "follow_up": "Check whose rights are involved and whether the general ban applies during copying.",
+        "story": [
+          "A user makes one backup of the software solely to use the service, keeping all copyright information. The license expressly allows that copy and asks for extra permission for ungranted rights.",
+          "Assume copying during use and no other legal or written clearance. Requiring a separate document would put the same act inside both the grant and the general restriction.",
+          "Recognize this precise backup under the general exception. A second copy, another purpose or missing notices gets no new exemption. Running the app on another device remains a separate issue."
+        ]
+      },
+      "Q05": {
+        "question": "Will reinstalling WeChat restore my conversations?",
+        "analysis": "A copy of the software does not secure a copy of the messages.",
+        "follow_up": "Check actual export, import and retention options.",
+        "story": [
+          "Uninstalling removes local history. Imagine having an installer backup and some data still on a server, but no usable export or way to retrieve server data.",
+          "Changing the software backup alone cannot change recovery through either route. A readable export or accessible server copy can. The separate rule about returning data after service termination does not automatically apply to an uninstall."
+        ]
+      },
+      "Q06": {
+        "question": "What if I never receive Douyin’s inactivity warning?",
+        "analysis": "Sending a warning, receiving it and having time to act are distinct events.",
+        "follow_up": "Check evidence of receipt, waiting periods and independent misconduct grounds.",
+        "story": [
+          "Assume no sign-in or use. Exactly six months falls short of the stated threshold. Beyond it the service can freeze or reclaim the account. It promises a warning first and describes action after receipt without a response.",
+          "The text leaves room for debate if a warning never arrives. Freezing and reclaiming differ. The clause ties irreversible loss of records to reclamation.",
+          "Require confirmed receipt and a positive response period. If the warning arrives at time 8 and the wait is one unit, action at 8 is too early. At 9 it may proceed if there is no response. A permanently unreachable user would need another procedure."
+        ]
+      },
+      "Q07": {
+        "question": "Could syncing expand the audience for a private post?",
+        "analysis": "Copying a post and displaying it to a particular viewer are separate decisions.",
+        "follow_up": "Check destination rules, identity matching and any new permission.",
+        "story": [
+          "A friends-only post reaches an affiliated app. Someone excluded at the source falls inside the destination’s default audience. A default sync rule differs from authority to sync elsewhere, which may go unused.",
+          "If only the destination audience mattered, this person could see it. This is a hypothetical implementation. The text does not show that anyone gained access.",
+          "Require both audiences to allow the viewer unless the author expressly expands access. Even then the destination must still allow it. Shared viewers keep access."
+        ]
+      },
+      "Q08": {
+        "question": "Does a late movie rental start leave a full 48 hours?",
+        "analysis": "The Apple guide supports a fresh 48-hour window after first play.",
+        "follow_up": "Confirm the actual expiry display and device behavior.",
+        "story": [
+          "Start at hour 710 after renting and finish at 734 on one device. That takes 24 hours. A hard stop at hour 720 would interrupt viewing.",
+          "The two readings differ only for starts after hour 672 that run past 720 but finish within 48 hours of starting. Pausing does not reset the clock.",
+          "Display both deadlines separately. The example treats endpoints as inclusive whole hours and does not test actual playback precision."
+        ]
+      },
+      "Q09": {
+        "question": "If I pay for a family purchase, do I keep access?",
+        "analysis": "The organizer can receive a bill and later lose access when the purchaser leaves.",
+        "follow_up": "Check separate licenses, purchase eligibility and payment sources.",
+        "story": [
+          "An adult member initiates an eligible purchase costing 100. Their credit covers 30. Assume the organizer pays the remaining 70 and gets a receipt.",
+          "The member’s departure may end the organizer’s shared access. Who paid and who holds an independent license can differ.",
+          "Warn when the organizer will pay and has no independent access. With these two funding sources this catches exactly the exposed payers. Full member credit eliminates that payment."
+        ]
+      },
+      "Q10": {
+        "question": "Do unlimited synced devices override the login limit?",
+        "analysis": "Sync and simultaneous sign-in can count different sets of devices.",
+        "follow_up": "Check whether playback requires continued sign-in.",
+        "story": [
+          "Five authorized computers sync to six other devices. If only five of those are signed in, the total is ten. Signing in the sixth would exceed the limit.",
+          "If every synced device must sign in, their limit is ten less the signed-in computers. Without that assumption a login cap alone puts no fixed ceiling on sync. Music streams have a separate limit."
+        ]
+      },
+      "Q11": {
+        "question": "Does a balance protect a long-locked Microsoft account?",
+        "analysis": "Long locks and active exceptions can point to opposite account states.",
+        "follow_up": "Check whether the lock and the protected facts can coexist and what counts as a lock.",
+        "story": [
+          "Suppose an account has been locked for two years and a day with unspent funds. One sentence calls it inactive and says it will close. Another maintains active status. A qualifying purchase also expressly protects against inactivity closure.",
+          "Reading both instructions unconditionally would demand opposite states at the same moment. We treat this lock as an inactivity ground. We do not equate it with a security suspension.",
+          "Keep counting time but honor balance and purchase protections for inactivity closure. This changes the result precisely for a long lock with protection and no separate hold. Other grounds and security restrictions remain."
+        ]
+      },
+      "Q12": {
+        "question": "Does missing OneDrive put a regularly used inbox at risk?",
+        "analysis": "One reading closes only the missed service. Another could affect both.",
+        "follow_up": "Check service-specific exceptions and what qualifies as a visit.",
+        "story": [
+          "You maintain an active subscription and open the inbox, but never OneDrive, this year. Main-account protection does not resolve the annual service conditions.",
+          "The agreement requires separate visits but mentions both services in its consequence. The readings differ for the visited service precisely when the other is missed.",
+          "Keep separate clocks and apply the consequence only to a missed service. When neither is visited the outcome stays the same."
+        ]
+      },
+      "Q13": {
+        "question": "When does the two-year clock start after a subscription ends?",
+        "analysis": "Counting from expiry can shift the deadline by up to two years compared with a last-login rule after expiry.",
+        "follow_up": "Check the date shown at expiry and any longer paid offer.",
+        "story": [
+          "The last sign-in was month 0 and a subscription lasted through month 36. At month 37 the ordinary deadline has passed, but an expiry-based window still has 23 months left.",
+          "The two readings differ after the ordinary deadline but before two anniversaries from expiry. A fresh login at month 50 moves both deadlines to month 74.",
+          "Count from the later of the last login and subscription end. This guarantees the full window after expiry, assuming no other exceptions or long lock."
+        ]
+      },
+      "Q14": {
+        "question": "Does losing a Taobao member name block phone login?",
+        "analysis": "Name reclamation preserves other sign-in methods. Full account reclamation has different effects.",
+        "follow_up": "Identify what the notice actually takes back."
+      },
+      "Q15": {
+        "question": "Does using a related app prevent reclamation?",
+        "analysis": "Taobao refers to an account across Alibaba platforms. WeChat points to that particular account. Douyin also refers to use.",
+        "follow_up": "Check account identity and activity separately in each service."
+      },
+      "Q16": {
+        "question": "Does another dispute process suspend an existing decision?",
+        "analysis": "A switch before the platform decision differs from compliance pending a final ruling afterward.",
+        "follow_up": "Compare decision dates and the other process."
+      },
+      "Q17": {
+        "question": "Does losing access prove deletion?",
+        "analysis": "Retention, no duty to disclose, anonymization and disassociation can look the same to the user.",
+        "follow_up": "Check relevant exceptions and actual processing."
+      },
+      "Q18": {
+        "question": "Can assisted registration transfer an account?",
+        "analysis": "Creating a new account differs from passing an existing one to someone else.",
+        "follow_up": "Identify the original applicant and actual user."
+      },
+      "Q19": {
+        "question": "Is deletion mandatory when WeChat service stops?",
+        "analysis": "Tencent’s deletion option differs from its requirements for third-party providers.",
+        "follow_up": "Identify which provider stopped and who holds the data."
+      },
+      "Q20": {
+        "question": "Is a replacement sign-in method guaranteed on older phones?",
+        "analysis": "A QR sign-in instruction offers no continuing support guarantee for an old version.",
+        "follow_up": "Check migration and version-support guidance."
+      },
+      "Q21": {
+        "question": "Does a remix feature allow commercial reuse?",
+        "analysis": "In-app creation, sublicensing by the operator and third-party commercial permission differ.",
+        "follow_up": "Check feature rules and written authorization."
+      },
+      "Q22": {
+        "question": "Does closing an account revoke downstream licenses?",
+        "analysis": "Personal information and creative rights have different grants. Account deletion alone leaves downstream terms open.",
+        "follow_up": "Review cancellation terms and sublicense duration."
+      },
+      "Q23": {
+        "question": "Is failing to detect a violation a failure to handle a complaint?",
+        "analysis": "General review powers differ from duties triggered by a specific complaint.",
+        "follow_up": "Check evidence supplied and the complaint timeline."
+      },
+      "Q24": {
+        "question": "Must a penalty spread to every related service?",
+        "analysis": "Linked enforcement is conditional in each agreement.",
+        "follow_up": "Check the product, breach and applicable version."
+      },
+      "Q25": {
+        "question": "Can every purchase be downloaded again?",
+        "analysis": "Removal, expiry and consumables limit availability. Arcade also depends on membership.",
+        "follow_up": "Check the content type, listing and account."
+      },
+      "Q26": {
+        "question": "Does a bundle or failed charge pause a trial?",
+        "analysis": "A bundle does not pause a running trial. Unpaid charges can remain due without cancellation.",
+        "follow_up": "Compare the individual cancellation and expiry records."
+      },
+      "Q27": {
+        "question": "Can a gift card or certification keep an account active?",
+        "analysis": "The purchase exclusion differs from unused account credit or earning a certification.",
+        "follow_up": "Check the balance and certification status."
+      },
+      "Q28": {
+        "question": "Is an open account necessarily active?",
+        "analysis": "An inactive consenting adult’s account may stay open because of a family relationship.",
+        "follow_up": "Check consent and the listed end events."
+      },
+      "Q29": {
+        "question": "Does an inactivity warning rule out new activity?",
+        "analysis": "A status display may lag by 30 days. That says nothing conclusive about backend timing.",
+        "follow_up": "Compare the activity, display and decision times."
+      },
+      "Q30": {
+        "question": "Can signing back in undo every closure?",
+        "analysis": "The voluntary suspension option does not extend automatically to enforcement or inactivity closures.",
+        "follow_up": "Identify the reason, suspension state and timeline."
+      },
+      "Q31": {
+        "question": "What if a storage warning goes to a mailbox that cannot receive mail?",
+        "analysis": "A send-only reading can allow further action before the user gets a warning.",
+        "follow_up": "Check earlier warnings, special delivery exceptions, fallback receipts and what counts as a response.",
+        "story": [
+          "Assume both OneDrive and total Microsoft storage exceed their limits. The Outlook.com mailbox still has space, but the storage rule can stop mail. Microsoft may use email, SMS or in-product notices.",
+          "OneDrive refers to failure to respond. Outlook.com refers to failure to fix the problem after receipt. If the only notice goes to the blocked mailbox, a send-only reading and a receipt-based reading diverge.",
+          "Require an earlier valid receipt or a working alternative before treating silence as nonresponse. This leaves the storage restriction itself intact. The duration of a fair response period remains open."
+        ]
+      }
+    },
+    "rules": {
+      "T01": "Alibaba platforms include the Taobao family and other named services. The list is open.",
+      "T02": "Applicable supplementary agreements have equal effect.",
+      "T03": "Each user may use one Taobao account.",
+      "T04": "Transfer requires a legal basis, judicial order or consent from Taobao, plus the prescribed process.",
+      "T05": "Reclamation is optional when no verified Alipay link, six months without any Alibaba login and no unexpired business coincide.",
+      "T06": "Reclamation blocks that account across Alibaba platforms and ends the associated services.",
+      "T07": "Losing only a member name leaves email and phone login available.",
+      "T08": "Users bear account activity outcomes unless Taobao is at fault.",
+      "T09": "Taobao may close orders for rule violations, serious imbalance or other stated grounds.",
+      "T10": "Actual closure on the relevant grounds ends the order and associated duties.",
+      "T11": "Unless expressly varied, unprovided items need no further delivery and payments return by the original route.",
+      "T12": "Choosing a listed alternative before a decision suspends platform mediation.",
+      "T13": "After the decision, comply until another route produces a final decision.",
+      "T14": "Serious breach ending this agreement may lead to suspension or termination of other arrangements to protect consumers and platform order.",
+      "T15": "Taobao must notify changes under section 8 through the prescribed process.",
+      "T16": "A user who still objects and stops from the effective date avoids the change.",
+      "T17": "Continued use after effectiveness counts as acceptance.",
+      "T18": "Users must keep contact information current and remain reachable.",
+      "T19": "Taobao may choose one or more contacts, including the member account.",
+      "T20": "Successful electronic dispatch, including internal mail, counts as delivery.",
+      "T21": "Paper notice counts on the fifth calendar day after posting to the supplied address.",
+      "T22": "Stopping and expressly rejecting before the change provides a termination route.",
+      "T23": "After reclamation Taobao may give notice to terminate under section 8.",
+      "T24": "After termination Taobao owes no disclosure to the user or their nominee absent an express legal requirement.",
+      "T25": "Taobao may retain section 5 information after termination.",
+      "T26": "On a counterparty’s demand after termination, perform relevant orders formed during the term and bear resulting costs or losses.",
+      "T27": "Eligible self-service cancellation can end the agreement.",
+      "T28": "Express withdrawal combined with meeting platform conditions can end the agreement.",
+      "W01": "This agreement prevails over conflicting general Tencent service terms.",
+      "W02": "The listed web and desktop clients require QR sign-in.",
+      "W03": "The chosen version must match the device.",
+      "W04": "Personal noncommercial installation and use are licensed on a single terminal without transfer.",
+      "W05": "One software copy may be made solely as a backup for using the service.",
+      "W06": "The backup must keep all original copyright information.",
+      "W07": "Rights not expressly granted require separate written permission.",
+      "W08": "Uninstalling clears local chats. Reinstalling alone cannot display the old history.",
+      "W09": "Tencent may update software or alter features without special notice for safety or consistency.",
+      "W10": "Continued use and service for older versions are not guaranteed.",
+      "W11": "Existing accounts may assist registration within reasonable limits.",
+      "W12": "The initial applicant may not transfer, lend or share account use.",
+      "W13": "Follow the feature-specific account creation requirements where applicable.",
+      "W14": "Tencent may reclaim a main or feature account after prolonged absence from that account.",
+      "W15": "Tencent may set maximum storage duration and capacity.",
+      "W16": "Users may independently back up relevant service data.",
+      "W17": "Tencent may permanently delete server data after discontinued use, termination or cancellation.",
+      "W18": "After service ends Tencent has no duty to return data.",
+      "W19": "Tencent requires providers to obtain prior express consent and offer correction or deletion.",
+      "W20": "Tencent requires third-party providers to delete all data when they stop service.",
+      "W21": "During use, copying the software or listed runtime, communications and system data is barred unless law or written permission allows it.",
+      "W22": "Using, transferring or authorizing the listed intellectual property requires written consent from Tencent or the rights holder.",
+      "W23": "Tencent may use certain public, nonconfidential posts for product purposes. Upload alone does not transfer rights.",
+      "W24": "The Chinese text prevails in a language conflict.",
+      "D01": "The license is personal, revocable, nontransferable, nonexclusive and noncommercial.",
+      "D02": "Limited features are available without registration or sign-in.",
+      "D03": "Posting videos or streaming requires account access and applicable identity checks.",
+      "D04": "Users may not lend, transfer or share the account.",
+      "D05": "Unless specified otherwise, affiliated versions share the account and sync posts.",
+      "D06": "When signed into an affiliated version its conflicting terms and rules take priority.",
+      "D07": "Using other products with the account also subjects users to provider terms.",
+      "D08": "The operator is authorized to sync all posts under the same identity to other products it runs.",
+      "D09": "A penalty may affect affiliated versions.",
+      "D10": "Cancellation is limited to one’s own account after security checks.",
+      "D11": "After cancellation data is deleted, anonymized or similarly processed subject to special rules and law.",
+      "D12": "Cancellation prevents login and recovery. Prior responsibility survives.",
+      "D13": "After more than six consecutive months without sign-in and use, Douyin may freeze or reclaim the account.",
+      "D14": "Douyin promises appropriate advance warning before inactivity action.",
+      "D15": "After receipt without compliance the account will be frozen or reclaimed.",
+      "D16": "Reclamation makes saved information and activity history unrecoverable.",
+      "D17": "Posted material must comply even when nonpublic.",
+      "D18": "Reasonable suspicion of a violation can support termination without advance warning.",
+      "D19": "Commercial use or provision to third parties requires written permission.",
+      "D20": "Rights holders may report infringement with evidence.",
+      "D21": "Douyin undertakes to protect information access, correction, deletion and consent withdrawal under law.",
+      "D22": "Posters must own or have permission for the content.",
+      "D23": "The operator receives a worldwide royalty-free nonexclusive grant with multiple sublicense levels including promotion and research.",
+      "D24": "Some creation features allow others to reuse material subject to legitimate rights.",
+      "D25": "General enforcement power does not guarantee prompt detection or handling.",
+      "D26": "Continuing to use the service counts as acceptance of revised terms.",
+      "D27": "Notices can use one or more channels including inbox, popup, email or text.",
+      "A01": "Personal noncommercial use only, subject to App Store exceptions or other Apple terms.",
+      "A02": "Each device may use content from at most five accounts.",
+      "A03": "Per account and service up to ten devices may sign in at once, including up to five computers. Stream limits may be lower.",
+      "A04": "Each computer also needs same-account authorization.",
+      "A05": "Protected content may be used on up to five computers and any number of devices synced from them.",
+      "A06": "Watch a rental on only one device at a time.",
+      "A07": "Play the rental within 30 days.",
+      "A08": "Finish within 48 hours of starting. Pausing or restarting does not extend the period.",
+      "A09": "Purchases normally remain available but may be removed. Downloads and backups are encouraged.",
+      "A10": "Music streaming permits one device for individuals and up to six for families.",
+      "A11": "Arcade downloads require a valid trial or subscription. Access ends when the subscription ends.",
+      "A12": "Some content cannot be downloaded or may expire after download.",
+      "A13": "Same-account redownload depends on availability. Removal ends retrieval from Apple.",
+      "A14": "Subscriptions renew until cancelled.",
+      "A15": "A new period may be charged at most 24 hours early.",
+      "A16": "After failed billing without cancellation, outstanding charges remain due and charging will be retried.",
+      "A17": "To unsubscribe before billing, cancel at least 24 hours before trial expiry.",
+      "A18": "An Apple-provided trial cancelled early cannot be reactivated.",
+      "A19": "Joining a bundle does not pause an existing trial or offer or require reinstatement or compensation upon expiry.",
+      "A20": "The organizer agrees to pay for family purchases after the member’s store credit is used.",
+      "A21": "When the organizer’s payment method is used, members act as agents and the organizer accepts authorization.",
+      "A22": "Receipts go to the initiating member and also to the organizer if billed.",
+      "A23": "The remaining family may lose access to a departing member’s content even when the organizer paid.",
+      "A24": "Some content is ineligible for sharing and subscriptions can have individual limits.",
+      "A25": "Consumable in-app purchases allow one download and no device transfer.",
+      "A26": "Further purchases within 15 minutes of authentication may skip another check unless a password is always required or biometric authentication is enabled.",
+      "M01": "Do not provide misleading or inaccurate registration information.",
+      "M02": "A third party assigning the account may have access or deletion rights.",
+      "M03": "Keep credentials private, do not transfer them and take responsibility for activity.",
+      "M04": "Sign in at least every two years absent a longer policy or paid offer or a service-specific rule.",
+      "M05": "Missing the applicable period leads to inactivity and closure.",
+      "M06": "Visit the Outlook.com inbox and OneDrive separately at least once per year.",
+      "M07": "The consequence names closure of both services. The effect of missing just one needs interpretation.",
+      "M08": "Microsoft may suspend an account at reasonable risk of fraudulent third-party use until control is reclaimed.",
+      "M09": "Users may cancel specific services or close the account at any time.",
+      "M10": "Voluntary closure can include a 30- or 60-day suspension before closure.",
+      "M11": "Signing in during the voluntary suspension reactivates the account.",
+      "M12": "Closure by either side immediately ends the right to use that account for service access.",
+      "M13": "Delete or disassociate account data and content unless law requires retention, return or transfer.",
+      "M14": "Closure can cost access to acquired products. Regular backups are advised.",
+      "M15": "Violations can lead to restrictions or immediate closure.",
+      "M16": "Enforcement closure can lead to loss of licenses, memberships or balances.",
+      "M17": "Conflicting service-specific terms take priority over general terms.",
+      "M18": "In selected countries inactivity may end recurring Xbox billing after notice.",
+      "M19": "Microsoft may send notices by email or SMS using account contact details.",
+      "M20": "Other channels such as in-product messages are also possible.",
+      "M21": "Over-limit OneDrive storage and failure to respond to a cleanup or upgrade notice may lead to closure and content deletion or disabled access.",
+      "M22": "Exceeding either mailbox or Microsoft storage quota stops sending and receiving until resolved.",
+      "M23": "After receipt without an adequate fix Microsoft may delete or disable access to content.",
+      "P01": "Microsoft may close for other grounds under the service agreement.",
+      "P02": "Microsoft reserves the right to close inactive accounts.",
+      "P03": "Two years without sign-in ordinarily leads to inactive status.",
+      "P04": "Accounts locked longer than two years are treated as inactive and will close.",
+      "P05": "Closure consequences refer to service agreement section 4.a.iv.2.",
+      "P06": "Qualifying purchases, redemptions or access to a current purchase protect against inactivity closure. Gift cards, certifications and subscriptions are excluded here.",
+      "P07": "An associated active Microsoft subscription keeps the account active.",
+      "P08": "After subscription expiry or termination sign in at least once in a two-year period.",
+      "P09": "Store publishing or Partner Center registration protects against inactivity closure.",
+      "P10": "Earning a Microsoft certification with the account protects against inactivity closure.",
+      "P11": "Unused account credit including gift card funds keeps the account active.",
+      "P12": "Local unclaimed-property rules may require remitting unspent gift card balances.",
+      "P13": "An outstanding sum Microsoft owes in connection with the account protects its status.",
+      "P14": "A consenting adult’s inactive account may remain open while the linked minor’s account qualifies, until listed end events.",
+      "P15": "Microsoft reserves the option to retain active status or keep an inactive account open under law or other arrangements.",
+      "P16": "Recent purchases and activity may take up to 30 days to appear on the status page."
+    }
+  },
+  "zh-CN": {
+    "rules": {
+      "T01": "认定登录活动时，阿里平台的范围还包括 1688 等服务，列举并未穷尽。",
+      "T02": "适用的补充协议也属于双方约定，和主协议具有同等效力。",
+      "T03": "每位用户限用一个淘宝平台账户。",
+      "T04": "转让账户既要有法律明文规定、司法裁定或淘宝同意中的一项依据，也要符合平台的转让流程。",
+      "T05": "未绑实名支付宝、连续六个月未登录任一阿里平台、没有未到期的有效业务，三项同时满足时，淘宝可回收账户。",
+      "T06": "淘宝依约回收账户后，该账户不能再登录任何阿里平台，相应服务也随之停止。",
+      "T07": "只收回会员名时，你依然可以用邮箱或手机号登录。",
+      "T08": "除淘宝有过错的情况外，你要对自己账户下的行为结果负责。",
+      "T09": "交易违规、权利义务严重失衡等情形下，淘宝可依规则关闭订单。",
+      "T10": "有相应事由且淘宝实际关闭订单时，订单自动解除，相关权利义务终止。",
+      "T11": "除非规则另有明确约定，关单后未提供的商品或服务不用继续提供，已付款项原路退回。",
+      "T12": "平台作出调处决定前，选择第（三）至（六）项列出的其他途径可以中止平台调处。",
+      "T13": "若平台已作出调处决定，在其他途径取得终局决定前，你仍须先履行该决定。",
+      "T14": "严重违约导致协议终止时，为维护秩序和消费者权益，淘宝及关联公司可中止或结束其他协议下的合作。",
+      "T15": "修改协议或补充协议时，淘宝应履行法定程序并按第八条通知。",
+      "T16": "如果仍不同意变更并从生效日起停用，变更对你不生效。",
+      "T17": "变更生效后继续使用，视为同意变更。",
+      "T18": "联系方式变化后，你有义务及时更新，保持可联系。",
+      "T19": "淘宝可以选择一种或多种联系方式通知你，会员账号也是其中一种。",
+      "T20": "淘宝的电子书面通知包括站内信，发送成功就视为送达。",
+      "T21": "纸质通知按提供的地址交邮后，第五个自然日视为送达。",
+      "T22": "变更生效之前停用并明确表示拒绝，可以据此终止协议。",
+      "T23": "淘宝回收账户后，还可按第八条规定的方式通知你终止协议。",
+      "T24": "协议终止后，除法律明确规定外，淘宝无须向你或你指定的人披露账户信息。",
+      "T25": "协议终止后，淘宝仍可保存第五条所列信息。",
+      "T26": "协议终止后，若交易另一方要求继续履行协议期间的订单，你须继续履行并承担相应损失或增加的费用。",
+      "T27": "符合公示的注销条件时，通过网站自助注销账户可以终止协议。",
+      "T28": "明确表示不再使用且符合平台终止条件，也可以终止协议。",
+      "W01": "本协议与《腾讯服务协议》冲突时，本协议优先。",
+      "W02": "使用列出的网页、桌面等版本时，需要扫码登录。",
+      "W03": "安装客户端时须选择和终端匹配的版本。",
+      "W04": "个人可以在单一终端上为非商业目的安装、使用、显示和运行软件，许可不可转让。",
+      "W05": "为使用服务，可以复制一份软件，仅作备份。",
+      "W06": "备份副本须保留原软件里全部著作权信息。",
+      "W07": "行使协议未明确授予的权利时，须另行取得腾讯书面许可。",
+      "W08": "卸载会清除本机聊天记录，重装后无法继续查看原记录。",
+      "W09": "为保证安全和功能一致，腾讯可不经特别通知更新软件，或改变、限制部分功能。",
+      "W10": "新版本发布后，腾讯不保证旧版本继续可用，也不保证提供相应客服。",
+      "W11": "可以用已有微信账号辅助注册新账号，同一身份注册的数量有合理限制。",
+      "W12": "最初的注册人不得转让、出借或交给他人使用账号。",
+      "W13": "部分功能可能要求在微信账号基础上按要求创建功能账号。",
+      "W14": "微信账号或功能账号长期未登录时，腾讯可回收该账号。",
+      "W15": "腾讯可以决定用户数据最长保存多久，以及分配多少存储空间。",
+      "W16": "你可以按需要自行备份服务中的相关数据。",
+      "W17": "用户停用或服务终止、取消后，腾讯可永久删除服务器上的数据。",
+      "W18": "服务停止、终止或取消后，腾讯没有返还数据的义务。",
+      "W19": "腾讯要求第三方服务商在取得数据前获得明确同意，并提供修改或删除数据的方式。",
+      "W20": "腾讯要求第三方服务商停止服务时删除全部数据。",
+      "W21": "使用软件期间，除法律允许或腾讯书面许可外，不得复制软件及列明的运行、交互和系统数据。",
+      "W22": "若无腾讯或相关权利人书面同意，不得自行或许可第三方实施、利用、转让所列知识产权。",
+      "W23": "上传发布本身不移转权利。为实现产品目的，腾讯可按约使用特定公开且非保密的内容。",
+      "W24": "中文与其他语言版本冲突时，以中文为准。",
+      "D01": "抖音授予个人非商业使用许可，可以撤销，不可转让，也不具有独占性。",
+      "D02": "不注册或不登录也能使用部分功能。",
+      "D03": "发布视频、开播等功能要求注册或登录，并依规定完成身份认证。",
+      "D04": "不得借用、转让或允许他人使用账号。",
+      "D05": "除非另有说明，抖音与关联版本共用账号，并同步发布的内容。",
+      "D06": "登录并使用关联版本时，若规则不一致，优先适用关联版本的协议和规则。",
+      "D07": "使用抖音账号登录其他产品时，还须遵守实际提供方的协议。",
+      "D08": "抖音获得授权，可以用你的账号把已发布的全部内容自动同步到运营的其他软件和网站。",
+      "D09": "在抖音受到处罚，关联版本的使用也可能受影响。",
+      "D10": "只能申请注销自己的账号，且要完成安全核验。",
+      "D11": "注销后会删除或匿名化处理账号内信息等，注销须知或法规规范另有规定时除外。",
+      "D12": "注销后无法登录或找回内容，但仍须对注销前的行为负责。",
+      "D13": "注册后连续超过六个月未登录账号并使用，抖音可冻结或收回账号。",
+      "D14": "因不活跃冻结或收回前，抖音承诺以适当方式提示。",
+      "D15": "收到不活跃提示后仍未按要求操作，抖音将冻结或收回账号。",
+      "D16": "账号被收回后，保存的信息和使用记录无法恢复。",
+      "D17": "即使内容不公开，发布时也要保证合规。",
+      "D18": "有合理理由认为发生或可能发生违规时，抖音可依约处理，包括不预先通知就终止服务。",
+      "D19": "未经抖音书面许可，不得将相关内容用于商业用途或提供给第三方使用。",
+      "D20": "发现内容侵害自己的权利，可以依指引投诉并提供权利证据。",
+      "D21": "抖音承诺依法保障浏览、修改、删除个人信息及撤回授权的权利。",
+      "D22": "发布者须保证内容为原创或已获合法授权。",
+      "D23": "抖音对上传发布的内容取得全球免费、非独家且可多层次再许可的权利，包括推广和研究用途。",
+      "D24": "部分功能允许其他用户在抖音创作发布时使用相关素材，仍须尊重合法权益。",
+      "D25": "有权审核和处理违规内容，并不保证及时发现和处理。",
+      "D26": "协议更新后继续使用，视为接受修订。",
+      "D27": "抖音可选用站内信、弹窗、邮件等一种或多种方式通知你。",
+      "A01": "除 App Store 特定例外或 Apple 另有说明外，服务和内容限个人非商业使用。",
+      "A02": "一台设备上使用的内容最多来自五个账号。",
+      "A03": "同一服务中，一个账号同时登录最多十台设备，其中电脑最多五台。播放或下载上限可能更低。",
+      "A04": "每台电脑还须用同一账号授权。",
+      "A05": "受数字版权管理保护的内容可在最多五台电脑及从这些电脑同步的任意数量设备上使用。",
+      "A06": "同一时间只能在一台设备上观看租赁内容。",
+      "A07": "租片后须在三十天内播放。",
+      "A08": "从首次开播起四十八小时内须看完，暂停、停止或重新开始都不延长时间。",
+      "A09": "购买的内容通常可以继续取得，但也可能下架。Apple 建议下载并备份。",
+      "A10": "Apple Music 个人会员同时只能在一台设备播放，家庭会员最多六台。",
+      "A11": "下载或重新下载 Arcade 应用需要有效的试用或订阅。订阅结束后，已下载的应用也无法再访问。",
+      "A12": "有的内容不能下载，有的内容下载后可能到期。",
+      "A13": "同账号设备能否重新下载取决于内容是否仍在供应。下架后不能再从 Apple 取得。",
+      "A14": "订阅在取消之前自动续订。",
+      "A15": "新一期订阅收费最多提前二十四小时。",
+      "A16": "扣款失败且未取消订阅时，仍须承担未收款项，Apple 会尝试再扣款。",
+      "A17": "希望在试用转为收费前退订，须至少提前二十四小时取消。",
+      "A18": "提前取消由 Apple 提供的试用后，不能重新激活该次试用。",
+      "A19": "订阅组合包不会暂停已有试用或优惠，期间到期也没有恢复或补偿的保证。",
+      "A20": "家庭共享购买先用发起成员的商店余额，再由组织者的合格付款方式支付。",
+      "A21": "使用组织者付款方式时，成员作为代理人，组织者同意交易已获授权。",
+      "A22": "发起购买的成员会收到票据，若向组织者扣款，组织者也会收到。",
+      "A23": "成员离开家庭后，其他人可能失去对其内容的访问，即使当初由组织者付款。",
+      "A24": "部分内容不能共享购买，共享订阅仍可能受各自的使用限制。",
+      "A25": "消耗型应用内购买只能下载一次，不能在设备间转移。",
+      "A26": "首次认证后十五分钟内再次进行应用内购买，可能免于再次认证。每次要求密码或启用触控、面容认证时除外。",
+      "M01": "注册账号时不得提供虚假、不准确或误导性信息。",
+      "M02": "由第三方分配的账号，该第三方可能另有访问或删除权限。",
+      "M03": "账号凭据须保密且不得转交他人，你须对账号内的活动负责。",
+      "M04": "通常须每两年至少登录一次。活动政策、付费要约有更长期限或服务另有要求时应另查。",
+      "M05": "在适用期间没有登录，微软将推定账号不活跃并关闭账号。",
+      "M06": "Outlook.com 收件箱和 OneDrive 每年须分别登录。",
+      "M07": "年度登录要求未满足时，协议同时提到关闭邮箱和网盘。只漏登一个时影响哪个，还有解释空间。",
+      "M08": "合理怀疑账号存在被第三方欺诈使用的风险时，微软可暂停账号至用户取回控制，内容访问也可能受限。",
+      "M09": "你可以随时取消特定服务或关闭账号。",
+      "M10": "主动申请关闭账号时，可选择先暂停三十天或六十天，期满关闭。",
+      "M11": "在主动关闭的暂停期内重新登录会恢复账号。",
+      "M12": "无论由谁关闭账号，凭该账号访问服务的权利都会立即终止。",
+      "M13": "账号关闭后，除依法须保留、返还或转移外，微软会删除相关数据和内容，或解除其与账号及用户的关联。",
+      "M14": "关闭账号可能让你无法访问已取得的产品，微软建议定期备份。",
+      "M15": "违反条款或政策时，微软可限制服务或立即关闭账号。",
+      "M16": "因违规处置失去服务访问或账号时，还可能失去内容许可、会员资格或余额等。",
+      "M17": "特定服务条款与一般条款冲突时，特定服务条款优先。",
+      "M18": "在指定国家，长期不用 Xbox 订阅可能导致自动扣款停止，微软承诺事先通知。",
+      "M19": "微软可用你向账号提供的电子邮箱或手机号码发送服务通知。",
+      "M20": "微软也可用产品内消息等方式通知你。",
+      "M21": "OneDrive 存储超额且未响应清理或升级通知时，微软可关闭账号，并删除内容或停用内容访问。",
+      "M22": "Outlook.com 邮箱或微软存储有一项超额，就会影响收发邮件，直至清理或充分扩容。",
+      "M23": "收到超额通知后仍未清理或取得足够空间，微软可删除内容或停用访问。",
+      "P01": "微软可依据服务协议允许的其他事由关闭账号。",
+      "P02": "微软保留关闭不活跃账号的权利。",
+      "P03": "没有适用例外时，两年内未登录会被视为不活跃。",
+      "P04": "账号被锁超过两年也会被视为不活跃，并将关闭。",
+      "P05": "账号关闭的后果见微软服务协议第 4.a.iv.2 项。",
+      "P06": "符合条件的现行产品或服务购买、兑换或访问可保活，避免因不活跃关闭。礼品卡、认证和订阅类购买不适用这一项。",
+      "P07": "账号关联有效的微软订阅期间，账号保持活跃。",
+      "P08": "订阅到期或终止后，须在两年期间内至少登录一次。",
+      "P09": "用账号在商店发布应用或游戏，或注册合作伙伴中心账号，可避免因不活跃关闭。",
+      "P10": "用该账号取得微软认证，可以保持活跃并避免因不活跃关闭。",
+      "P11": "账号内还有未用余额时，包括已入账的礼品卡余额，账号保持活跃。",
+      "P12": "若当地把礼品卡视为无人认领财产，微软会依当地法律处理未用余额。",
+      "P13": "微软仍欠付与账号关联的款项时，账号保持活跃。",
+      "P14": "为活跃未成年账号提供同意的成年人，即使账号不活跃，也可保留到政策列明的终止情形出现。",
+      "P15": "依据适用法规或另行提供的安排，微软保留维持活跃或不关闭不活跃账号的权利。",
+      "P16": "近期购买或其他活动可能要过最多三十天才会反映在状态页上。"
+    }
+  }
+}
