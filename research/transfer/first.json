@@ -1,0 +1,41 @@
+{
+  "freeze": "bc35691938af106eba3c64df02f8144b9476333d",
+  "sample": "15a074d55f3014a325dc0abc5a384f6fab26f8be",
+  "started_at": "2026-12-13T14:43:27.139881+00:00",
+  "finished_at": "2026-12-13T14:44:43.031258+00:00",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "inputs": {
+    "research/transfer/Amazon/Store/US/ConditionsOfUse/Updated20260814H1bf55894.rules": "4996fd41713a119368531b04728809333eb50d7818aa10e5f5a056d4ab934905",
+    "research/transfer/Meituan/Platform/CN/UserAgreement/Published20231228He8c94ac7.rules": "6f48edb0b6fadcf04a90325c0c01a97a37c0213c8cf856265a0c66daf7c6fd96",
+    "research/transfer/Meta/Facebook/US/Terms/Effective20250101H261930b8.rules": "96f2737c304d96aa3c8cd2f50c61948d5201ea88ada4e54df3f88d181e251114",
+    "research/transfer/Pinduoduo/Marketplace/CN/UserAgreement/Effective20260216Hb1d09ea7.rules": "0fff3daa31996fea3382788a6492dc828824d9e0e2d1cdcacaca81c9ee9c21a1",
+    "research/transfer/annotations.json": "3b4cb69d1c37ab9fe40a42602f71dcaaa97ee50f1ffd2bb6d484e3ebb74bc779",
+    "research/transfer/sources.json": "6672636fc8da9105ba48064720b1dc7b6e44434bc1b592e03caae0315b0ec872"
+  },
+  "hashes": {
+    "Ama": {
+      "input": "1207140f964d4fc11c635dfc93a04eedafecf3441bf783a084237a0b324b9dcd",
+      "mapping": "efe0085cefd83b2cdb49a8cdc554421bd6f6940df54ea3f90b0ed2ec18160711",
+      "proof": "8d5a53c3838284829122b9a0da8ba748d11373d25f6fbaa5c2915f866992dc1f",
+      "result": "286593216c3070aa0a7575ca212172797d864f25a2a0a398b30f9e21692c5a60"
+    },
+    "Fbm": {
+      "input": "75b94127710d0758c6e1368642e068a69e6795faadc3d3e98f911b84606dea5b",
+      "mapping": "864e809334a9ed2ffaba47cc6fc5300477d38850d7c58fbaace1683479e78b0c",
+      "proof": "871a3c4011a70842cb898cf5028dc01a466a7037a4a2d13b99eb45f5565831cd",
+      "result": "83c3e96e9e0afbd451afc0545a910280aa8d1c60fd4374506583fcf116d86a03"
+    },
+    "Mta": {
+      "input": "7632e511355148590a36653b9b8d319381edec51c28e9a534922163eacc29f65",
+      "mapping": "e58d489a53937f27ad9a7907f4baac0d59b717a87191a28cc6ae7ce7b3941b26",
+      "proof": "fd9f708af1b68f86635bbc74084cbd58345813ae6c2ba600eaa283bac3ddfd44",
+      "result": "9ea1d7334d963cc2a6cbbf66b280a2fbc5197bfbbbb349aba760fce3dc815757"
+    },
+    "Pdd": {
+      "input": "f3aadff57ed3d66aab36fe00b23c946beaf25e404eb98c6834a86e8f5d039147",
+      "mapping": "d78f82d004a0d343de82147e4b3d79b24d44ec2fcb8e3c859196ae7cf10e3814",
+      "proof": "c195798fc0a7231c85d19c8deabad1751c96dabbde91b8647f33e965c7a70251",
+      "result": "96644fc31be28a0a79833102f19a3029bef02d08b7a127d15be60663ca37d402"
+    }
+  }
+}
