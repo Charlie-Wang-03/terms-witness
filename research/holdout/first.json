@@ -1,0 +1,43 @@
+{
+  "base": "90caaf1b2489dfdaf7009d4d2175944fc4a42ed0",
+  "runner": "b44efa1c278921d55280e3ea637c96656b56f56b",
+  "started_at": "2026-12-13T14:11:01.637325+00:00",
+  "finished_at": "2026-12-13T14:11:55.026950+00:00",
+  "inputs": {
+    "research/holdout/Baidu/Account/CN/UserAgreement/Observed20261213Hbfc673b3.rules": "fadd16369c41a2526a60cdb3c394d602aeda12a4dfe94faecbb319dc6ffd4ce7",
+    "research/holdout/Bilibili/Platform/CN/UserAgreement/Effective20250507Hecfaf562.rules": "25a397f4654814e824d493fbfd15d1aa7a824929dbdf7a541288a77ac2a5de12",
+    "research/holdout/Dropbox/Storage/US/Terms/Effective20250107Hf6e799cd.rules": "a7c9bd85a531e10026b71f49273e44ca8a926ce58d92797fe65466a238de161b",
+    "research/holdout/Google/Services/US/Terms/Effective20260730H16aa6709.rules": "6ee790764e654754138bc8fb86c2ede62dbdca3660b0713594b14b2a0a1182ab",
+    "research/holdout/extract.py": "9baa45abc38026358279357990ab788641d271b670e9059b8ce98621a6e51c28",
+    "research/holdout/lock.json": "9cd0a482d396a358c4e798cac375f05cc0e41f7b43ed6a80c722793422b06009",
+    "research/holdout/model.py": "1a16c4d3c8eb53b4041079ecd1bcac1885b355878bd71c03ac1ae12a09653ece",
+    "research/holdout/sources.json": "09da374d17ea23a598838b86a11d8199b30a9deeb8593ddb4eb884db16acdb0a",
+    "research/holdout/trial.py": "375ac84a189b6a237072caab488e1abd0106a00a1a9d2c3a4a1cd71d3b112883"
+  },
+  "hashes": {
+    "Aj": {
+      "input": "90f9cda5df92f027729db958f604199f65732b1307200b9db8abd769c66223d2",
+      "mapping": "55c23d593e0973b355bc1718610766ce71280c2126a6a2060baa348010cd4aca",
+      "proof": "77b3a40c2e8ac61c845928c30a4798fc63f45775a8b0bebbda4c5db9916e3f83",
+      "result": "a1d7fe7ba2eeea3bc808000726068c2b9e8ef4cef392f845e7fb7f1fef531b02"
+    },
+    "Bm": {
+      "input": "f1278b50d69694587e76cc3faad95a324d46218d7ae7b13fb6f868bb74bd2272",
+      "mapping": "7e102aa7174c8cfc372cfde965303feec47f63e60466bf5ea2450c5fa0c311aa",
+      "proof": "5dadd19a35dfcaffdd7e0ca1deb90fdd385b9f09cc3490d992188c1f63a96a28",
+      "result": "299abfb8094d776bf246882d2566d064de13331d11a5a85c69400db4399c1839"
+    },
+    "D": {
+      "input": "b55e78436272db3039b142f9a5e693497df58189d0b60e9eab7e861c32781a36",
+      "mapping": "09ad3ed7c5c51e6d3603fa16930bab9c7f173e4699996cda0464b4d562db16ed",
+      "proof": "2020ef4a2db62b77696c7a9bff0455c6033e479f9a17383304950b33348da19b",
+      "result": "8c9e42f30d37f28e8f3219726d8813c6fd2b4d5e3f9016377c75e8cfe03bef8f"
+    },
+    "G": {
+      "input": "8ac66a126710fc7a90a3724cfbfe7aaf5729865eaeafafe24f36ee288b99db30",
+      "mapping": "eb57a82816222ab8f1670701b225b4085bc1ec16ac4e10931ce7e76317309aa9",
+      "proof": "9cc84d0ef389a769f5573dcfae7f930814275ff870349b0a1969bac8e1cf3f6d",
+      "result": "2dbf230ef3b6e8a164b83f642a74fe555f7d536849707e37fa884e5cb35d01a0"
+    }
+  }
+}
