@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "2-9-167e625a7d",
+    "id": "HG01",
+    "article": "2.9",
+    "modality": "权限",
+    "actor": "红果短剧",
+    "when": "注册后未及时首次登录使用，或连续超过六个月未登录使用等",
+    "effect": "可收回账号，收回前须作适当提示",
+    "start": 4265,
+    "end": 4464,
+    "span_sha256": "167e625a7dd97ddde3f29e3ce6ffbb3fde91d716f7c63b64dbf39e30bfcce071"
+  },
+  {
+    "clause": "2-9-167e625a7d",
+    "id": "HG02",
+    "article": "2.9",
+    "modality": "条件承诺",
+    "actor": "红果短剧",
+    "when": "收到提示后一定期限内仍未登录、使用账号",
+    "effect": "将收回账号，提示后的具体时长留作参数",
+    "start": 4265,
+    "end": 4464,
+    "span_sha256": "167e625a7dd97ddde3f29e3ce6ffbb3fde91d716f7c63b64dbf39e30bfcce071"
+  },
+  {
+    "clause": "14-2-fb392885f6",
+    "id": "HG03",
+    "article": "14.2",
+    "modality": "义务",
+    "actor": "用户",
+    "when": "预留联系方式变更",
+    "effect": "及时更新联系方式，注意保持可联系并查阅通知",
+    "start": 14913,
+    "end": 15052,
+    "span_sha256": "fb392885f6d5f703c3166882ba7604d8d623297e3e7fe37a75ddb2bebe3a17c4"
+  }
+]

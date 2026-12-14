@@ -13,6 +13,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from lean4terms import agreements, china, derive, history, inventory, probes, semantics, studies  # noqa: E402
 from lean4terms.corpus import digest, extract, load_versions, rule_source  # noqa: E402
+from lean4terms.partition import hongguo_text  # noqa: E402
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -40,6 +41,7 @@ def check_rules(data, full, stores, bytedance):
                  "docs.trae.cn", "lf26-cdn-tos.draftstatic.com", "www.doubao.com", "www.toutiao.com", "docs.volcengine.com",
                  "www.ixigua.com", "h5.ixigua.com", "studio.ixigua.com", "lf3-cdn-tos.draftstatic.com"):
         targets[host] = host
+    targets["web.qznovel.com"] = "reading.snssdk.com"
     for v in bytedance:
         entry, final = (urlsplit(v[k]) for k in ("official_url", "retrieval_url"))
         require(entry.scheme == final.scheme == "https" and targets.get(entry.netloc) == final.netloc
@@ -56,6 +58,11 @@ def check_rules(data, full, stores, bytedance):
         vid = v["id"]
         embedded = urlsplit(v["official_url"]).netloc == "www.feishu.cn"
         plain = "feishu_embedded_text_v1" if embedded else "htmlparser_text_nfc_v1"
+        if urlsplit(v["official_url"]).netloc == "web.qznovel.com":
+            require(v["official_url"] == "https://web.qznovel.com/wap-hongguo/dr-agreement-v2-ad.html"
+                    and v["retrieval_url"] == "https://reading.snssdk.com/sdk/generic-copywriting/"
+                    "invoke/getRecordDetail?id=6763e6f5db2a990038bf4519&version=", vid + " document")
+            plain = "hongguo_document_v1"
         rendered = v["normalizer"] == "rendered_htmlparser_text_nfc_v1"
         require(rendered == ("rendered_sha256" in v), vid + " extraction mode")
         if rendered:
@@ -78,13 +85,16 @@ def check_rules(data, full, stores, bytedance):
         if "rendered_sha256" in v:
             sources[key]["rendered_sha256"] = v["rendered_sha256"]
         if full:
-            raw = (ROOT / ".cache/sources" / (vid + ".html")).read_bytes()
+            hongguo = v["normalizer"] == "hongguo_document_v1"
+            raw = (ROOT / ".cache/sources" / (vid + (".json" if hongguo else ".html"))).read_bytes()
             require(len(raw) == v["raw_bytes"] and digest(raw) == v["raw_sha256"], vid + " raw")
             if "rendered_sha256" in v:
                 dom = (ROOT / ".cache/sources" / (vid + ".dom.html")).read_bytes()
                 require(len(dom) == v["rendered_bytes"] and digest(dom) == v["rendered_sha256"],
                         vid + " DOM")
                 texts[key] = extract(dom)
+            elif hongguo:
+                texts[key], _ = hongguo_text(raw)
             else:
                 texts[key] = feishu_text(raw) if v["normalizer"] == "feishu_embedded_text_v1" else extract(raw)
             saved = (ROOT / ".cache/sources" / (vid + ".txt")).read_bytes()

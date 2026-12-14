@@ -54,6 +54,9 @@
       "disclosureWitness": [
         "art6_3_1",
         "art6_3_4"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {
@@ -125,6 +128,9 @@
       ],
       "historyWitness": [
         "art3_12"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {
@@ -161,6 +167,12 @@
       "closureAndCopies": [
         "art3_8",
         "art3_10"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}
@@ -260,6 +272,12 @@
       ],
       "purposeBoundary": [
         "art2_6"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}
@@ -281,6 +299,12 @@
       "specialRetention": [
         "art12_7",
         "art6_6"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}
@@ -304,6 +328,384 @@
         "paragraph_2386",
         "paragraph_2819",
         "paragraph_1039"
+      ]
+    },
+    "adapters": {}
+  },
+  "Z": {
+    "module": "Lean4Terms.Analysis.ByteDance.ToutiaoAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "twoWindows": [
+        "art3_9"
+      ],
+      "receiptCriterion": [
+        "art3_9"
+      ],
+      "receiptWitness": [
+        "art3_9"
+      ],
+      "noSendOnlyDecision": [
+        "art3_9"
+      ],
+      "consentDoesNotShield": [
+        "art3_3"
+      ],
+      "syncAsymmetry": [
+        "art3_8"
+      ],
+      "applicationIsNotErasure": [
+        "art3_10_4",
+        "paragraph_4109"
+      ],
+      "inheritedException": [
+        "art5_1_2_9"
+      ],
+      "specificResponseSurvives": [
+        "art11_4",
+        "paragraph_6558"
+      ],
+      "disclosureDifference": [
+        "art6_3_1",
+        "art6_3_4"
+      ],
+      "adultPublisher": [
+        "art13_2",
+        "art13_5"
+      ],
+      "objectionDoesNotStopAcceptance": [
+        "art14_3",
+        "paragraph_13307"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "X": {
+    "module": "Lean4Terms.Analysis.ByteDance.XiguaAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "pairedThroughout": [
+        "art4_3_1",
+        "art4_3_2",
+        "art4_3_3",
+        "art4_3_4",
+        "art4_3_5",
+        "art4_3_6",
+        "art4_3_7",
+        "art4_3_8",
+        "art4_3_9",
+        "art4_3_10",
+        "art4_3_11"
+      ],
+      "responseCriterion": [
+        "art4_3_1"
+      ],
+      "twoFeasibleSets": [
+        "art4_3_1"
+      ],
+      "repairBoundary": [
+        "art4_3_1"
+      ],
+      "repairRestoresOnlyResistance": [
+        "art4_3_1"
+      ],
+      "noImplicitException": [
+        "art4_3_1"
+      ],
+      "separateActorsAndObjects": [
+        "art7_1",
+        "art8_5",
+        "art4_3_1"
+      ],
+      "namedDestinations": [
+        "art3_7",
+        "art3_9",
+        "art3_9_1",
+        "art3_9_2"
+      ],
+      "partialSelection": [
+        "art3_9_1"
+      ],
+      "reminderWithoutResponse": [
+        "art3_11"
+      ],
+      "uploadWithoutPost": [
+        "art10_2",
+        "art10_3"
+      ],
+      "localException": [
+        "art14_7"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "HG": {
+    "module": "Lean4Terms.Analysis.ByteDance.HongguoAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "separatePriceClock": [
+        "art1_5",
+        "art14_1"
+      ],
+      "borrowerException": [
+        "art2_4"
+      ],
+      "closureScope": [
+        "art2_7",
+        "art2_8"
+      ],
+      "recallThreshold": [
+        "art2_9"
+      ],
+      "omittedTerm": [
+        "art2_9"
+      ],
+      "noUniformGrace": [
+        "art2_9"
+      ],
+      "graceExamples": [
+        "art2_9"
+      ],
+      "licenseDisagreement": [
+        "art6_3"
+      ],
+      "optOutIsSeparate": [
+        "art6_3"
+      ],
+      "rebuttal": [
+        "art11_7_2"
+      ],
+      "proofAlone": [
+        "art11_7_2",
+        "art8_1"
+      ],
+      "redressSurvives": [
+        "art13_1",
+        "art13_3"
+      ],
+      "dualGrounds": [
+        "art13_1",
+        "art13_2_4",
+        "art13_3"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "CT": {
+    "module": "Lean4Terms.Analysis.ByteDance.CozeAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "purchaseDiscretion": [
+        "paragraph_8941",
+        "paragraph_9478"
+      ],
+      "exactRefundTension": [
+        "paragraph_8941",
+        "paragraph_9478"
+      ],
+      "preservingBothDecisions": [
+        "paragraph_8941",
+        "paragraph_9478"
+      ],
+      "usableBalanceNotGuaranteed": [
+        "paragraph_9478",
+        "paragraph_9770"
+      ],
+      "localOverride": [
+        "art6_2",
+        "art6_2_2",
+        "art5_2_19"
+      ],
+      "overrideNeedsVerifiedText": [
+        "art6_2"
+      ],
+      "reviewAndRemoval": [
+        "art6_1",
+        "art6_1_1",
+        "art6_1_2"
+      ],
+      "adviceIsNotClearance": [
+        "art5_1_1",
+        "art5_2_24",
+        "art5_1_3"
+      ],
+      "accessOverlap": [
+        "paragraph_10666",
+        "art5_4_15"
+      ],
+      "outputAfterExit": [
+        "paragraph_10858",
+        "paragraph_11179",
+        "paragraph_16718",
+        "paragraph_16800"
+      ],
+      "ageSuitabilityDoesNotAuthorizeTargeting": [
+        "paragraph_12759",
+        "paragraph_12832"
+      ],
+      "incompletePredicate": [
+        "art16_1",
+        "art4_11"
+      ],
+      "cancellationVsLinkedAccounts": [
+        "art4_3",
+        "paragraph_2559"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "TRC": {
+    "module": "Lean4Terms.Analysis.ByteDance.TraeAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "routing": [
+        "paragraph_752"
+      ],
+      "choiceOfTermsInsufficient": [
+        "paragraph_752"
+      ],
+      "linkedDoesNotRoute": [
+        "paragraph_1051"
+      ],
+      "combinedDispute": [
+        "paragraph_752",
+        "paragraph_1051"
+      ],
+      "returningAndNew": [
+        "art4_1"
+      ],
+      "outputReservation": [
+        "paragraph_6847",
+        "paragraph_6687"
+      ],
+      "overlapBoundary": [
+        "paragraph_7283",
+        "paragraph_7397"
+      ],
+      "mixedConsentNotSufficient": [
+        "paragraph_7283",
+        "paragraph_7397"
+      ],
+      "generalUseNotAnOverride": [
+        "paragraph_7173",
+        "paragraph_7283"
+      ],
+      "delegationAndMonitoring": [
+        "paragraph_7592",
+        "art14_8"
+      ],
+      "uncertainInstructionMatch": [
+        "paragraph_7592",
+        "art14_8"
+      ],
+      "mandatoryRefund": [
+        "paragraph_9076"
+      ],
+      "repeatedLabelDistinct": [
+        "art5_3_13",
+        "paragraph_5793"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "CL": {
+    "module": "Lean4Terms.Analysis.ByteDance.TraeLiteAgreement",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "associationIsNotTheDate": [
+        "paragraph_1368"
+      ],
+      "associationConsequences": [
+        "paragraph_1368"
+      ],
+      "storageIsNotSubscription": [
+        "paragraph_469",
+        "paragraph_1545"
+      ],
+      "alternateCredential": [
+        "art4_1",
+        "art4_3"
+      ],
+      "reviewScope": [
+        "art5_2_24"
+      ],
+      "eachCategory": [
+        "art5_6",
+        "art5_6_1",
+        "art5_6_2",
+        "art5_6_3",
+        "art5_6_4"
+      ],
+      "missedOperation": [
+        "art5_6",
+        "art16_3"
+      ],
+      "silentTrace": [
+        "art5_6"
+      ],
+      "eventAloneInsufficient": [
+        "art5_6"
+      ],
+      "attributionIsNotConfirmation": [
+        "art5_6",
+        "paragraph_8024",
+        "art12_4_3"
+      ],
+      "distinctMarkingStages": [
+        "art5_9",
+        "art5_10"
+      ],
+      "intermediateAndAutomatic": [
+        "art5_12",
+        "art16_4"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}

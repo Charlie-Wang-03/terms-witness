@@ -306,5 +306,9 @@
   "USDS/TikTok/US/Terms/Updated20260715H1cccb5d1": {
     "alias": "TK",
     "version_id": "tiktok-terms-us-1cccb5d19c16b4bf"
+  },
+  "ByteDance/Hongguo/CN/UserAgreement/Effective20260813H5a39740a": {
+    "version_id": "hongguo-cn-5a39740aa90fb4a0",
+    "alias": "HG"
   }
 }

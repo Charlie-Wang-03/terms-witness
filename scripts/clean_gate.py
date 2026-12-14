@@ -40,6 +40,7 @@ def main():
         ("verify", ["uv", "run", "--frozen", "--offline", "lean4terms", "verify", "--all"]),
         ("china_research", ["uv", "run", "--frozen", "--offline", "python", "research/china-platforms/check.py"]),
         ("studies", ["uv", "run", "--frozen", "--offline", "python", "research/studies/check.py"]),
+        ("articles", ["uv", "run", "--frozen", "--offline", "python", "research/articles/check.py"]),
         ("analyze", ["uv", "run", "--frozen", "--offline", "lean4terms", "analyze", "--check"]),
         ("report_build", ["uv", "run", "--frozen", "--offline", "lean4terms", "report", "build"]),
         ("report_check", ["uv", "run", "--frozen", "--offline", "lean4terms", "report", "build", "--check"]),

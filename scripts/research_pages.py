@@ -5,6 +5,7 @@ import re
 from lean4terms import reading, studies
 from lean4terms.site import ROOT, REPO_URL, LOCALES, link, route, h, page, safe_url
 from lean4terms.studies import require
+from scripts import longform
 
 
 PRODUCTS = {c["slug"]: (c["zh-CN"]["name"], c["en"]["name"]) for c in reading.COMPANIES}
@@ -179,6 +180,14 @@ class Reader:
             for path, info in studies.load(ROOT / f"research/{trial}/sources.json").items():
                 product = path.split("/")[1] if path.startswith("Meta/") else path.split("/")[0]
                 items.append((s(*PRODUCTS[product]), info["url"], info["version"]))
+        elif self.lang == "zh-CN":
+            sources = {"discovery": ("B", "D"), "agreements": ("F", "B", "D"),
+                       "semantics": ("H", "MI", "D")}
+            reader = reading.Reader(self.lang, [])
+            for alias in sources.get(key, ()):
+                version = reader.versions[alias]
+                items.append((reading.source_name(self.lang, version), version["official_url"],
+                              "留存 " + version["observed_at"][:10]))
         if not items:
             return ""
         links = "".join(f'<li><a href="{safe_url(url)}">{h(label)} ↗</a> <code>{h(version)}</code></li>'
@@ -195,13 +204,17 @@ class Reader:
             extras = "".join(f'<a href="{REPO}research/inventory/{urlpart}.md">{label} ↗</a>'
                               for urlpart,label in [("agreements",s("豆包与抖音","Doubao and Douyin")),
                                                     ("editing-cloud",s("剪映与火山引擎","Jianying and Volcengine"))])
+        if self.lang == "zh-CN":
+            article = longform.research_text(key)
+        else:
+            article = (f'<section><h2>Inference</h2><p>{h(data["claim"])}</p>'
+                       f'<h2>Change a premise</h2><p>{h(data["control"])}</p></section>')
         body = f"""<article class="paper">
           <header><a href="../research.html">← {s("研究目录","All studies")}</a>
           <p class="overline">{h(data['tag'])}　/　{s("待独立语义复核","Awaiting independent review")}</p>
           <h1>{h(title)}</h1><p class="standfirst">{h(data['summary'])}</p>
           <p class="kicker">{self.labels(row)}</p></header>
-          <section><h2>{s("推导","Inference")}</h2><p>{h(data['claim'])}</p>
-          <h2>{s("改变条件","Change a premise")}</h2><p>{h(data['control'])}</p></section>
+          {article}
           {self.replay() if key == "repair" else ""}
           <section><h2>{s("核查依据","Trace the evidence")}</h2>
           <p>{s("结论限于所列版本和解释，不能认定实际违法或已有可利用漏洞。","Results concern the modeled editions and readings only. They establish no violation or confirmed vulnerability.")}</p>
@@ -228,6 +241,11 @@ class Reader:
 
     def adapt(self, name, body):
         path, s = route(self.lang, name), self.say
+        if self.lang == "zh-CN" and name in longform.PAGES:
+            entries = [row for row in self.entries if name.removeprefix("companies/").removesuffix(".html") in row["products"]]
+            related = (f'<details><summary>相关形式化研究</summary>{self.listing(path, entries)}</details>'
+                       if entries else "")
+            return longform.render(name, body, related)
         if name == "index.html":
             return self.home(body)
         if name in {"reports.html","companies.html","contribute.html","review.html","progress.html",
@@ -274,6 +292,8 @@ class Reader:
 
 def render(pages, entries, counts, results, audit):
     pages["assets/style.css"] += "\n" + (ROOT / "web/research.css").read_text(encoding="utf-8")
+    pages["assets/style.css"] += "\n" + (ROOT / "web/longform.css").read_text(encoding="utf-8")
+    pages["assets/app.js"] += "\n" + (ROOT / "web/longform.js").read_text(encoding="utf-8")
     for lang in LOCALES:
         reader = Reader(lang, entries, counts, results, audit)
         for key in list(pages):

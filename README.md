@@ -7,7 +7,7 @@
 <!-- research:begin -->
 ## 研究目录 · Research
 
-版本目录收录 77 份文档版本，独立 Lean 协议登记 8 份。公众读本的 7 个专题选用 34 份文档中的 283 条规则解读，含 62 项分析，其中 45 项已有模型。
+版本目录收录 78 份文档版本，独立 Lean 协议登记 14 份。公众读本的 7 个专题选用 34 份文档中的 283 条规则解读，含 62 项分析，其中 45 项已有模型。
 
 两轮盲测的样本独立登记。文档、规则、已建模问题和定理分别计数，不能相加计算覆盖率。
 
@@ -22,10 +22,21 @@
 目录与统计由 [发布脚本](scripts/publish_site.py) 生成。维护入口见[资料索引](docs/sources.md)。
 <!-- research:end -->
 
+### [中文研究网站](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · [English edition](https://charlie-wang-03.github.io/terms-witness/)
+
+从[重要发现](https://charlie-wang-03.github.io/terms-witness/zh-CN/discoveries.html)查找反例，或按企业与专题阅读同一份原稿。新增长文提供英文摘要，完整证据与推导见中文正文。形式证明依赖对具体版本的解释，尚待独立语义复核。
+
+[火山引擎后付费与账号注销](research/articles/account-cutoff/report.md) · [剪映付费素材](research/articles/commercial-assets/report.md) · [微软、淘宝与抖音的通知条款](research/articles/notice-opportunity/report.md)
+
+### 字节跳动企业研究
+
+[企业综合报告 · 九款产品的协议体系](research/inventory/combined-remedies.md)　｜　[三篇企业专项报告与证据索引](research/inventory/README.md#字节跳动企业研究)
+
 ### 从版本进入证明
 
 | 研究材料 | 复现入口 |
 | --- | --- |
+| [九款产品的主协议研究与逐段索引](research/inventory/mainland-agreements.md) | `uv run lean4terms agreement Xigua --clause 4.3` |
 | [豆包与抖音](research/inventory/agreements.md) | `uv run lean4terms agreement Douyin --clause 3.12` |
 | [剪映与火山引擎](research/inventory/editing-cloud.md) | `uv run lean4terms discover --cohort transfer` |
 | [例外、账目、期限与授权链](research/studies/derivation.md) | `uv run lean4terms discover --derive` |
@@ -75,6 +86,8 @@ The reader reports and formal research are separate from the original registry. 
 The US cases examine a free-trial deadline, an inactivity exception for an active subscription and competing readings of a voluntary-closure deadline. The China cases examine Taobao account recovery, WeChat device licensing and the scope of Douyin's grant for nonpublic posts. These **research drafts** await independent review of the interpretation. They establish no company violation.
 
 ## Reproduce the public check
+
+Use a Git checkout with history through `90caaf1`. The [repair replay](research/repair/README.md) verifies the original engine against that commit offline, then rebuilds its proofs with the current modules.
 
 Install Python 3.12, [uv](https://docs.astral.sh/uv/), and [Lean 4.36.0](https://lean-lang.org/). From a clean checkout:
 

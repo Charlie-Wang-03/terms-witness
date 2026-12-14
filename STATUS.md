@@ -2,6 +2,12 @@
 
 Updated 2026-12-14. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Research edition
+
+The [research website](https://charlie-wang-03.github.io/terms-witness/zh-CN/) now connects company studies, comparisons and individual findings to the same manuscripts. The [ByteDance index](research/inventory/mainland-agreements.md) distinguishes agreement coverage from properties tested across products. [Additional studies](research/articles/README.md) test commercial permissions, notice and billing. English summaries lead to Chinese reports and evidence.
+
+Results are conditional on the selected editions and interpretations. Independent semantic review is pending. Publication of a draft does not establish a legal violation or confirm that a proposed revision has been adopted.
+
 ## Publication of the bilingual research edition (2026-12-14)
 
 Authorized to push main and deploy the public edition built from 80ef128. At the pre-push check, main was the only branch and one commit ahead of a400f3e. Reviewed all 48 reachable commits, 1,181 file objects, the 30 changed paths, ignored and untracked material, third-party notices and all 111 public files. The matches against retained texts were existing URLs and short excerpts. No complete captures, private plans or credentials were identified for upload. Approval covers publication of research drafts only. The separate repository settings proposals remain unapplied.

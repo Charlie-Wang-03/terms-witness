@@ -63,15 +63,15 @@
 
 | 编号与来源 | 版本 | Lean 入口 | 正文单元 | 有规则 | 展开记录 | 专项触达 |
 |---|---|---|---:|---:|---:|---:|
-| [U · 剪映用户协议](https://lv.ulikecam.com/clause/agreement/pro) | 更新 2025-08-29 | [模型](../../Lean4Terms/Corporations/ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/Agreement.lean) | 154 | 144 | 701 | 6 |
+| [U · 剪映用户协议](https://lv.ulikecam.com/clause/agreement/pro) | 更新 2025-08-29 | [模型](../../Lean4Terms/Corporations/ByteDance/Jianying/CN/UserAgreement/Updated20250829H5fe246ae/Agreement.lean) | 154 | 144 | 701 | 53 |
 | [H · 剪映素材许可](https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html) | 更新 2025-08-21 | [模型](../../Lean4Terms/Corporations/ByteDance/Jianying/CN/AssetLicense/Updated20250821Hf33f7ffa/Agreement.lean) | 107 | 89 | 229 | 6 |
 | [F · 剪映会员及云盘包](https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/f445affd-403f-4ddd-8f86-b7e29f5c6523.html) | 生效 2026-09-09 | [模型](../../Lean4Terms/Corporations/ByteDance/Jianying/CN/Membership/Effective20260909Hf0025edc/Agreement.lean) | 176 | 146 | 386 | 12 |
-| [VT · 火山引擎服务条款](https://docs.volcengine.com/docs/legal-agreements/volcano-engine-termsof-service?lang=zh) | 生效 2026-12-03 | [模型](../../Lean4Terms/Corporations/ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/Agreement.lean) | 136 | 124 | 340 | 6 |
-| [VP · 火山引擎产品和服务](https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement?lang=zh) | 生效 2026-12-03 | [模型](../../Lean4Terms/Corporations/ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/Agreement.lean) | 117 | 111 | 323 | 6 |
+| [VT · 火山引擎服务条款](https://docs.volcengine.com/docs/legal-agreements/volcano-engine-termsof-service?lang=zh) | 生效 2026-12-03 | [模型](../../Lean4Terms/Corporations/ByteDance/Volcengine/CN/Terms/Effective20261203Ha1335441/Agreement.lean) | 136 | 124 | 340 | 77 |
+| [VP · 火山引擎产品和服务](https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement?lang=zh) | 生效 2026-12-03 | [模型](../../Lean4Terms/Corporations/ByteDance/Volcengine/CN/ProductsAndServices/Effective20261203He3912308/Agreement.lean) | 117 | 111 | 323 | 32 |
 | [VE · 火山引擎账号注销](https://docs.volcengine.com/docs/legal-agreements/volcano-engine-account-cancellation-agreement?lang=zh) | 更新 2022-11-15 | [模型](../../Lean4Terms/Corporations/ByteDance/Volcengine/CN/AccountCancellation/Updated20221115Hf6167630/Agreement.lean) | 41 | 37 | 79 | 9 |
-| 合计 | | | 731 | 651 | 2,058 | 45 |
+| 合计 | | | 731 | 651 | 2,058 | 189 |
 
-80 个单元按题名、定义、引导、表格分类或历史索引等保留说明。展开记录包括可能性、建议、规范效果、行为方式和多种解释。每条均有可检查的抽象触发见证，专项触达只计[独立性质](agreements.json)及[组合性质](combinations.json)实际引用的正文。没有逐项证实原文的所有法律含义，定义中的限定、开放列举和当前未绑定的页面规则仍需核读。
+80 个单元按题名、定义、引导、表格分类或历史索引等保留说明。展开记录包括可能性、建议、规范效果、行为方式和多种解释。每条均有可检查的抽象触发见证，[专项触达](mainland-agreements.md#组合证明怎样计数)只计[独立性质](agreements.json)及[组合性质](combinations.json)实际引用的正文。没有逐项证实原文的所有法律含义，定义中的限定、开放列举和当前未绑定的页面规则仍需核读。
 
 ## 怎样检验发现能力
 

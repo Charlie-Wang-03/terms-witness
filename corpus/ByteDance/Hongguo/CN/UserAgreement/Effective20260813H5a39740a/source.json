@@ -1,0 +1,21 @@
+{
+  "id": "hongguo-cn-5a39740aa90fb4a0",
+  "agreement_id": "hongguo-cn",
+  "official_url": "https://web.qznovel.com/wap-hongguo/dr-agreement-v2-ad.html",
+  "retrieval_url": "https://reading.snssdk.com/sdk/generic-copywriting/invoke/getRecordDetail?id=6763e6f5db2a990038bf4519&version=",
+  "observed_at": "2026-12-14T10:23:39.457483+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-08-13",
+  "last_updated_on": "2026-08-06",
+  "date_evidence": "First two document blocks give the update and effective dates. No publication date stated.",
+  "raw_sha256": "5a39740aa90fb4a0bd3b2b47234f5867fbb909bb204a08358d2a0d1a518d8ccb",
+  "normalized_sha256": "ce2f99342e0e15eac7d1da0b651ad396b1a60c6fc72fcc54f8ba5783dfa781e7",
+  "raw_bytes": 68317,
+  "normalized_bytes": 44520,
+  "normalizer": "hongguo_document_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement",
+  "capture_note": "Consumer agreement linked in the login dialog at https://hongguoduanju.com/. Public document payload selected by the agreement page for a mainland browser. The raw JSON and the page assets remain local."
+}

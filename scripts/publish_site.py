@@ -10,6 +10,7 @@ from lean4terms import reading, site, studies
 from lean4terms.studies import require
 from research.repair import verify
 import research_pages
+from scripts import journal
 
 START = "<!-- research:begin -->"
 END = "<!-- research:end -->"
@@ -92,6 +93,7 @@ def main():
     # Build from the generator in memory. Never take HTML or logs from a previous run.
     results, audit = verify.main([])
     pages = research_pages.render(site.outputs(), entries, counts, results, audit)
+    pages = journal.render(pages)
     publish(pages, ROOT / "public", args.check)
     print("Pages edition", len(pages), "files", counts)
 

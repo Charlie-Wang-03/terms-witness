@@ -1,9 +1,12 @@
 """Offline cross-agreement patch synthesis, counterexamples and kernel audit."""
 import argparse
+import io
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tarfile
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "inference"), str(HERE.parents[1] / "src")]
@@ -12,6 +15,49 @@ from run import trial
 from lean4terms import agreements, analyzers, studies
 from lean4terms.corpus import ROOT, digest, extract
 from lean4terms.studies import require
+
+
+def historical_engine(log):
+    """Verify the two original seals without treating today's contracts as trial inputs.
+
+    Read Git blobs in memory only. Never extract files or execute code from history.
+    The repair proofs below still build against today's actual agreement modules.
+    """
+    lock = studies.load(run.OLD / "lock.json")
+    transfer = studies.load(run.NEW / "engine.json")
+    commit = lock["commit"]
+    require(re.fullmatch("[0-9a-f]{40}", commit), "Invalid holdout commit")
+    require(digest((run.OLD / "protocol.md").read_bytes()) == lock["protocol"]
+            and digest((run.NEW / "protocol.md").read_bytes()) == transfer["protocol"],
+            "Trial protocol drift")
+    paths = [*run.HERE.glob("*.py"), run.HERE / "Evidence.lean", run.HERE / "calibration.json",
+             *run.OLD.glob("*.py"), run.OLD / "lock.json", run.OLD / "first.json"]
+    engine = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in paths}
+    require(engine == transfer["engine"], "Transfer engine drift")
+    args = ["git", "--no-replace-objects", "archive", "--format=tar", commit,
+            "Lean4Terms.lean", "Lean4Terms", "src/lean4terms", "lakefile.toml", "lean-toolchain", "uv.lock"]
+    result = subprocess.run(args, cwd=ROOT, capture_output=True)
+    require(result.returncode == 0, "Frozen engine history required at " + commit)
+    with tarfile.open(fileobj=io.BytesIO(result.stdout), mode="r:") as archive:
+        files = {entry.name: digest(archive.extractfile(entry).read())
+                 for entry in archive if entry.isfile()}
+    require(files == lock["files"], "Historical engine drift")
+    # Keep drift detection for the live replay too. Only registered contract and
+    # proof modules may be added. Changes to an existing file need a separate pin.
+    current = {p: digest((ROOT / p).read_bytes()) for p in files}
+    changed = {p: h for p, h in current.items() if h != files[p]}
+    require(changed == studies.load(HERE / "replay.json")["changes"], "Replay input drift")
+    roots = list(agreements.COMBINATIONS) + [r["module"] for r in agreements.REGISTRY.values()]
+    registered = {studies.module_path(m).relative_to(ROOT).as_posix()
+                  for root in roots for m in studies.sources(root)
+                  if m.startswith(("Lean4Terms.Corporations.", "Lean4Terms.Analysis."))}
+    added = {p.relative_to(ROOT).as_posix() for directory, ext in
+             [("src/lean4terms", "*.py"), ("Lean4Terms", "*.lean")]
+             for p in (ROOT / directory).rglob(ext)} - files.keys()
+    require(added <= registered, "Unregistered engine extension")
+    log["baseline"] = dict(commit=commit, command=args, verified=len(files), changed=changed,
+                           additions={p: digest((ROOT / p).read_bytes()) for p in sorted(added)})
+    return engine
 
 
 def check_inputs(spec, full):
@@ -122,9 +168,9 @@ def main(argv=None):
     log = dict(start=start.isoformat(), python=sys.version, cwd=str(Path.cwd()), argv=sys.argv,
                full_source=args.full_source, calls={}, inputs={}, exit_code=1)
     try:
-        for path in [HERE / "sources.json", Path(__file__), ROOT / "lean-toolchain"]:
+        for path in [HERE / "sources.json", HERE / "replay.json", Path(__file__), ROOT / "lean-toolchain"]:
             log["inputs"][path.name] = digest(path.read_bytes())
-        log["engine"] = run.check_seal()["engine"]
+        log["engine"] = historical_engine(log)
         spec = studies.load(HERE / "sources.json")
         log["bindings"] = check_inputs(spec, args.full_source)
         modules, source, proofs = bundle(spec, log)
@@ -142,6 +188,8 @@ def main(argv=None):
         results = json.loads(line, object_pairs_hook=studies.unique)
         check_results(results, spec)
         log["result_sha256"] = trial.save(folder / "results.json", results)
+        require(log["result_sha256"] == studies.load(HERE / "replay.json")["result_sha256"],
+                "Repair result differs from the original run")
         print(len(proofs), "theorems,", len(log["bindings"]), "spans")
         for name, r in results.items():
             print(name, len(r["samples"]), "controls,", len(r["candidates"]), "guards,", r["retained"])

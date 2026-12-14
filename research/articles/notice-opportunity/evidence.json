@@ -1,0 +1,231 @@
+{
+  "sources": {
+    "M": {
+      "official_url": "https://www.microsoft.com/en-us/servicesagreement",
+      "observed_at": "2026-12-11T14:48:03+08:00",
+      "published_on": "2026-07-30",
+      "last_updated_on": null,
+      "effective_on": "2026-09-30",
+      "raw_sha256": "87c0e478edb2583b3b35bbff184648493c5a3b2a3127a0b00fdea93dc291bda8",
+      "normalized_sha256": "b3e105e60cf387c3a0d7d1a5c74f02b6245f2bfc3f2e107f4ca661d8df669690",
+      "version": "microsoft-msa-us-87c0e478edb2583b",
+      "spans": {
+        "M19": "f1c26c508c4e703e8e494f6d3d91dc28b4261944e2f4462edac5ceaf415b3289",
+        "M20": "602ab5de9955008ab5b045c9cdce33c27b741fc2548a72c2644e1df377b9682e",
+        "M21": "cf2077ba9ce8f89537661883fad1fef85fd41eabe91483840eb1951c6184e7de",
+        "M22": "3167b6d971ce8961fab22f8b1bfdf100cb8ec6085f00321e442f6ceb191cfe44",
+        "M23": "be311627b8ccb59a47fce55f6c0113ef72577ce295d0698384586881b9aa03eb"
+      },
+      "context": {
+        "67669": {
+          "article": "14.k.ii",
+          "sha256": "0db409eb6a3cc6515172ed6d73371693dde23e93c1f96f68d412de550b31cf7e"
+        }
+      }
+    },
+    "D": {
+      "official_url": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448",
+      "observed_at": "2026-12-11T14:37:08.170982+00:00",
+      "published_on": null,
+      "last_updated_on": "2026-02-13",
+      "effective_on": "2026-02-20",
+      "raw_sha256": "12e8d0a130a2dae1d6f52c9bc18c4ea572ae1366c21b083936310b780b9cf2c7",
+      "normalized_sha256": "c74c25b5e99e476e8a0030678f00ec5c5516927acb409aca87829564b8a24c29",
+      "version": "douyin-cn-12e8d0a130a2dae1",
+      "spans": {
+        "D13": "2848f0bdbd4ce9f5f564627b321a02ea370a57c7ddf7af6d0c56a3b0e77d3bfb",
+        "D14": "2848f0bdbd4ce9f5f564627b321a02ea370a57c7ddf7af6d0c56a3b0e77d3bfb",
+        "D15": "2848f0bdbd4ce9f5f564627b321a02ea370a57c7ddf7af6d0c56a3b0e77d3bfb",
+        "D16": "2848f0bdbd4ce9f5f564627b321a02ea370a57c7ddf7af6d0c56a3b0e77d3bfb",
+        "D18": "306e6aa05d98b2c2f47780a0adc936fee96224b65251ac8d2bbb53911e137f32",
+        "D27": "f6b63d168c18b9153fbf30037f01871ef976103060cd9376a56ce74d2920952c"
+      }
+    },
+    "T": {
+      "official_url": "https://terms.alicdn.com/legal-agreement/terms/TD/TD201609301342_19559.html",
+      "observed_at": "2026-12-11T14:35:45.717568+00:00",
+      "published_on": null,
+      "last_updated_on": null,
+      "effective_on": "2025-09-02",
+      "raw_sha256": "a381792eb5d0cab2b1ef9529d9163ba915dc2943cae2b31b47bd97dccb74fbab",
+      "normalized_sha256": "5d09d4d122e259e64512e13d431deaf4c562c6e9b9528f80f8561bab34756e13",
+      "version": "taobao-cn-a381792eb5d0cab2",
+      "spans": {
+        "T05": "8e4a5f6438c2bbed93f9225f570a12302994c1d2fd1b190f4cd832c9cb11b8fd",
+        "T06": "8e4a5f6438c2bbed93f9225f570a12302994c1d2fd1b190f4cd832c9cb11b8fd",
+        "T19": "4af9f6af0e4a25f68757cc1dfa701885f1d7e8b98f2c8a0988773b9a1ca3ff98",
+        "T20": "d7d0e6f2116d9716d5fcb1d666c578e0c8fe9cad9bde2fad1d39b65d3e304707",
+        "T23": "b414dbab99499c6041a8618f43a307eaa6faa1f9a29005e35a2399ace51de7cd"
+      },
+      "context": {
+        "2921": {
+          "article": "3.3.1",
+          "sha256": "9f0ef1ce3ac34e767edc2eb8216cc8221fdee836ac8579cdbe0b6fe3ce27dfa8"
+        },
+        "11969": {
+          "article": "9.2",
+          "sha256": "59d204e3f79d3a3c9aa1916ce6a3cdcdc52c39270aace7a1e9155935c20e4cac"
+        }
+      }
+    }
+  },
+  "theorems": {
+    "NoticeOpportunity.alignedPair": [],
+    "NoticeOpportunity.alternate": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.answerOnly": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.boundImpliesExact": [],
+    "NoticeOpportunity.breakCount": [],
+    "NoticeOpportunity.channelExamples": [
+      "T05",
+      "T06",
+      "T19",
+      "T20",
+      "T23"
+    ],
+    "NoticeOpportunity.channelPolicy": [
+      "T05",
+      "T06",
+      "T19",
+      "T20",
+      "T23"
+    ],
+    "NoticeOpportunity.conservative": [],
+    "NoticeOpportunity.contrast": [],
+    "NoticeOpportunity.driveExamples": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.driveGap": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.driveMap": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.enough": [],
+    "NoticeOpportunity.fromDispatch": [],
+    "NoticeOpportunity.frontLoss": [],
+    "NoticeOpportunity.idleGuard": [
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D18",
+      "D27"
+    ],
+    "NoticeOpportunity.idleMap": [
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D18",
+      "D27"
+    ],
+    "NoticeOpportunity.indistinguishable": [],
+    "NoticeOpportunity.lateReceipt": [],
+    "NoticeOpportunity.mailContrast": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.pathChoice": [],
+    "NoticeOpportunity.policyIff": [],
+    "NoticeOpportunity.protects": [],
+    "NoticeOpportunity.proxyOnly": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.recoveredGap": [
+      "T05",
+      "T06",
+      "T19",
+      "T20",
+      "T23"
+    ],
+    "NoticeOpportunity.restartCost": [],
+    "NoticeOpportunity.resumableThreshold": [],
+    "NoticeOpportunity.sameTotals": [],
+    "NoticeOpportunity.sharedFailure": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D18",
+      "D27"
+    ],
+    "NoticeOpportunity.sharedRepair": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D18",
+      "D27"
+    ],
+    "NoticeOpportunity.threshold": [],
+    "NoticeOpportunity.tooShort": [],
+    "NoticeOpportunity.twoGrounds": [
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23"
+    ],
+    "NoticeOpportunity.unboundedDelay": [],
+    "NoticeOpportunity.unitsBound": [],
+    "NoticeOpportunity.unitsCap": [],
+    "NoticeOpportunity.unitsErase": [],
+    "NoticeOpportunity.waitAlone": [
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D18",
+      "D27"
+    ],
+    "NoticeOpportunity.waitMap": [
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D18",
+      "D27"
+    ]
+  }
+}

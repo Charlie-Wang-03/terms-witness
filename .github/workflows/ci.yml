@@ -13,7 +13,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-          fetch-depth: 2
+          # The repair replay verifies the original holdout engine at its pinned commit.
+          fetch-depth: 0
       - name: Screen proposed files with the base branch checker
         if: github.event_name == 'pull_request'
         env:

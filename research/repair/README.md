@@ -55,7 +55,9 @@
 
 网站用同一核验器读取本次计算的输出。按[发布指南](../../docs/sources.md)生成后，打开 `public/zh-CN/research/repair.html` 可切换实例、对照不同修改。
 
-从仓库根目录使用锁定环境运行。
+从仓库根目录使用锁定环境运行。Git 历史须包含首轮引擎提交 `90caaf1`。普通完整克隆即可离线核对。
+
+首轮 [251 个文件的指纹](../holdout/lock.json)逐项对照该提交的 Git 内容，第二轮仍按[原封存记录](../transfer/engine.json)核对程序与方案。当前工作区的改动单独记在[复算记录](replay.json)。新增企业模型与分析模块必须能从协议登记追溯。修订研究在当前模块上重新编译，结果摘要须与扩展前一致。这里核对的是实验封存材料，两轮实验本身的重放入口见[首轮](../holdout/reproduce.md)与[第二轮](../transfer/reproduce.md)。
 
 ```sh
 uv run --frozen python research/repair/verify.py

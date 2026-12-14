@@ -8,7 +8,7 @@
 
 ## 离线复现
 
-根目录执行，使用锁定的 Python 3.12 与 Lean 4.36.0。首次准备依赖运行 `uv sync --frozen`。验证本轮无需网络或协议全文。
+在保留两轮封存程序和引擎的版本 `ed0b1ee` 根目录执行，使用锁定的 Python 3.12 与 Lean 4.36.0。首次准备依赖运行 `uv sync --frozen`。验证本轮无需网络或协议全文。后续扩充了协议和词典的开发版不满足原实验的封存条件。
 
 ```sh
 uv run --frozen --offline python -m unittest discover -s research/inference/tests -v

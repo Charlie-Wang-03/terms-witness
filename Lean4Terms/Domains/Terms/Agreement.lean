@@ -13,11 +13,13 @@ inductive Force where
   deriving BEq, Repr
 
 inductive Way where
-  | direct | allow | authorize | assist | make | copy | publish | distribute | resistSpread
+  | direct | allow | authorize | assist | make | copy | publish | distribute | resistSpread | erase
   deriving BEq, Repr
 
 inductive Reading where
   | common | separateIdle | jointIdle | posted | uploaded | independentBans | purposeLimited
+  | eitherLicense
+  | reviewFirstOnly | reviewAppliesToBoth
   deriving BEq, Repr
 
 /-- A valuation describes one transaction and object, not all users or all works. -/
@@ -60,6 +62,27 @@ def observe (positive negative : List Fact) : Evidence := fun f ↦
 def Gate.exampleState (g : Gate) : Evidence :=
   let choice := (g.alternatives.filter fun f ↦ !g.excluded.contains f).take 1
   observe (g.required ++ choice) g.excluded
+
+/-- Each occurrence carries its polarity. An exception blocks applicability. -/
+def Gate.inputs (g : Gate) : List (Fact × Bool) :=
+  (g.required ++ g.alternatives).map (·, true) ++ g.excluded.map (·, false)
+
+/-- Hold all other observations fixed. When testing one disjunct, explicitly
+    rule out the others. This is a local sensitivity test, not a claim that
+    every valuation can arise in a particular product or under applicable law. -/
+def Gate.isolate (g : Gate) (key : Fact) (value : Truth) : Evidence := fun f ↦
+  if f == key then value
+  else if g.alternatives.contains key && g.alternatives.contains f then .no
+  else g.exampleState f
+
+def Gate.response (g : Gate) (input : Fact × Bool) (value : Truth) : Prop :=
+  g.eval (g.isolate input.1 value) = if input.2 then value else invert value
+
+instance (g : Gate) (input : Fact × Bool) (value : Truth) :
+    Decidable (g.response input value) := by unfold Gate.response; infer_instance
+
+def Gate.sensitive (g : Gate) : Bool :=
+  g.inputs.all fun i ↦ [Truth.yes, .no, .unknown].all fun v ↦ decide (g.response i v)
 
 structure Rule where
   actor : Party

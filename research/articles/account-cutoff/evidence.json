@@ -1,0 +1,355 @@
+{
+  "sources": {
+    "VP": {
+      "official_url": "https://docs.volcengine.com/docs/legal-agreements/products-and-services-agreement?lang=zh",
+      "observed_at": "2026-12-13T16:40:41.6184447+08:00",
+      "published_on": "2026-11-27",
+      "last_updated_on": "2026-11-27",
+      "effective_on": "2026-12-03",
+      "raw_sha256": "e3912308f8722e7a8590fe45ad607dadd731587f8b9bf723c987a55ecd7f7511",
+      "normalized_sha256": "58ba6385df8d3dc6c2118662a85d63217041a3a8f33fd1463abd3cf259c367a5",
+      "version": "volcengine-products-and-services-cn-e3912308f8722e7a",
+      "spans": {
+        "VP@817": "648a3b04baf012598af47cd708a4c39d08cdac7b17457a441f590242909369b7",
+        "VP@1945": "93e765716c40026dda9b5b5e8e4840cd580501cb9cd48e70a51abf286a0b6423",
+        "VP@2085": "457f1da93e7d66db9f229ad6e6083962baa6075ed3f5e2aa816fb1c909b4edee",
+        "VP@2809": "c1ae9ced39bd625206977e087797d350277536772496f16a0adf7a35a77266b6",
+        "VP@3001": "014348702cddf8367eea69d736f5661f46bebd6d5ea70224ccaf8911390c8e2a",
+        "VP@3155": "e43d9c77addcb450e502f4bd58b1a229ae1f37a1d867e5e3f17e72003641414e",
+        "VP@3326": "970fb006954f20b875afe135c7fd242d62ee87bf36ef787a074fcc56ab0ca749",
+        "VP@4403": "55823db91c8d4ab66d92d55e19a956446370d881b76dc90ad376008fdb0b0f42"
+      }
+    },
+    "VE": {
+      "official_url": "https://docs.volcengine.com/docs/legal-agreements/volcano-engine-account-cancellation-agreement?lang=zh",
+      "observed_at": "2026-12-13T15:41:56.7737654+08:00",
+      "published_on": null,
+      "last_updated_on": "2022-11-15",
+      "effective_on": null,
+      "raw_sha256": "f6167630e8d8d45574d649a687e28046d67039e80f709adcc2ba7c2135be7ecc",
+      "normalized_sha256": "b4558375967f61fd09e3d5f0fb6e8e602e34eea94da03acab637061610821834",
+      "version": "volcengine-close-cn-f6167630e8d8d455",
+      "spans": {
+        "VE@803": "5ad77ec4aa3aa960915098e73e28a91206e10f39569f9bfece6a08bb9ac63242",
+        "VE@1425": "435cb9818969d2380d1242ad28d1865bd51997e56e4df5b69bbdaedd9388c246",
+        "VE@1514": "c1d907e4dcbb8bf6a003143cb064e0098623c2d1a401d80c9e7e27829bd63055",
+        "VE@1571": "0da7aaa3965b7733e879c85d97781485579946d4ada71178937417acfd530751",
+        "VE@1610": "efad644af7a40a01f4ed23fba93321f8c47e3aea20d5bc5202e1cc86a50de176",
+        "VE@1800": "54f91808a231aa600bdf32056d3661f1384cf324224cf50201df5ba93e67102b",
+        "VE@2107": "a70d792ffc77136564348c0b012d54afe0d7c805150922213c493a32e3b15c9e",
+        "VE@2259": "ff7742f144c1021313b6659d7c5b39a82c45acb19b0827b1307795ed83150167",
+        "VE@2322": "b6a607d80026e36e154a0eab5e436ba1b4ad1e6dcd9b469cf663877b5b762b86",
+        "VE@2560": "66a5508995b32ac86d126dc77595ed22ac3a25a0a0c29762868709d9f47d805d"
+      }
+    },
+    "VB": {
+      "official_url": "https://docs.volcengine.com/docs/billing-center/account-description?lang=zh",
+      "observed_at": "2026-12-13T16:41:55.2250186+08:00",
+      "published_on": null,
+      "last_updated_on": "2025-02-08",
+      "effective_on": null,
+      "raw_sha256": "7fb067a70aee15ba4df82f0261865e9db97e84436318c8f0aaa650aec62a7475",
+      "normalized_sha256": "34700ec0808df3a07b54069f9627666fe503b431f5750f1f1839ae2f2bcf4cde",
+      "version": "volcengine-account-balance-cn-7fb067a70aee15ba",
+      "spans": {
+        "VB@2732": "f216cb55b30a9c6d641c7525a27a83b94b0fd127d8d26b7f1a7822c03694284a",
+        "VB@2760": "401c274532ea739f04d08b55cf4a13a83a60c243924be0d8c1ccbf66fd898bd9",
+        "VB@2777": "bde19d8b9a5d3fb73b7545ad719618664542e92e9ed45d26c6519b82eb06ddf7",
+        "VB@2795": "02cdeffe841e7d3fc18c69a143cdd8bb643562ab3b00817b880c858b39470a4e",
+        "VB@2823": "850d28a96360ba1eba2e4d6199455ebb9b7cefc4ea87b45f3d3e86fc8e530c17"
+      }
+    },
+    "VC": {
+      "official_url": "https://docs.volcengine.com/docs/account-related/account-cancellation-faq?lang=zh",
+      "observed_at": "2026-12-13T15:41:57.8595500+08:00",
+      "published_on": null,
+      "last_updated_on": "2026-07-13",
+      "effective_on": null,
+      "raw_sha256": "36a2fd472f2d7fffb62322c99b14f1e7a42714cc65876badbbd92fe8ea5dfe4a",
+      "normalized_sha256": "b9673f9ce603afd198ac752a149dc846ddfab5050fba21d24202d09c69deb59c",
+      "version": "volcengine-faq-cn-36a2fd472f2d7fff",
+      "spans": {
+        "VC@1214": "f43be833646031f33b2f3a22c6537a55266e755d4f87bcc8556273cb24027075",
+        "VC@1248": "0f4fd7d57cb1f466f4a759947a5adbb340a3d9277b6ec8125a24e7d9e10f485a",
+        "VC@1324": "b47a0a9e21963c230f44e10652e4da1a77c8313cc2b8ff47c9a66da49c719106",
+        "VC@1377": "e4a93e8e90a5b28c8ff6fcc54e1c5554617287f4fb3bbdb24c35b771e040ff36",
+        "VC@1439": "39750e820a7917e807e3c9462d23a21c9bd8b86f79a4d0c255a89cd23e5e3ef1",
+        "VC@1703": "d7f3a3b40438d3259fa1326fa08c4d440de61bbc44e4fcfc98c62de42e3bca85",
+        "VC@1722": "52816fdadd50f84b1f473aeacbe5a158e8c2c7c765188a941b208aa7ca74347d"
+      }
+    },
+    "VH": {
+      "official_url": "https://docs.volcengine.com/docs/account-related/account-cancellation?lang=zh",
+      "observed_at": "2026-12-13T16:40:42.4406402+08:00",
+      "published_on": null,
+      "last_updated_on": "2026-07-13",
+      "effective_on": null,
+      "raw_sha256": "88d0d1fc011031bfe82fc74414ae47cbef726d1d51fef55298da1caf025a9207",
+      "normalized_sha256": "a5be34243f33e88b196708047f602b4571b8a1759126854379835aee2d0e177e",
+      "version": "volcengine-closure-procedure-cn-88d0d1fc011031bf",
+      "spans": {
+        "VH@606": "3250227d5d4046de4205f068e578b90db114b3f35e0479be39a86d302d12dff7",
+        "VH@1412": "a24295ed3cb1bd8c3324f494b368841d291da2c1f17c73f202d076af4105938c",
+        "VH@1545": "396494fc720c464a49b0523b6022445c4c0e454b178097bf30bc3b267ea12401",
+        "VH@1871": "a93ead9ddfae089a8646b892c1010bf80790f4ad2484fe548b2f251bb2b79ce0",
+        "VH@2002": "81be702a1700006163b06f653e0139f6ae450ca3af67d270262214c4faa8a780",
+        "VH@2182": "4ce1f43f1576ffbc6b426039cd14b3ecf943b21b2d39fe36ad2a94e5b87487a8",
+        "VH@2276": "a12506d77a1f39d15a4934500e52785fe5bd3989cd2355ddad982e05bb0c5579",
+        "VH@2342": "a6dc254f99e1bcb489b45ece4978ce8faca12f2d8025e51b9e2d914125eb2b0d",
+        "VH@2411": "782378c1d95d9542420387bbd4424e5ccf62742e83a220150d44aa5b6c48bec3",
+        "VH@2840": "434328fae16f11532614f15832446af266e7af7963ef448ab90634731b5bac3b"
+      }
+    },
+    "VW": {
+      "official_url": "https://docs.volcengine.com/docs/billing-center/withdrawal-operation-guide-lines?lang=zh",
+      "observed_at": "2026-12-13T16:41:56.5825908+08:00",
+      "published_on": null,
+      "last_updated_on": "2024-05-11",
+      "effective_on": null,
+      "raw_sha256": "5c6febe8ae37a29abec72fc97789951525e3289cee791198117009f17e65a989",
+      "normalized_sha256": "8294cf6627a5f7858228016986c00d3c64cbe106471b8ea7a19f785f5b1d88e4",
+      "version": "volcengine-withdrawal-cn-5c6febe8ae37a29a",
+      "spans": {
+        "VW@2609": "b6f1b92300a72e48cee9fde04eb67597ff8dabcd8602b40191147eb702d1b68c",
+        "VW@2764": "cdc99411c68d5118679253a3827dff283908b34f589f2622aba6ab25c3275956"
+      }
+    },
+    "VG": {
+      "official_url": "https://docs.volcengine.com/docs/billing-center/funding-faq?lang=zh",
+      "observed_at": "2026-12-13T16:41:57.5012445+08:00",
+      "published_on": null,
+      "last_updated_on": "2026-10-29",
+      "effective_on": null,
+      "raw_sha256": "e5b871a24004de29865568105b4747c3377b49f56ff2b32242d5f26f4e000499",
+      "normalized_sha256": "915ba63fd388b7739345ba925683f9c7db5e93da6cb92010427edd26cda1dfea",
+      "version": "volcengine-funds-faq-cn-e5b871a24004de29",
+      "spans": {
+        "VG@7945": "825dac8b0adf02df95a8bafc11baf0d778f65cf8cb71bd2265d0d8687b236860",
+        "VG@8018": "e26161936795c94b3e4b29ca02fe686a039b1bbcb28e4acd6df51a3f059cef5f"
+      }
+    }
+  },
+  "theorems": {
+    "CutoffReceipt.reachable": [
+      "VP@2809",
+      "VP@3326",
+      "VP@4403",
+      "VB@2732",
+      "VB@2760",
+      "VB@2823"
+    ],
+    "CutoffReceipt.blind": [
+      "VP@2809",
+      "VP@3326",
+      "VP@4403",
+      "VB@2732",
+      "VB@2760",
+      "VB@2823"
+    ],
+    "CutoffReceipt.noDecision": [
+      "VP@2809",
+      "VP@3326",
+      "VP@4403",
+      "VB@2732",
+      "VB@2760",
+      "VB@2823"
+    ],
+    "CutoffReceipt.mustDefer": [
+      "VP@2809",
+      "VP@3326",
+      "VP@4403",
+      "VB@2732",
+      "VB@2760",
+      "VB@2823"
+    ],
+    "CutoffReceipt.separates": [
+      "VP@2809",
+      "VP@3326",
+      "VP@4403",
+      "VB@2732",
+      "VB@2760",
+      "VB@2823"
+    ],
+    "CutoffReceipt.extraField": [
+      "VP@2809",
+      "VP@3326",
+      "VP@4403",
+      "VB@2732",
+      "VB@2760",
+      "VB@2823"
+    ],
+    "CutoffReceipt.postedLater": [
+      "VP@2809",
+      "VP@3326",
+      "VP@4403",
+      "VB@2732",
+      "VB@2760",
+      "VB@2823"
+    ],
+    "CutoffReceipt.closingLaw": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.truthful": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.unknownPair": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.possible": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.maximal": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.stable": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.queueCount": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.paired": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.emptyNotPaid": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.stages": [
+      "VP@2809",
+      "VP@3326",
+      "VE@1610",
+      "VC@1377"
+    ],
+    "CutoffReceipt.hiddenExtension": [
+      "VP@3326",
+      "VC@1248",
+      "VC@1324",
+      "VC@1377",
+      "VH@1871",
+      "VH@2342"
+    ],
+    "CutoffReceipt.tight": [
+      "VP@3326",
+      "VC@1248",
+      "VC@1324",
+      "VC@1377",
+      "VH@1871",
+      "VH@2342"
+    ],
+    "CutoffReceipt.collectionDeadline": [
+      "VP@3326",
+      "VC@1248",
+      "VC@1324",
+      "VC@1377",
+      "VH@1871",
+      "VH@2342"
+    ],
+    "CutoffReceipt.postingDeadline": [
+      "VP@3326",
+      "VC@1248",
+      "VC@1324",
+      "VC@1377",
+      "VH@1871",
+      "VH@2342"
+    ],
+    "CutoffReceipt.queueDeadline": [
+      "VP@3326",
+      "VC@1248",
+      "VC@1324",
+      "VC@1377",
+      "VH@1871",
+      "VH@2342"
+    ],
+    "CutoffReceipt.noPrefixDecision": [
+      "VP@3326",
+      "VC@1248",
+      "VC@1324",
+      "VC@1377",
+      "VH@1871",
+      "VH@2342"
+    ],
+    "CutoffReceipt.coverage": [
+      "VE@1425",
+      "VH@1412",
+      "VH@2002",
+      "VH@2182",
+      "VH@2276"
+    ],
+    "CutoffReceipt.stale": [
+      "VE@1425",
+      "VH@1412",
+      "VH@2002",
+      "VH@2182",
+      "VH@2276"
+    ],
+    "CutoffReceipt.scopedSound": [
+      "VE@1425",
+      "VH@1412",
+      "VH@2002",
+      "VH@2182",
+      "VH@2276"
+    ],
+    "CutoffReceipt.bridge": [
+      "VP@3326",
+      "VE@1514",
+      "VE@1610",
+      "VE@2107",
+      "VE@2560",
+      "VG@8018",
+      "VW@2609",
+      "VC@1377",
+      "VC@1722",
+      "VH@2840"
+    ],
+    "CutoffReceipt.cloudInputs": [
+      "VP@3326",
+      "VE@1514",
+      "VE@1610",
+      "VE@2107",
+      "VE@2560",
+      "VG@8018",
+      "VW@2609",
+      "VC@1377",
+      "VC@1722",
+      "VH@2840"
+    ],
+    "CutoffReceipt.sameCleanStart": [
+      "VP@3326",
+      "VE@1514",
+      "VE@1610",
+      "VE@2107",
+      "VE@2560",
+      "VG@8018",
+      "VW@2609",
+      "VC@1377",
+      "VC@1722",
+      "VH@2840"
+    ]
+  }
+}

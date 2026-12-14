@@ -98,4 +98,13 @@ theorem disclosureWitness :
     art6_3_4.scope .userOrThird .permission .«向第三人提供数据»
       (disclosureFacts true false) .purposeLimited = .unknown := by decide +kernel
 
+theorem everyInputMatters (r : Rule) (hr : r ∈ agreement.rules)
+    (input : Fact × Bool) (hi : input ∈ r.gate.inputs) (value : Truth) :
+    r.gate.response input value := by
+  have all : agreement.rules.all (fun x ↦ x.gate.sensitive) = true := by decide +kernel
+  have keys : r.gate.sensitive = true := List.all_eq_true.mp all r hr
+  have values := List.all_eq_true.mp keys input hi
+  have hv : value ∈ [Truth.yes, .no, .unknown] := by cases value <;> simp
+  exact of_decide_eq_true (List.all_eq_true.mp values value hv)
+
 end Lean4Terms.Analysis.ByteDance.DoubaoAgreement

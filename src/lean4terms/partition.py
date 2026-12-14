@@ -1,4 +1,5 @@
 """Recover clause starts from original layout without changing canonical character offsets."""
+import json
 import re
 import unicodedata
 
@@ -57,6 +58,28 @@ class Blocks(Extractor):
         return {i: v for i, v in marks.items() if i < len(text)}
 
 
+def hongguo_text(raw):
+    """Recover visible paragraphs of the public agreement, without executing page code."""
+    response = json.loads(raw)
+    require(response["code"] == 0 and response["data"]["id"] == "6763e6f5db2a990038bf4519",
+            "Hongguo document identity")
+    doc = json.loads(response["data"]["configText"])["doc"]
+    require(doc["type"] == "doc", "Hongguo document type")
+    paragraphs, marks, offset = [], {}, 0
+    for block in doc["content"]:
+        tag = {"header": "h3", "paragraph": "p", "attributtorblock": "p"}[block["type"]]
+        fragments = []
+        for node in block.get("content", []):
+            require(node["type"] in {"text", "link"}, "Unexpected Hongguo inline element")
+            fragments.append(node["text"] if node["type"] == "text" else node["attrs"]["text"])
+        line = re.sub(r"\s+", " ", unicodedata.normalize("NFC", "".join(fragments))).strip()
+        if line:
+            marks[offset] = (tag, 0)
+            paragraphs.append(line)
+            offset += len(line) + 1
+    return "\n".join(paragraphs), marks
+
+
 def local_text(v, archive):
     folder = ROOT / ".cache" / ("versions" if archive else "sources")
     stem = v["raw_sha256"] if archive else v["id"]
@@ -68,6 +91,10 @@ def local_text(v, archive):
         return raw
 
     text = fetch(".txt", "normalized").decode("utf-8")
+    if v["normalizer"] == "hongguo_document_v1":
+        recovered, marks = hongguo_text(fetch(".json", "raw"))
+        require(text == recovered, v["id"] + " document text")
+        return text, marks
     raw = fetch(".pdf" if archive else ".html", "raw")
     if "rendered_sha256" in v:
         raw = fetch(".dom.html", "rendered")
