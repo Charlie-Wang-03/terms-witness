@@ -2,6 +2,12 @@
 
 Updated 2026-12-14. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Publication of the bilingual research edition (2026-12-14)
+
+Authorized to push main and deploy the public edition built from 80ef128. At the pre-push check, main was the only branch and one commit ahead of a400f3e. Reviewed all 48 reachable commits, 1,181 file objects, the 30 changed paths, ignored and untracked material, third-party notices and all 111 public files. The matches against retained texts were existing URLs and short excerpts. No complete captures, private plans or credentials were identified for upload. Approval covers publication of research drafts only. The separate repository settings proposals remain unapplied.
+
+From the root on 2026-12-14 UTC, offline scripts/publish_site.py --check (repair-20261214T025222188787Z), 73 unit tests, research/repair/verify.py --full-source (repair-20261214T025241291755Z) and lean4terms corpus verify --mode full exited 0. The repair audit covered 41 theorems and 28 spans. The corpus check covered the six original versions and 27 selections. Offline uv warned about the local certificate directory. No TLS settings changed. Verify the final publication commit in [Actions](https://github.com/Charlie-Wang-03/terms-witness/actions/workflows/ci.yml) and the Pages environment.
+
 ## Research publication and contribution routes (2026-12-14)
 
 Started from clean local main a400f3e. The [source map](docs/sources.md) describes the README projection, [research directory](web/research.json), live Lean replay at build time and generated Pages edition in public/. The former site/ is a compatibility baseline. Both frozen engines and first-run inputs matched. [Contribution controls](docs/maintenance.md) separate proposed GitHub settings from local checks. No new push, Pages deployment or repository settings changes. The new PR workflow awaits a hosted run. Independent semantic, legal and publication decisions remain separate.
