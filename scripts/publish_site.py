@@ -10,7 +10,7 @@ from lean4terms import reading, site, studies
 from lean4terms.studies import require
 from research.repair import verify
 import research_pages
-from scripts import journal
+from scripts import journal, trace_reports
 
 START = "<!-- research:begin -->"
 END = "<!-- research:end -->"
@@ -37,13 +37,29 @@ def catalog():
 
 
 def overview(entries, metrics):
-    return "\n".join([START, "## 研究目录 · Research", "",
-        f"版本目录收录 {metrics['catalog']} 份文档版本，独立 Lean 协议登记 {metrics['objects']} 份。"
-        f"公众读本的 {metrics['topics']} 个专题选用 {metrics['reader']} 份文档中的 "
-        f"{metrics['notes']} 条规则解读，含 {metrics['questions']} 项分析，其中 {metrics['modeled']} 项已有模型。",
-        "", "两轮盲测的样本独立登记。文档、规则、已建模问题和定理分别计数，不能相加计算覆盖率。",
-        "", *[f"- [{r['zh-CN']['title']}]({r['file']}) · {r['en']['title']}" for r in entries],
-        "", "目录与统计由 [发布脚本](scripts/publish_site.py) 生成。维护入口见[资料索引](docs/sources.md)。", END])
+    books = journal.load()
+    graph = trace_reports.resolve(books)
+    groups = {"overview": "企业综合 · Company", "focus": "企业专项 · Focus",
+              "topic": "跨企业专题 · Comparative"}
+    reports = [b for form in groups for b in books.values() if b["form"] == form]
+    versions = {s["version"] for s in graph["spans"].values()}
+    lines = [START, "## 研究报告 · Reports", "",
+             f"{len(reports)} 篇报告的 {len(graph['findings'])} 项论点关联 {len(versions)} 个文档版本、"
+             f"{len(graph['proofs'])} 条不同的 Lean 定理。"
+             "同一定理可以支撑多个章节。", "",
+             "| 类型 · Scope | 中文原稿 · Chinese text | Research question |",
+             "| --- | --- | --- |"]
+    for b in reports:
+        title, question = (b[key].replace("|", "&#124;") for key in ("name", "title"))
+        lines.append(f"| {groups[b['form']]} | [{title}]({b['file']}) | {question} |")
+    lines.extend(["", f"Across the repository, the [catalog](research/studies/catalog.json) lists "
+                  f"{metrics['catalog']} document versions. The [agreement registry](research/inventory/agreements.json) "
+                  f"contains {metrics['objects']} standalone Lean models. "
+                  "A model may cover only part of an agreement. Report counts refer to cited evidence only.",
+                  "", "<details><summary>实验与方法研究 · Experiments and methods</summary>", "",
+                  *[f"- [{r['zh-CN']['title']}]({r['file']}) · {r['en']['title']}" for r in entries],
+                  "", "</details>", END])
+    return "\n".join(lines)
 
 
 def update_readme(block, sync):

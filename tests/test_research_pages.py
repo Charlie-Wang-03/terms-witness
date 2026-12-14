@@ -14,6 +14,9 @@ class PublicationTests(unittest.TestCase):
         rows = pub.catalog()
         summary = pub.overview(rows, pub.metrics())
         pub.update_readme(summary, False)
+        for book in pub.journal.load().values():
+            if book["form"] != "index":
+                self.assertEqual(summary.count("](" + book["file"] + ")"), 1)
         with self.assertRaisesRegex(ValueError, "README drift"):
             pub.update_readme(summary + " drift", False)
         for locale in pub.site.LOCALES:

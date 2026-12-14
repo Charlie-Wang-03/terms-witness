@@ -1,15 +1,35 @@
-# Lean4Terms · Formal Verification of Enterprise Agreements
+# Lean4Terms
 
-从企业协议的具体版本出发，把适用条件、例外、权限与时间关系写进 Lean 4。研究者可以组合多个产品的规则，检验某个结论是否总能推出，或构造一个让结论失效的输入。研究版按推导和反例组织，公众读本按企业和专题索引。
+**企业协议与平台规则形式化研究 · Formal Verification of Enterprise Agreements**
 
-[资料索引](docs/sources.md) · [贡献指南](CONTRIBUTING.md) · [私密安全报告](SECURITY.md) · [版本目录](research/studies/catalog.json) · [证据与模型指南](research/studies/README.md) · [企业规则](Lean4Terms/Corporations) · [分析与证明](Lean4Terms/Analysis)
+[中文研究站](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · [English site](https://charlie-wang-03.github.io/terms-witness/) · [研究方法](docs/research-method.md) · [Repository guide](docs/README.md) · [参与贡献](CONTRIBUTING.md)
+
+多份协议共同适用时，一份协议保留的权利，会不会被另一份协议的例外抵消？改写一条规则消除了冲突，又有哪些人失去了原有保护？
+
+Lean4Terms 把特定版本的条款翻译为 Lean 4 中的规则，保留不同解释、例外和未知事实。我们搜索能推翻结论的条件，重放反例，再检验修订能否消除问题并保留原有权利。报告标明哪些判断已经证明、哪些依赖解释、哪些仍缺事实。
+
+What can a set of agreements guarantee when their rules interact? Lean4Terms models versioned terms in Lean 4, searches for counterexamples and tests proposed revisions against the protections they should preserve. The studies cover selected mainland Chinese and US agreements. A proof establishes a result within its model. The interpretation, actual practice and legal effect each require separate evidence.
+
+![Source passages, formal models, Z3 search, witness replay, Lean checks and review](assets/readme/workflow.svg)
 
 <!-- research:begin -->
-## 研究目录 · Research
+## 研究报告 · Reports
 
-版本目录收录 78 份文档版本，独立 Lean 协议登记 14 份。公众读本的 7 个专题选用 34 份文档中的 283 条规则解读，含 62 项分析，其中 45 项已有模型。
+7 篇报告的 30 项论点关联 21 个文档版本、96 条不同的 Lean 定理。同一定理可以支撑多个章节。
 
-两轮盲测的样本独立登记。文档、规则、已建模问题和定理分别计数，不能相加计算覆盖率。
+| 类型 · Scope | 中文原稿 · Chinese text | Research question |
+| --- | --- | --- |
+| 企业综合 · Company | [字节跳动的协议体系：九款产品中的规则结构、权利配置与制度缺口](research/inventory/combined-remedies.md) | What follows a work or a payment across nine ByteDance products? |
+| 企业专项 · Focus | [账号已经停用，欠费短信从何而来？](research/articles/account-cutoff/report.md) | Two zeroes cannot certify a final bill |
+| 企业专项 · Focus | [剪映付费素材的商用许可困境](research/articles/commercial-assets/report.md) | How far does a commercial-use label go? |
+| 企业专项 · Focus | [从禁止传播到禁止删除：内容治理条款的内在张力](research/inventory/content-governance.md) | When can an author resist circulation without deleting a post? |
+| 企业专项 · Focus | [从上传到维权：字节跳动内容产品的授权链条](research/inventory/creator-rights.md) | What changes when a grant starts at publication? |
+| 企业专项 · Focus | [火山引擎：一项责任限制如何在两份协议之间重新生效](research/inventory/volcengine-liability.md) | Can another agreement restore an exclusion? |
+| 跨企业专题 · Comparative | [平台发出了通知，用户还有机会回应吗？](research/articles/notice-opportunity/report.md) | What makes a notice actionable? |
+
+Across the repository, the [catalog](research/studies/catalog.json) lists 78 document versions. The [agreement registry](research/inventory/agreements.json) contains 14 standalone Lean models. A model may cover only part of an agreement. Report counts refer to cited evidence only.
+
+<details><summary>实验与方法研究 · Experiments and methods</summary>
 
 - [冲突归零，谁的权利变了？](research/repair/README.md) · Zero conflicts. Whose rights changed?
 - [推翻第一个反例之后](research/reasoning/README.md) · After the first counterexample fails
@@ -19,94 +39,50 @@
 - [两张相同的回执，两个删除结果](research/semantics/README.md) · One receipt, two deletion outcomes
 - [有异议和已申诉，哪一步触发举证？](research/studies/discovery.md) · What triggers an evidence duty?
 
-目录与统计由 [发布脚本](scripts/publish_site.py) 生成。维护入口见[资料索引](docs/sources.md)。
+</details>
 <!-- research:end -->
 
-### [中文研究网站](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · [English edition](https://charlie-wang-03.github.io/terms-witness/)
+## 从报告追到证明 · Trace a claim
 
-企业综合报告追踪跨产品的规则关系，企业专项报告研究具体争议，专题报告比较多家企业。每项发现归入一篇报告，可按[研究链条](research/reports/README.md)核对正文、定理与条款。新增长文提供英文摘要，完整证据与推导见中文正文。形式证明依赖对具体版本的解释，尚待独立语义复核。
-
-[火山引擎后付费与账号注销](research/articles/account-cutoff/report.md) · [剪映付费素材](research/articles/commercial-assets/report.md) · [微软、淘宝与抖音的通知条款](research/articles/notice-opportunity/report.md)
-
-### 字节跳动企业研究
-
-[企业综合报告 · 九款产品的协议体系](research/inventory/combined-remedies.md)　｜　[企业专项报告与证据索引](research/inventory/README.md#字节跳动企业研究)
-
-### 从版本进入证明
-
-| 研究材料 | 复现入口 |
-| --- | --- |
-| [九款产品的主协议研究与逐段索引](research/inventory/mainland-agreements.md) | `uv run lean4terms agreement Xigua --clause 4.3` |
-| [豆包与抖音](research/inventory/agreements.md) | `uv run lean4terms agreement Douyin --clause 3.12` |
-| [剪映与火山引擎](research/inventory/editing-cloud.md) | `uv run lean4terms discover --cohort transfer` |
-| [例外、账目、期限与授权链](research/studies/derivation.md) | `uv run lean4terms discover --derive` |
-| [反通知与举证](research/studies/discovery.md) | `uv run lean4terms discover --cohort baseline` |
-| [修订验证与冲突迁移](research/repair/README.md) | `uv run python research/repair/verify.py` |
-
-[通用分析器与重放指南](research/studies/analyzers.md) · `uv run lean4terms analyze --check` 检查规范冲突、目标可达性、共同履行及授权传递。
-
-[字节跳动产品组合研究](research/studies/matrix/README.md) 沿账号、交易、内容与数据四条路径，检查身份迁移、扣款顺序、分发许可和删除范围。美国版单列。
-
-[火山引擎联合研究 · 注销前看不到的最后一笔账](research/studies/volcengine/README.md) 对照了资金预留、晚出账、身份申诉和数据保留。
-
-以火山引擎为例，`uv run lean4terms lookup ByteDance/Volcengine` 反查相关分析。`uv run lean4terms lookup VC01` 从延迟出账的规则追到具体定理。检查边界条件时，可以直接运行 `lake build Lean4Terms.Analysis.ByteDance.DelayedBillRelinking`。
-
-**[参与贡献](https://charlie-wang-03.github.io/terms-witness/zh-CN/contribute.html)** · [Contribute](https://charlie-wang-03.github.io/terms-witness/contribute.html) · [贡献指南](CONTRIBUTING.md)
-
-GitHub 开源贡献者可以改进模型、证明和工具。企业相关岗位可核实公开版本及执行条件。法律及其他行业从业者可独立审查条款解释和推理边界。
-
-[研究进展](https://charlie-wang-03.github.io/terms-witness/zh-CN/progress.html) · [修订记录](https://charlie-wang-03.github.io/terms-witness/zh-CN/changes.html) · [独立复核指南](https://charlie-wang-03.github.io/terms-witness/zh-CN/review-guide.html) · [Progress](https://charlie-wang-03.github.io/terms-witness/progress.html) · [Decision log](https://charlie-wang-03.github.io/terms-witness/changes.html) · [Review guide](https://charlie-wang-03.github.io/terms-witness/review-guide.html)
-
-Lean4Terms formalizes versioned enterprise agreements and checks what follows when their rules interact. It connects source excerpts to Z3 searches, independent witness replay, Lean proofs, and research reports.
-
-![From selected agreement passages through a structured model, Z3 witness search, Python replay and Lean checking to a review draft.](assets/readme/workflow.svg)
-
-The [contribution guide](CONTRIBUTING.md) explains what can be shared. Report project security issues [privately](SECURITY.md).
-
-**Explore the [English research site](https://charlie-wang-03.github.io/terms-witness/)** or its [中文镜像](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · **Run the public check below**
-
-After the public gate, open `public/zh-CN/index.html` or `public/index.html`. Rebuild with `uv run --frozen python scripts/publish_site.py`. Company reviews, focused studies and comparative reports contain the case analysis. The method page traces research from source texts through formalization, counterexample search and revision checks to reports. The local edition can differ from the hosted site.
-
-The question library searches the study and the six original cases together. In-depth answers live in the reports, short answers open in the library and the original cases retain their own pages. The company studies and topic indexes point to these same destinations. Use the rule index for individual interpretations and the source browser for selected original excerpts. The bilingual notes are the project's own interpretations.
-
-## What is in this repository
-
-**[微软协议换版试算](https://charlie-wang-03.github.io/terms-witness/zh-CN/versions.html)** · [Compare the 2025 and 2026 editions](https://charlie-wang-03.github.io/terms-witness/versions.html). Try the same redemptions against two annual limits. The [comparison notes](research/versions/README.md) explain how to trace an affected question or screen a later local snapshot.
-
-**[没玩满两小时，为什么还退不了？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/refunds.html)** · [Digital refunds](https://charlie-wang-03.github.io/terms-witness/reports/refunds.html). Compare Steam, Epic Games and PlayStation on beta time, preloading, bundles, gifts, subscriptions, wallet deposits and expiring refund credit. The [study notes](research/publications/stores.md) link seven captured documents and distinguish two additional online sources for the gift example.
-
-**[视频是你剪的，配乐也能替别人授权吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/bytedance.html)** · [ByteDance products](https://charlie-wang-03.github.io/terms-witness/reports/bytedance.html). The [study](research/publications/bytedance.md) follows an edit from Jianying to Douyin and tests component licensing, preloading, reuse, deletion, storage, renewal and order settings across six mainland Chinese documents.
-
-**[关掉火山引擎，豆包还在吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/accounts.html)** · [Accounts and data](https://charlie-wang-03.github.io/terms-witness/reports/accounts.html) · **[同一条视频，换个入口就能商用吗？](https://charlie-wang-03.github.io/terms-witness/zh-CN/reports/syndication.html)** · [Creation and distribution](https://charlie-wang-03.github.io/terms-witness/reports/syndication.html). The [product matrix](research/publications/matrix.md) traces personal accounts, AI settings and rights across Volcengine, Doubao, Toutiao, Xigua, Douyin and Jianying. It distinguishes account-level evidence from product-specific terms.
-
-The reader reports and formal research are separate from the original registry. See the [source map](docs/sources.md) for their evidence, review and reproducibility boundaries.
-
-## Original case registry
-
-The US cases examine a free-trial deadline, an inactivity exception for an active subscription and competing readings of a voluntary-closure deadline. The China cases examine Taobao account recovery, WeChat device licensing and the scope of Douyin's grant for nonpublic posts. These **research drafts** await independent review of the interpretation. They establish no company violation.
-
-## Reproduce the public check
-
-Use a Git checkout with history through `90caaf1`. The [repair replay](research/repair/README.md) verifies the original engine against that commit offline, then rebuilds its proofs with the current modules.
-
-Install Python 3.12, [uv](https://docs.astral.sh/uv/), and [Lean 4.36.0](https://lean-lang.org/). From a clean checkout:
+安装 Python 3.12 与 [uv](https://docs.astral.sh/uv/)。以下查询只用公开记录。省略最后一行的 `--impact VP@3326` 可检查整份报告目录。
 
 ```sh
 uv sync --frozen
+uv run --frozen python scripts/trace_reports.py --impact VP@3326
+```
+
+The query returns the affected sections and an input fingerprint. Add `--json` to inspect the source spans, theorem names and imported modules. This traces dependencies. Run the checks below to verify the proofs.
+
+[版本与条款](corpus/) → [共用语义](Lean4Terms/Domains/) → [企业协议模型](Lean4Terms/Corporations/) → [推导与反例](Lean4Terms/Analysis/) → [报告与证据映射](research/reports/README.md)
+
+## Agent 辅助研究 · Agent-assisted research
+
+一个 Agent 可以沿条款定位提出形式化翻译。另一个可以固定同一份输入，寻找使推论失效的例外。接手者依据 Git 提交、证明依赖和输入摘要，复算争议点。人负责选择解释、审查证据并决定如何表述结论。
+
+[复现一次研究交接](docs/agent-research.md) · [Agent instructions](AGENTS.md)
+
+Use the trace as a shared, versioned brief. An agent can propose a formalization, another can challenge it, and a maintainer can rerun the checks without a chat transcript or a model API. Agents propose hypotheses. Lean checks formal proofs. Independent review requires a human.
+
+## Reproduce the public check
+
+Use [Lean 4.36.0](https://lean-lang.org/) and a Git checkout including commit `90caaf1`, the baseline for the [repair experiment](research/repair/README.md). After `uv sync --frozen`, run the same offline check as CI in a clean checkout.
+
+```sh
 python scripts/clean_gate.py --require-no-private-cache
 ```
 
-This is the same public acceptance entry point used by CI. After the initial dependency install, it runs offline, checks source metadata and structured records, regenerates and compares baselines, runs Z3 and Lean checks, builds the report and site, runs tests, and writes step logs under ignored `artifacts/runs/`.
+The check validates evidence links, replays solver witnesses, builds Lean proofs, audits dependencies, tests the tools and generates both language editions. Open `public/zh-CN/index.html` or `public/index.html`. Logs stay under `artifacts/runs/`. The [reproduction guide](docs/README.md) covers individual checks, archived experiments and local source verification.
 
-For a local checkout containing the ignored full-response cache, run `python scripts/clean_gate.py` and `uv run lean4terms corpus verify --mode full`. The latter checks both collections against local captures. The public check works without that cache. The local release summary records cache availability separately.
+公开验收无需协议全文。本地已留存原文时运行 `python scripts/clean_gate.py`。有限搜索的结论受输入范围约束。当前报告为研究草稿，独立语义复核进展见[研究状态](STATUS.md)。
 
-For the thematic reports, run `uv run --frozen --offline python research/studies/check.py` to audit mapped proofs and evidence links. Adding `--full-source` checks the registered primary captures plus the archived Microsoft PDF using the [local extraction procedure](research/versions/README.md). Supplementary links without captures are outside that check.
+## 共同维护 · Contribute
 
-## How to read the result
+- **开源贡献者**可改进形式化翻译、证明、搜索与复算工具。Developers can extend models, proofs and tooling.
+- **企业相关岗位**可依据公开文件核实版本、主体和执行条件。Company practitioners can clarify public terms and procedures.
+- **法律与行业从业者**可提出替代解释，复核结论成立的条件。Domain reviewers can challenge interpretations and test their consequences.
 
-- **Sources.** Version manifests and China research evidence hold separate hashes for raw responses and extracted text. Complete responses stay in `.cache/sources/` outside Git.
-- **Models.** `models/registry.json` links formal models to versions, interpretations and domain witnesses. China research maps cases to passages, modules and queries in `research/china-platforms/evidence.json`.
-- **Check:** `smt/results.json` records bounded solver outcomes. Python replays SAT witnesses; Lean checks registered declarations and concrete witnesses. An UNSAT result applies only to its encoded domain and bound.
-- **Review:** `reports/implementation.md` and the generated `public/` show scope and pending review status. There are no approved company-defect findings or legal conclusions.
+[贡献指南](CONTRIBUTING.md) · [维护与交接](GOVERNANCE.md) · [私密安全报告](SECURITY.md)
 
-See [STATUS.md](STATUS.md) for the latest local and hosted gate status, [CONTRIBUTING.md](CONTRIBUTING.md) for the review workflow, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for source and license boundaries.
+项目由 [Yichuan Wang (@Charlie-Wang-03)](https://github.com/Charlie-Wang-03) 发起并维护。Cite the software using [CITATION.cff](CITATION.cff). For a report, include its title, section and Git revision.
+
+Original code and models use [Apache-2.0](LICENSE). Original reports use [CC BY 4.0](reports/LICENSE.md). [Third-party terms](THIRD_PARTY_NOTICES.md) remain with their rights holders.

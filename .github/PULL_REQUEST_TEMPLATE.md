@@ -1,6 +1,12 @@
 ## 改了什么 / What changed?
 
-关联问题与读者可见的变化 / Link the question and describe the reader-visible change.
+注明基线提交、报告章节或受影响的模块，说明结论如何变化。
+
+Give the base commit, affected section or module and the change in outcome.
+
+如使用 Agent，请说明它提出了什么、你如何复验、仍有哪些不同解释。研究交接可附`scripts/trace_reports.py` 查询及输入摘要。勿附对话、完整原文或内部日志。
+
+For agent-assisted work, identify the proposed change, human checks and open interpretations. Include the trace query and fingerprint where relevant. Leave out transcripts and private inputs.
 
 ## 依据与范围 / Evidence and limits
 

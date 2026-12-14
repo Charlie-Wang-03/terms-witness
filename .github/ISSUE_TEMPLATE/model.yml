@@ -10,7 +10,7 @@ body:
   - type: input
     id: target
     attributes:
-      label: "问题编号或模型名 / Question ID or model"
+      label: "报告章节、模型或待检验的命题 / Section, model or claim"
     validations:
       required: true
   - type: textarea
@@ -22,8 +22,15 @@ body:
   - type: textarea
     id: reasoning
     attributes:
-      label: "例子、边界与预期 / Example, boundary and expected result"
+      label: "可行见证、对照与预期 / Witness, control and expected result"
       description: "自然语言或真值表均可。给出前提能成立的例子和一个对照。 Prose or a truth table is fine. Give a feasible case and a contrast."
+    validations:
+      required: true
+  - type: input
+    id: disclosure
+    attributes:
+      label: "身份关系、授权与工具使用 / Role, authorization and tools"
+      description: "区分个人意见与授权说明，无则填无。 State any interests and assistance, or write none."
     validations:
       required: true
   - type: checkboxes

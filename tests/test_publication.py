@@ -51,6 +51,9 @@ class PublicationTests(unittest.TestCase):
                 self.assertIn(f'href="#{role}"', landing)
             for template in ("model.yml", "update.yml", "review.yml"):
                 self.assertIn("template="+template, landing)
+            credits = rendered[site.route(locale, "contributors.html")]
+            self.assertIn("/blob/main/GOVERNANCE.md", credits)
+            self.assertIn("@Charlie-Wang-03", credits)
             self.assertNotIn("review.js", landing)
             self.assertNotIn("data-review", landing)
             index = rendered[site.route(locale, "cases.html")]

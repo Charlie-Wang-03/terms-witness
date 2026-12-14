@@ -3,6 +3,6 @@ contact_links:
   - name: "项目安全问题 · Private project security report"
     url: https://github.com/Charlie-Wang-03/terms-witness/security/advisories/new
     about: "请勿公开技术漏洞或敏感细节。 Report project vulnerabilities privately."
-  - name: "讨论选题和解释 · Discuss a reading"
+  - name: "研究建议与协作 · Research proposals"
     url: https://github.com/Charlie-Wang-03/terms-witness/discussions
     about: "仅限可以公开的内容。 Public information only."

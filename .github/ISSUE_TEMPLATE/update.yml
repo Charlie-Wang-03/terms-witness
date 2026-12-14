@@ -1,5 +1,5 @@
-name: "协议更新 · Change"
-description: "报告版本差异及受影响的问题。 Identify a change to existing research."
+name: "协议与版本 · Sources"
+description: "补充公开协议、版本变化或适用范围。 Propose a source or clarify scope."
 title: "[版本] "
 body:
   - type: markdown
@@ -10,20 +10,27 @@ body:
   - type: input
     id: target
     attributes:
-      label: "协议和原问题 / Agreement and affected question"
+      label: "企业、产品与地区 / Company, product and region"
     validations:
       required: true
   - type: textarea
     id: context
     attributes:
-      label: "新旧版本、公开链接及日期 / Versions, public URLs and dates"
+      label: "协议名、官方链接和版本日期 / Title, official URL and dates"
     validations:
       required: true
   - type: textarea
     id: reasoning
     attributes:
-      label: "哪项条件发生了变化？ / What condition changed?"
-      description: "注明条号。区分看到更新的日期和生效时间，未知可留明。 Cite sections. Separate observation and effective dates. Mark unknowns."
+      label: "研究依据、适用条件或变化 / Research relevance, scope or change"
+      description: "注明条号。区分看到更新的日期和生效时间，未知请注明。 Cite sections. Separate observation and effective dates. Mark unknowns."
+    validations:
+      required: true
+  - type: input
+    id: disclosure
+    attributes:
+      label: "身份关系、授权与工具使用 / Role, authorization and tools"
+      description: "区分个人意见与授权说明，无则填无。 State any interests and assistance, or write none."
     validations:
       required: true
   - type: checkboxes

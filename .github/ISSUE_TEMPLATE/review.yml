@@ -10,7 +10,7 @@ body:
   - type: input
     id: target
     attributes:
-      label: "问题编号或文章链接 / Question ID or link"
+      label: "条款、报告章节或争议点 / Clause, section or disputed reading"
     validations:
       required: true
   - type: textarea
@@ -23,14 +23,21 @@ body:
     id: reasoning
     attributes:
       label: "判断、理由与公开依据 / Assessment, reason and evidence"
-      description: "可粘贴网站整理的意见。说明例外会怎样改变结论。 Paste your note and explain what changes."
+      description: "说明替代解释、例外及其影响。 Describe the alternative reading and its consequences."
     validations:
       required: true
   - type: textarea
     id: independence
     attributes:
       label: "独立复核补充说明（可选） / Optional independent review"
-      description: "写明原分析参与情况、利益关系、工具辅助、例外和时间条件，说明是否同意公开转述。 Disclose involvement, interests, tools, exceptions, timing and consent to public summary."
+      description: "写明复核日期、原分析参与情况、利益关系、工具辅助、例外和时间条件，说明是否同意公开转述。 Give the review date, involvement, interests, tools, exceptions, timing and consent to public summary."
+  - type: input
+    id: disclosure
+    attributes:
+      label: "身份关系、授权与工具使用 / Role, authorization and tools"
+      description: "区分个人意见与授权说明，无则填无。 State any interests and assistance, or write none."
+    validations:
+      required: true
   - type: checkboxes
     id: public_check
     attributes:

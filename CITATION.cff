@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this software and the Git revision used. Cite individual reports by title and section under CC BY 4.0."
+title: "Lean4Terms: Formal Verification of Enterprise Agreements"
+authors:
+  - family-names: Wang
+    given-names: Yichuan
+    website: "https://github.com/Charlie-Wang-03"
+repository-code: "https://github.com/Charlie-Wang-03/terms-witness"
+url: "https://charlie-wang-03.github.io/terms-witness/"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - enterprise agreements
+  - counterexamples
+  - agent-assisted research

@@ -8,7 +8,7 @@
     "Lean4Terms/Analysis/ByteDance/VolcengineTerms.lean": "1e972406b24b096128cc54fb317c84711cb8211cf85a1dcd6f881b6a8fc2f506",
     "Lean4Terms/Domains/Terms/Agreement.lean": "444f0f8da02f15c1d3626f4075d5e711fd8a5093ed8a1e0d949e64e8ce70c620",
     "Lean4Terms/Domains/Terms/Vocabulary.lean": "d213d027cd7c0675e91b0add9749d11462b74e922edf2c75950be00ca96b50e6",
-    "src/lean4terms/community.py": "6a3aace90587be2962eb45a566de3f0257e24e3c67e37be7044eeec46b745b95",
+    "src/lean4terms/community.py": "bae12c0dcca552d2c54e0585b15ecb4bdab423384e4f6b90a1ca12794ba82969",
     "src/lean4terms/partition.py": "023d83d0dd719e6242c69eac09f2c1f71116f8ee180ad9bb6a994e854712e983",
     "src/lean4terms/progress.py": "128e8719fbabde17a36672edab949290f6d2354a099a7689ac94bc54aaf9885e",
     "src/lean4terms/reading.py": "0a3c9e71634669a6c6fb42dc1eeb560e489e81fc932adbcc2ed997c01db00d8f",

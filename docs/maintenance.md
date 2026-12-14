@@ -23,3 +23,36 @@
 1. 在 [Actions 设置](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-github-actions-settings-for-a-repository)将外部 fork 运行审批扩展到所有外部贡献者。先审查差异再允许运行。单独检查 Pages 环境只允许 main 发布。
 2. 在 [main 保护规则](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)要求 PR、最新提交的验证成功、清除过期审批并禁止强推与删除。先确认真实检查名和具备权限的评审者。只有一名维护者时，先落实第二名可评审人员或明确维护者操作流程，避免无人能合并。
 3. [CODEOWNERS](../.github/CODEOWNERS)仅发起维护者评审请求。只有实际配置了对应保护规则，并具备足够的评审能力时，才能宣称已强制独立批准。代码审查与条款语义复核仍分别记录。
+
+## 旧讨论与报告交接
+
+有新依据时在原讨论记录版本和证据变化。已由报告承接的部分指出对应章节和遗留条件。决定归档时保留原链接和未决意见。关闭讨论不会改变复核状态。新报告的判断采用[报告清单](../research/reports/README.md)，沿用旧选题号的规则仅适用于原读本。
+
+## Maintaining the original collections
+
+For reusable properties, see the [rulebook and replay guide](../research/studies/analyzers.md). Bind typed inputs to existing interpretations, include alternative routes and unknowns, and run `uv run lean4terms analyze --check`. Keep company-specific rules in their own modules.
+
+Start with a specific question and the clauses that could change the answer. Both trials lock the original package and Lean tree. Keep new studies separate and consult the [source map](sources.md) before proposing a change to a frozen file. The initial cases are examples. The checks follow identifiers and evidence links as collections grow.
+
+- **US registry.** Record the official domain in `data/companies/` and the reviewed URL and scope in `data/agreements/`. Review each capture's dates independently. Bind the model's `domain_condition_id` and `domain_witness` in `models/registry.json`. Register its Lean declarations, audit, property and evidence. Add executable search, independent replay and Lean checks for new queries. Use `uv run lean4terms generate` to refresh derived records. Recheck affected evidence before updating its fingerprint.
+- **China research.** In `research/china-platforms/evidence.json`, give each question its own case ID and link its version, passage IDs, Lean module and query IDs. Cases may reuse a version or module. Check new official hosts in `src/lean4terms/china.py` and add new searches and replay rules in `research/china-platforms/check.py`. Keep the module's theorem audits alongside the proofs.
+- **Bilingual pages.** Add source names and translations in `web/locale.json`. Use `web/editorial.json` for registry articles and `web/china_research.json` for China research. Use as many explanatory steps as needed. A comparison is optional. When present, give each row one cell per header and optionally select a zero-based `highlight_row`. Check the generated case and source links in both languages.
+
+- **Earlier reader selections.** Only select a study for the reader after recording its evidence and analysis. Use `research/publications/index.json` for that selection. Keep the Chinese analysis under the corresponding question heading in the relevant research report. Use `web/features.json` for company journeys, clause comparisons, topic assignments and reader stories. Map each published question to one report, either as an in-depth section or a related short note. Company studies reference those same IDs. Keep translations and bilingual rule summaries in `web/study.json`. After `uv run --frozen python scripts/publish_site.py`, check both languages from the company and topic directories. Only `public/` is the final Pages artifact. Do not commit generated pages.
+
+The common gate checks the original collections and the thematic study. `uv run lean4terms coverage` reports combined counts for the two original collections, per-collection counts under `by_collection` and registry-specific evidence under `registry_details`. Publication requires a separate decision.
+
+## 署名与来源 · Credits and provenance
+
+`web/review.json` records references to existing discussion threads and opt-in contributor credits. Record independent review decisions separately in `research/publications/reviews.json`.
+
+For an accepted contribution with explicit site consent, add a record to `credits` with `name`, `zh-CN` and `en` descriptions of the work and `consent` set to true. Include `question` to link a study question. Omit it for project-wide work. Verify permission first. Never commit private correspondence. Remove the entry if consent is withdrawn. The question and contributor page share the record.
+
+## 独立复核与维护者操作
+
+上文的分流、外部 PR 隔离和仓库设置适用于所有贡献。下列登记规则针对公众读本的选题。
+
+1. 先搜问题编号、协议版本和同义说法。将重复线索链接到原帖，保留各自来源与不同解释。优先核对有具体反例的意见以及付款、账号访问问题。对照[复核指南](../CONTRIBUTING.md#recording-an-independent-opinion)，确认人审者未参与原分析，已说明利益关系和工具使用。存在影响独立性的关系，保留线索并另请无关人员复核。
+2. 逐条核实官方版本、定义、适用对象、例外、期限和模型前提。记录一个可成立的例子与一个改变判断的对照。保存原作者和异议方的不同理由。意见不完整时向原帖询问，材料不足就维持待复核。匿名转述须经同意，私下回复或不能公开核对的材料不直接计入公开独立人审。
+3. 在 `research/publications/reviews.json` 按时间追加决定，保留旧记录。写明此前提交和原文行、版本、对应规则和实际复验的命题。两种语言均记录原判断、证据、影响、复验结果和决定理由。原稿由 `base` 与 `previous` 定位。已核实的新材料改变模型或解释时，请复核人再确认修改后的内容。不要把旧意见迁到新输入上。
+4. 运行专题核对及公开验收。改写只关联实际检验该改写的命题，不能凭存在证明就记入。涉及登记案例时，另按原登记流程处理。公开后回到原帖，给出依据、结果、修订记录和正文链接，说明哪些条件仍未确定，邀请异议。署名另征同意。

@@ -10,7 +10,7 @@ Lean4Terms 系统研究企业用户协议、软件许可、隐私政策及关联
 
 ## 1. 首先执行
 
-1. 阅读 `README.md`、`STATUS.md`、`CONTRIBUTING.md` 与 `THIRD_PARTY_NOTICES.md`。
+1. 涉及研究交接时按[可复算的协作说明](docs/agent-research.md)确认范围、基线与负责文件。阅读 `README.md`、`STATUS.md`、`CONTRIBUTING.md` 与 `THIRD_PARTY_NOTICES.md`。
 2. 检查当前目录、Git 状态、已有文件、解释器、`uv`、`elan`、`lean`、`lake` 和网络条件。先读再改；不得覆盖用户未提交的工作。
 3. 区分历史 PoC、当前根工程和本次实际执行结果；不得因为命令出现在文档中就报告本次已验证。
 4. 在本地工作记录中写明起点、授权、阻塞和下一步。在 `STATUS.md` 维护可公开的研究状态。没有真实日志的历史完成项不得继承为“通过”。

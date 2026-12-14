@@ -83,12 +83,14 @@ class Community(Reader):
                     raise ValueError("Unknown credit link")
                 related = f' <a href="{self.question_link(qid)}">{h(qid)} →</a>'
             cards.append(f'<li><strong>{h(c["name"])}</strong> · {h(c[self.locale])}{related}</li>')
-        people = ("<ul>" + "".join(cards) + "</ul>" if cards else
-                  say("目前还没有获准展示的社区署名。", "No community credits have been approved for display yet."))
+        people = "<ul>" + "".join(cards) + "</ul>" if cards else ""
         body = f"""<div class="narrow-body"><header class="page-intro">
           <a href="{self.href('contribute')}">← {say("参与贡献", "Contribute")}</a><h1>{title}</h1>
           <p class="lede">{say("指出误报和写出证明同样值得感谢。我们也记录线索、原文核对、翻译、产品说明、独立审阅和工具改进。", "Ruling out a false alarm counts as much as a proof. We also credit leads, source checks, translations, product guidance, independent review and tools.")}</p></header>
-          <section class="join-note">{people}</section>
+          <section class="join-note"><h2>{say("发起与维护", "Project leadership")}</h2>
+          <p><a href="https://github.com/Charlie-Wang-03">@Charlie-Wang-03</a> · {say("项目发起人，负责协议建模、证明工具与研究报告。", "Founder and maintainer working on agreement models, verification tools and research reports.")}</p>
+          <a href="{REPO_URL}/blob/main/GOVERNANCE.md">{say("维护职责与交接", "Governance and handoffs")} ↗</a></section>
+          <h2>{say("社区贡献", "Community contributions")}</h2>{people}
           <p>{say("网站默认不另行署名。想被列出，请在原帖写明同意、希望展示的名字或昵称及贡献内容。采纳后，维护者会把署名关联到相关问题。也可选择匿名或在原帖请求更正、撤回网站署名。", "We do not list names by default. Opt in on the original thread with a name or alias and a description. Accepted contributions link to the question. You can stay unlisted or request a correction or removal there.")}</p>
           <p>{say("GitHub 上的账号和公开发言仍然可见。如需匿名转述，请先和协作者约定范围。", "Public GitHub activity remains visible. Agree on what may be shared before using an intermediary.")}</p>
           <a href="{REPO_URL}/graphs/contributors">{say("查看仓库提交者", "Repository contributors")} ↗</a></div>"""
