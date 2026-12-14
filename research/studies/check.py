@@ -10,7 +10,8 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+from research.inventory import paired_rules  # noqa: E402
 from lean4terms import agreements, china, derive, history, inventory, probes, semantics, studies  # noqa: E402
 from lean4terms.corpus import digest, extract, load_versions, rule_source  # noqa: E402
 from lean4terms.partition import hongguo_text  # noqa: E402
@@ -281,7 +282,7 @@ def main():
     log = dict(started_at=start.isoformat(), cwd=".", argv=sys.argv, python=sys.version,
                full_source=args.full_source, exit_code=1)
     try:
-        paths = [Path(__file__).resolve(), ROOT / "src/lean4terms/studies.py",
+        paths = [Path(__file__).resolve(), Path(paired_rules.__file__), ROOT / "src/lean4terms/studies.py",
                  *(ROOT / "src/lean4terms" / (m + ".py") for m in (
                      "probes", "projection", "discovery", "discovery_replay", "certify", "analyzers", "finite",
                      "derive", "relate", "constraints", "derive_proof", "derive_replay")),
@@ -309,6 +310,7 @@ def main():
         log["inventory"] = inventory.audit(args.full_source)
         check_lean(names, folder, log)
         log["agreements"] = agreements.audit(folder)
+        log["paired_rules"] = paired_rules.audit(folder)
         log["semantics"] = semantics.audit(folder)
         docs = [studies.load(folder / ("agreement-" + k + ".json")) for k in agreements.REGISTRY]
         log["discovery"] = probes.audit(folder, docs)

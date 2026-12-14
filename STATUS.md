@@ -11,6 +11,8 @@
 - [首轮](research/holdout/reproduce.md)和[第二轮](research/transfer/reproduce.md)跨企业留出检验保留冻结输入和首次输出。后续推导与[修订试验](research/repair/README.md)单独登记。
 - [原始案例登记](reports/implementation.md)和[早期专题](research/publications/index.json)保留当时的样本与解释。当前报告的章节归属以报告清单为准。
 
+[跨协议规则复算](research/inventory/README.md#跨协议规则的独立复算)对照参与方式、许可范围与责任限制。输入文件摘要、检查规模和修订前后的变化随每次研究验证生成。
+
 ## 如何判断一项结论
 
 Lean 内核检查模型内的推导。有限搜索只描述指定的输入范围。自动核验无法确认条文解释、企业实际行为或法律后果。研究报告目前按草稿提供，独立语义复核仍待完成。[审查记录](research/publications/reviews.json)按实际审查的版本、对象和日期解释。拟议修订不表示企业已采纳。

@@ -71,3 +71,15 @@ uv run lean4terms inventory --reader --check
 3. `reading.json` 以起点为键，依次为段摘要前缀、初步角色、适用域、主题、待查问题、外部线索。个人候选、组织场景、未成年人或监护人、混合适用、结构说明均保留。`@代号` 只提示本库有候选材料，不推定自动并入或同时适用。其他文档保留结构位置，未逐项复核。
 4. `unselected` 表示正文与旧选段无交集，`selected` 可能只有局部交集。每条命中单列 whole、partial 或 layout。多个来源触及同一单元只计一次。相关解释、分析、模型、登记声明和专题查询用于回查。`related_model_pending` 表示仍待逐项确认。结构盘点不会自动给段落贴上已建模、已证明或法律结论的标签。
 5. 无缓存校验覆盖版本身份、目录双向匹配、边界、连续性、各版笔记与单元哈希的绑定。豆包和抖音两份主协议另核编号序列。binding 将切分配置、单元和旧选段一起摘要，帮助发现过期映射。它无法独立验证服务器响应或替代完整来源核对，也无法判断切分和解释是否正确。
+
+## 跨协议规则的独立复算
+
+[复算程序](paired_rules.py)只读取本次导出的 Lean 规则及公开版本目录。先在仓库根目录运行 `uv run --frozen python research/studies/check.py`，打开命令输出目录中的 `execution.json`，查找 `paired_rules`。单独复算时运行 `uv run --frozen python research/inventory/paired_rules.py <导出目录>`，将最后一个参数替换为该次含有 `agreement-*.json` 的目录。复算程序核对输入版本和导出规模，记录实际文件摘要。手工提供的文件需先与同一提交的导出核对。
+
+| 对照 | 固定的条件 | 改变的条件 |
+| --- | --- | --- |
+| [参与方式](../../Lean4Terms/Analysis/ByteDance/Participation.lean) | 同一条文、主体与行为 | 在触发条件的所有三值组合下，比较直接实施、允许和协助 |
+| [许可范围](../../Lean4Terms/Analysis/ByteDance/ConsentScope.lean) | 区分信息使用与一般行为 | 检验书面许可的作用域及事先许可、法律允许是否传递到各行为 |
+| [损失限制](../../Lean4Terms/Analysis/ByteDance/CloudLossAllocation.lean) | 同一服务、损失与冲突，固定适用及顺位前提 | 对特殊违约、另有书面约定及官网条款让位分别取是、否、未知，复算[修订前后的变化](volcengine-liability.md) |
+
+计数单位是某项检查下的一组输入。参与方式与信息使用以条款内的行为为单位，普通行为逐规则枚举，损失限制按三项条件的组合计数。`loss_transitions` 单列合并后的限制适用性怎样变化。不同检查可能复用事实，不能用输入数估计缺陷数、发生概率或条款覆盖率。复算使用独立的三值求值程序，证据仍来自同一份形式化翻译。解释是否忠实须另行审查。
