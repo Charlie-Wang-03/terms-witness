@@ -48,7 +48,7 @@
     "ui": {
       "meta_description": "Lean4Terms uses Lean 4 to study how clauses interact and to test counterexamples and proposed revisions.",
       "skip": "Skip to content",
-      "brand_subtitle": "Formal research on terms",
+      "brand_subtitle": "Formal Verification of Enterprise Agreements",
       "primary_nav": "Primary navigation",
       "footer_nav": "Footer navigation",
       "reading_paths": "Reading paths",
@@ -283,7 +283,7 @@
     "ui": {
       "meta_description": "Lean4Terms 用 Lean 4 形式化企业条款，研究跨条款的逻辑关系，检验反例与修订方案。",
       "skip": "跳至正文",
-      "brand_subtitle": "企业条款形式化研究",
+      "brand_subtitle": "企业协议与平台规则形式化研究",
       "primary_nav": "主导航",
       "footer_nav": "页脚导航",
       "reading_paths": "阅读路径",

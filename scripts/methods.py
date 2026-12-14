@@ -1,5 +1,5 @@
 """Public research method. Use the generic definitions compiled by the project."""
-from lean4terms.site import ROOT, h
+from lean4terms.site import ROOT, REPO_URL, h
 
 
 def source_block():
@@ -37,7 +37,7 @@ def lesson(s, experiments):
       <details class="proof-note"><summary>{s("查看 Lean 如何判定规则对立", "Inspect the Lean conflict predicate")}</summary>
       <pre><code>{match}</code></pre>
       <p>{s("这段代码只标记两条规则都确定生效且类型相反的组合。它不会把未知当成肯定，也不决定谁优先。另有定理核对扫描结果与这项判定条件是否一致。","Both rules must be active and their kinds must oppose each other. Unknowns do not count as affirmative. This predicate does not decide priority. A separate theorem characterizes membership in the scan.")}</p>
-      <a href="https://github.com/Charlie-Wang-03/terms-witness/blob/main/research/repair/Engine.lean">{s("核对引擎源码", "Inspect the engine source")} ↗</a></details>
+      <a href="{REPO_URL}/blob/main/research/repair/Engine.lean">{s("核对引擎源码", "Inspect the engine source")} ↗</a></details>
       <p>{s("有些问题适合有限枚举，有些交给 Z3 约束求解器，有些直接在 Lean 中构造反例。求解器给出的候选输入要经独立重放。限定范围内没有找到反例，仍不能宣称一般性质成立。","Some questions use finite enumeration or the Z3 constraint solver. Others admit a direct Lean construction. Solver candidates require independent replay. A bounded search without a counterexample does not establish a general theorem.")}</p>""")
 
     step("worked", s("用边界情形判断影响范围", "Test the reach of a finding"), f"""

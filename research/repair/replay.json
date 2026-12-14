@@ -12,7 +12,7 @@
     "src/lean4terms/partition.py": "023d83d0dd719e6242c69eac09f2c1f71116f8ee180ad9bb6a994e854712e983",
     "src/lean4terms/progress.py": "128e8719fbabde17a36672edab949290f6d2354a099a7689ac94bc54aaf9885e",
     "src/lean4terms/reading.py": "0a3c9e71634669a6c6fb42dc1eeb560e489e81fc932adbcc2ed997c01db00d8f",
-    "src/lean4terms/site.py": "d4507930ab7a08d3697afaff4988930fbe6080cd7c88333a529e70522e3e8081",
+    "src/lean4terms/site.py": "e3d75371910398b31b3bd8f0b622fd1edec5bf11d8925b1cb956dc6aa7c7b760",
     "src/lean4terms/version_page.py": "439390ca2ac029bcd2f5c03cabdbd03896b16e65ebca7651cf797ad2f7e624aa"
   },
   "result_sha256": "7af48638f9bc195927163b9ea0dbff67a1a5f78121f1fdc958d64969a28a555f"

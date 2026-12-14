@@ -133,7 +133,7 @@ def page(title, body, locale="en", path="index.html", active="home", description
         '</div></header>'
         f'<main class="shell" id="content">{body}</main>'
         '<footer class="site-footer"><div class="shell footer-grid">'
-        f'<div><strong>Lean4Terms</strong><p>Lean for Terms of World Enterprises</p><p>{h(t(locale, "footer_mission"))}</p></div>'
+        f'<div><strong>Lean4Terms</strong><p>{h(t(locale, "brand_subtitle"))}</p><p>{h(t(locale, "footer_mission"))}</p></div>'
         f'<nav aria-label="{h(t(locale, "footer_nav"))}">'
         f'<a href="{link(path, route(locale, "guide.html"))}">{h(t(locale, "nav_guide"))}</a>'
         f'<a href="{link(path, route(locale, "rules.html"))}">{h(t(locale, "nav_rules"))}</a>'

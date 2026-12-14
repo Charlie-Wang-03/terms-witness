@@ -1,4 +1,4 @@
-# Lean4Terms · Lean for Terms of World Enterprises
+# Lean4Terms · Formal Verification of Enterprise Agreements
 
 从企业协议的具体版本出发，把适用条件、例外、权限与时间关系写进 Lean 4。研究者可以组合多个产品的规则，检验某个结论是否总能推出，或构造一个让结论失效的输入。研究版按推导和反例组织，公众读本按企业和专题索引。
 
