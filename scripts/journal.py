@@ -3,23 +3,18 @@ import posixpath
 import re
 from urllib.parse import urlsplit
 
-from lean4terms import studies
+from lean4terms import reading, studies
 from lean4terms.site import ROOT, REPO_URL, LOCALES, link, route, h, page, safe_url
 from lean4terms.studies import require
+from scripts import trace_reports
+
+
+def settings():
+    return studies.load(ROOT / "web/journal.json")
 
 
 def load():
-    entries = studies.load(ROOT / "web/journal.json")
-    books = studies.unique((r["id"], dict(r)) for r in entries)
-    for key, r in books.items():
-        require(re.fullmatch("[a-z-]+", key) and re.fullmatch(
-            r"research/(inventory/[\w-]+|articles/[\w-]+/report)\.md", r["file"]), key)
-        text = (ROOT / r["file"]).read_text(encoding="utf8")
-        require(text.startswith("# "), key)
-        r["name"], r["text"] = text[2:].split("\n", 1)
-        r["path"] = "studies/" + key + ".html"
-    require(len({r["file"] for r in books.values()}) == len(books), "Duplicate manuscript")
-    return books
+    return trace_reports.catalog(settings())
 
 
 def slug(s):
@@ -85,6 +80,9 @@ class Article:
                 prefix, title = s.split(" ", 1)
                 tag, ident = "h" + str(len(prefix)), pending or slug(title)
                 pending = ""
+                for key, finding in self.record.get("findings", {}).items():
+                    if finding["section"] == title and prefix == "##":
+                        body.append(f'<span class="claim-anchor" id="claim-{h(key)}"></span>')
                 body.append(f'<{tag} id="{h(ident)}">{self.inline(title)}</{tag}>')
                 if prefix == "##":
                     toc.append(f'<a href="#{h(ident)}">{h(title)}</a>')
@@ -122,13 +120,16 @@ class Article:
         return "".join(toc), "\n".join(body)
 
 
-NAV = [("index", "首页", "Home"), ("discoveries", "重要发现", "Findings"),
+NAV = [("index", "首页", "Home"),
        ("companies", "企业研究", "Companies"), ("reports", "专题研究", "Topics"),
-       ("method", "研究方法", "Method"), ("contribute", "参与研究", "Contribute")]
+       ("method", "研究方法", "Method"), ("contribute", "参与贡献", "Contribute"),
+       ("discoveries", "报告检索", "Search")]
 
 
 class Edition:
-    def __init__(self, books, lang):
+    def __init__(self, books, lang, graph=None):
+        self.settings = settings()
+        self.graph = graph if graph is not None else trace_reports.resolve(books)
         self.books = books
         self.lang = lang
         self.zh = lang == "zh-CN"
@@ -136,18 +137,25 @@ class Edition:
     def t(self, cn, en):
         return cn if self.zh else en
 
-    def item(self, key, path):
+    def item(self, key, path, compact=False):
         r = self.books[key]
-        kind, tag, title, desc = (h(r[k]) for k in (("kind","label","name","claim") if self.zh
-                                                      else ("type","service","title","summary")))
+        kind, tag, title = (h(r[k]) for k in (("kind","label","name") if self.zh
+                                                      else ("type","service","title")))
         url = link(path, r["path"])
         references = sorted(set(re.findall(r"\d{4}-\d{2}-\d{2}|\d+(?:\.\d+)+", r["text"])))
-        terms = h(" ".join([r[k] for k in ("keywords","label","name","service","title","kind","type")] + references))
-        return (f'<article class="entry" data-terms="{terms}"><div class="rubric">{kind}　/　{tag}</div>'
-                f'<h3><a href="{url}">{title}</a></h3><p>{desc}</p></article>')
-
-    def listing(self, keys, path):
-        return '<div class="entries">' + "".join(self.item(k, path) for k in keys) + '</div>'
+        group = self.settings["groups"][r["group"]]
+        for slug in r["findings"]:
+            record = self.graph["findings"][key+"/"+slug]
+            for ref in record["spans"]:
+                span = self.graph["spans"][ref]
+                references.extend([span["article"], span["version"]])
+        references = sorted(set(references))
+        words = [r[k] for k in ("keywords","label","name","service","title","kind","type")]
+        terms = h(" ".join(words + references + group + [x["section"] for x in r["findings"].values()]))
+        if compact:
+            return f'<p data-terms="{terms}"><small>{kind}　/　{tag}</small><a href="{url}">{title}</a></p>'
+        return (f'<article class="study-row" data-terms="{terms}"><div class="rubric">{kind}　/　{tag}</div>'
+                f'<h3><a href="{url}">{title}</a></h3></article>')
 
     def report(self, r):
         title = self.t(r["name"], r["title"])
@@ -155,18 +163,22 @@ class Edition:
         kind = self.t(r["kind"], r["type"])
         tag = self.t(r["label"], r["service"])
         status = ""
+        heading = h(title)
         if self.zh:
+            heading = re.sub(r"([^，]{2,9}？)$", r'<span class="title-end">\1</span>', heading)
             status = '<a class="review-link" href="#challenge">研究稿 · 查看复核问题与结论边界 ↓</a>'
         intro = (f'<header class="paper-head"><div class="rubric">{h(kind)}　/　{h(tag)}</div>'
-                 f'<h1>{h(title)}</h1>{status}</header>')
+                 f'<h1>{heading}</h1>{status}</header>')
         if self.zh:
             toc, article = Article(self.books, r).body()
+            if r["form"] != "index":
+                toc += '<a href="#evidence">按论点核对证据</a>'
             body = f"""<div class="paper-layout"><aside><details open><summary>本文目录</summary><nav>{toc}
               <a href="#challenge">复核与回应</a></nav></details></aside>
-              <article class="manuscript">{article}
+              <article class="manuscript">{article}{self.evidence(r)}
               <section id="challenge" class="challenge"><h2>复核与回应</h2><p>{h(r['review'])}</p>
               <p>研究稿。模型检验以文中解释为限，独立语义复核尚未完成。文中修订为研究建议，不代表企业已采纳。</p>
-              <a href="../contribute.html#safety">提交公开依据或不同解释 →</a>　<a href="../changes.html">修订记录</a>
+              <a href="../contribute.html">参与贡献 →</a>　<a href="../changes.html">修订记录</a>
               </section></article></div>"""
         else:
             original = link(path, route("zh-CN", path))
@@ -179,60 +191,102 @@ class Edition:
 
     def home(self):
         s = self.t
-        r = self.books["account-cutoff"]
-        head = s("欠费为零，<br>最后一笔账结清了吗？","Zero overdue.<br>Is the last bill settled?")
-        claim = r["claim" if self.zh else "summary"]
-        def account(n, text):
-            return f'<div><strong>{n}</strong><span>{s("使用记录","Usage")}</span><b>¥0</b><span>{s("余额","Balance")}</span><b>¥0</b><span>{s("欠费","Overdue")}</span><em>{text}</em></div>'
-        figure = f"""<figure class="ledger"><figcaption>{s('同一张账单，两种停用时刻','One statement, two stopping points')}</figcaption>
-         {account(s("一次","1 use"),s("已全部出账","Fully billed"))}
-         {account(s("两次","2 uses"),s("一笔未出账","One pending"))}
-         <small>{s('假设每次使用 1 元，首笔已扣。第二次使用发生在出账后、扣款前。','Example at ¥1 per use. The first bill was paid. A second use can occur before that payment.')}</small></figure>"""
-        return f"""<section class="opening"><div><div class="rubric">{s('独立发现　/　火山引擎 · 后付费','Finding　/　Volcengine')}</div>
-          <h1>{head}</h1><p>{h(claim)}</p><a class="primary-read" href="{r['path']}">{s('读完整推导','Read the finding')}　→</a></div>{figure}</section>
-          <section class="shelf"><h2>{s('近期研究','Latest research')}</h2>
-          {self.listing(['bytedance','notice-opportunity','commercial-assets'],'index.html')}</section>
-          <section class="shelf"><h2>{s('从一项反例开始','Explore a counterexample')}</h2>
-          {self.listing(['volcengine-liability','creator-rights','content-governance'],'index.html')}</section>
-          <p class="more-tools"><a href="discoveries.html">{s('检索全部研究','Browse findings')} →</a>
-          <a href="research.html">{s('形式化研究与证明','Formal studies')}</a>
-          <a href="cases.html">{s('问题检索','Question index')}</a></p>"""
+        values = [
+            (sum(r["form"] != "index" for r in self.books.values()), s("报告", "Reports")),
+            (len({span["version"] for span in self.graph["spans"].values()}), s("文档版本", "Editions")),
+            (len(self.graph["proofs"]), s("关联定理", "Linked theorems"))]
+        counts = "".join(f"<div><dt>{label}</dt><dd>{n}</dd></div>" for n,label in values)
+
+        steps = [
+            (s("条款原文","Source text"), s("版本、主体与适用范围","Edition, parties and scope")),
+            (s("形式化翻译","Formalization"), s("Lean 4 中的条件、权利与义务","Conditions, rights and duties in Lean 4")),
+            (s("组合推理","Joint analysis"), s("跨条款检验冲突与遗漏","Conflicts and gaps across clauses")),
+            (s("反例与修订","Counterexamples"), s("界定影响，验证修订方案","Test impact and proposed revisions")),
+            (s("研究报告","Research reports"), s("论证、证据与结论边界","Arguments, evidence and limits"))]
+        process = "".join(f'<li><strong>{label}</strong><span>{note}</span></li>' for label,note in steps)
+        return f"""<section class="opening">
+          <div><div class="rubric">Lean4Terms</div>
+          <h1>{s("企业条款的<br>形式化研究","Formal analysis of<br>enterprise terms")}</h1>
+          <p>{s("一份协议中的承诺，在所有相关条款同时适用时，是否依然成立？我们用 Lean 4 写出条款之间的逻辑关系，寻找足以推翻推论的反例，检验怎样修改条文才能弥补缺口。","Do the promises in an agreement hold when all relevant clauses apply together? We use Lean 4 to express their relationships, find counterexamples and test proposed revisions.")}</p>
+          <div class="opening-actions" id="join">
+          <a class="primary-read" href="method.html">{s("研究方法","Research method")}　→</a>
+          <a class="lesson-link" href="contribute.html">{s("参与贡献","Contribute")} →</a></div></div>
+          <ol class="pipeline">{process}</ol></section>
+        <section class="portals"><div><h2><a href="companies.html">{s("企业研究","Company studies")} →</a></h2>
+        <p>{s("综合报告梳理一家企业多款产品之间的协议关系。专项报告聚焦某款产品或某项规则，追踪条文依据，检验不同解释下的结论。","Company reviews map the agreements governing a company’s products. Focused studies examine a single product or rule and test how alternative readings affect the outcome.")}</p></div>
+        <div><h2><a href="reports.html">{s("专题研究","Comparative studies")} →</a></h2>
+        <p>{s("跨企业专题报告围绕同一个问题，先划定可比的产品、主体与适用条件，再比较各家条款的写法、共同缺口和修订思路。","Comparative studies define a common question and establish which products, parties and conditions can be compared. They examine differences in wording, recurring gaps and possible revisions.")}</p></div></section>
+        <section class="report-scope"><div><h2>{s("报告与证据","Reports and evidence")}</h2>
+          <p>{s("按报告引用的文档版本和定理分别去重。这里的数量无法衡量协议全文的形式化覆盖率。","Editions and theorems cited by reports are counted separately and deduplicated. These figures do not measure clause coverage.")}</p>
+          <a class="lesson-link" href="discoveries.html">{s("按企业、条号或关键词检索","Search by company, clause or term")} →</a></div>
+          <dl>{counts}</dl>
+        </section>"""
 
     def directory(self, kind):
         s = self.t
+        lookup = kind == "discoveries"
         if kind == "companies":
-            title = s("企业研究","Company studies")
-            lead = s("先读企业综合报告，了解产品、主体和协议的联系。专项报告逐项检验修订后哪些权利会改变。","Trace contract relationships and test how a proposed change affects each right.")
-            groups = [(s("字节跳动 · 企业综合报告与证据","ByteDance · Overview and evidence"), ["bytedance","agreements"]),
-                      (s("企业专项报告","Focused studies"), ["commercial-assets","volcengine-liability","creator-rights","content-governance"]),
-                      (s("独立发现","Individual findings"),["account-cutoff"])]
+            title = s("企业研究", "Companies")
+            lead = s("从一家企业的协议体系，读到一项权利在不同产品中的变化。","Follow rights and duties across one company’s products.")
+            forms = ("overview", "focus")
         elif kind == "reports":
-            title = s("专题研究","Comparative studies")
-            lead = s("同一个问题，在不同企业、不同版本中，哪些条件能比较，哪些不能？","Compare the same question under different terms and check where the analogy fails.")
-            groups = [(s("通知、收悉与回应","Notice and response"),["notice-opportunity"]),
-                      (s("内容授权与治理 · 字节跳动产品对照","Licensing and moderation · Within ByteDance"),["creator-rights","content-governance"]),
-                      (s("计费与退出 · 火山引擎","Billing and exit · Volcengine"),["account-cutoff","volcengine-liability"])]
+            title = s("专题研究", "Comparative studies")
+            lead = s("选定一个共同标准，比较不同企业的条款能否提供同一种保障。","Compare the same safeguard under different companies’ terms.")
+            forms = ("topic",)
         else:
-            title = s("重要发现","Research findings")
-            lead = s("研究稿中的反例依赖特定解释。正文给出适用版本、相反解释与证明依据，独立语义复核尚未完成。","These are conditional research results. Each English summary links to a Chinese study with evidence and limits. Independent interpretation review remains open.")
-            groups = [("",list(self.books))]
-        search = ""
-        if kind == "discoveries":
-            search = f"""<div class="issue-filter" hidden><label>{s('按企业、主题、版本或条号查找','Search by company, topic, edition or clause')}
-              <input type="search" placeholder="{s('例如　剪映 或 7.4','e.g. Douyin or 7.4')}"></label>
-              <output aria-live="polite"></output></div>"""
-        content = "".join(f'<section class="shelf">'+(f'<h2>{label}</h2>' if label else '')
-                          +self.listing(keys,kind+".html")+'</section>' for label,keys in groups)
-        return (f'<div class="issue-intro"><h1>{title}</h1><p>{lead}</p>{search}</div>' + content)
+            title = s("报告检索", "Search reports")
+            lead = s("按企业、产品、问题、版本日期或条号查找。用空格组合条件。","Search by company, product, subject, edition date or clause. Separate terms with spaces.")
+            forms = ("overview", "focus", "topic")
+        search = f"""<div class="issue-filter" hidden><label>{s("检索报告" if lookup else "筛选本页","Search reports" if lookup else "Filter this page")}
+           <input type="search" placeholder="{s('输入检索词','Enter search terms')}"></label>
+           <output aria-live="polite"></output></div>"""
+        if not lookup and sum(r["form"] in forms for r in self.books.values()) <= 1:
+            search = ""
+        parts = []
+        if lookup:
+            parts.append('<div class="report-results">'+''.join(self.item(k, "discoveries.html", True)
+                for k,r in self.books.items() if r["form"] in forms)+'</div>')
+        else:
+            for group, names in self.settings["groups"].items():
+                rows = [self.item(k,kind+".html") for form in forms for k,r in self.books.items()
+                        if r["form"] == form and r["group"] == group]
+                if rows:
+                    parts.append(f'<section class="collection"><h2>{h(s(*names))}</h2><div>{"".join(rows)}</div></section>')
+        return (f'<div class="issue-intro"><h1>{title}</h1><p>{lead}</p>{search}</div>'
+                f'<div class="catalogue">{"".join(parts)}</div>')
+
+    def evidence(self, r):
+        if r["form"] == "index":
+            return ""
+        parts = []
+        for slug, point in r["findings"].items():
+            record = self.graph["findings"][r["id"]+"/"+slug]
+            versions = {}
+            for ref in record["spans"]:
+                span = self.graph["spans"][ref]
+                label = span["article"]
+                if not label or label.startswith(("(", "（")):
+                    label = (label+" " if label else "")+"文本起点 "+str(span["start"])
+                versions.setdefault(span["version"], []).append(label)
+            items = "".join(f'<li><code>{h(k)}</code>　{h("、".join(dict.fromkeys(v)))}</li>'
+                            for k,v in versions.items())
+            names = "、".join(h(q.split(".")[-1]) for q in record["proofs"])
+            parts.append(f'<details><summary>{h(point["section"])}</summary><ul>{items}</ul>'
+                         f'<p>关联定理　<code>{names}</code></p><a href="#claim-{h(slug)}">定位正文</a></details>')
+        return ('<section class="proof-map" id="evidence"><h2>按论点核对证据</h2>'
+                '<p>展开查看该节所用的版本、条号或文本起点及相关定理。这里只列出已经关联的论证。'
+                '多项局部证明能否合并，仍取决于各自的适用条件。</p>'+''.join(parts)+'</section>')
 
     def project(self, name, html):
         s = self.t
         kind = name.split("/")[0].split(".")[0]
         if kind == "studies":
             key = name.split("/")[-1][:-5]
-            kind = {"notice-opportunity":"reports","account-cutoff":"discoveries"}.get(key,"companies")
-        if kind in {"research","reproduce","rules","versions","sources","guide"}:
+            kind = {"topic":"reports","index":"method"}.get(self.books[key]["form"],"companies")
+        if kind in {"research","reproduce","rules","sources","guide"}:
             kind = "method"
+        if kind == "versions":
+            kind = "companies"
         nav = ""
         for target, cn, en in NAV:
             selected = ' aria-current="page"' if target == kind else ''
@@ -248,40 +302,70 @@ class Edition:
         elif name in ('companies.html','reports.html','discoveries.html'):
             archive = ""
             if kind != 'discoveries':
-                old = body.split('</header>',1)[1]
-                archive = ('<section class="shelf archive-list"><h2>'+s('早期读本与资料','Earlier editions and reference')+
-                    '</h2><p>'+s('旧文保留原版本、条款注释和推演。相同议题的新研究见上方。','Earlier texts retain their original sources and model walkthroughs.')+'</p>'+old+'</section>')
-            else:
-                archive = f"""<section class="more-tools"><a href="findings.html">{s('原登记发现与审批范围','Original registry')}</a>
-                <a href="cases.html">{s('查找既有推演与排除案例','Cases and controls')}</a>
-                <a href="changes.html">{s('修订记录','Corrections')}</a></section>"""
+                entries, label = ((reading.COMPANIES,"name") if kind == "companies" else (reading.REPORTS,"tag"))
+                links = "".join(f'<a href="{kind}/{entry["slug"]}.html">{h(entry[self.lang][label])}</a>'
+                                for entry in entries)
+                if kind == "companies":
+                    links += f'<a href="versions.html">{s("微软奖励计划 · 版本对照","Microsoft Rewards · Edition comparison")}</a>'
+                archive = ('<details class="backlist"><summary>'+s("早期研究","Earlier studies")+
+                           '</summary><nav class="more-tools">'+links+'</nav></details>')
+            page_title = {"companies":s("企业研究","Companies"), "reports":s("专题研究","Comparative studies"),
+                          "discoveries":s("报告检索","Search reports")}[kind]
+            head = re.sub(r'<title>.*?</title>',f'<title>{page_title} · Lean4Terms</title>',head)
             body = self.directory(kind)+archive
-        elif name in ("method.html","contribute.html"):
-            links = (["research","sources","reproduce","progress","cases"] if kind=="method"
-                     else ["discoveries","review-guide","changes","contributors"])
-            labels = (s(["形式研究","协议来源","复算","研究进展","问题检索"],["Studies","Sources","Reproduce","Progress","Cases"])
-                      if kind=="method" else s(["选择研究","复核指南","修订记录","贡献者"],["Choose a study","Review guide","Changes","Contributors"]))
-            body = '<nav class="more-tools">'+''.join(f'<a href="{k}.html">{v}</a>' for k,v in zip(links,labels))+'</nav>'+body
+        elif name == "method.html":
+            idx = self.settings["index"]
+            groups = [
+                (s("原文与条款", "Sources"), [
+                    (f'studies/{idx["id"]}.html', s("协议建模索引", "Agreement models")),
+                    ("sources.html", s("来源与短引", "Source excerpts")),
+                    ("china-platforms.html", s("中国大陆平台研究", "Mainland China studies"))]),
+                (s("证明与复算", "Verification"), [
+                    ("cases.html", s("早期研究索引", "Early study index")),
+                    ("reproduce.html", s("复算方法", "Reproduce results")),
+                    ("findings.html", s("登记与复核范围", "Registry and scope"))]),
+                (s("研究协作", "Collaboration"), [
+                    ("progress.html", s("研究进展", "Progress")),
+                    ("contribute.html", s("参与贡献", "Contribute"))])]
+            body += f'<section class="method-resources" id="next"><h2>{s("查证与复算","Sources and reproduction")}</h2><div>'
+            for label, items in groups:
+                links = "".join(f'<a href="{url}">{h(text)}</a>' for url,text in items)
+                body += f'<div><h3>{label}</h3>{links}</div>'
+            body += '</div></section>'
         elif name.startswith(("companies/","reports/","research/")):
             key = name.split("/")[-1][:-5]
-            related = {"volcengine":"account-cutoff","notices":"notice-opportunity","jianying":"commercial-assets",
-                       "douyin":"creator-rights","xigua":"content-governance","toutiao":"bytedance",
-                       "doubao":"bytedance","doubao-feishu":"bytedance","accounts":"bytedance","bytedance":"bytedance",
-                       "syndication":"creator-rights","licenses":"commercial-assets","agreements":"agreements"}.get(key)
+            related = self.settings["archive"].get(key)
             if related:
                 r = self.books[related]
                 body = (f'<aside class="later">{s("相关研究","Related study")}　<a href="{link(name,r["path"])}">'
                         f'{h(s(r["name"],r["title"]))} →</a></aside>')+body
+        foot = re.sub(r'<nav .*?</nav>', f'<nav><a href="{link(name,"changes.html")}">{s("修订记录","Corrections")}</a>'
+                      f'<a href="{REPO_URL}">GitHub ↗</a></nav>', foot, flags=re.S)
         return head+'</header>'+prefix+'<main class="shell" id="content">'+body+'</main>'+foot
+
+
+def moved(lang, old, target):
+    """Old bookmarks work offline. Without JS, keep an explicit link to the same destination."""
+    zh = lang == "zh-CN"
+    title = "研究方法" if zh else "Research method"
+    anchors = ("start", "worked", "glossary", "limits", "next") if old == "guide.html" else ()
+    markers = "".join(f'<span id="{k}"></span>' for k in anchors)
+    content = (f'<section class="issue-intro">{markers}<h1>{title}</h1>'
+               f'<a data-moved href="{target}">{"前往研究方法" if zh else "Go to the method page"} →</a></section>')
+    html = page(title, content, lang, route(lang, old))
+    return html.replace('/'+old+'"', '/method.html"').replace('</head>', '<meta name="robots" content="noindex"></head>')
 
 
 def render(pages):
     books = load()
+    graph = trace_reports.resolve(books)
     for lang in LOCALES:
-        ed = Edition(books,lang)
+        ed = Edition(books,lang,graph)
+        pages[route(lang, "guide.html")] = moved(lang, "guide.html", "method.html")
+        pages[route(lang, "research.html")] = moved(lang, "research.html", "method.html#experiments")
         dest = route(lang,"discoveries.html")
         require(dest not in pages, dest)
-        pages[dest] = page(ed.t("重要发现","Research findings"),"",lang,dest)
+        pages[dest] = page(ed.t("报告检索","Search reports"),"",lang,dest)
         for r in books.values():
             dest = route(lang,r["path"])
             require(dest not in pages,dest)

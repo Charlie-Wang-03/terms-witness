@@ -471,7 +471,6 @@ def render_case_detail(locale, path, finding, versions, clauses, sources,
         f'<section id="status"><p class="eyebrow">{h(t(locale, "toc_status"))}</p>'
         f'<details><summary>{h(t(locale, "status_axes"))}</summary><dl class="status-grid">{statuses}</dl></details>'
         f'<p class="small-note">{h(t(locale, "status_note"))}</p></section>'
-        + original_review(locale, finding["id"], version["id"])
         + '</article></div>'
     )
     return page(title, body, locale, path, "cases", scenario)
@@ -587,13 +586,6 @@ def render_findings(locale, path, findings):
     return page(t(locale, "findings_title"), body, locale, path, "findings")
 
 
-def original_review(locale, ident, version):
-    from .community import feedback_url
-
-    label = "补充依据或纠正解读" if locale == "zh-CN" else "Add evidence or correct this reading"
-    return f'<p><a href="{feedback_url(ident, version)}">{label} ↗</a></p>'
-
-
 def china_path(locale, service):
     return route(locale, f"china/{service}.html")
 
@@ -648,7 +640,6 @@ def render_china_detail(locale, path, service):
         f'<p><a href="{safe_url(model_url)}">{h(ui["model_link"])} ↗</a> · '
         f'<a href="{safe_url(check_url)}">{h(ui["method_link"])} ↗</a></p></section>'
         f'<section><h2>{h(ui["open_title"])}</h2><p>{h(copy["open"])}</p>'
-        + original_review(locale, service, version["id"])
         + f'<p><a href="{link(path, route(locale, "cases.html"))}">'
         f'{h(ui["back_link"])} →</a></p></section></div>'
     )
@@ -798,8 +789,7 @@ def outputs():
         "assets/style.css": "\n".join((ROOT / "web" / f).read_text(encoding="utf-8")
                                       for f in ("style.css", "reading.css", "review.css", "progress.css")),
         "assets/cover.svg": (ROOT / "web/cover.svg").read_text(encoding="utf-8"),
-        "assets/app.js": "\n".join((ROOT / "web" / f).read_text(encoding="utf-8")
-                                    for f in ("app.js", "review.js")),
+        "assets/app.js": (ROOT / "web/app.js").read_text(encoding="utf-8"),
     }
     by_version = {item["id"]: item for item in versions}
     by_clause = {item["id"]: item for item in clauses}
@@ -811,7 +801,7 @@ def outputs():
         result[route(locale, "changes.html")] = research.changes()
         result[route(locale, "review-guide.html")] = research.guidance()
         participation = community.Community(locale, findings)
-        for name, render_community in (("contribute", participation.landing), ("review", participation.queue),
+        for name, render_community in (("contribute", participation.landing),
                                        ("contributors", participation.credits)):
             result[route(locale, name + ".html")] = render_community()
         for name, render in (

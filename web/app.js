@@ -160,14 +160,20 @@
     demo.hidden = false;
   }
 
+  function revealAnalysis() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details[data-answer]')) target.open = true;
+  }
+  revealAnalysis();
+  window.addEventListener('hashchange', revealAnalysis);
+
   const library = document.querySelector('[data-library]');
   if (library) {
     const find = selector => library.querySelector(selector);
     const words = find('[data-words]');
     const service = find('select[data-owner]');
-    const format = find('select[data-level]');
     const entries = Array.from(library.querySelectorAll('[data-entry]'), node => ({
-      node, text: [node.textContent, node.dataset.keywords].join(' ').toLowerCase(),
+      node, text: node.textContent.toLowerCase(),
       owners: node.dataset.owner.split(' · ')
     }));
     function update() {
@@ -175,8 +181,7 @@
       let shown = 0;
       for (const {node, text, owners} of entries) {
         node.hidden = !terms.every(term => text.includes(term))
-          || (service.value !== '' && !owners.includes(service.value))
-          || (format && format.value !== '' && format.value !== node.dataset.level);
+          || (service.value !== '' && !owners.includes(service.value));
         if (!node.hidden) shown++;
       }
       find('[data-total]').textContent = shown;
@@ -184,20 +189,16 @@
     }
     function clearAll() {
       words.value = service.value = '';
-      if (format) format.value = '';
       update();
     }
     function revealAnchor() {
       const target = document.getElementById(location.hash.slice(1));
       if (!target || !target.matches('[data-entry]')) return;
       if (target.hidden) clearAll();
-      const answer = target.querySelector('[data-answer]');
-      if (answer) answer.open = true;
       target.scrollIntoView();
     }
     words.addEventListener('input', update);
     service.addEventListener('change', update);
-    if (format) format.addEventListener('change', update);
     find('[data-reset]').addEventListener('click', () => { clearAll(); words.focus(); });
     window.addEventListener('hashchange', revealAnchor);
     window.addEventListener('pageshow', () => { update(); revealAnchor(); });

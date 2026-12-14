@@ -41,24 +41,26 @@ class PublicationTests(unittest.TestCase):
             event["versions"] = ["obsolete"]
             self.assertEqual(reviews.status(qid), "stale")
 
-    def test_review_links_and_credit_consent(self):
+    def test_contribution_paths_and_credit_consent(self):
         rendered = site.outputs()
         for locale in site.LOCALES:
-            queue = rendered[site.route(locale, "review.html")]
-            for qid, task in community.TASKS.items():
-                topic = reading.SECTIONS.get(qid)
-                prefix = "../" if topic else ""
-                target = "reports/" + topic["slug"] + ".html" if topic else "cases.html"
-                self.assertIn(f'href="{prefix}review.html#{qid}"', rendered[site.route(locale, target)])
-                self.assertIn(f'href="{target}#{qid}"', queue)
-                block = queue.split(f'id="{qid}"', 1)[1].split('class="task-out"', 1)[1].split("</a>", 1)[0]
-                if "issue" in task:
-                    self.assertIn(f'/issues/{task["issue"]}"', block)
-                else:
-                    self.assertIn(f'template=review.yml&amp;target={qid}', block)
-                    for rid in reading.QUESTIONS[qid]["rules"]:
-                        self.assertIn(reading.DATA["version_ids"][rid.rstrip("0123456789")], block)
-        credit = {"question": next(iter(community.TASKS)), "name": "<test>", "en": "note", "zh-CN": "示例"}
+            self.assertNotIn(site.route(locale, "review.html"), rendered)
+            landing = rendered[site.route(locale, "contribute.html")]
+            for role in ("developers", "industry", "professionals"):
+                self.assertIn(f'id="{role}"', landing)
+                self.assertIn(f'href="#{role}"', landing)
+            for template in ("model.yml", "update.yml", "review.yml"):
+                self.assertIn("template="+template, landing)
+            self.assertNotIn("review.js", landing)
+            self.assertNotIn("data-review", landing)
+            index = rendered[site.route(locale, "cases.html")]
+            self.assertNotIn("data-answer=", index)
+            self.assertNotIn("data-words", index)
+            for qid, topic in reading.TOPICS.items():
+                self.assertIn(f'id="{qid}" href="reports/{topic["slug"]}.html#{qid}"', index)
+        self.assertTrue(community.THREADS.keys() <= reading.QUESTIONS.keys())
+        self.assertEqual(len(set(community.THREADS.values())), len(community.THREADS))
+        credit = {"question": next(iter(community.THREADS)), "name": "<test>", "en": "note", "zh-CN": "示例"}
         with patch.dict(community.DATA, credits=[credit]):
             with self.assertRaisesRegex(ValueError, "opted-in"):
                 site.outputs()
@@ -72,8 +74,8 @@ class PublicationTests(unittest.TestCase):
                      and path.startswith("zh-CN/") == (locale == "zh-CN")}
             for qid, question in reading.QUESTIONS.items():
                 marker = f'data-answer="{qid}"'
-                chapter = reading.SECTIONS.get(qid)
-                target = "reports/" + chapter["slug"] + ".html" if chapter else "cases.html"
+                chapter = reading.TOPICS[qid]
+                target = "reports/" + chapter["slug"] + ".html"
                 self.assertEqual(sum(html.count(marker) for html in pages.values()), 1, qid)
                 self.assertIn(marker, pages[site.route(locale, target)])
                 for company in reading.COMPANIES:

@@ -1,0 +1,55 @@
+{
+  "file": "research/articles/account-cutoff/report.md",
+  "label": "火山引擎 · 后付费",
+  "service": "Volcengine · Postpaid billing",
+  "claim": "在允许延迟出账的模型里，余额和欠费都为零，仍不能证明停用前的每次使用已经入账。",
+  "title": "Two zeroes cannot certify a final bill",
+  "summary": "If metered usage can remain unbilled, the balance and overdue amount alone cannot establish that all metered usage has been billed. This is a model of one postpaid service, not an observed debt.",
+  "keywords": "注销 计费 退出 账户 3.4 2026-12-03 2022-11-15",
+  "review": "完整计量截止时间与最后一笔入账回执，能否排除尚未出账的情形？",
+  "form": "focus",
+  "group": "ByteDance",
+  "findings": {
+    "balance": {
+      "section": "同一张截图，两种可能",
+      "proofs": [
+        "CutoffReceipt.reachable",
+        "CutoffReceipt.blind",
+        "CutoffReceipt.noDecision",
+        "CutoffReceipt.mustDefer"
+      ]
+    },
+    "queue": {
+      "section": "给截图多加一行",
+      "proofs": [
+        "CutoffReceipt.extraField",
+        "CutoffReceipt.separates",
+        "CutoffReceipt.emptyNotPaid"
+      ]
+    },
+    "late-record": {
+      "section": "一条还在途中的记录",
+      "proofs": [
+        "CutoffReceipt.hiddenExtension",
+        "CutoffReceipt.noPrefixDecision"
+      ]
+    },
+    "closing": {
+      "section": "注销时，账查到了哪一刻？",
+      "proofs": [
+        "CutoffReceipt.closingLaw",
+        "CutoffReceipt.bridge",
+        "CutoffReceipt.sameCleanStart"
+      ]
+    },
+    "deadline": {
+      "section": "一份事后还能核对的回执",
+      "proofs": [
+        "CutoffReceipt.collectionDeadline",
+        "CutoffReceipt.postingDeadline",
+        "CutoffReceipt.queueDeadline",
+        "CutoffReceipt.scopedSound"
+      ]
+    }
+  }
+}

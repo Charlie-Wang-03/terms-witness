@@ -1,0 +1,44 @@
+{
+  "file": "research/articles/notice-opportunity/report.md",
+  "label": "微软 · 淘宝 · 抖音",
+  "service": "Microsoft · Taobao · Douyin",
+  "claim": "通知已发送，仍可能缺少一次有效回应的机会。三份协议分别把问题留在收件、登录与期限起算上。",
+  "title": "What makes a notice actionable?",
+  "summary": "Dispatch alone cannot prove a chance to respond. We compare a conditional US mailbox example, a possible loss of access to a Taobao inbox and the start of a Douyin response window. Prior receipt or a working alternative can change the result.",
+  "keywords": "通知 账号 时限 收悉 微软美国 2026-09-30 2025-09-02 2026-02-20",
+  "review": "此前是否收到同一要求，是否另有可用渠道且留够了实际办理时间？",
+  "form": "topic",
+  "group": "notice",
+  "findings": {
+    "mail": {
+      "section": "微软的上一封通知可能更重要",
+      "proofs": [
+        "NoticeOpportunity.driveMap",
+        "NoticeOpportunity.driveGap",
+        "NoticeOpportunity.mailContrast"
+      ]
+    },
+    "access": {
+      "section": "淘宝的站内信送达后，收件人还能登录吗？",
+      "proofs": [
+        "NoticeOpportunity.channelExamples",
+        "NoticeOpportunity.channelPolicy"
+      ]
+    },
+    "clock": {
+      "section": "抖音的六个月从何时算起",
+      "proofs": [
+        "NoticeOpportunity.waitMap",
+        "NoticeOpportunity.waitAlone",
+        "NoticeOpportunity.idleMap"
+      ]
+    },
+    "comparison": {
+      "section": "三份协议分别留下了哪一项证据",
+      "proofs": [
+        "NoticeOpportunity.sharedFailure",
+        "NoticeOpportunity.sharedRepair"
+      ]
+    }
+  }
+}

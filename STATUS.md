@@ -2,9 +2,15 @@
 
 Updated 2026-12-14. This file separates local checks from hosted results; the remote commit and Pages state must be verified after each publication.
 
+## Research organization
+
+The [report catalogue and handoff guide](research/reports/README.md) distinguishes company reviews, focused company studies and comparative studies. Each selected finding has a primary report section. Reverse lookup identifies potentially affected proofs and sections for review. The research edition introduces the research process on the home page. The method page follows source selection, Lean translation, joint analysis, counterexamples, revision checks and reporting. The contribution page serves open-source contributors, company practitioners and legal or industry professionals. Case analysis belongs in reports. Earlier guide and research bookmarks remain supported. Structural tracing does not certify interpretation or authorize publication.
+
+The 2026-12-14 publication update from `04eb350` covers the report catalogue, site and contributor documentation. The local public gate passed all 20 steps, including 83 tests. The release scope covers research drafts only. Full source verification and independent semantic review are separate. See the [workflow history](https://github.com/Charlie-Wang-03/terms-witness/actions/workflows/ci.yml) for the deployment status of each revision.
+
 ## Research edition
 
-The [research website](https://charlie-wang-03.github.io/terms-witness/zh-CN/) now connects company studies, comparisons and individual findings to the same manuscripts. The [ByteDance index](research/inventory/mainland-agreements.md) distinguishes agreement coverage from properties tested across products. [Additional studies](research/articles/README.md) test commercial permissions, notice and billing. English summaries lead to Chinese reports and evidence.
+The [research website](https://charlie-wang-03.github.io/terms-witness/zh-CN/) presents each finding within its primary report. The [ByteDance index](research/inventory/mainland-agreements.md) distinguishes agreement coverage from properties tested across products. [Additional studies](research/articles/README.md) test commercial permissions, notice and billing. English summaries lead to Chinese reports and evidence.
 
 Results are conditional on the selected editions and interpretations. Independent semantic review is pending. Publication of a draft does not establish a legal violation or confirm that a proposed revision has been adopted.
 

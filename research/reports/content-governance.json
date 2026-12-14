@@ -1,0 +1,41 @@
+{
+  "file": "research/inventory/content-governance.md",
+  "label": "西瓜视频 · 内容治理",
+  "service": "Xigua Video · Moderation",
+  "claim": "若禁删适用于作者本人，两项要求能同时满足，当且仅当存在一种保留内容又能有效抵制传播的做法。",
+  "title": "When can an author resist circulation without deleting a post?",
+  "summary": "If Xigua’s erasure ban applies to the author and the post is in scope, compliance with both clauses requires a feasible, effective non-erasure response. One such response is also sufficient for these two duties.",
+  "keywords": "字节跳动 抖音 剪映 今日头条 红果短剧 删除 传播 4.3 2025-02-15",
+  "review": "是否有明确认可且可实际使用的非删除措施，或限定删除禁令对象的定义？",
+  "form": "focus",
+  "group": "ByteDance",
+  "findings": {
+    "classification": {
+      "section": "一、先排除三种看起来相同的删除",
+      "proofs": [
+        "Lean4Terms.Analysis.ByteDance.XiguaAgreement.separateActorsAndObjects",
+        "Lean4Terms.Analysis.ByteDance.XiguaAgreement.pairedThroughout",
+        "Lean4Terms.Analysis.ByteDance.ContentClassification.distributionRequiresClassification",
+        "Lean4Terms.Analysis.ByteDance.ContentClassification.sameDistributionDifferentErasure",
+        "Lean4Terms.Analysis.ByteDance.ContentClassification.selectiveDivergence"
+      ]
+    },
+    "erasure": {
+      "section": "二、只剩删除这一条路时，会发生什么",
+      "proofs": [
+        "Lean4Terms.Analysis.ByteDance.XiguaAgreement.responseCriterion",
+        "Lean4Terms.Analysis.ByteDance.XiguaAgreement.twoFeasibleSets",
+        "Lean4Terms.Analysis.ByteDance.XiguaAgreement.repairBoundary",
+        "Lean4Terms.Analysis.ByteDance.XiguaAgreement.repairRestoresOnlyResistance",
+        "Lean4Terms.Analysis.ByteDance.XiguaAgreement.noImplicitException"
+      ]
+    },
+    "correction": {
+      "section": "三、改正今天的行为，是否免去了昨天的责任",
+      "proofs": [
+        "Lean4Terms.Analysis.ByteDance.ContentClassification.boundedException",
+        "Lean4Terms.Analysis.ByteDance.ContentClassification.overCorrection"
+      ]
+    }
+  }
+}

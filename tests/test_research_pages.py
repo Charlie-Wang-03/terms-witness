@@ -55,7 +55,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;unsafe&lt;/script&gt;", html)
         self.assertIn("A &amp; B", html)
         self.assertIn('hreflang="zh-CN"', html)
-        self.assertIn('href="../contribute.html#safety"', html)
+        self.assertIn('href="../contribute.html"', html)
 
 
 class ContributionTests(unittest.TestCase):

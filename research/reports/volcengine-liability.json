@@ -1,0 +1,43 @@
+{
+  "file": "research/inventory/volcengine-liability.md",
+  "label": "火山引擎 · 责任限制",
+  "service": "Volcengine · Liability",
+  "claim": "同一笔间接损失，即使产品协议已排除一项免责，仍须核对官网条款是否让位，以及书面例外能否通用。",
+  "title": "Can another agreement restore an exclusion?",
+  "summary": "For the same loss under both agreements, a site exclusion survives only if neither a written exception nor the relevant priority rule displaces it. Missing evidence leaves the result open. Compensation and its cap require separate tests.",
+  "keywords": "字节跳动 免责 赔偿 备份 7.4 10.4 15.4 2026-12-03",
+  "review": "实际订单如何规定文件顺序，是否有另行书面约定？",
+  "form": "focus",
+  "group": "ByteDance",
+  "findings": {
+    "exceptions": {
+      "section": "一、排除了产品协议的限制，官网条款还剩什么",
+      "proofs": [
+        "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.exceptionLeak",
+        "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.exactRepair",
+        "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.survivingCap"
+      ]
+    },
+    "suspension": {
+      "section": "二、官网条款中的违规，何时影响产品服务？",
+      "proofs": [
+        "Lean4Terms.Analysis.ByteDance.CloudRemedies.siteUseBridge",
+        "Lean4Terms.Analysis.ByteDance.CloudRemedies.storageBridge",
+        "Lean4Terms.Analysis.ByteDance.CloudRemedies.scopedPurpose",
+        "Lean4Terms.Analysis.ByteDance.CloudRemedies.necessityRepair",
+        "Lean4Terms.Analysis.ByteDance.CloudRemedies.noAutomaticCascade",
+        "Lean4Terms.Analysis.ByteDance.CloudRemedies.complaintAlone",
+        "Lean4Terms.Analysis.ByteDance.CloudRemedies.terminationRoutes"
+      ]
+    },
+    "recovery": {
+      "section": "三、从一张备份记录回到同一笔损失",
+      "proofs": [
+        "Lean4Terms.Analysis.ByteDance.ServiceLicenses.backupVsRestoration",
+        "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.cooperationSurvives",
+        "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.parallelCause",
+        "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.noGuaranteeStillRequiresConduct"
+      ]
+    }
+  }
+}

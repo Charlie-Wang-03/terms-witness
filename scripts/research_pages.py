@@ -1,11 +1,10 @@
 """Reader projections. Every research topic has one destination in each language."""
-from urllib.parse import urlencode
 import re
 
 from lean4terms import reading, studies
 from lean4terms.site import ROOT, REPO_URL, LOCALES, link, route, h, page, safe_url
 from lean4terms.studies import require
-from scripts import longform
+from scripts import longform, methods
 
 
 PRODUCTS = {c["slug"]: (c["zh-CN"]["name"], c["en"]["name"]) for c in reading.COMPANIES}
@@ -13,7 +12,6 @@ PRODUCTS.update(Baidu=("百度", "Baidu"), Bilibili=("哔哩哔哩", "Bilibili")
                 Dropbox=("Dropbox", "Dropbox"), Google=("Google", "Google"),
                 Meituan=("美团", "Meituan"), Pinduoduo=("拼多多", "Pinduoduo"),
                 Amazon=("Amazon", "Amazon"), Facebook=("Facebook", "Facebook"))
-PRIVATE = REPO_URL + "/security/advisories/new"
 REPO = REPO_URL + "/blob/main/"
 
 
@@ -60,48 +58,17 @@ class Reader:
         n = self.counts
         return ('<div class="study-numbers">' + stat(n["catalog"], s("主目录文档版本", "Catalog editions"))
                 + stat(n["objects"], s("独立 Lean 协议", "Standalone agreements"))
-                + stat(n["questions"], s("读本选题", "Reader studies"))
+                + stat(n["questions"], s("早期研究问题", "Reader studies"))
                 + stat(n["modeled"], s("读本中已有模型", "Modeled reader studies")) + '</div>'
                 + f'<p class="small-note">{s("盲测样本单列。各栏统计口径不同，不能相加或换算成条款覆盖率。", "Holdouts are tracked separately. These counts overlap and cannot measure clause coverage.")}</p>')
 
-    def home(self, body):
-        s = self.say
-        featured, *others = self.entries
-        text = featured[self.lang]
-        title = s("企业协议的形式化研究", "Formal research on enterprise terms")
-        hero = f"""<section class="journal">
-          <div><p class="overline">{title}</p>
-          <h1>{s("规则写进 Lean，<br>冲突藏在哪里？", "Where do the<br>rules collide?")}</h1>
-          <p>{s("从条款的具体版本出发，把许可、义务、例外和时间写成可检查的规则。改变一项前提，看看哪些结论仍然成立。","Follow an agreement from a specific edition to a Lean proof. Change an assumption about permission, time or evidence and see which conclusions survive.")}</p>
-          <div class="journal-links"><a class="read-on" href="research.html">{s("研究目录","All studies")} →</a>
-          <a href="companies.html">{s("按企业","Companies")}</a><a href="reports.html">{s("按专题","Topics")}</a></div></div>
-          <a class="spotlight" href="{destination(featured)}"><span>{s("本期研究","Featured study")}　 /　{h(text["tag"])}</span>
-          <h2>{h(text["title"])}</h2><p>{h(text["summary"])}</p>
-          {self.diagram() if featured["id"] == "repair" else ""}
-          <strong>{s("查看证明与对照","Explore the evidence")} →</strong></a></section>
-          <section class="papers-block"><h2>{s("近期研究","Recent studies")}</h2>
-          {self.listing(route(self.lang, "index.html"), others[:3])}</section>"""
-        start, end = body.index('<section class="cover">'), body.index('<div class="directory-pair">')
-        tail = body[end:body.index("</main>", end)]
-        return page(title, hero + tail, self.lang, route(self.lang, "index.html"), "home", title)
-
-    def diagram(self):
-        s = self.say
-        return f"""<div class="fork">
-          <span>{s("同一处对立","One conflict")}</span><span aria-hidden="true">⟶</span>
-          <div><div>{s("保留许可","Permission stands")}</div>
-          <div>{s("保留禁止","Ban stands")}</div></div></div>"""
-
     def directory(self):
-        s = self.say
-        path = route(self.lang, "research.html")
-        title = s("形式化研究", "Formal research")
-        body = f"""<header class="page-intro"><p class="overline">Lean4Terms</p>
-          <h1>{title}</h1><p class="lede">{s("沿着一项推导，检查它用到的条款、会推翻它的反例，以及改写后的结果。各篇都是研究草稿，仍待独立语义复核。","Inspect a derivation, a counterexample and the effect of a proposed edit. All studies here await independent semantic review.")}</p>
-          {self.overview()}</header>{self.listing(path,self.entries)}
-          <p class="journal-links"><a href="progress.html">{s("读本与复核进展", "Reader review progress")} →</a>
-          <a href="{REPO}docs/sources.md">{s("数据来源与维护", "Source map")} ↗</a></p>"""
-        return page(title, body, self.lang, path, "research")
+        path = route(self.lang, "method.html")
+        title = self.say("研究方法", "Research method")
+        links = "".join(f'<a href="{h(link(path,route(self.lang,destination(row))))}">{h(row[self.lang]["tag"])}</a>'
+                        for row in self.entries)
+        body = methods.lesson(self.say, f'<nav class="more-tools">{links}</nav>')
+        return page(title, body, self.lang, path, "method")
 
     def samples(self):
         s = self.say
@@ -198,7 +165,6 @@ class Reader:
         key, data, s = row["id"], row[self.lang], self.say
         path = route(self.lang, destination(row))
         title = data["title"]
-        url = REPO_URL + "/issues/new?" + urlencode(dict(template="model.yml", target=row["file"]))
         extras = ""
         if key == "agreements":
             extras = "".join(f'<a href="{REPO}research/inventory/{urlpart}.md">{label} ↗</a>'
@@ -210,7 +176,7 @@ class Reader:
             article = (f'<section><h2>Inference</h2><p>{h(data["claim"])}</p>'
                        f'<h2>Change a premise</h2><p>{h(data["control"])}</p></section>')
         body = f"""<article class="paper">
-          <header><a href="../research.html">← {s("研究目录","All studies")}</a>
+          <header><a href="../method.html#experiments">← {s("方法与实验","Methods and experiments")}</a>
           <p class="overline">{h(data['tag'])}　/　{s("待独立语义复核","Awaiting independent review")}</p>
           <h1>{h(title)}</h1><p class="standfirst">{h(data['summary'])}</p>
           <p class="kicker">{self.labels(row)}</p></header>
@@ -222,22 +188,11 @@ class Reader:
           <div class="journal-links"><a href="{REPO}{row['file']}">{s("完整中文研究","Full study in Chinese")} ↗</a>
           <a href="{REPO}{row['proof']}">{s("核验材料","Verification materials")} ↗</a>{extras}
           <a href="../reproduce.html">{s("本地复现","Reproduce")} →</a></div></section>
-          <aside class="open-review"><h2>{s("请复核这个前提","Check this premise")}</h2>
-          <p>{h(data['review'])}</p><p>{s("仅提交公开定位和自写分析。请先查重，勿附原文、截图、个人资料或安全细节。","Use public locators and original analysis. Check for duplicates. Omit source copies, screenshots, personal data and security details.")}</p>
-          <div class="journal-links"><a href="{REPO_URL}/issues">{s("查找原帖","Find a thread")} ↗</a>
-          <a href="{h(url)}">{s("提交模型意见","Suggest a model change")} ↗</a>
-          <a href="../contribute.html#safety">{s("贡献边界","Contribution policy")} →</a></div></aside>
+          <aside class="open-review"><h2>{s("尚待验证的前提","Assumptions for review")}</h2>
+          <p>{h(data['review'])}</p>
+          <a href="../contribute.html">{s("参与贡献","Contribute")} →</a></aside>
           </article>"""
         return page(title, body, self.lang, path, "research", data["summary"])
-
-    def safety(self):
-        s = self.say
-        return f"""<section class="open-review" id="safety"><h2>{s("先判断材料能否公开","Choose the right channel")}</h2>
-          <p>{s("条款解释或反例可以公开讨论。请只提供官方公开链接、版本、条号、自写概述和虚构例子。说明工具协助和利益关系。留言会公开，网站署名另行征求同意。","For interpretations or counterexamples use public official links, versions, clause numbers, original analysis and fictional examples. Disclose assistance and interests. Posts are public. Site credit needs separate consent.")}</p>
-          <p>{s("请勿上传协议全文、截图、个人记录、令牌或未公开材料。项目代码或网站的安全问题请私下报告。涉及第三方产品安全时，请联系对应企业的安全渠道。","Omit full documents, screenshots, personal records, tokens and confidential material. Report project security issues privately. Contact the relevant vendor for third-party security issues.")}</p>
-          <div class="journal-links"><a href="{PRIVATE}">{s("私下报告项目安全问题","Private security report")} ↗</a>
-          <a href="{REPO}CONTRIBUTING.md">{s("贡献与复核流程","Review process")} ↗</a>
-          <a href="research.html">{s("选择研究前提","Find a premise")} →</a></div></section>"""
 
     def adapt(self, name, body):
         path, s = route(self.lang, name), self.say
@@ -246,40 +201,24 @@ class Reader:
             related = (f'<details><summary>相关形式化研究</summary>{self.listing(path, entries)}</details>'
                        if entries else "")
             return longform.render(name, body, related)
-        if name == "index.html":
-            return self.home(body)
-        if name in {"reports.html","companies.html","contribute.html","review.html","progress.html",
-                    "reproduce.html","method.html","cases.html"} or name.startswith("companies/"):
+        if name == "method.html":
+            return self.directory()
+        if name in {"progress.html","reproduce.html","cases.html"} or name.startswith("companies/"):
             insert = ""
-            if name in {"contribute.html","review.html"}:
-                insert = self.safety()
-            elif name == "progress.html":
+            if name == "progress.html":
                 insert = self.overview()
-            elif name == "companies.html":
-                groups = {}
-                for row in self.entries:
-                    for product in row["products"]:
-                        groups.setdefault(product, []).append(row)
-                lines = []
-                for product, studies_for_product in groups.items():
-                    refs = "".join(f'<a href="{destination(r)}">{h(r[self.lang]["tag"])} →</a>'
-                                   for r in studies_for_product)
-                    lines.append(f'<div><strong>{h(s(*PRODUCTS[product]))}</strong>{refs}</div>')
-                insert = (f'<section class="company-studies"><h2>{s("按产品查形式化研究","Formal studies by product")}</h2>'
-                          + "".join(lines) + "</section>")
-            elif name == "reports.html" or name.startswith("companies/"):
+            elif name.startswith("companies/"):
                 product = name.split("/")[-1].split(".")[0]
-                entries = [r for r in self.entries if not name.startswith("companies/") or product in r["products"]]
+                entries = [r for r in self.entries if product in r["products"]]
                 if entries:
                     heading = s("相关形式化研究","Related studies")
                     insert = f'<details class="research-index"><summary>{heading}</summary>{self.listing(path, entries)}</details>'
             elif name == "reproduce.html":
                 insert = f'<p><code>uv run --frozen python scripts/publish_site.py</code> · {s("发布预览目录","Pages preview")} <code>public/</code></p>'
-            href = link(path, route(self.lang,"research.html"))
+            href = link(path, route(self.lang,"method.html")) + "#experiments"
             if not insert and name.startswith("companies/"):
                 return body
-            if name not in {"contribute.html","review.html"}:
-                insert += f'<p class="research-route"><a href="{href}">{s("浏览形式化研究与证明","Browse formal studies and proofs")} →</a></p>'
+            insert += f'<p class="research-route"><a href="{href}">{s("查看方法与实验","Methods and experiments")} →</a></p>'
             main = body.index('<main ')
             pos = body.find('</header>', main, body.index('</main>'))
             if pos < 0:
@@ -299,21 +238,9 @@ def render(pages, entries, counts, results, audit):
         for key in list(pages):
             if key.endswith(".html") and key.startswith("zh-CN/") == (lang == "zh-CN"):
                 pages[key] = reader.adapt(key.removeprefix("zh-CN/"), pages[key])
-        additions = {"research.html": reader.directory()}
-        additions.update((destination(row),reader.paper(row)) for row in entries)
+        additions = {destination(row): reader.paper(row) for row in entries}
         for name, content in additions.items():
             path = route(lang, name)
             require(path not in pages, "Repeated route " + name)
             pages[path] = content
-        for path, body in pages.items():
-            if not path.endswith(".html") or path.startswith("zh-CN/") != (lang == "zh-CN"):
-                continue
-            target = link(path,route(lang,"research.html"))
-            label = reader.say("研究","Research")
-            selected = ' aria-current="page"' if path.removeprefix("zh-CN/") in additions else ""
-            nav = f'<a href="{target}"{selected}>{label}</a>'
-            marker = '<a href="' + link(path,route(lang,"companies.html")) + '"'
-            header, main = body.split('</header>',1)
-            require(header.count(marker) == 2,"Navigation layout changed " + path)
-            pages[path] = header.replace(marker, nav+marker) + '</header>' + main
     return pages

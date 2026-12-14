@@ -6,11 +6,13 @@
 
 **企业专项报告**
 
+- [火山引擎后付费与账号注销](../articles/account-cutoff/report.md)
+- [剪映付费素材的商用许可困境](../articles/commercial-assets/report.md)
 - [火山引擎：一项责任限制如何在两份协议之间重新生效](volcengine-liability.md)
 - [从上传到维权：字节跳动内容产品的授权链条](creator-rights.md)
 - [从禁止传播到禁止删除：内容治理条款的内在张力](content-governance.md)
 
-[十份主协议的版本与逐段索引](mainland-agreements.md)另收录账号收回、软件许可、退款和自动执行笔记，列出官方来源、证明覆盖与复算方法。
+[十份主协议的版本与逐段索引](mainland-agreements.md)列出官方来源、证明覆盖与复算方法。账号收回、软件许可、退款和自动执行的对照论证见综合报告附录。
 
 ## 从原文到证明
 

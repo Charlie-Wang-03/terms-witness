@@ -7,14 +7,14 @@
 | 协议及版本 | [版本目录](../research/studies/catalog.json)记录路径和版本引用。首批版本在 [data/versions](../data/versions) 和[中国平台证据](../research/china-platforms/evidence.json)，其他版本在对应 corpus 目录的 source.json | 以版本 ID 关联条款。分开记录发布、更新、生效与观察时间。不得以观察日代替生效日 |
 | 段落、选段和正式协议 | [盘点方法](../research/inventory/README.md)、各版本的 outline.json、norms.json、reading.json 与 [Lean 协议登记](../research/inventory/agreements.json) | 按字符范围和哈希定位。段落索引、规则提取、进入证明的依赖分别检查 |
 | 规则与证明 | [企业规则](../Lean4Terms/Corporations)、[分析](../Lean4Terms/Analysis)、[登记模型](../models/registry.json)、[登记证明](../proofs/registry.json)、[组合研究](../research/studies/README.md) | 用对应模型的证明和依赖审计复现。主登记、专题与独立研究各有口径 |
-| 字节跳动企业研究稿 | [企业综合报告与专项报告目录](../research/inventory/README.md#字节跳动企业研究)与[版本索引](../research/inventory/mainland-agreements.md) | 综合报告维护跨产品判断。损失限制、作品授权、删除与抵制的完整论证分别由三篇专项报告维护。版本、覆盖口径与复算集中在索引。网站直接渲染研究稿 |
+| 字节跳动企业研究稿 | [企业综合报告与专项报告目录](../research/inventory/README.md#字节跳动企业研究)与[版本索引](../research/inventory/mainland-agreements.md) | 综合报告维护跨产品判断。单一企业的具体争议归专项报告。版本、覆盖口径与复算集中在索引。网站直接渲染研究稿 |
 | 两轮盲测 | [首轮封存](../research/holdout/first.json)、[第二轮封存](../research/transfer/first.json)及各自目录的 sources.json 和 .rules | 版本样本单列，保留原始命中与误报。按[首轮](../research/holdout/reproduce.md)和[第二轮](../research/transfer/reproduce.md)分别重放 |
-| 新研究入口 | [web/research.json](../web/research.json) 只维护排序、产品关联、双语摘要、核验任务和原报告路径 | 每篇以 id 确定唯一双语路径。README 的标记区、首页、企业和专题入口从同一目录派生。完整结论以链接的研究原稿为准 |
+| 方法与实验 | [web/research.json](../web/research.json) 只维护排序、产品关联、双语摘要、核验任务和原报告路径 | 每篇以 id 确定唯一双语路径。README 标记区和研究方法页的实验目录由同一来源派生。首页介绍研究范围、方法与贡献路径，具体案例由报告展开，报告与证据计数从报告清单和证明映射去重派生。完整结论以链接的研究原稿为准 |
 | 跨协议修订 | [证据映射](../research/repair/sources.json)、[修订模型](../research/repair/Engine.lean)与 [Lean 输出](../research/repair/Results.lean) | 网站直接调用 [verify.py](../research/repair/verify.py)，从本次核验返回的候选、规则状态、冲突对和公理审计生成对照。没有手填总数，不读取旧日志 |
-| 研究长文与独立发现 | [文章目录](../web/journal.json)指向各篇原稿，[证据映射与证明](../research/articles/README.md)随稿维护 | [发布生成器](../scripts/journal.py)从中文原稿提取标题、目录与正文。英文摘要、检索词和复核问题在文章目录维护。多个入口共享同一正文 |
+| 报告与证据 | [每篇报告一份清单](../research/reports/README.md)，定位中文原稿、所属栏目、论点与已登记定理。专项证据见[核对说明](../research/articles/README.md) | [依赖查询](../scripts/trace_reports.py)从证明登记表反查原文位置与模型。[版面设置](../web/journal.json)只维护分组、证据索引和旧文对应关系。标题与正文由[生成器](../scripts/journal.py)直接从原稿读取 |
 | 早期公众读本 | [研究选题](../research/publications/index.json)、对应研究稿及[双语表达](../web/study.json) | [企业与专题索引](../web/features.json)按选题编号组织。每个问题归属一个专题，其他入口只链接 |
 | 中文长文 | [企业深读](../web/essays/companies/)、[行业专题](../web/essays/reports/)和[研究解读](../web/essays/research/)按既有页面名维护正文 | 标题仍由各自目录提供。企业稿和专题稿首段为导语，二级标题与段落之间空一行。对照表由三级标题题注和紧随其后的竖线分列数据组成，首行为表头。段末用 `[H03]` 一类标识引用已有规则，用 `[Q40]` 一类标识链接对应的推演和证明，用 `[repair]` 一类研究目录标识链接延伸研究。版本、条号、概述和原文链接由[发布层](../scripts/longform.py)派生。研究解读与原研究稿共同复核，不新增证明或审查状态 |
-| 复核与署名 | [复核记录](../research/publications/reviews.json)按事件追加。[参与资料](../web/review.json)维护任务与获同意的署名 | 编辑意见、独立意见和失效意见分别展示。GitHub 留言不自动进入页面 |
+| 复核与署名 | [复核记录](../research/publications/reviews.json)按事件追加。[参与资料](../web/review.json)仅维护已有讨论出处与获同意的署名 | 编辑意见、独立意见和失效意见分别展示。GitHub 留言不自动进入页面 |
 | 当次检查与上线 | [STATUS.md](../STATUS.md)按日期记录本地核验，线上以[对应 SHA 的工作流](https://github.com/Charlie-Wang-03/terms-witness/actions/workflows/ci.yml)和 Pages 环境为准 | 历史报告保留当时口径。执行日志、完整原文、访谈和私密规划不提交 |
 
 ## 如何更新

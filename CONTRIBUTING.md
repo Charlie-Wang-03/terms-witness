@@ -13,33 +13,23 @@ GitHub 上的草稿 PR 也是公开的。项目原创程序和模型采用 [Apac
 
 Public drafts are visible to everyone. Use public links, original paraphrases and synthetic cases. Confirm permission to contribute under the applicable [project licenses](THIRD_PARTY_NOTICES.md). Keep security issues [private](SECURITY.md). A model suggestion needs one feasible witness and a contrasting input. Please disclose tool use and any involvement in the original interpretation.
 
-## 第一次参加
+## 参与研究 · Research contributions
 
-1. 从[复核中心](https://charlie-wang-03.github.io/terms-witness/zh-CN/review.html)选一道题，或[随机试三题](https://charlie-wang-03.github.io/terms-witness/zh-CN/review.html#round)。只回答其中一题也可以。
-2. 点击条号，核对官方原文和适用版本。写一句会影响判断的理由，例如“通知只说收回会员名。第 3.3.1 条还涉及手机登录，请核对是否把会员名当成了整个账户。”这是 [Q14](https://charlie-wang-03.github.io/terms-witness/zh-CN/cases.html#Q14) 的示例。
-3. 点击“整理我的意见”，复制文字。已有[认领帖](https://github.com/Charlie-Wang-03/terms-witness/issues)就回复原帖，想先认领可以留言“我来核对第几条”。没有原帖则使用预填表，粘贴理由并检查后再提交。没有 GitHub 账号可以把文字转交邀请人，请先约定能否公开及如何署名。网页不代发、不保留草稿。
+- **GitHub 开源贡献者**可从报告章节追溯原文定位和 Lean 声明，补充模型、见证、对照或证明，改进搜索和复算工具。提出模型建议请说明前提、预期结论和检验方式。代码提交请注明基线、影响范围、复算命令和结果。
+- **企业相关岗位**可依据官方公开材料核实适用产品、地区、签约主体、版本及执行流程，说明模型遗漏的条件或修订的影响。请注明身份关系和授权范围，区分个人意见与企业正式说明。
+- **法律及其他行业从业者**可独立审查原文与形式化翻译的对应关系，说明替代解释和专业依据如何改变结论。请记录复核日期、本人参与情况、利益关系和可公开范围。无需编写 Lean。
 
-### 如何选择贡献方式
+Open-source contributors can refine models, proofs and tools. Company practitioners can clarify scope and implementation with public sources and state their authority. Legal and domain professionals can review the interpretation independently and explain how alternative readings affect a conclusion.
 
-- **日常阅读，约五分钟**。提出一个改变结果的场景，或指出难懂的中文、英文表述。找不到依据也可以到[讨论区](https://github.com/Charlie-Wang-03/terms-witness/discussions)提问。选题放 Ideas，问题放 Q&A，解释和治理建议放 General，模型演示放 Show and tell。
-- **产品或法律研究，约半小时**。给出公开 URL、地区、版本、条款位置、例外和仍然未知的条件。请区分协议、帮助文档、产品行为和个人经历。个人经历只提供线索，不能代表普遍行为。独立复核请说明参与过哪些原始工作和可能的利益关系。
-- **建模与证明，半天起**。先选一个问题，给出能满足前提的例子和一个对照。比如给 Q28 分别列出“活跃”和“未关闭”的真假组合，指出哪条规则允许或排除了某种组合。可先发真值表。需要提交代码时再按下方步骤复现。
+请标明协议版本、条号和相关报告章节，注明工具参与范围。不得上传协议全文、账号、订单、截图、聊天记录、内部资料、受保密义务约束的材料或密钥。维护者核实版本和证据，记录采纳、排除或保留分歧的理由。自动验证和原作者自查不能充当独立人审。
 
-若使用 AI，可请它“逐条列出主体、行为、期限、例外及原文定位，尝试改变一个条件推翻当前判断，没写明的事实保留未知”。逐项核实输出，说明工具参与范围。AI 输出不能充当独立人审。
+网站默认不另行署名。如愿署名，请在原帖明确同意并给出展示名。可在原帖申请修改或撤回[网站署名](https://charlie-wang-03.github.io/terms-witness/zh-CN/contributors.html)。
 
-### 公开与反馈
+## 接续已有研究 · Research handoffs
 
-请只提交公开链接、条号和自己的概述。禁止上传协议全文、账号、订单、截图、聊天记录、内部资料或密钥。GitHub 发言公开。网站默认不另行署名。愿意署名时在原帖明确同意并给出展示名，可在原帖申请修改或撤回网站署名。[署名说明](https://charlie-wang-03.github.io/terms-witness/zh-CN/contributors.html)
+先用 [研究交接指南](research/reports/README.md) 找到报告小节和已登记证明。例如，运行 `uv run --frozen python scripts/trace_reports.py --impact VP@3326` 可查到哪些论点引用了该处条文。分工时注明所依据的提交、拟修改文件和未解决的解释分歧。工具或 Agent 的复算不能充当独立人审。请勿在公开讨论中附上原文快照、内部日志或私人数据。
 
-维护者先查重和核实版本，关联问题编号，在原帖说明采用、排除、保留分歧或缺少的证据，并在修订后链接到正文。发现误报同样值得记录。认领不妨碍他人补充证据。已有证明不代表解释已经通过独立复核。
-
-## First contribution
-
-Pick a [question](https://charlie-wang-03.github.io/terms-witness/review.html) or [try three](https://charlie-wang-03.github.io/terms-witness/review.html#round). Five minutes is enough to suggest one missing condition. For example, does a notice reclaiming a username also reclaim the account? Check §3.3.1 for Q14. Follow a section link, write a reason and copy the prepared note before leaving. Claim part of an existing issue in a comment or reply directly. Otherwise paste the note into the linked form. Without GitHub, agree on disclosure and forward it to a collaborator. The site does not submit notes or save drafts.
-
-For a source review, allow about 30 minutes. Specify product, region, version, article, exceptions and unknowns. Separate agreement language from help pages and user reports. Disclose involvement or conflicts. For model work, try a truth table first. On Q28, vary activity and closure separately. Explain what rules out each combination. Verify AI suggestions against the sources and disclose assistance. AI cannot sign off on an interpretation.
-
-Use [Discussions](https://github.com/Charlie-Wang-03/terms-witness/discussions) for questions, ideas, interpretations, model demos and governance. [Submit a lead, correction, nomination, update or model](https://github.com/Charlie-Wang-03/terms-witness/issues/new/choose) for specific work. Public links and locators only. No full terms, screenshots, personal or confidential data. GitHub activity is public. [Site credit](https://charlie-wang-03.github.io/terms-witness/contributors.html) requires consent and a chosen name. Request changes or removal on the thread. Maintainers check duplicates and sources, explain the decision or outstanding disagreement and link back to any revision.
+For parallel work, agree on a base revision, the files each contributor owns and the open interpretation questions. See the [trace and handoff guide](research/reports/README.md). Automated checks cannot attest independent human review.
 
 ## 提交代码与数据 · Code and data
 
@@ -84,9 +74,9 @@ Start with a specific question and the clauses that could change the answer. Bot
 
 The common gate checks the original collections and the thematic study. `uv run lean4terms coverage` reports combined counts for the two original collections, per-collection counts under `by_collection` and registry-specific evidence under `registry_details`. Only reviewed, explicitly approved company claims qualify for the approved findings page.
 
-## Maintaining the review queue
+## 署名与来源 · Credits and provenance
 
-Keep one entry per study question in `web/review.json`. Use an existing question ID, a skill, effort and task type. Optional scenes cite only rules already linked to that question. Add the verified GitHub issue number after checking for duplicates. Do not edit review status here. The queue, question and progress page read the same decision history.
+`web/review.json` records references to existing discussion threads and opt-in contributor credits. Record independent review decisions separately in `research/publications/reviews.json`.
 
 For an accepted contribution with explicit site consent, add a record to `credits` with `name`, `zh-CN` and `en` descriptions of the work and `consent` set to true. Include `question` to link a study question. Omit it for project-wide work. Verify permission first. Never commit private correspondence. Remove the entry if consent is withdrawn. The question and contributor page share the record.
 

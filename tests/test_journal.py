@@ -16,7 +16,12 @@ class JournalTests(unittest.TestCase):
             index = edition.directory("discoveries")
             for record in self.books.values():
                 with self.subTest(lang=lang, article=record["id"]):
-                    self.assertIn('href="' + record["path"] + '"', index)
+                    target = 'href="' + record["path"] + '"'
+                    listed = record["form"] != "index"
+                    self.assertEqual(index.count(target), int(listed))
+                    self.assertEqual(edition.directory("companies").count(target),
+                                     int(record["form"] in ("overview", "focus")))
+                    self.assertEqual(edition.directory("reports").count(target), int(record["form"] == "topic"))
                     body = edition.report(record)
                     parser = site.Links()
                     parser.feed(body)
@@ -25,11 +30,38 @@ class JournalTests(unittest.TestCase):
                     self.assertNotIn("`", body)
                     if edition.zh:
                         self.assertIn("challenge", parser.ids)
+                        for slug in record.get("findings", {}):
+                            self.assertIn("claim-"+slug, parser.ids)
                         for url in parser.urls:
                             if url.startswith("#"):
                                 self.assertIn(url[1:], parser.ids)
                     else:
                         self.assertIn("zh-CN/" + record["path"], body)
+
+    def test_home_actions_and_method_bookmarks(self):
+        from scripts import research_pages, publish_site
+        for lang in site.LOCALES:
+            ed = journal.Edition(self.books, lang)
+            home = site.Links()
+            home.feed(ed.home())
+            for path in ("companies", "reports", "method", "discoveries", "contribute"):
+                self.assertIn(path+".html", home.urls)
+            method = site.Links()
+            html = research_pages.Reader(lang, publish_site.catalog(), {}, {}, {}).directory()
+            method.feed(ed.project("method.html", html))
+            for old, target in (("guide.html", "method.html"),
+                                ("research.html", "method.html#experiments")):
+                redirect = site.Links()
+                redirect.feed(journal.moved(lang, old, target))
+                self.assertIn(target, redirect.urls)
+                self.assertTrue(redirect.ids <= method.ids)
+                self.assertNotIn(old, method.urls)
+            self.assertTrue({"capture", "interpret", "search", "prove", "review",
+                             "experiments", "worked", "glossary", "limits"} <= method.ids)
+            self.assertIn("structure Norm", html)
+            self.assertNotIn("selection-test", html)
+            self.assertNotIn("review.html", home.urls)
+            self.assertNotIn("review.html", method.urls)
 
     def test_links_and_html(self):
         article = journal.Article(self.books, next(iter(self.books.values())))

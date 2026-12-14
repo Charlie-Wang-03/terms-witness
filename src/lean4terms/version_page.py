@@ -9,12 +9,12 @@ def render(reader, comparison):
     s, href = reader.say, reader.href
     pair = history.PAIR
     old, new, policy = history.documents(pair)
-    title = s("同样的积分，换一版协议怎么算？", "Same points, different limits?")
+    title = s("微软奖励计划的年度限额 · 版本对照", "Microsoft Rewards annual limits by edition")
     body = reader.start("versions", title, s(
         "微软美国英文版服务协议把年度上限分成两档。同一年的兑换记录，按哪一版会超额？",
         "The US Microsoft Services Agreement moved from one annual limit to two. Try the same redemptions under both editions."))
     body += f"""<article class="log-entry editions">
-      <p class="kicker">{s("微软奖励计划 · 第 14.m.ix 条 · 研究草稿", "Microsoft Rewards · §14.m.ix · Research draft")}</p>
+      <p class="kicker">{s("企业专项研究 · 第 14.m.ix 条 · 研究草稿", "Company study · §14.m.ix · Research draft")}</p>
       <h2>{s("假设一年用了 60 万分", "Suppose you redeemed 600,000 points in a year")}</h2>
       <p>{s("全换自营，旧版超额，新版在限内。全换授权第三方，默认仍超额。下方按自然年分别累计，假设没有特殊提额。", "All Microsoft purchases exceed the old cap but fit the new one. All authorized third-party purchases still exceed the default. We count each category separately in one calendar year without increases.")}</p>
       <section data-limits hidden>
@@ -62,7 +62,7 @@ def render(reader, comparison):
         item = comparison["recheck"][entry["analysis"]]
         body += f"""<section><h3>{s(*reviews.STATUS[reviews.status(qid)])} · {h(reader.copy[qid]["question"])}</h3>
           <p>{s("项目复算发现，旧版自营超额的例子在新版失效。独立复核要查两档是否分别累计，有没有额外的合并限制。", "The old over-limit example for Microsoft purchases no longer works under the split reading. Check whether a combined cap applies as well.")}</p>
-          <a href="{href("review", qid)}">{s("核对这次变化", "Review this change")} →</a>
+          <a href="{href("contribute", "industry")}">{s("提供版本依据", "Supply edition evidence")} →</a>
           <details><summary>{s("从规则追到改写", "Trace the proposed change")}</summary>
           {reader.rule_links(qid)}<p>{h(item["model"])} · {h(", ".join(item["claims"]))}</p>
           <a href="{reader.question_link(qid)}">{s("改写检验", "Proposed change")} · {h(", ".join(item["rewrites"]))} →</a></details></section>"""

@@ -1,19 +1,5 @@
-.journal{display:grid;grid-template-columns:1.13fr 1fr;gap:6%;align-items:center;padding:clamp(2rem,5vw,5rem) 0}
-.journal h1{font-size:clamp(2.25rem,4.65vw,4.2rem);line-height:1.18;margin:1.2rem 0}
-.journal h1:lang(zh-CN){letter-spacing:-.03em;line-height:1.32}
-.journal p:not(.overline){max-width:48ch;font-size:1.07rem;color:var(--muted)}
 .journal-links{display:flex;align-items:center;flex-wrap:wrap;gap:1rem 1.6rem;font-weight:650;margin:1.4rem 0}
-.spotlight{display:block;color:var(--ink);padding:clamp(1.3rem,3vw,2.6rem);background:var(--wash);border-top:4px solid var(--accent);transition:box-shadow .15s}
-.spotlight:hover{text-decoration:none;box-shadow:var(--shadow)}
-.spotlight>span,.papers a>span{color:var(--rust);font-size:.88rem;font-weight:700}
-.spotlight h2{font-size:clamp(1.5rem,2.6vw,2.2rem);margin:.7rem 0}
-.spotlight strong{color:var(--accent)}
-.fork{display:flex;align-items:center;justify-content:center;gap:1rem;font-size:.94rem;margin:1.35rem 0}
-.fork>span:first-child,.fork>div>div{border:1px solid var(--line);padding:.42rem .8rem;background:var(--paper);border-radius:.3rem}
-.fork>span:first-child{background:var(--ink);color:var(--bg)}
-.fork>div{display:grid;gap:.4rem}
-.fork>div>div{border-left:3px solid var(--accent)}
-.fork>div>div+div{border-left-color:var(--rust)}
+.papers a>span{color:var(--rust);font-size:.88rem;font-weight:700}
 .papers-block{margin-bottom:4.8rem}
 .papers-block h2,.open-review h2,.paper h2{font-size:clamp(1.4rem,2.5vw,2rem)}
 .papers{border-top:2px solid var(--ink);margin-bottom:2rem}
@@ -58,7 +44,6 @@
   .mobile-nav a,.mobile-nav button{padding:.45rem .35rem;text-align:left}
 }
 @media(max-width:780px){
-  .journal{grid-template-columns:1fr;gap:1rem}
   .papers a{grid-template-columns:1fr auto;gap:.45rem}
   .papers a b{grid-column:2;grid-row:2}
   .papers a small{grid-column:1}
@@ -67,10 +52,8 @@
   .paper .standfirst{font-size:1.09rem}
   .scenario{padding:.85rem}
   .compare-scroll table{min-width:32rem}
-  .journal-links,.fork{gap:.8rem}
-  .journal .read-on{padding:.7rem .8rem;gap:.5rem}
+  .journal-links{gap:.8rem}
 }
-@media(prefers-reduced-motion:reduce){.spotlight{transition:none}}
 
 .company-studies{margin:1.5rem 0}
 .company-studies h2{font-size:1.6rem}

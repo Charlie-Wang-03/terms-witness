@@ -24,13 +24,13 @@
 
 ### [中文研究网站](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · [English edition](https://charlie-wang-03.github.io/terms-witness/)
 
-从[重要发现](https://charlie-wang-03.github.io/terms-witness/zh-CN/discoveries.html)查找反例，或按企业与专题阅读同一份原稿。新增长文提供英文摘要，完整证据与推导见中文正文。形式证明依赖对具体版本的解释，尚待独立语义复核。
+企业综合报告追踪跨产品的规则关系，企业专项报告研究具体争议，专题报告比较多家企业。每项发现归入一篇报告，可按[研究链条](research/reports/README.md)核对正文、定理与条款。新增长文提供英文摘要，完整证据与推导见中文正文。形式证明依赖对具体版本的解释，尚待独立语义复核。
 
 [火山引擎后付费与账号注销](research/articles/account-cutoff/report.md) · [剪映付费素材](research/articles/commercial-assets/report.md) · [微软、淘宝与抖音的通知条款](research/articles/notice-opportunity/report.md)
 
 ### 字节跳动企业研究
 
-[企业综合报告 · 九款产品的协议体系](research/inventory/combined-remedies.md)　｜　[三篇企业专项报告与证据索引](research/inventory/README.md#字节跳动企业研究)
+[企业综合报告 · 九款产品的协议体系](research/inventory/combined-remedies.md)　｜　[企业专项报告与证据索引](research/inventory/README.md#字节跳动企业研究)
 
 ### 从版本进入证明
 
@@ -51,21 +51,21 @@
 
 以火山引擎为例，`uv run lean4terms lookup ByteDance/Volcengine` 反查相关分析。`uv run lean4terms lookup VC01` 从延迟出账的规则追到具体定理。检查边界条件时，可以直接运行 `lake build Lean4Terms.Analysis.ByteDance.DelayedBillRelinking`。
 
-**[参与共建](https://charlie-wang-03.github.io/terms-witness/zh-CN/contribute.html)** · [试三题](https://charlie-wang-03.github.io/terms-witness/zh-CN/review.html#round) · [Review a question](https://charlie-wang-03.github.io/terms-witness/review.html) · [Open tasks](https://github.com/Charlie-Wang-03/terms-witness/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) · [Discuss](https://github.com/Charlie-Wang-03/terms-witness/discussions)
+**[参与贡献](https://charlie-wang-03.github.io/terms-witness/zh-CN/contribute.html)** · [Contribute](https://charlie-wang-03.github.io/terms-witness/contribute.html) · [贡献指南](CONTRIBUTING.md)
 
-发现一句可能改变结论的条款？请在对应任务留下公开链接、条号和理由。无需编程。A missing exception or a counterexample is a contribution. No code required.
+GitHub 开源贡献者可以改进模型、证明和工具。企业相关岗位可核实公开版本及执行条件。法律及其他行业从业者可独立审查条款解释和推理边界。
 
 [研究进展](https://charlie-wang-03.github.io/terms-witness/zh-CN/progress.html) · [修订记录](https://charlie-wang-03.github.io/terms-witness/zh-CN/changes.html) · [独立复核指南](https://charlie-wang-03.github.io/terms-witness/zh-CN/review-guide.html) · [Progress](https://charlie-wang-03.github.io/terms-witness/progress.html) · [Decision log](https://charlie-wang-03.github.io/terms-witness/changes.html) · [Review guide](https://charlie-wang-03.github.io/terms-witness/review-guide.html)
 
-Lean4Terms formalizes versioned enterprise agreements and checks what follows when their rules interact. It connects source excerpts to Z3 searches, independent witness replay, Lean proofs, and a static review site.
+Lean4Terms formalizes versioned enterprise agreements and checks what follows when their rules interact. It connects source excerpts to Z3 searches, independent witness replay, Lean proofs, and research reports.
 
 ![From selected agreement passages through a structured model, Z3 witness search, Python replay and Lean checking to a review draft.](assets/readme/workflow.svg)
 
 The [contribution guide](CONTRIBUTING.md) explains what can be shared. Report project security issues [privately](SECURITY.md).
 
-**Explore the [English review site](https://charlie-wang-03.github.io/terms-witness/)** or its [中文镜像](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · **Run the public check below**
+**Explore the [English research site](https://charlie-wang-03.github.io/terms-witness/)** or its [中文镜像](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · **Run the public check below**
 
-After the public gate, open `public/zh-CN/index.html` or `public/index.html`. Rebuild with `uv run --frozen python scripts/publish_site.py`. Choose a company to follow a user journey across its agreements, or a topic to compare notice, time limits and access across services. Interactive examples let you change receipt, expiry and payment assumptions. The local edition can differ from the hosted site.
+After the public gate, open `public/zh-CN/index.html` or `public/index.html`. Rebuild with `uv run --frozen python scripts/publish_site.py`. Company reviews, focused studies and comparative reports contain the case analysis. The method page traces research from source texts through formalization, counterexample search and revision checks to reports. The local edition can differ from the hosted site.
 
 The question library searches the study and the six original cases together. In-depth answers live in the reports, short answers open in the library and the original cases retain their own pages. The company studies and topic indexes point to these same destinations. Use the rule index for individual interpretations and the source browser for selected original excerpts. The bilingual notes are the project's own interpretations.
 
