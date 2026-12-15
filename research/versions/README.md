@@ -1,6 +1,6 @@
 # 协议换版后，旧结论还能用吗？
 
-[中英文对照试算页](https://charlie-wang-03.github.io/terms-witness/zh-CN/versions.html) · [English](https://charlie-wang-03.github.io/terms-witness/versions.html) · [本次定位表](msa-2025-2026.json)
+[中英文对照试算页](https://charlie-wang-03.github.io/lean4terms/zh-CN/versions.html) · [English](https://charlie-wang-03.github.io/lean4terms/versions.html) · [本次定位表](msa-2025-2026.json)
 
 比较[微软 2025 年美国英文版 PDF](https://www.microsoft.com/content/dam/microsoft/mlsd/documents/servicesagreement/MSA_2025_en-us.pdf#page=24)与[服务协议网页](https://www.microsoft.com/en-us/servicesagreement)的 2026 年留存版。用[官方更新说明](https://www.microsoft.com/en-us/servicesagreement/updates)查找线索，在两版正文确认。按标示生效日把旧版比较区间定为 2025-09-30 至 2026-09-30 前。新版从后一个日期开始，结束日未知。未推断年中结转、具体用户的接受日期或法律效力。
 
@@ -30,4 +30,4 @@ uv run --frozen --offline lean4terms versions scan P .cache/versions/candidate-p
 
 1. 在当前留存版上核实规则摘要，按规范化选段查找新版唯一位置。缺失或多处匹配都列入 `unresolved`。沿规则反查的 `inspect` 给出需要检查的问题、模型、命题与改写。找不到原句不直接判为删除。即使全部定位成功，也要通读变更说明和新增定义、优先条款与例外。
 2. 人工核实变更后，保留旧清单和原有决定，另存新版本对照及其范围。新旧两个版本标签和区间均应可查。新增或移除的内容用前后文限定，不能从局部删除推断全文不再提及。当前公开页面展示这一对版本，加入其他版本要登记相应来源和页面，扫描不会自动发布。
-3. 仅对受影响的判断回放旧例，记录保留、失效或证据不足的条件。新增解释单独建模。独立意见按[复核指南](https://charlie-wang-03.github.io/terms-witness/zh-CN/review-guide.html)登记，不能从旧版继承结论。先验来源，再跑证明、公开检查和双语页面，最后单独审查发布范围。
+3. 仅对受影响的判断回放旧例，记录保留、失效或证据不足的条件。新增解释单独建模。独立意见按[复核指南](https://charlie-wang-03.github.io/lean4terms/zh-CN/review-guide.html)登记，不能从旧版继承结论。先验来源，再跑证明、公开检查和双语页面，最后单独审查发布范围。

@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        请先[查找原帖](https://github.com/Charlie-Wang-03/terms-witness/issues)，有相同问题请直接回复。这里公开可见，请只提供公开链接和必要定位，不要上传协议全文、截图、账号、订单、聊天记录或内部资料。
+        请先[查找原帖](https://github.com/Charlie-Wang-03/lean4terms/issues)，有相同问题请直接回复。这里公开可见，请只提供公开链接和必要定位，不要上传协议全文、截图、账号、订单、聊天记录或内部资料。
         Check existing threads first. Everything here is public. Use links and locators only. No full terms, screenshots, personal or confidential data.
   - type: input
     id: target

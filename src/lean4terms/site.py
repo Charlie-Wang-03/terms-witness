@@ -11,8 +11,8 @@ from .corpus import ROOT, digest, load_versions
 from .coverage import calculate
 from .validation import records, validate
 
-SITE_URL = "https://charlie-wang-03.github.io/terms-witness/"
-REPO_URL = "https://github.com/Charlie-Wang-03/terms-witness"
+SITE_URL = "https://charlie-wang-03.github.io/lean4terms/"
+REPO_URL = "https://github.com/Charlie-Wang-03/lean4terms"
 LOCALES = ("en", "zh-CN")
 COPY = json.loads((ROOT / "web/locale.json").read_text(encoding="utf-8"))
 EDITORIAL = json.loads((ROOT / "web/editorial.json").read_text(encoding="utf-8"))

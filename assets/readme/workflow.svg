@@ -2,7 +2,7 @@
   <title id="title">Lean4Terms verification path</title>
   <desc id="desc">Selected terms pass through explicit modeling, witness search, independent replay, and Lean checking before a draft review.</desc>
   <rect width="1200" height="260" rx="20" fill="#f6f5f1"/>
-  <text x="54" y="53" fill="#23313a" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2">TERMSWITNESS / CHECK PATH</text>
+  <text x="54" y="53" fill="#23313a" font-family="ui-monospace, Consolas, monospace" font-size="20" letter-spacing="2">Lean4Terms / CHECK PATH</text>
   <path d="M62 129 H1138" stroke="#a5b1b9" stroke-width="3"/>
   <g fill="#145a85" stroke="#f6f5f1" stroke-width="8">
     <circle cx="68" cy="129" r="15"/><circle cx="319" cy="129" r="15"/><circle cx="566" cy="129" r="15"/><circle cx="813" cy="129" r="15"/><circle cx="1062" cy="129" r="15"/>

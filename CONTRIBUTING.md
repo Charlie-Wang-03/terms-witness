@@ -1,12 +1,12 @@
 # 参与 Lean4Terms · Contributing
 
-欢迎用中文或英文提交研究。请先[查找原讨论](https://github.com/Charlie-Wang-03/terms-witness/issues)。已有讨论请在原帖补充。新研究可从下表进入，尚无明确命题的建议可在 [Discussions](https://github.com/Charlie-Wang-03/terms-witness/discussions) 交流。
+欢迎用中文或英文提交研究。请先[查找原讨论](https://github.com/Charlie-Wang-03/lean4terms/issues)。已有讨论请在原帖补充。新研究可从下表进入，尚无明确命题的建议可在 [Discussions](https://github.com/Charlie-Wang-03/lean4terms/discussions) 交流。
 
 | 参与者 | 可以提供什么 | 入口 |
 | --- | --- | --- |
-| GitHub 开源贡献者 | 模型、反例、证明或工具改进。说明前提、可行见证、对照和预期变化。也可直接提交草稿 PR | [模型与证明 · Models](https://github.com/Charlie-Wang-03/terms-witness/issues/new?template=model.yml) |
-| 企业相关岗位 | 公开协议、版本差异及执行条件。区分个人意见与授权说明，指出适用产品、主体、地区和日期 | [协议与版本 · Sources](https://github.com/Charlie-Wang-03/terms-witness/issues/new?template=update.yml) |
-| 法律及其他行业从业者 | 指出遗漏的例外、不同解释或误报，说明会改变哪个结论。无需编写 Lean | [解释与复核 · Review](https://github.com/Charlie-Wang-03/terms-witness/issues/new?template=review.yml) |
+| GitHub 开源贡献者 | 模型、反例、证明或工具改进。说明前提、可行见证、对照和预期变化。也可直接提交草稿 PR | [模型与证明 · Models](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=model.yml) |
+| 企业相关岗位 | 公开协议、版本差异及执行条件。区分个人意见与授权说明，指出适用产品、主体、地区和日期 | [协议与版本 · Sources](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=update.yml) |
+| 法律及其他行业从业者 | 指出遗漏的例外、不同解释或误报，说明会改变哪个结论。无需编写 Lean | [解释与复核 · Review](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=review.yml) |
 
 Use the original thread or the form that fits your evidence. Developers can propose models and proofs. Company practitioners can clarify an edition or public procedure. Domain reviewers can challenge an interpretation in plain language. Give the public source, version, clause and affected conclusion. Disclose your role, interests and tool use.
 

@@ -2,7 +2,7 @@
 
 **企业协议与平台规则形式化研究 · Formal Verification of Enterprise Agreements**
 
-[中文研究站](https://charlie-wang-03.github.io/terms-witness/zh-CN/) · [English site](https://charlie-wang-03.github.io/terms-witness/) · [研究方法](docs/research-method.md) · [Repository guide](docs/README.md) · [参与贡献](CONTRIBUTING.md)
+[中文研究站](https://charlie-wang-03.github.io/lean4terms/zh-CN/) · [English site](https://charlie-wang-03.github.io/lean4terms/) · [研究方法](docs/research-method.md) · [Repository guide](docs/README.md) · [参与贡献](CONTRIBUTING.md)
 
 多份协议共同适用时，一份协议保留的权利，会不会被另一份协议的例外抵消？改写一条规则消除了冲突，又有哪些人失去了原有保护？
 

@@ -1,6 +1,6 @@
 # Lean4Terms 研究状态
 
-2026-12-14 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [对应提交的核验与部署](https://github.com/Charlie-Wang-03/terms-witness/actions/workflows/ci.yml)
+2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [对应提交的核验与部署](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml)
 
 ## 研究范围
 
