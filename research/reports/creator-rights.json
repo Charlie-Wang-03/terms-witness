@@ -2,29 +2,29 @@
   "file": "research/inventory/creator-rights.md",
   "label": "五款产品 · 作品授权",
   "service": "Five products · Creator rights",
-  "claim": "推迟对外再许可，可能同时推迟依赖该授权的维权权限，却未必改变另一条款允许的复用。",
-  "title": "What changes when a grant starts at publication?",
-  "summary": "If enforcement depends on a previous grant, delaying that grant can also delay protection for uploaded works. Reuse may have a separate basis. The comparison does not establish who can access a draft in practice.",
+  "claim": "整体推迟内容许可，可能同时推迟依附于该许可的维权权限。另有条款支持的第三方复用仍须分别审查。",
+  "title": "ByteDance Content Agreements: Licensing, Third-Party Reuse and Enforcement Mandates",
+  "summary": "Five agreements distinguish rights assurances, reuse and enforcement. If an enforcement mandate covers unpublished uploads and depends on a preceding grant, deferring the grant can also defer enforcement. Independent reuse clauses may remain effective. A separate mandate preserves a rights holder’s choice to seek enforcement before publication.",
   "keywords": "字节跳动 抖音 剪映 西瓜视频 今日头条 红果短剧 上传 配乐 维权 复用",
-  "review": "维权对象是否包括仅上传的作品，作者能否单独委托维权？",
+  "review": "确认维权对象对未发表作品的覆盖范围、授权依赖关系及单独委托的依据。",
   "form": "focus",
   "group": "ByteDance",
   "findings": {
     "mandate": {
-      "section": "二、把起点后移，谁来保护未发布的作品",
+      "section": "二、平台维权权限对前款授权的依赖",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ProtectionMandate.cascadingLoss",
         "Lean4Terms.Analysis.ByteDance.ProtectionMandate.independentRoute"
       ]
     },
     "reuse": {
-      "section": "三、平台暂停推广，他人的复用依据还在吗",
+      "section": "三、第三方复用的独立依据",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ProtectionMandate.remainingReuse"
       ]
     },
     "opt-in": {
-      "section": "四、让作者分别作出两个决定",
+      "section": "四、对外利用与维权委托的分别授权",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ProtectionMandate.independentOptIn"
       ]

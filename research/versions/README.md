@@ -1,4 +1,4 @@
-# 协议换版后，旧结论还能用吗？
+# 微软服务协议的版本比较与既有结论适用范围
 
 [中英文对照试算页](https://charlie-wang-03.github.io/lean4terms/zh-CN/versions.html) · [English](https://charlie-wang-03.github.io/lean4terms/versions.html) · [本次定位表](msa-2025-2026.json)
 
@@ -8,7 +8,7 @@
 - 第 4.a.ii 条引用[账号活动政策](https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-account-activity-policy)。Q13 同时依赖 M04、M05、P03、P07、P08。主协议的相应文字只差空白，政策只有一份留存件，无法证明旧政策相同。保留[已有的编辑判断](../publications/reviews.json)，独立人审仍待补充。
 - 两处背景选段用于判断引言新增与第 14.j 条局部删除。所有位置均为提取文本的 Unicode 码点区间，含起点不含终点。PDF 页从 1 开始，保留换页符。仅空白不同的比较按连续空白折成一个空格再比对，不能据此确定出版版式或排除选段外的例外。
 
-## 复验与继续跟踪
+## 复验与版本跟踪
 
 从仓库根目录运行。公开检查只验证元数据、引用与重审范围，带完整来源的命令另需本地材料。证明检查会记录 Lean 版本、输入、输出及公理依赖。
 

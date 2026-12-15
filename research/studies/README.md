@@ -10,6 +10,8 @@ uv run lean4terms lookup ByteDance/Volcengine/CN/CancellationFAQ
 uv run lean4terms lookup VC01
 ```
 
+[百度账号与产品研究](../inventory/README.md#百度企业研究)从账号和网盘独立协议出发，结合其他产品的选段模型。查验处分范围、退款顺位或退订时点时，应同时核对[组合证明](../../Lean4Terms/Analysis/Baidu)及[报告专用证据](../articles/README.md)。
+
 [字节跳动产品组合研究](matrix/README.md) 沿账号、交易、内容与数据四条路径，检查身份迁移、扣款顺序、分发许可和删除范围。美国版单列。
 
 [火山引擎联合模型与研究报告](volcengine/README.md)给出生命周期、状态转换与条文对照，以及不同解释下的证明。

@@ -2,16 +2,16 @@
   "file": "research/inventory/content-governance.md",
   "label": "西瓜视频 · 内容治理",
   "service": "Xigua Video · Moderation",
-  "claim": "若禁删适用于作者本人，两项要求能同时满足，当且仅当存在一种保留内容又能有效抵制传播的做法。",
-  "title": "When can an author resist circulation without deleting a post?",
-  "summary": "If Xigua’s erasure ban applies to the author and the post is in scope, compliance with both clauses requires a feasible, effective non-erasure response. One such response is also sufficient for these two duties.",
+  "claim": "若删除限制覆盖作者本人，共同履行要求存在一种保留内容且有效抵制传播的措施。纠正例外不必免除先前发布的责任。",
+  "title": "Xigua Video Content Rules: Correction, Retention and Restrictions on Distribution",
+  "summary": "Across five content policies, the study distinguishes restrictions on distribution from restrictions on removal. If the deletion restriction covers the author, compliance with both duties requires an effective measure that retains the content. A limited exception can permit correction while preserving independent grounds for reviewing the original publication.",
   "keywords": "字节跳动 抖音 剪映 今日头条 红果短剧 删除 传播 4.3 2025-02-15",
-  "review": "是否有明确认可且可实际使用的非删除措施，或限定删除禁令对象的定义？",
+  "review": "核对删除限制是否涵盖作者本人，以及保留记录并阻止传播的措施能否实际采用并获认可。",
   "form": "focus",
   "group": "ByteDance",
   "findings": {
     "classification": {
-      "section": "一、先排除三种看起来相同的删除",
+      "section": "一、删除行为的主体、对象与内容分类",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.XiguaAgreement.separateActorsAndObjects",
         "Lean4Terms.Analysis.ByteDance.XiguaAgreement.pairedThroughout",
@@ -21,7 +21,7 @@
       ]
     },
     "erasure": {
-      "section": "二、只剩删除这一条路时，会发生什么",
+      "section": "二、删除限制与主动抵制义务的共同履行条件",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.XiguaAgreement.responseCriterion",
         "Lean4Terms.Analysis.ByteDance.XiguaAgreement.twoFeasibleSets",
@@ -31,7 +31,7 @@
       ]
     },
     "correction": {
-      "section": "三、改正今天的行为，是否免去了昨天的责任",
+      "section": "三、纠正例外的适用范围与既有责任",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ContentClassification.boundedException",
         "Lean4Terms.Analysis.ByteDance.ContentClassification.overCorrection"

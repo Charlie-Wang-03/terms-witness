@@ -40,7 +40,8 @@ Choose the smallest check that answers the question. A focused check covers just
 
 | Command after installation | Inspect |
 | --- | --- |
-| `python scripts/company_index.py Alibaba` | Company handoff with editions, independent models and cited sections |
+| `python scripts/company_index.py Baidu` | Compare catalog editions, independent models, report sections and the earlier frozen trial |
+| `lake build` then `uv run --frozen python research/articles/baidu/replay.py` | Compare the [Baidu study](../research/inventory/README.md#百度企业研究) with independent finite enumerations of account sanctions, refunds and renewal timing |
 | `uv run --frozen python research/studies/check.py --sources-only` | Product-specific origin policy, version identities and selected ranges |
 | `uv run --frozen python scripts/trace_reports.py --json` | Current report dependencies and input hashes |
 | `uv run --frozen lean4terms analyze --check` | Replay of registered analyzer results |

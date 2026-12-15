@@ -1,4 +1,4 @@
-# 同一个账号下，哪些权利和记录能一起撤回？
+# 字节跳动产品矩阵的关联规则研究——身份、资源、交易与数据处理
 
 2026 年 12 月 13 日采集 · 研究草稿 · 原文到模型的解释待独立复核
 
@@ -6,7 +6,7 @@
 
 本组直接引用 43 份文档版本中的 134 条规范记录。包括旧版、帮助说明和已预告的文本。另复用[火山引擎生命周期研究](../volcengine/README.md)的注册、出账和恢复规则。没有逐条盘点所有适用规范，不能据此计算协议覆盖率。
 
-## 哪些主体进入了模型
+## 适用主体与产品范围
 
 [产品索引](products.json)把每个主体连到具体版本、条款定位和原文区间摘要。下表列出条款点名的公司，部分条款同时涵盖关联方。研究限成年个人。产品线归类不证明公司控制关系、账号同一或订约方相同。
 
@@ -30,7 +30,7 @@
 
 **日期会改变结果。** [扣子个人版公告](https://docs.coze.cn/coze-brand-upgrade-for-personal)说明品牌变化。个人是否完成迁移另查。采集日尚未到 [TRAE 隐私政策](https://docs.trae.cn/ide_privacy-policy?lang=zh)标明的 12 月 16 日，或轻量版[用户协议](https://docs.coze.cn/guides_terms-of-service)、[隐私政策](https://docs.coze.cn/guides_privacy)和[个人订阅专约](https://docs-lite.trae.cn/guides/personal_payment_agreement)标明的 12 月 18 日。四份文本只作前瞻分析。缺少生效日的说明只证明采集时可见，不倒推其生效日期。
 
-## 身份与资源 · 退出路径在哪里中断
+## 身份与资源的退出条件
 
 **当前绑定无法回答历史问题。** 旧扣子基础版和专业版曾允许同号选择不同账号。[轻量版迁移说明](https://docs.coze.cn/coze-account-upgrade-and-integration)中，手机号和抖音绑定均匹配且完成融合的分支不保留原火山引擎和飞书绑定。[注销须知](https://docs.coze.cn/guides_deactivate)第 9 项看的是曾经通过火山引擎账号登录并使用。只检查当前绑定会在三个条件同时成立时漏掉前置条件，即曾用云账号、现已解绑、云账号未注销。仅使用火山引擎提供的云盘无法证明有该登录史。
 
@@ -49,7 +49,7 @@
 
 [身份对应](../../../Lean4Terms/Analysis/ByteDance/Matrix/Identity.lean)与[跨产品影响](../../../Lean4Terms/Analysis/ByteDance/Matrix/Cascade.lean)还区分申请和完成。[飞书隐私政策](https://www.feishu.cn/privacy?lang=zh)第 1.25.7 节涉及申请后的状态同步。只有同步马上切断唯一入口且没有其他办法清偿时，欠款才会在该分支形成障碍。独立云账号、原社交账号、设备离线功能及外部副本不从同一登录状态推导。局部自愿放弃余额能否满足统一账号的结清要求，也需另证。
 
-## 交易 · 两笔请求为什么不能交换顺序
+## 交易次序对扣款结果的影响
 
 [轻量版与 TRAE 关联](https://docs.coze.cn/trae-lite-account-linking)把积分汇总，两个原订阅仍可分别续费，显示较高档位无法还原有几份扣费授权。[TRAE 与豆包会员的额度关联](https://docs.trae.cn/ide_link-doubao-subscription?lang=zh)可以解除。指定 Seed 请求优先用订阅额度，其他模型或媒体用途不使用这份额度。
 
@@ -62,7 +62,7 @@
 
 [Ledger.orderBoundary](../../../Lean4Terms/Analysis/ByteDance/Matrix/Ledger.lean)把例子推广到任意自然数。设两笔分别为 a、b，单独都可由订阅额度支付。先 a 后 b 失败而逆序成功，**当且仅当两笔之和超过订阅额度，且普通积分至少够 a、却不够 b**。若支持拆分扣款，这个反例的前提就变了。需核实结算粒度、换算和到期顺序。此处没有推断真实超扣、退款或重复收费。
 
-## 内容 · 同步可以多跳，撤回证明也需要多跳
+## 跨端同步与逐项撤回证明
 
 [中视频伙伴计划说明](https://studio.ixigua.com/handbook)下，固定为已加入、符合渠道和作品条件的那类发布。剪映某件素材若只限剪映和抖音，且没有额外授权，西瓜和今日头条两个目的地都缺少所需的覆盖。只取消抖音同步会改变该端收益资格，却不改变这两端的要求。[Distribution.routeInvariant](../../../Lean4Terms/Analysis/ByteDance/Matrix/Distribution.lean)证明该结论适用于任意长度的组件清单，限本模型列出的标识与授权条件。另行许可可以改变结果。
 
@@ -70,7 +70,7 @@
 - **作品与组件。** 抖音上传条款涉及组成部分。按严格解释，作者有权使用一件素材，未必有权许可平台继续转授它。已知缺权、另获充分授权和没有证据三组输入的结果分别为缺口、覆盖、未知。成片使用与素材独立授权的边界需要复核。
 - **撤回。** 另取西瓜实际同步至头条、头条再向其他产品转发的路径。X02 与 Z01 提供可能性，实际转发另作前提。构造两条历史，两者都有头条删除回执，只有一条有末端删除回执。在这两条历史上，任何只拿到前两跳转发事实和头条回执的判定函数都至少错一次。见 `noCompleteLocalTest` 与 `decisive`。结论限所列副本和可信回执。若素材许可终止触发删除义务，首站隐藏、取消同步或预加载失败记录都不能独自证明履行完毕。
 
-## 数据 · 哪些操作能切断哪条路径
+## 数据处理的授权对象与终止条件
 
 [飞书第 1.25 节](https://www.feishu.cn/privacy?lang=zh)、[豆包任务说明](https://www.doubao.com/legal/DoubaoAgentModeNotice)和[记忆说明](https://www.doubao.com/legal/memory_faq)可以合成一条有条件的路径。
 
@@ -91,7 +91,7 @@
 
 [CapCut 素材许可](https://www.capcut.com/clause/material-license-agreement?lang=en&store_region=US)列出的商业声音发布目的地与向下游转授的权限分别检查。[TikTok 美国条款](https://t.tiktok.com/legal/page/us/terms-of-service/en)涉及他人作品中的使用。即使原件删除，在设置允许、他人已实际纳入且其作品未移除的条件下，组成部分仍可能可见。[美国版证明](../../../Lean4Terms/Analysis/USDS/Distribution.lean)只使用美国文本，不从中国版导入许可或账号关系。其他地区和国际产品版本未核验。
 
-## 如何复核
+## 复核方法
 
 从[版本目录](../catalog.json)定位来源，沿[解释](../interpretations.json)、[模型](../models.json)和[待查事项](../analyses.json)回到定理。短编号仅供检索。以下命令分别反查条款、构建证明、核验映射及公理、重放有限样本。
 

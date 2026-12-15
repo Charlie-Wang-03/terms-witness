@@ -709,5 +709,128 @@
       ]
     },
     "adapters": {}
+  },
+  "BA": {
+    "module": "Lean4Terms.Analysis.Baidu.Account",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "exactIdleSplit": [
+        "paragraph_3028"
+      ],
+      "stricterPreservesConfirmed": [
+        "paragraph_3028"
+      ],
+      "missingLoginIsNotAbsence": [
+        "paragraph_3028"
+      ],
+      "noSafeHarbour": [
+        "paragraph_7714"
+      ],
+      "assistanceWithoutLoginPromise": [
+        "paragraph_3028",
+        "paragraph_2717"
+      ],
+      "linkedDoesNotMeanBanned": [
+        "paragraph_668",
+        "paragraph_4523"
+      ]
+    },
+    "adapters": {}
+  },
+  "BN": {
+    "module": "Lean4Terms.Analysis.Baidu.Storage",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "independentAuthorizations": [
+        "paragraph_4112"
+      ],
+      "noPositiveGrantFromException": [
+        "paragraph_6080"
+      ],
+      "suspensionIsNotTermination": [
+        "paragraph_6451"
+      ],
+      "noNoticeDutyVersusEffort": [
+        "paragraph_6234",
+        "paragraph_6451"
+      ],
+      "externalGroundDoesNotProveLocalBreach": [
+        "paragraph_1223",
+        "paragraph_3739"
+      ]
+    },
+    "adapters": {}
+  },
+  "BV": {
+    "module": "Lean4Terms.Analysis.Baidu.Membership",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "filingBeforeConfirmation": [
+        "paragraph_4070"
+      ],
+      "reviewDoesNotGuaranteeRefund": [
+        "paragraph_4070"
+      ],
+      "distinctExceptionGrounds": [
+        "paragraph_3452",
+        "paragraph_4070"
+      ],
+      "interruptionAloneIsInsufficient": [
+        "paragraph_6708",
+        "paragraph_6741"
+      ],
+      "noEraseByNonpayment": [
+        "paragraph_6438",
+        "paragraph_2886"
+      ]
+    },
+    "adapters": {}
+  },
+  "BR": {
+    "module": "Lean4Terms.Analysis.Baidu.Renewal",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "schedulingAndAuthorization": [
+        "paragraph_1607",
+        "paragraph_985"
+      ],
+      "unsuccessfulDebit": [
+        "paragraph_1421",
+        "paragraph_1761"
+      ],
+      "oldInstructionAgreement": [
+        "paragraph_2494",
+        "paragraph_2659"
+      ],
+      "choiceDoesNotSettleInstruction": [
+        "paragraph_2449",
+        "paragraph_2494"
+      ],
+      "cooperationNotErased": [
+        "paragraph_2255",
+        "paragraph_1146"
+      ]
+    },
+    "adapters": {}
   }
 }

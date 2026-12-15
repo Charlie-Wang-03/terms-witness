@@ -1,0 +1,20 @@
+{
+  "id": "baidu-cloud-serviceagreement-cn-b03d7a0966c6ce48",
+  "agreement_id": "baidu-cloud-serviceagreement-cn",
+  "official_url": "https://cloud.baidu.com/event/app/userServicesAgreement.html",
+  "retrieval_url": "https://cloud.baidu.com/event/app/userServicesAgreement.html",
+  "observed_at": "2026-12-15T07:50:17.561551+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No explicit publication, update or effective date. Copyright years and dates of cited materials are not version dates.",
+  "raw_sha256": "b03d7a0966c6ce48e50fed95164ee42c40a7b33eb258f91db6f0e599ea0a1589",
+  "normalized_sha256": "129246e2a947fb518172e173f955462c9e4cb0eb60746d10ab62d9fda7f93119",
+  "raw_bytes": 56805,
+  "normalized_bytes": 30485,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

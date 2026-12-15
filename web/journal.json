@@ -39,6 +39,10 @@
     "USDS": [
       "USDS",
       "USDS"
+    ],
+    "Baidu": [
+      "百度",
+      "Baidu"
     ]
   },
   "archive": {
@@ -63,7 +67,7 @@
       "label": "字节跳动 · 协议版本",
       "service": "ByteDance · Editions",
       "claim": "逐段查看十份主协议的原文位置、解释和证明范围，区分正文建模与专项证明。",
-      "title": "Which clauses enter a targeted proof?",
+      "title": "ByteDance Agreement Editions and Clause-Level Proof Coverage",
       "summary": "This register separates clause location, rule encoding and use in targeted proofs. A reference to a clause does not certify every action in it. The 2024 Coze edition is historical. TRAE Lite is a separate edition.",
       "keywords": "字节跳动 抖音 豆包 剪映 火山引擎 西瓜视频 今日头条 扣子 TRAE 红果短剧 版本 账号收回",
       "review": "核对版本、条款定位和特定交易实际适用的协议。",
@@ -87,7 +91,16 @@
     "WeChat": "微信",
     "MediaServices": "媒体服务",
     "Account": "账号",
-    "Store": "商店"
+    "Store": "商店",
+    "Netdisk": "网盘",
+    "MobileApp": "百度移动应用",
+    "Tieba": "贴吧",
+    "Maps": "地图",
+    "Translate": "翻译",
+    "Wenxin": "文心",
+    "Yiyan": "文心一言",
+    "Wenku": "文库",
+    "Cloud": "智能云"
   },
   "documents": {
     "AccountBalance": "账户余额",
@@ -141,6 +154,11 @@
     "Unsubscription": "退订",
     "UserAgreement": "用户协议",
     "Withdrawal": "提现",
-    "WorkTasks": "工作任务"
+    "WorkTasks": "工作任务",
+    "AutoRenewal": "自动续费",
+    "SoftwareAgreement": "软件服务协议",
+    "UserTerms": "用户服务条款",
+    "HelpTerms": "帮助页条款",
+    "OnlineOrder": "线上订购协议"
   }
 }

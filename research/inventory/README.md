@@ -1,16 +1,26 @@
 # 协议全文盘点
 
+## 百度企业研究
+
+[企业综合报告](../articles/baidu/report.md) · [网盘会员与续费专项报告](../articles/baidu-netdisk/report.md) · [逐节证据](../reports/baidu.json) · [专项证据](../reports/baidu-netdisk.json)
+
+`BA`、`BN`、`BV`、`BR` 分别指百度账号、网盘服务、网盘会员与自动续费。由[独立协议](../../Lean4Terms/Corporations/Baidu)和[组合证明](../../Lean4Terms/Analysis/Baidu)核对条件、例外和不同解释。其他产品通过[账号与产品选段](../articles/baidu/evidence.json)及[支付与时间选段](../articles/baidu-netdisk/evidence.json)进入专项模型。文库只取帮助页相关部分。文心与文心一言分列版本，不推定新旧文件同时约束同一订单。[早期留出研究](../holdout/Baidu/Account/CN/UserAgreement/Observed20261213Hbfc673b3.rules)保持封存。与本次账号正文对照时，排除页面题名和页脚，仅忽略空白，文字相同。两次抓取及提取方式不同，不据此宣称发生了协议修订。
+
+在仓库根目录用 `python scripts/company_index.py Baidu` 查版本及正文。运行 `lake build` 后，用 `uv run --frozen python research/articles/baidu/replay.py` 对照独立枚举与 Lean 的逐项输出。三组输入分别改变处分及关联事实、技术差错与其他例外、指令和取消的相对时刻。有限复算不能代替 [Lean 全称证明](../articles/baidu-netdisk/Settlement.lean)或人对原文解释的复核。
+
+全库搜索与固定样本共用原有搜索程序。若条件表超出预算使前一批的检验延后，全库入口按 Lean 中实际验证的表号核实归属，记录变动并拒绝遗漏或重复。超出预算的表仍然不算通过。
+
 ## 字节跳动企业研究
 
-**企业综合报告**　[字节跳动的协议体系：九款产品中的规则结构、权利配置与制度缺口](combined-remedies.md)
+**企业综合报告**　[字节跳动产品协议体系研究——九款产品的授权范围、责任分配与救济条件](combined-remedies.md)
 
 **企业专项报告**
 
-- [火山引擎后付费与账号注销](../articles/account-cutoff/report.md)
-- [剪映付费素材的商用许可困境](../articles/commercial-assets/report.md)
-- [火山引擎：一项责任限制如何在两份协议之间重新生效](volcengine-liability.md)
-- [从上传到维权：字节跳动内容产品的授权链条](creator-rights.md)
-- [从禁止传播到禁止删除：内容治理条款的内在张力](content-governance.md)
+- [火山引擎账号注销与后付费结算研究——计量截止、延迟出账与结清证明](../articles/account-cutoff/report.md)
+- [剪映付费素材的商业使用研究——素材许可、会员权益与书面同意](../articles/commercial-assets/report.md)
+- [火山引擎产品协议与官网条款研究——责任限制的并行适用及例外范围](volcengine-liability.md)
+- [字节跳动内容产品协议研究——作品许可、第三方复用与维权委托](creator-rights.md)
+- [西瓜视频内容治理条款研究——作者纠正、记录保存与传播限制](content-governance.md)
 
 [十份主协议的版本与逐段索引](mainland-agreements.md)列出官方来源、证明覆盖与复算方法。账号收回、软件许可、退款和自动执行的对照论证见综合报告附录。
 

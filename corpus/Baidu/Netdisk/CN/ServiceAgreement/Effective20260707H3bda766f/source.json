@@ -1,0 +1,23 @@
+{
+  "id": "baidu-netdisk-serviceagreement-cn-3bda766f70acd8c8",
+  "agreement_id": "baidu-netdisk-serviceagreement-cn",
+  "official_url": "https://pan.baidu.com/disk/duty_mobi",
+  "retrieval_url": "https://pan.baidu.com/disk/main#/protocol/duty_mobi",
+  "observed_at": "2026-12-15T08:11:01.162484+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-07-07",
+  "last_updated_on": "2026-06-30",
+  "date_evidence": "The closing block labels update and effective dates. No separate publication date.",
+  "raw_sha256": "d3fb2586f7dc92082cc9d3928b072a323d899bf934531aa758cbb2b294cbcdcf",
+  "normalized_sha256": "d82c62fa373e124ea4ed8438a0fa0c91dba8feaa75d65b9580702058616e7be4",
+  "raw_bytes": 36732,
+  "normalized_bytes": 24609,
+  "normalizer": "rendered_htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement",
+  "rendered_sha256": "3bda766f70acd8c84e45a4e3dc1bb724ab9240188a10e0862b195244ac8705ea",
+  "rendered_bytes": 67174,
+  "capture_note": "Separate public HTTPS capture and fresh unauthenticated Chrome rendering. Text offsets use the rendered document."
+}

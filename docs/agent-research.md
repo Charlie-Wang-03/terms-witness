@@ -19,6 +19,8 @@ python scripts/company_index.py
 
 **目录改名后。** 在新目录重新打开项目，用上面的命令确认根目录、分支和原提交。移动完整目录时保留隐藏的 Git 数据及获准留存的资料。虚拟环境可能仍记录旧的绝对路径，先把原有 `.venv` 移到仓库外暂存，再运行 `uv sync --frozen`、`uv run --frozen lean4terms doctor` 与 `lake build`。不同操作系统分别建立环境。若构建缓存仍指向旧路径，可将 `.lake` 同样移出后重新构建。按[复现指南](README.md#reproduce-the-public-check)选择本地或纯公开验收。不要把旧备份提交到仓库。
 
+**仓库归属变更。** 本地目录改名不改变 Git 远端。交接时用 `git remote -v` 核对地址，执行 `git merge-base --is-ancestor 90caaf1 HEAD` 确认修订试验需要的历史仍可达。若仓库所有者或 Pages 地址变更，按实际地址检查 [引用信息](../CITATION.cff)、[维护者分工](../.github/CODEOWNERS)、贡献入口和网站链接，重新生成两份 README。另行核对工作流权限、发布环境与线上页面。交接材料仅包含获准公开的文件。
+
 ## 拿到一份可核对的输入
 
 在仓库根目录用 Python 3.12 执行以下只读操作。完整验证另见[安装与复现](README.md#reproduce-the-public-check)。

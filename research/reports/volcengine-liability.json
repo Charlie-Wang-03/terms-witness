@@ -2,16 +2,16 @@
   "file": "research/inventory/volcengine-liability.md",
   "label": "火山引擎 · 责任限制",
   "service": "Volcengine · Liability",
-  "claim": "同一笔间接损失，即使产品协议已排除一项免责，仍须核对官网条款是否让位，以及书面例外能否通用。",
-  "title": "Can another agreement restore an exclusion?",
-  "summary": "For the same loss under both agreements, a site exclusion survives only if neither a written exception nor the relevant priority rule displaces it. Missing evidence leaves the result open. Compensation and its cap require separate tests.",
+  "claim": "产品协议已排除特定间接损失限制时，官网条款仍可能独立适用。判断取决于书面例外及文件顺位。",
+  "title": "Volcengine’s Product and Website Terms: Parallel Liability Exclusions",
+  "summary": "An exception in the product agreement does not by itself displace a separate website exclusion. Under the specified conflict assumption, the latter survives only if neither the written exception nor contractual priority displaces it. Extending the carve-out to both texts does not establish a duty to restore data, liability for loss or uncapped compensation.",
   "keywords": "字节跳动 免责 赔偿 备份 7.4 10.4 15.4 2026-12-03",
-  "review": "实际订单如何规定文件顺序，是否有另行书面约定？",
+  "review": "核实订单中的合同顺位、官网条款的性质及数据保护例外是否构成另行书面约定。",
   "form": "focus",
   "group": "ByteDance",
   "findings": {
     "exceptions": {
-      "section": "一、排除了产品协议的限制，官网条款还剩什么",
+      "section": "一、间接损失限制与跨文件例外",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.exceptionLeak",
         "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.exactRepair",
@@ -19,7 +19,7 @@
       ]
     },
     "suspension": {
-      "section": "二、官网条款中的违规，何时影响产品服务？",
+      "section": "二、官网行为规范对产品服务处置的影响",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.CloudRemedies.siteUseBridge",
         "Lean4Terms.Analysis.ByteDance.CloudRemedies.storageBridge",
@@ -31,7 +31,7 @@
       ]
     },
     "recovery": {
-      "section": "三、从一张备份记录回到同一笔损失",
+      "section": "三、备份、恢复与赔偿义务的区分",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ServiceLicenses.backupVsRestoration",
         "Lean4Terms.Analysis.ByteDance.CloudLossAllocation.cooperationSurvives",

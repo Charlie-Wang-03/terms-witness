@@ -1,0 +1,97 @@
+{
+  "file": "research/articles/baidu/report.md",
+  "label": "百度 · 统一账号与跨产品权益",
+  "service": "Baidu · Account governance across services",
+  "claim": "十四份文本显示，统一登录、跨产品处分和付费权益各有适用条件。仅记载账号封禁的通知，可能不足以判断网盘使用及剩余费用的处理依据。",
+  "title": "Baidu’s Product Agreements: Account Sanctions, Entitlements and Redress across Services",
+  "summary": "This study compares fourteen texts, with independent models for the account terms and three Netdisk agreements. Both Netdisk provisions use the same trigger. If only a unified account ban qualifies, a notice that omits the scope of the ban cannot establish that trigger. Loss of access alone does not establish membership termination or file deletion. Actual enforcement and the applicability of earlier texts remain unverified.",
+  "keywords": "百度 账号 网盘 移动应用 贴吧 地图 翻译 文心 文心一言 文库 百度智能云 统一登录 处分 封禁 联动 申诉 回收 注销 内容许可 会员权益",
+  "review": "核对原决定的适用范围、受处分账号与订单的对应关系，以及账号受限后首次提交反证的受理条件。",
+  "form": "overview",
+  "group": "Baidu",
+  "findings": {
+    "identity": {
+      "section": "一、统一登录与会员权益的归属",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Continuity.thirdPartyMember",
+        "Lean4Terms.Analysis.Baidu.Continuity.synchronizationDoesNotMerge",
+        "BaiduMatrix.bridgeAccounts",
+        "BaiduMatrix.noPartition",
+        "BaiduMatrix.noBenefitByLink",
+        "BaiduMatrix.stackingDoesNotIdentifyOwner"
+      ]
+    },
+    "reach": {
+      "section": "二、产品处分的效力范围",
+      "proofs": [
+        "BaiduMatrix.noUniversalGrace",
+        "BaiduMatrix.pathsIndependent"
+      ]
+    },
+    "scope": {
+      "section": "三、网盘两份协议中的跨产品封禁条件",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Account.linkedDoesNotMeanBanned",
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.powerIsNotCause",
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.duplicateGrounds",
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.exactFeeScope",
+        "BaiduMatrix.jointTrigger",
+        "BaiduMatrix.exactDisagreement",
+        "BaiduMatrix.feesNeedMore",
+        "BaiduMatrix.endpointCases",
+        "BaiduMatrix.labelInsufficient",
+        "BaiduMatrix.simultaneousRulesSeparateMeasures"
+      ]
+    },
+    "appeal": {
+      "section": "四、处分复查的实体条件与程序保障",
+      "proofs": [
+        "BaiduMatrix.obstruction",
+        "BaiduMatrix.singleChangeFails",
+        "BaiduMatrix.dualRepair"
+      ]
+    },
+    "dormancy": {
+      "section": "五、账号回收、注销与未结权益",
+      "proofs": [
+        "BaiduMatrix.matchedScreen",
+        "Lean4Terms.Analysis.Baidu.Account.exactIdleSplit",
+        "Lean4Terms.Analysis.Baidu.Account.stricterPreservesConfirmed",
+        "Lean4Terms.Analysis.Baidu.Account.missingLoginIsNotAbsence",
+        "BaiduMatrix.counterexampleRequiresIndependentSignals",
+        "Lean4Terms.Analysis.Baidu.Account.noSafeHarbour",
+        "Lean4Terms.Analysis.Baidu.Account.assistanceWithoutLoginPromise",
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.disablingOneGroundIsInsufficient",
+        "BaiduMatrix.balanceBoundary"
+      ]
+    },
+    "works": {
+      "section": "六、内容许可与存储控制的延续",
+      "proofs": [
+        "BaiduMatrix.scopeDelta",
+        "BaiduMatrix.retentionIsNotAVisibilityFlag",
+        "Lean4Terms.Analysis.Baidu.Storage.independentAuthorizations",
+        "Lean4Terms.Analysis.Baidu.Storage.noPositiveGrantFromException",
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.exposureIsNotARepositoryLocator",
+        "BaiduMatrix.copySurvives"
+      ]
+    },
+    "repair": {
+      "section": "七、跨产品处置的修订及其限度",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.noCascade",
+        "Lean4Terms.Analysis.Baidu.Storage.externalGroundDoesNotProveLocalBreach",
+        "Lean4Terms.Analysis.Baidu.Storage.suspensionIsNotTermination",
+        "BaiduMatrix.amendmentBoundary",
+        "BaiduMatrix.preservesSameAccount",
+        "BaiduMatrix.noDefaultWhenMissing",
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.matchingDeviceCaps",
+        "BaiduMatrix.independentCeilings",
+        "Lean4Terms.Analysis.Baidu.Storage.noNoticeDutyVersusEffort"
+      ],
+      "seeAlso": [
+        "baidu-netdisk/access"
+      ]
+    }
+  }
+}

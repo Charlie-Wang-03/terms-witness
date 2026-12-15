@@ -2,16 +2,16 @@
   "file": "research/articles/notice-opportunity/report.md",
   "label": "微软 · 淘宝 · 抖音",
   "service": "Microsoft · Taobao · Douyin",
-  "claim": "通知已发送，仍可能缺少一次有效回应的机会。三份协议分别把问题留在收件、登录与期限起算上。",
-  "title": "What makes a notice actionable?",
-  "summary": "Dispatch alone cannot prove a chance to respond. We compare a conditional US mailbox example, a possible loss of access to a Taobao inbox and the start of a Douyin response window. Prior receipt or a working alternative can change the result.",
+  "claim": "发送、收悉与具备完整回应机会分别需要证据。操作中断后能否保留进度，会改变保障回应机会所需的最短期限。",
+  "title": "Platform Notices and the Opportunity to Respond: Microsoft, Taobao and Douyin",
+  "summary": "Microsoft’s storage rules, Taobao’s post-recovery notices and Douyin’s inactivity terms assign different roles to notice. Taobao is a reachability comparison only. Even confirmed receipt and total downtime can leave the opportunity to respond undetermined. The study derives separate time bounds for restart and resume procedures under stated assumptions.",
   "keywords": "通知 账号 时限 收悉 微软美国 2026-09-30 2025-09-02 2026-02-20",
-  "review": "此前是否收到同一要求，是否另有可用渠道且留够了实际办理时间？",
+  "review": "核实同一要求的收悉时间、可用替代渠道、操作所需时间与中断后能否保留进度。",
   "form": "topic",
   "group": "notice",
   "findings": {
     "mail": {
-      "section": "微软的上一封通知可能更重要",
+      "section": "二、微软存储超额处置中的发送、收悉与整改",
       "proofs": [
         "NoticeOpportunity.driveMap",
         "NoticeOpportunity.driveGap",
@@ -19,14 +19,14 @@
       ]
     },
     "access": {
-      "section": "淘宝的站内信送达后，收件人还能登录吗？",
+      "section": "三、淘宝账户回收后的约定送达与消息可读性",
       "proofs": [
         "NoticeOpportunity.channelExamples",
         "NoticeOpportunity.channelPolicy"
       ]
     },
     "clock": {
-      "section": "抖音的六个月从何时算起",
+      "section": "四、抖音长期不活跃与收悉后的操作期间",
       "proofs": [
         "NoticeOpportunity.waitMap",
         "NoticeOpportunity.waitAlone",
@@ -34,7 +34,7 @@
       ]
     },
     "comparison": {
-      "section": "三份协议分别留下了哪一项证据",
+      "section": "七、不同处置程序的证据要求与比较限度",
       "proofs": [
         "NoticeOpportunity.sharedFailure",
         "NoticeOpportunity.sharedRepair"

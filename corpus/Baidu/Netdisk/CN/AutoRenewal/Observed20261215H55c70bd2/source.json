@@ -1,0 +1,20 @@
+{
+  "id": "baidu-netdisk-autorenewal-cn-55c70bd230db296b",
+  "agreement_id": "baidu-netdisk-autorenewal-cn",
+  "official_url": "https://pan.baidu.com/disk/autoduty",
+  "retrieval_url": "https://pan.baidu.com/disk/autoduty",
+  "observed_at": "2026-12-15T07:50:16.907172+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No explicit publication, update or effective date. Copyright years and dates of cited materials are not version dates.",
+  "raw_sha256": "55c70bd230db296b61a3b3a69ae4c57eee593df8016d347005102f8e58fffd30",
+  "normalized_sha256": "93891648640bb9c570aa4c6c831495de8d300c339e0b1d2782302a98177a0c71",
+  "raw_bytes": 13953,
+  "normalized_bytes": 8446,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

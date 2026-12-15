@@ -1,0 +1,20 @@
+{
+  "id": "baidu-netdisk-membership-cn-8a9eb67213b79301",
+  "agreement_id": "baidu-netdisk-membership-cn",
+  "official_url": "https://pan.baidu.com/disk/vipduty",
+  "retrieval_url": "https://pan.baidu.com/disk/vipduty",
+  "observed_at": "2026-12-15T07:50:16.872159+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No explicit publication, update or effective date. Copyright years and dates of cited materials are not version dates.",
+  "raw_sha256": "8a9eb67213b79301cc76de258e8ab2e6df56af68ae15ce67f26574bd43743789",
+  "normalized_sha256": "043d1ff3daaa11f18b72e4ae6735e0e92dbe9f8788bed8c8c95b2e9318077916",
+  "raw_bytes": 31219,
+  "normalized_bytes": 23965,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

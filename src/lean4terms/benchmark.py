@@ -91,7 +91,7 @@ def leads(docs, out):
     return rows
 
 
-def transfer(folder, docs, baseline):
+def transfer(folder, docs, baseline, *, current=False):
     # Keep the search implementation and its emitted Lean source byte-for-byte frozen.
     paths = [Path(m.__file__) for m in (probes, projection, discovery, discovery_replay, certify, finite)]
     paths.extend(studies.module_path("Lean4Terms." + m) for m in ("Domains.Terms.Probe", "Analysis.Finite"))
@@ -105,6 +105,21 @@ def transfer(folder, docs, baseline):
     agreements.invoke(args, folder=folder, name="probe-build", log=log)
     raw = agreements.invoke(["lake", "env", "lean", "--stdin"], src, folder, "discovery", log)
     out["axioms"] = analyzers.audit(raw, names)
+    extra = {}
+    if current:
+        # Keep the live post-search controls separate from the fixed transfer cohort.
+        out["limits"] = dict(facts=discovery.LIMIT, time="one event, receipt and response in order",
+                             assignment="one personal actor per role, one transaction per slice",
+                             scope="same item, purpose, channel and tick conditional, no outside override",
+                             amount=None, review="draft", timeout=None)
+        trials = []
+        for n, (rules, meta, control) in enumerate(probes.controls(out["rules"], out["source"])):
+            probes.certify_run(rules, meta, control, folder, f"mutation-{n}", log)
+            trials.append(dict(origin="hypothetical", source=meta, rules=rules, result=control))
+        (folder / "controls.json").write_bytes(analyzers.encode(trials).encode())
+        agreements.invoke(["lake", "build", probes.FOLLOWUP], folder=folder, name="followup-build", log=log)
+        extra.update(mutations=[probes.summarize(x["result"]) for x in trials],
+                     followup=probes.followup(folder, log))
     result = (analyzers.encode(out) + "\n").encode()
     (folder / "results.json").write_bytes(result)
     (folder / "questions.md").write_bytes(probes.questions(out).encode())
@@ -114,11 +129,15 @@ def transfer(folder, docs, baseline):
                 certificate_sha256=digest(src.encode()), leads=len(candidates),
                 binding_changes=len(out["binding_changes"]),
                 rules=len(out["rules"]), omitted=sum(s["size"] for s in out["source"]["pending"]),
-                automatic=probes.summarize(out), runs=log)
+                automatic=probes.summarize(out), runs=log, **extra)
 
 
 def run(cohort, replay=None):
-    keys, sample, baseline = select(cohort)
+    if cohort == "current":
+        keys, baseline = list(agreements.REGISTRY), studies.load(BASE)
+        sample = {"versions": [studies.SOURCES[key] for key in keys]}
+    else:
+        keys, sample, baseline = select(cohort)
     now = datetime.now(timezone.utc)
     folder = ROOT / "artifacts/runs" / (cohort + "-" + now.strftime("%Y%m%dT%H%M%S%fZ"))
     folder.mkdir(parents=True)
@@ -135,8 +154,9 @@ def run(cohort, replay=None):
         records = inventory.load_all()
         docs = [agreements.extract(k, records[k], folder, imports) for k in keys]
         log["result"] = result = (probes.audit(folder, docs) if cohort == "baseline" else
-                                  transfer(folder, docs, baseline))
-        verify(result, sample, baseline)
+                                  transfer(folder, docs, baseline, current=cohort == "current"))
+        if cohort != "current":
+            verify(result, sample, baseline)
         if replay:
             analyzers.check_replay(Path(replay), studies.load(folder / "results.json"))
         log["exit_code"] = 0

@@ -310,5 +310,61 @@
   "ByteDance/Hongguo/CN/UserAgreement/Effective20260813H5a39740a": {
     "version_id": "hongguo-cn-5a39740aa90fb4a0",
     "alias": "HG"
+  },
+  "Baidu/Account/CN/UserAgreement/Observed20261215H82546a84": {
+    "version_id": "baidu-account-useragreement-cn-82546a844516bcaf",
+    "alias": "BA"
+  },
+  "Baidu/Netdisk/CN/ServiceAgreement/Effective20260707H3bda766f": {
+    "version_id": "baidu-netdisk-serviceagreement-cn-3bda766f70acd8c8",
+    "alias": "BN"
+  },
+  "Baidu/Netdisk/CN/Membership/Observed20261215H8a9eb672": {
+    "version_id": "baidu-netdisk-membership-cn-8a9eb67213b79301",
+    "alias": "BV"
+  },
+  "Baidu/Netdisk/CN/AutoRenewal/Observed20261215H55c70bd2": {
+    "version_id": "baidu-netdisk-autorenewal-cn-55c70bd230db296b",
+    "alias": "BR"
+  },
+  "Baidu/MobileApp/CN/SoftwareAgreement/Observed20261215Hf2348029": {
+    "version_id": "baidu-mobileapp-softwareagreement-cn-f23480294bb1c631",
+    "alias": "BP"
+  },
+  "Baidu/Tieba/CN/UserAgreement/Observed20261215Hdb0b0978": {
+    "version_id": "baidu-tieba-useragreement-cn-db0b0978d34cbc31",
+    "alias": "BT"
+  },
+  "Baidu/Maps/CN/UserTerms/Observed20261215Hd25f1ade": {
+    "version_id": "baidu-maps-userterms-cn-d25f1adee609c8ce",
+    "alias": "BM"
+  },
+  "Baidu/Translate/CN/ServiceAgreement/Observed20261215Hb2798c5d": {
+    "version_id": "baidu-translate-serviceagreement-cn-b2798c5d40f92933",
+    "alias": "BF"
+  },
+  "Baidu/Wenxin/CN/UserAgreement/Effective20251222Ha37fd6d9": {
+    "version_id": "baidu-wenxin-useragreement-cn-a37fd6d9546f00c6",
+    "alias": "BE"
+  },
+  "Baidu/Yiyan/CN/Membership/Observed20261215H6b765c33": {
+    "version_id": "baidu-yiyan-membership-cn-6b765c3354772a11",
+    "alias": "BI"
+  },
+  "Baidu/Yiyan/CN/AutoRenewal/Observed20261215Hdc60502f": {
+    "version_id": "baidu-yiyan-autorenewal-cn-dc60502f5b41a3a1",
+    "alias": "BJ"
+  },
+  "Baidu/Wenku/CN/HelpTerms/Observed20261215H52beaa19": {
+    "version_id": "baidu-wenku-helpterms-cn-52beaa1997f0141c",
+    "alias": "BW"
+  },
+  "Baidu/Cloud/CN/ServiceAgreement/Observed20261215Hb03d7a09": {
+    "version_id": "baidu-cloud-serviceagreement-cn-b03d7a0966c6ce48",
+    "alias": "BC"
+  },
+  "Baidu/Cloud/CN/OnlineOrder/Observed20261215H2a36f396": {
+    "version_id": "baidu-cloud-onlineorder-cn-2a36f3962bcecc06",
+    "alias": "BO"
   }
 }

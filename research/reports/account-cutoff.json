@@ -2,16 +2,16 @@
   "file": "research/articles/account-cutoff/report.md",
   "label": "火山引擎 · 后付费",
   "service": "Volcengine · Postpaid billing",
-  "claim": "在允许延迟出账的模型里，余额和欠费都为零，仍不能证明停用前的每次使用已经入账。",
-  "title": "Two zeroes cannot certify a final bill",
-  "summary": "If metered usage can remain unbilled, the balance and overdue amount alone cannot establish that all metered usage has been billed. This is a model of one postpaid service, not an observed debt.",
+  "claim": "按量后付费下，余额和欠费同时为零仍可能有待出账用量。确认停用前的账单已出齐，还需核实计量覆盖的截止时间。",
+  "title": "Volcengine Account Closure: Metering Cutoffs and Deferred Billing",
+  "summary": "Two zero balances cannot certify complete billing when usage may enter a later cycle. An unbilled-usage indicator resolves the question for recorded usage only. If metering can arrive late without a known bound, repeated checks alone cannot establish completeness. The analysis assumes a simplified postpaid order and does not determine final debt or actual account closure.",
   "keywords": "注销 计费 退出 账户 3.4 2026-12-03 2022-11-15",
-  "review": "完整计量截止时间与最后一笔入账回执，能否排除尚未出账的情形？",
+  "review": "核对资源停用时刻、计量覆盖截止时间、待出账项目及计量延迟上限。",
   "form": "focus",
   "group": "ByteDance",
   "findings": {
     "balance": {
-      "section": "同一张截图，两种可能",
+      "section": "一、已出账欠费与未出账用量的区别",
       "proofs": [
         "CutoffReceipt.reachable",
         "CutoffReceipt.blind",
@@ -20,7 +20,7 @@
       ]
     },
     "queue": {
-      "section": "给截图多加一行",
+      "section": "二、识别已计量待出账用量的充分条件",
       "proofs": [
         "CutoffReceipt.extraField",
         "CutoffReceipt.separates",
@@ -28,14 +28,14 @@
       ]
     },
     "late-record": {
-      "section": "一条还在途中的记录",
+      "section": "三、计量延迟对结算完整性的影响",
       "proofs": [
         "CutoffReceipt.hiddenExtension",
         "CutoffReceipt.noPrefixDecision"
       ]
     },
     "closing": {
-      "section": "注销时，账查到了哪一刻？",
+      "section": "四、财务检测与资源停用之间的时间差",
       "proofs": [
         "CutoffReceipt.closingLaw",
         "CutoffReceipt.bridge",
@@ -43,7 +43,7 @@
       ]
     },
     "deadline": {
-      "section": "一份事后还能核对的回执",
+      "section": "五、结算回执的证明范围与复查安排",
       "proofs": [
         "CutoffReceipt.collectionDeadline",
         "CutoffReceipt.postingDeadline",

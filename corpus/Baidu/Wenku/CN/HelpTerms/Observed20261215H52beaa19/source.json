@@ -1,0 +1,23 @@
+{
+  "id": "baidu-wenku-helpterms-cn-52beaa1997f0141c",
+  "agreement_id": "baidu-wenku-helpterms-cn",
+  "official_url": "https://www.baidu.com/search/wenku/help.html",
+  "retrieval_url": "https://www.baidu.com/search/wenku/help.html",
+  "observed_at": "2026-12-15T08:08:58.002586+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "Undated Wenku help terms, not a verified current subscription agreement. Footer copyright 2014 does not date these rules.",
+  "raw_sha256": "5e098408fa24745b1c627cfc2f9530b03ed12994136290a7567c5f14d6f6608d",
+  "normalized_sha256": "7c4d92a185fc9bced716adabe491a74ad72f6cd13f08ccb73100922ebe0de633",
+  "raw_bytes": 45758,
+  "normalized_bytes": 23748,
+  "normalizer": "rendered_htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "help_terms",
+  "rendered_sha256": "52beaa1997f0141cd77c3b6d208c65eac1226d23021a3f18d2b86f677bd349dd",
+  "rendered_bytes": 53554,
+  "capture_note": "Separate public HTTPS capture and fresh unauthenticated Chrome rendering. Text offsets use the rendered document. Legacy Chinese encoding of raw page."
+}

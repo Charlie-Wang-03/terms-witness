@@ -754,5 +754,148 @@
       "VT.art7_2_5",
       "VT.art7_2_6"
     ]
+  },
+  "Lean4Terms.Analysis.Baidu.LinkedAccounts": {
+    "duplicateGrounds": [
+      "BN.paragraph_1223",
+      "BV.paragraph_7614"
+    ],
+    "exactFeeScope": [
+      "BN.paragraph_1223",
+      "BV.paragraph_7614"
+    ],
+    "powerIsNotCause": [
+      "BA.paragraph_668",
+      "BA.paragraph_4523",
+      "BN.paragraph_1223",
+      "BV.paragraph_7614"
+    ],
+    "noCascade": [
+      "BN.paragraph_1223",
+      "BV.paragraph_7614",
+      "BN.paragraph_3739",
+      "BV.paragraph_4735",
+      "BN.paragraph_6451",
+      "BV.paragraph_2886"
+    ],
+    "cancellationGap": [
+      "BN.paragraph_1223",
+      "BR.paragraph_2609",
+      "BR.paragraph_2417"
+    ],
+    "otherExit": [
+      "BA.paragraph_3028",
+      "BA.paragraph_2717",
+      "BR.paragraph_2417",
+      "BN.paragraph_1223",
+      "BV.paragraph_7614"
+    ],
+    "disablingOneGroundIsInsufficient": [
+      "BA.paragraph_7714",
+      "BN.paragraph_6451"
+    ],
+    "matchingDeviceCaps": [
+      "BN.paragraph_403",
+      "BV.paragraph_2511"
+    ],
+    "exposureIsNotARepositoryLocator": [
+      "BN.paragraph_5979",
+      "BA.paragraph_8816",
+      "BN.paragraph_6080"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.Priority": {
+    "guardedOrder": [
+      "BV.paragraph_1045",
+      "BR.paragraph_694"
+    ],
+    "duplicateCollision": [
+      "BV.paragraph_4070",
+      "BR.paragraph_2255",
+      "BV.paragraph_1045",
+      "BR.paragraph_694"
+    ],
+    "noStrictRanking": [
+      "BV.paragraph_4070",
+      "BR.paragraph_2255",
+      "BV.paragraph_1045",
+      "BR.paragraph_694"
+    ],
+    "ordinaryCharge": [
+      "BV.paragraph_4070",
+      "BR.paragraph_2255",
+      "BV.paragraph_1045",
+      "BR.paragraph_694"
+    ],
+    "pendingIsNotSettled": [
+      "BV.paragraph_4070",
+      "BR.paragraph_2255",
+      "BV.paragraph_1045",
+      "BR.paragraph_694",
+      "BR.paragraph_1146"
+    ],
+    "inFlightCanMatter": [
+      "BV.paragraph_6741",
+      "BV.paragraph_6708",
+      "BR.paragraph_2494",
+      "BV.paragraph_3452"
+    ],
+    "cannotRejectReserved": [
+      "BV.paragraph_4070",
+      "BR.paragraph_2255"
+    ],
+    "preservesUnrelated": [
+      "BV.paragraph_4070",
+      "BR.paragraph_2255"
+    ],
+    "repairAndControl": [
+      "BV.paragraph_4070",
+      "BR.paragraph_2255"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.Continuity": {
+    "thirdPartyMember": [
+      "BV.paragraph_423",
+      "BA.paragraph_551",
+      "BA.paragraph_668",
+      "BN.paragraph_1454"
+    ],
+    "synchronizationDoesNotMerge": [
+      "BA.paragraph_668",
+      "BA.paragraph_765",
+      "BV.paragraph_2362",
+      "BV.paragraph_2416"
+    ],
+    "credentialIsNotTitle": [
+      "BA.paragraph_2320",
+      "BA.paragraph_1941",
+      "BN.paragraph_1454",
+      "BN.paragraph_7032"
+    ],
+    "receiptWithoutControl": [
+      "BA.paragraph_2320",
+      "BN.paragraph_8353",
+      "BV.paragraph_7831",
+      "BV.paragraph_7730",
+      "BR.paragraph_1421",
+      "BN.paragraph_7032"
+    ],
+    "verificationDoesNotSupplyAccess": [
+      "BA.paragraph_3316",
+      "BA.paragraph_2320",
+      "BV.paragraph_1322",
+      "BV.paragraph_2661",
+      "BR.paragraph_2417",
+      "BR.paragraph_2609"
+    ],
+    "supportIsNotCompletion": [
+      "BV.paragraph_6583",
+      "BN.paragraph_7129",
+      "BR.paragraph_2449"
+    ],
+    "cancellationIsNotAccountClosure": [
+      "BR.paragraph_2449",
+      "BA.paragraph_2717"
+    ]
   }
 }

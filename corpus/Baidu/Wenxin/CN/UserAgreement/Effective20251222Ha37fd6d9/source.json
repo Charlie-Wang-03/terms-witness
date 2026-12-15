@@ -1,0 +1,20 @@
+{
+  "id": "baidu-wenxin-useragreement-cn-a37fd6d9546f00c6",
+  "agreement_id": "baidu-wenxin-useragreement-cn",
+  "official_url": "https://ernie.baidu.com/web/src/pages/webuserprivacy/index.html",
+  "retrieval_url": "https://ernie.baidu.com/web/src/pages/webuserprivacy/index.html",
+  "observed_at": "2026-12-15T07:50:17.432788+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2025-12-22",
+  "last_updated_on": "2025-12-22",
+  "date_evidence": "The closing block labels update and effective dates. No separate publication date.",
+  "raw_sha256": "a37fd6d9546f00c6dabd5bc62cb9a4b21be4c910cfd69b4340b949192193e3be",
+  "normalized_sha256": "d5817ae326b75cecdce0aaff706035f469e00be5c96ce7f7f6379468f97cb88d",
+  "raw_bytes": 35705,
+  "normalized_bytes": 30455,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

@@ -154,5 +154,63 @@
     {
       "host": "store.steampowered.com"
     }
+  ],
+  "Baidu/Account/CN": [
+    {
+      "host": "passport.baidu.com",
+      "normalizer": "rendered_htmlparser_text_nfc_v1"
+    }
+  ],
+  "Baidu/Netdisk/CN": [
+    {
+      "entry": "https://pan.baidu.com/disk/duty_mobi",
+      "target": "https://pan.baidu.com/disk/main#/protocol/duty_mobi",
+      "normalizer": "rendered_htmlparser_text_nfc_v1"
+    },
+    {
+      "host": "pan.baidu.com"
+    }
+  ],
+  "Baidu/MobileApp/CN": [
+    {
+      "host": "s.bdstatic.com"
+    }
+  ],
+  "Baidu/Tieba/CN": [
+    {
+      "host": "tieba.baidu.com",
+      "normalizer": "rendered_htmlparser_text_nfc_v1"
+    }
+  ],
+  "Baidu/Maps/CN": [
+    {
+      "host": "map.baidu.com"
+    }
+  ],
+  "Baidu/Translate/CN": [
+    {
+      "host": "fanyi.baidu.com"
+    }
+  ],
+  "Baidu/Wenxin/CN": [
+    {
+      "host": "ernie.baidu.com"
+    }
+  ],
+  "Baidu/Yiyan/CN": [
+    {
+      "host": "yiyanapp.baidu.com"
+    }
+  ],
+  "Baidu/Wenku/CN": [
+    {
+      "host": "www.baidu.com",
+      "normalizer": "rendered_htmlparser_text_nfc_v1"
+    }
+  ],
+  "Baidu/Cloud/CN": [
+    {
+      "host": "cloud.baidu.com"
+    }
   ]
 }

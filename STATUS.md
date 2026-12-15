@@ -4,6 +4,10 @@
 
 [English](README.md) · [中文项目首页](README.zh-CN.md) · [完整复现指南](docs/README.md)
 
+## 本期报告
+
+[报告目录](https://charlie-wang-03.github.io/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。现行稿已通过编辑验收，按研究稿发布，仍待独立语义复核。报告数量、版本数、独立模型和引用定理的统计见[研究概览](README.zh-CN.md#研究概览与代表作)。早期读本、协议索引和冻结试验单独保留。
+
 ## 研究范围
 
 目前研究中国大陆中文及美国英文协议中与成年个人用户有关的规则。每项结论受产品、版本、主体、地域和模型解释限制。企业综合报告讨论多款产品的协议关系，企业专项报告检验具体产品或制度问题，跨企业专题报告在相同条件下比较不同企业。
@@ -14,6 +18,14 @@
 - [原始案例登记](reports/implementation.md)和[早期专题](research/publications/index.json)保留当时的样本与解释。当前报告的章节归属以报告清单为准。
 
 [跨协议规则复算](research/inventory/README.md#跨协议规则的独立复算)对照参与方式、许可范围与责任限制。输入文件摘要、检查规模和修订前后的变化随每次研究验证生成。
+
+### 字节跳动与跨企业通知研究
+
+[字节跳动综合报告](research/inventory/combined-remedies.md)区分作品同步、服务交付、行为许可与处置权。五篇[企业专项报告](research/inventory/README.md#字节跳动企业研究)分别检验内容治理、维权委托、付费素材、后付费结算与责任限制。[跨企业通知研究](research/articles/notice-opportunity/report.md)比较送达、收悉及实际回应机会。
+
+### 百度账号与产品协议
+
+[企业综合报告](research/articles/baidu/report.md)对照十四份文本，区分统一登录、跨产品处分、权益归属和救济条件。[网盘专项报告](research/articles/baidu-netdisk/report.md)检验退款规则的适用顺位、退订后指令的效力及受限账号的解除途径。[协议与复算入口](research/inventory/README.md#百度企业研究)区分独立协议、其他产品选段及冻结样本。两篇报告均未认定真实扣款、数据损失或违法行为。
 
 ## 接续研究
 

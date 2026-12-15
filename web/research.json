@@ -9,15 +9,15 @@
     ],
     "zh-CN": {
       "tag": "跨协议修订",
-      "title": "冲突归零，谁的权利变了？",
+      "title": "跨协议修订中的许可范围与既有裁决",
       "summary": "两种改写都能消掉剪映的同一处冲突。一种保留商用许可，另一种保留禁止。",
       "claim": "把带有商用标记的素材放进同一件作品。若会员协议单独优先，给禁止条款加例外，会把原本被禁止的商业使用放行。只在重叠部分收窄许可，原有裁决才会保留。",
       "control": "在 Epic 商城，把可退款标记直接写成退款资格，会和封禁排除条款发生新的对立。即使只免除原有限制，漏掉一个条件也可能让无冲突的订单失去保护。",
-      "review": "核对剪映素材协议第 10.5 条的“同一事项”能否覆盖会员协议第 10.1 条。请给出一个能区分两种解释的事实。"
+      "review": "核对剪映素材协议第 10.5 条与会员协议第 10.1 条所指的事项及适用范围。"
     },
     "en": {
       "tag": "Cross-agreement repair",
-      "title": "Zero conflicts. Whose rights changed?",
+      "title": "Cross-Agreement Amendments and Prior Outcomes",
       "summary": "Two edits clear the same conflict in Jianying. One preserves permission to use an asset commercially. The other preserves a ban.",
       "claim": "Consider a marked asset in one design. If the membership terms alone prevail, adding a waiver to the ban allows previously prohibited use. Narrowing the permission only where the rules intersect preserves the ruling.",
       "control": "At Epic, treating a refundable label as sufficient eligibility can contradict an exclusion for banned products. Even a waiver can remove protection from a payment outside the original conflict.",
@@ -36,15 +36,15 @@
     ],
     "zh-CN": {
       "tag": "替代理由搜索",
-      "title": "推翻第一个反例之后",
-      "summary": "Facebook 的内容从系统删除，许可是否随之终止？关键在于系统删除与完全删除能否分开。",
+      "title": "竞争解释与独立保留事由的组合检验",
+      "summary": "Facebook 的内容许可何时终止，取决于从系统删除和完全删除是否指向同一事件。",
       "claim": "第一条例子假定他人仍有副本。若这份副本也算系统内留存，例子就失效了。程序重新展开保留理由，发现保存证据等理由仍可能让两条许可规则同时触发。",
       "control": "把系统删除视为完全删除，重叠就消失了。这个对照基于已经看过的样本，只覆盖选定规则和有限路径。",
-      "review": "对照第 3.3 节，说明保存证据所需副本是否仍在同一个系统中，并交代副本和时间点。"
+      "review": "核对第 3.3 节所涉副本的存放位置和系统删除时点。"
     },
     "en": {
       "tag": "Alternative witnesses",
-      "title": "After the first counterexample fails",
+      "title": "Alternative Readings and Independent Retention Grounds",
       "summary": "When Facebook removes content from its systems, does the license end? The result depends on whether removal and complete deletion can be separated.",
       "claim": "The first example assumes someone else keeps a copy. Counting that copy inside the system rules out this example. Searching the remaining reasons finds that evidence preservation can still activate both license rules.",
       "control": "Equating system removal with complete deletion removes the overlap. This follow-up uses known samples, selected rules and bounded paths.",
@@ -63,15 +63,15 @@
     ],
     "zh-CN": {
       "tag": "第二轮盲测",
-      "title": "一条例外能免掉另一项义务吗？",
+      "title": "第二轮跨企业盲测的义务范围与遗漏条件",
       "summary": "删除内容和停用账户可能同时发生。把两种处置合并，会漏掉 Facebook 两组例外之间的差别。",
       "claim": "区分行为也改变美团的推导。平台拥有收回账号的权力。模型只有在平台实际行使权力后，才沿这条路径推出终止及后续效果。",
       "control": "Amazon 的首个例子漏掉错价取消原因。解盲后才补做对照。拼多多的部分限权也不能直接当作账户已彻底关闭。",
-      "review": "找出一条能将“拥有处置权”与“已作出处置”区分开的原文，给出事件先后关系。"
+      "review": "分别核实处置权的成立条件、决定时间和实际执行记录。"
     },
     "en": {
       "tag": "Second holdout",
-      "title": "Can an exception travel to another duty?",
+      "title": "Second Cross-Company Trial: Duties and Omitted Conditions",
       "summary": "Facebook can remove a post and disable an account together. Merging those actions hides differences between their exceptions.",
       "claim": "The distinction also matters for Meituan. Account recovery is a power. The modeled path to termination requires that the platform actually exercises it.",
       "control": "The initial Amazon example omitted cancellation for a pricing error. The control came after unblinding. Partial restrictions on Pinduoduo also need evidence before being treated as account closure.",
@@ -90,15 +90,15 @@
     ],
     "zh-CN": {
       "tag": "首轮盲测",
-      "title": "注册完成，包括哪些步骤？",
+      "title": "首轮跨企业盲测的解释分歧与误报",
       "summary": "百度的两处账号规则都提到完成注册，只有一处重述单项产品的额外要求。",
       "claim": "固定已经填写资料、同意协议并通过通用注册。若单项要求仍未满足，两段推导可能不同。把额外步骤纳入完成注册的定义，差别就会消失。",
       "control": "Dropbox 的候选需要先核对地域和请求范围。哔哩哔哩和 Google 在这轮搜索中没有命中。没有命中也可能源于规则和搜索能力的边界。",
-      "review": "对照百度第二部分第 2、5 项和具体产品要求，指出哪一步能区分平台账号与单项准入。"
+      "review": "对照通用注册、单项产品准入及取得账号的实际步骤。"
     },
     "en": {
       "tag": "First holdout",
-      "title": "When is registration complete?",
+      "title": "First Cross-Company Trial: Interpretation and False Positives",
       "summary": "Two Baidu provisions refer to registration. Only one repeats a possible extra product requirement.",
       "claim": "Hold form completion, acceptance and general registration fixed. An unmet product step can separate the outcomes. Including the extra step in the meaning of completion closes that gap.",
       "control": "Dropbox needs a check of territory and claim scope. Bilibili and Google yielded no hits under this search. Limits of the model and search can also explain silence.",
@@ -117,15 +117,15 @@
     ],
     "zh-CN": {
       "tag": "独立协议模型",
-      "title": "一份协议，哪些条款真的进入了证明？",
+      "title": "主协议逐段建模与专项证明范围",
       "summary": "版本目录记录原文位置，Lean 协议对象记录规则，专项证明再列出实际依赖。三者覆盖的范围不同。",
       "claim": "剪映会员协议中，即使把转让许可和书面同意都设为成立，另一条有关不当使用的规则仍可能保留取消权益的依据。把整份协议作为对象，才有机会把原先未选中的规则一起检查。",
       "control": "若例外同样适用于后面的处置规则，这条推导就会改变。必须核对例外覆盖的对象。段落被定位并不表示全部语义已被编码。",
-      "review": "选一条证明依赖的规则，对照主体、行为对象、例外和适用版本，提出遗漏的前提。"
+      "review": "核实正文、规则及证明所适用的主体、版本与例外。"
     },
     "en": {
       "tag": "Agreement models",
-      "title": "What reaches a proof?",
+      "title": "Agreement Models and Targeted Proof Coverage",
       "summary": "The inventory locates passages. Lean agreement objects encode rules. Individual proofs declare the rules they use. These scopes differ.",
       "claim": "In Jianying, assume written consent and an exception to a transfer restriction. A separate misuse provision may still support cancellation of benefits. Working across the agreement brings omitted rules into view.",
       "control": "Extending the exception to that remedy changes the inference. The scope of the exception needs evidence. Locating a paragraph says little about how much of its meaning was encoded.",
@@ -144,15 +144,15 @@
     ],
     "zh-CN": {
       "tag": "证据与时间",
-      "title": "两张相同的回执，两个删除结果",
-      "summary": "对方收到删除请求，可能已经删除，也可能尚未行动。从回执中能读出什么？",
+      "title": "删除回执的证明力与授权传递范围",
+      "summary": "送达回执能证明请求已抵达。确认副本已经删除，另需绑定持有人和具体副本的完成凭证。",
       "claim": "在模型允许的两条路径中，地址、请求状态和送达回执完全相同，副本最终状态却不同。任何只看这些字段的判定函数都至少会在一条路径上出错。",
       "control": "若凭证仅能在删除后签发，绑定接收者和副本，并排除重建，判定就有充分证据。没有假定真实服务提供这种凭证。",
-      "review": "试着替换接收者、改变副本编号或允许重建，说明哪条证明前提不再成立。"
+      "review": "核实接收者、副本标识及删除后的重建条件。"
     },
     "en": {
       "tag": "Evidence and time",
-      "title": "One receipt, two deletion outcomes",
+      "title": "Deletion Receipts and Delegated Authority",
       "summary": "A deletion request reached its recipient. What does the receipt establish about the copy?",
       "claim": "Two reachable histories share the same address, request state and receipt, but the final state differs. Every decision function restricted to those observations fails on at least one history.",
       "control": "A certificate issued only after deletion, bound to the recipient and copy, suffices if recreation is excluded. No real service is assumed to provide it.",
@@ -171,15 +171,15 @@
     ],
     "zh-CN": {
       "tag": "规则推导",
-      "title": "有异议和已申诉，哪一步触发举证？",
+      "title": "侵权投诉复查中的异议与举证条件",
       "summary": "在同一组假设下，豆包和抖音对反通知和举证的触发条件给出不同推导。",
       "claim": "假定投诉已经处理，当事人有异议但尚未申诉。豆包第 5.4 条在反通知分支尚未触发举证。按义务解释抖音第 6.2 条，提交和举证已经同时触发。",
       "control": "发起反通知后，第一条路径也会触发举证。两份协议仍需分别核对额外指引。不能把未触发义务理解成明示许可。",
-      "review": "在异议、发起、送达三个时点中选择一个，给出会改变结果的条件。"
+      "review": "核实异议、反通知发出及收悉各阶段的举证要求。"
     },
     "en": {
       "tag": "Rule discovery",
-      "title": "What triggers an evidence duty?",
+      "title": "Objections and Supporting Evidence in Complaint Review",
       "summary": "Doubao and Douyin give different results under the same assumptions about objection and counter-notice.",
       "claim": "Assume a complaint has been acted on and the individual objects but has yet to appeal. Doubao 5.4 has no active evidence duty on this branch. Under the duty reading of Douyin 6.2 both submission and evidence are triggered.",
       "control": "Filing a counter-notice activates the first duty too. Check supplementary guidance separately. An inactive duty does not establish permission.",

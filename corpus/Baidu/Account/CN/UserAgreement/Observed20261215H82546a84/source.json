@@ -1,0 +1,23 @@
+{
+  "id": "baidu-account-useragreement-cn-82546a844516bcaf",
+  "agreement_id": "baidu-account-useragreement-cn",
+  "official_url": "https://passport.baidu.com/static/passpc-account/html/protocal.html?lang=zh-CN",
+  "retrieval_url": "https://passport.baidu.com/static/passpc-account/html/protocal.html?lang=zh-CN",
+  "observed_at": "2026-12-15T08:04:58.156571+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "No explicit publication, update or effective date. Copyright years and dates of cited materials are not version dates.",
+  "raw_sha256": "77c4e8d3b1a20a97acdead6db492b9089f0ebbee70e1b6cfefd638ed382313e6",
+  "normalized_sha256": "6e999e38f7d3f1fb21e81e59784d0cc092fd166877f718511e45ac2a4c13894a",
+  "raw_bytes": 2988,
+  "normalized_bytes": 29981,
+  "normalizer": "rendered_htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement",
+  "rendered_sha256": "82546a844516bcaf01cd951ff058105acd9b2cff1dc90fd6fda324f4c4c743e8",
+  "rendered_bytes": 34882,
+  "capture_note": "Separate public HTTPS capture and fresh unauthenticated Chrome rendering. Text offsets use the rendered document."
+}

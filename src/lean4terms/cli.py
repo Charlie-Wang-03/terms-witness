@@ -113,18 +113,15 @@ def main(argv=None):
             print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
             return 3
     if args.command in ("discover", "analyze"):
-        from . import analyzers, probes
+        from . import analyzers, benchmark
         try:
             if args.command == "analyze":
                 result = analyzers.run(args.check, args.replay)
             elif args.derive:
                 from . import derive
                 result = derive.run(args.replay)
-            elif args.cohort:
-                from . import benchmark
-                result = benchmark.run(args.cohort, args.replay)
             else:
-                result = probes.run(args.replay)
+                result = benchmark.run(args.cohort or "current", args.replay)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0
         except (ValueError, KeyError, OSError) as exc:

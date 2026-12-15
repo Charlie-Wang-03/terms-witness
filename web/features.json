@@ -10,13 +10,13 @@
       ],
       "zh-CN": {
         "name": "火山引擎",
-        "title": "只想关掉云服务，豆包还能用吗？",
-        "lead": "用豆包登录火山引擎，会多出一个关联主账号。先分清你准备关掉哪一个。",
-        "end": "保留申请、核查结果和最终完成的三份记录。旧账单出现时，先确认账号还在哪个阶段。"
+        "title": "火山引擎关联主账号的注销与清算",
+        "lead": "火山引擎的关联主账号以豆包身份登录，但注销的发起方向、云资源的结算进度和原有权益的处置并不相同。申请受理、静默期与最终注销各自改变不同的权利状态。",
+        "end": "注销受理、财务核查和注销完成应保留各自的时间及状态。"
       },
       "en": {
         "name": "Volcengine",
-        "title": "Closing cloud services without losing Doubao",
+        "title": "Volcengine Account Closure and Settlement",
         "lead": "A first sign-in creates a linked main account. Identify which account you want to close.",
         "end": "Keep the application, review and completion notices. Check the stage if a bill arrives late."
       },
@@ -111,13 +111,13 @@
       ],
       "zh-CN": {
         "name": "豆包",
-        "title": "删了对话，它为什么还记得？",
-        "lead": "聊天、记忆和模型改进有不同的控制入口。用一条偏好和一次图文问答逐项检查。",
-        "end": "先弄清希望停止哪一种使用，再找相应的开关和完成提示。"
+        "title": "豆包对话、记忆与模型改进的数据使用范围",
+        "lead": "豆包对原始对话、从历史中提炼的记忆以及后续模型改进分别规定了操作方式。删除一项记录后仍出现既有偏好，单凭输出内容不足以确定其来源或原删除请求的执行结果。",
+        "end": "删除记录、停止引用与排除训练用途需要分别确认。"
       },
       "en": {
         "name": "Doubao",
-        "title": "Can a preference outlive a chat?",
+        "title": "Doubao Conversations, Memory and Model Improvement",
         "lead": "Compare controls over history, memory and model improvement.",
         "end": "Identify which use you want to stop and look for confirmation."
       },
@@ -211,13 +211,13 @@
       ],
       "zh-CN": {
         "name": "今日头条",
-        "title": "在头条里问豆包，用的是哪个身份？",
-        "lead": "从临时记录到独立应用，先认清登录入口。",
-        "end": "使用同样的产品名字，生成入口和当时的账号状态仍可能影响结果。"
+        "title": "今日头条内豆包服务的身份衔接与输出用途",
+        "lead": "今日头条内的豆包服务涉及设备游客、已登录头条的使用者及已绑定独立账号的使用者。区分三个阶段，可以解释未登录记录无法找回与绑定后同步历史记录两项说明的适用范围。",
+        "end": "对话所处的身份阶段与生成入口决定后续核对范围。"
       },
       "en": {
         "name": "Toutiao",
-        "title": "Which identity holds your chats?",
+        "title": "Account Transitions and Output Use in Doubao on Toutiao",
         "lead": "Trace a device guest, a virtual ID and a standalone app.",
         "end": "Record the originating feature and the login state."
       },
@@ -300,13 +300,13 @@
       ],
       "zh-CN": {
         "name": "西瓜视频",
-        "title": "一条视频能走多远？",
-        "lead": "把首发入口、可能同步的平台和收益说明排在一起。",
-        "end": "计划问答未标日期。先查当前适用规则，再判断自己的作品。"
+        "title": "西瓜视频中视频伙伴计划的投稿、同步与收益",
+        "lead": "中视频伙伴计划对投稿入口与同步目的地赋予不同作用。今日头条既可作为作品自动分发的目的地，也可能属于受限制的投稿入口。目的端地址本身不能证明收益资格。",
+        "end": "收益核对应保留原投稿入口及各目的端的实际状态。"
       },
       "en": {
         "name": "Xigua",
-        "title": "How far can a video travel?",
+        "title": "Xigua Video Submission Routes and Revenue Eligibility",
         "lead": "Trace the upload route, possible destinations and revenue conditions.",
         "end": "Verify applicability of the undated FAQ before relying on it."
       },
@@ -388,13 +388,13 @@
       ],
       "zh-CN": {
         "name": "豆包飞书账号",
-        "title": "登录一次，哪些东西会跟着走？",
-        "lead": "只讨论个人身份。飞书组织文档、企业租户和管理员权限不在这里。",
-        "end": "TRAE、扣子和豆包输入法在此仅核对账号范围，各自的产品条款仍要另查。"
+        "title": "豆包飞书个人账号的登录互认与信息共享",
+        "lead": "豆包飞书个人账号规则第 1.4 条分别约定网页登录、基本资料共享和使用信息处理。浏览器可以延续登录状态，尚不足以证明另一产品获准读取原服务中的对话。",
+        "end": "跨产品请求应列明具体信息类别、授权依据及失效时间。"
       },
       "en": {
         "name": "Doubao and Feishu accounts",
-        "title": "One login across services",
+        "title": "Doubao and Feishu: Shared Sign-In and Data Access",
         "lead": "Personal identities only. Organization documents and tenant administration are outside scope.",
         "end": "TRAE, Coze and Doubao Input are covered here only at the shared identity level."
       },
@@ -475,13 +475,13 @@
       ],
       "zh-CN": {
         "name": "PICO 豆包助手",
-        "title": "关掉环境理解，哪些处理会停？",
-        "lead": "只研究个人设备上豆包助手看到的屏幕画面。",
-        "end": "采集状态、训练选项和旧数据处置要分开核对。"
+        "title": "PICO 环境理解功能的屏幕采集与后续使用",
+        "lead": "PICO 环境理解功能须知分别规定当前画面的采集与既有画面的后续使用。功能关闭后助手停止回应，只能提供当前功能状态的证据，不能据此判断此前取得的画面是否参与模型训练。",
+        "end": "设备端与账号端的控制关系仍需相应设置及生效记录证明。"
       },
       "en": {
         "name": "PICO Doubao Assistant",
-        "title": "When does screen capture stop?",
+        "title": "PICO Screen Capture and Subsequent Data Use",
         "lead": "Only frames processed by the personal device assistant are considered.",
         "end": "Separate capture, training and earlier data."
       },
@@ -534,13 +534,13 @@
       "keys": "UYHF",
       "zh-CN": {
         "name": "剪映",
-        "title": "一条视频，你能授权到哪一步？",
-        "lead": "从素材库选中配乐，到别人下载成片，每一步都可能需要不同的许可。",
-        "end": "保存一份素材清单，记下权利人、允许的用途、能否转授和发布当天的状态。"
+        "title": "剪映素材的组合使用与下游授权",
+        "lead": "剪映作品包含多项外部素材时，整件作品的可用范围受各项许可共同限制。作者取得特定广告用途的许可之后，向平台授予再许可权仍需单独的权利来源。",
+        "end": "作品许可应逐项对应素材、用途、发布渠道及下游授权范围。"
       },
       "en": {
         "name": "Jianying",
-        "title": "How far do your video rights go?",
+        "title": "Jianying Asset Combinations and Downstream Rights",
         "lead": "Choosing music, posting a clip and allowing a download can each require different rights.",
         "end": "Record who controls each asset, the permitted uses and downstream rights, and the status at publication."
       },
@@ -630,13 +630,13 @@
       "keys": "VS",
       "zh-CN": {
         "name": "Steam",
-        "title": "还没正式开玩，两小时已经用完了？",
-        "lead": "从预购到组合包，能不能申请退款，取决于那两小时究竟记在哪儿。",
-        "end": "先把订单和计时记录放在一起。即使不在一般条件内，仍可以请平台查看，结果并无保证。"
+        "title": "Steam 预购退款的时长认定与使用归属",
+        "lead": "Steam 预购退款分别核对申请期间和计入上限的游玩时间。发售前的测试与提前游玩可能适用不同规则，仅有累计时长不足以恢复这些分类。",
+        "end": "按游玩类别和来源列明时长，才能复核门槛的适用结果。"
       },
       "en": {
         "name": "Steam",
-        "title": "Can two hours run out before launch?",
+        "title": "Steam Preorder Refunds and Playtime Attribution",
         "lead": "From pre-orders to bundles, the time that matters depends on how play is recorded.",
         "end": "Compare the order with the time record. Steam can still look at a request outside the ordinary rules. The outcome is open."
       },
@@ -715,13 +715,13 @@
       "keys": "ELK",
       "zh-CN": {
         "name": "Epic Games",
-        "title": "退款到账，为什么还得再掏钱？",
-        "lead": "一款游戏降价了。先查谁收的钱，再看商品能不能退，最后追踪退回的奖励金。",
-        "end": "原价、退款金额和今天能用的余额，有时是三个不同的数字。"
+        "title": "Epic 游戏商城退款后的奖励有效期与可用余额",
+        "lead": "Epic 游戏商城的退款入账金额与用户可以再次支付的金额可能不同。对于原以奖励支付的订单，退款期间奖励是否到期、退回后是否延期，直接影响用户能否按促销价格重新购买。",
+        "end": "退回金额、有效期和可用余额三者共同决定重购能力。"
       },
       "en": {
         "name": "Epic Games",
-        "title": "Why pay again after a refund?",
+        "title": "Epic Games Store Refunds and Reward Expiry",
         "lead": "A game goes on sale. Check who took the payment, whether the item qualifies and what happens to the returned rewards.",
         "end": "Original price, refunded amount and spendable credit can be three different numbers."
       },
@@ -800,13 +800,13 @@
       "keys": "NC",
       "zh-CN": {
         "name": "PlayStation",
-        "title": "没打开游戏，退款窗口怎么关了？",
-        "lead": "周五发售，周日才有空玩。回头看时，付款时间和自动下载设置都可能影响结果。",
-        "end": "还原顺序时，记下付款、预载、发售和提出申请的时刻。订阅则从最初接受试用的那一天查起。"
+        "title": "PlayStation 数字预购的取消期限与下载条件",
+        "lead": "PlayStation 商店按付款距发售的时间区分预购取消期限。临近发售时付款，部分申请期间可能在商品可用之前已经经过。下载或串流状态另行影响常规取消资格。",
+        "end": "发售日、付款时间及下载状态应在同一订单中分别标示。"
       },
       "en": {
         "name": "PlayStation",
-        "title": "Never played. Already too late?",
+        "title": "PlayStation Digital Preorders: Cancellation and Downloads",
         "lead": "The game launches Friday. You have time on Sunday. Payment timing and automatic downloads may both matter.",
         "end": "Keep payment, preload, launch and request dates separate. For a trial, start at acceptance."
       },
@@ -885,13 +885,13 @@
       "keys": "MP",
       "zh-CN": {
         "name": "微软",
-        "title": "一笔订阅，能保住几个服务？",
-        "lead": "账号还开着，邮箱能不能收信，网盘里的文件能不能取回？这三件事，要查两份文件。",
-        "end": "判断是否会失去资料，先分开看账号状态、服务访问和内容处置。收到某一种警告，不能据此推断另外两种后果已经发生。"
+        "title": "微软账号活动政策与单项服务的存续条件",
+        "lead": "微软分别规定主账号的活跃条件及 Outlook.com、OneDrive 的年度登录要求。订阅仍然有效或某一服务持续使用，均不足以单独确认所有服务的存续状态。",
+        "end": "有效订阅与各项服务的年度登录记录均须保留。"
       },
       "en": {
         "name": "Microsoft",
-        "title": "What does a subscription keep alive?",
+        "title": "Microsoft Account Activity and Service-Specific Access",
         "lead": "An open account, a working inbox and access to files are three different questions spread across two documents.",
         "end": "Track account status, access to a service and treatment of stored content separately. A warning about one does not establish an outcome for the others."
       },
@@ -981,13 +981,13 @@
       "keys": "T",
       "zh-CN": {
         "name": "淘宝",
-        "title": "账户收回了，订单还算数吗？",
-        "lead": "一封关于旧账户的通知，可能关系到另一个平台的登录，也可能关系到一笔早已退款的订单。",
-        "end": "核对一件事时，先找出回收通知的对象，再找终止通知的渠道，最后看每笔订单是否仍有未完成的义务。"
+        "title": "淘宝平台协议终止与既有订单的履行范围",
+        "lead": "淘宝第 9.2 条涉及平台服务关系终止后旧订单的继续履行。按下单时间选取交易与按终止时仍存的义务选取交易，对已经解除并退款的订单会产生不同结果。",
+        "end": "已终止的交易应保留解除依据及有效时间。"
       },
       "en": {
         "name": "Taobao",
-        "title": "What ends when Taobao reclaims an account?",
+        "title": "Taobao Agreement Termination and Outstanding Orders",
         "lead": "A notice about an old account could touch access to another service or an order refunded long ago.",
         "end": "Identify what was reclaimed, how termination was communicated and which orders still carry obligations."
       },
@@ -1077,13 +1077,13 @@
       "keys": "W",
       "zh-CN": {
         "name": "微信",
-        "title": "换手机前，你到底备份了什么？",
-        "lead": "旧手机上有微信软件、账号和聊天记录。它们随同一部手机使用，却分别受不同条款约束。",
-        "end": "把换机拆成三个可核实的问题。软件能否安装？记录能否打开？账号能否登录？任何一项成功，都不足以替另外两项作保证。"
+        "title": "微信软件备份许可与聊天记录恢复条件",
+        "lead": "微信软件许可中的备份对象与用户在卸载后需要恢复的数据并不相同。一份符合复制限制的软件副本，仍可能不包含任何可恢复的聊天记录。",
+        "end": "软件副本与聊天记录的保存和恢复需要分开核实。"
       },
       "en": {
         "name": "WeChat",
-        "title": "What did you actually back up?",
+        "title": "WeChat Software Backup and Message Recovery",
         "lead": "The app, the account and the conversations travel together on a phone. Different clauses govern each one.",
         "end": "Can the app install, can the messages open, and can the user sign in? Passing one check gives no guarantee about the others."
       },
@@ -1173,13 +1173,13 @@
       "keys": "DI",
       "zh-CN": {
         "name": "抖音",
-        "title": "一条仅朋友可见的视频，会走多远？",
-        "lead": "从发布、同步到合拍，再到注销账号，追踪一条作品在不同环节涉及的权限。",
-        "end": "可见范围决定谁能看，授权范围决定别人能做什么。两者还要分别查清持续多久。仅凭协议不能确认视频曾向不该看到的人展示。"
+        "title": "抖音关联版本的同步范围与受众控制",
+        "lead": "抖音作品跨关联版本同步时，账号互认、作品传送和观看权限分别受不同条件约束。即使两端使用相同的可见性名称，实际观众集合仍可能不同。",
+        "end": "核验跨端可见性须比较实际观众集合，并单列下载和合拍权限。"
       },
       "en": {
         "name": "Douyin",
-        "title": "How far can a friends-only video travel?",
+        "title": "Douyin Distribution and Audience Controls",
         "lead": "Follow one post from publication through sync, remixing and eventual account closure.",
         "end": "Audience settings concern who can see a post. Licenses concern uses of it. Each has its own duration. The agreement alone shows no actual exposure."
       },
@@ -1269,13 +1269,13 @@
       "keys": "A",
       "zh-CN": {
         "name": "Apple",
-        "title": "收据还在，为什么内容可能打不开？",
-        "lead": "沿着一笔家庭购买，分清谁付款、谁取得内容，以及换设备时能否重新下载。",
-        "end": "一张收据能说明谁出过钱。要判断下一部手机能否继续使用，还得查购买账号、共享资格、设备状态和内容供应。"
+        "title": "Apple 家庭共享的付款归属与访问期限",
+        "lead": "Apple 家庭共享将购买发起、费用承担和内容访问分配给不同主体。共同取得收据可以证明付款关系，无法单独确认家庭关系变动后的访问权限。",
+        "end": "购买人、付款人和访问资格各有依据，家庭关系变动后应分别核对。"
       },
       "en": {
         "name": "Apple",
-        "title": "Why might a purchase stop opening?",
+        "title": "Apple Family Sharing: Payment and Continued Access",
         "lead": "Follow a family purchase through payment, access and download on another device.",
         "end": "A receipt records payment. Access on a new phone also depends on the purchasing account, sharing eligibility, device status and availability."
       },
@@ -1378,10 +1378,10 @@
       ],
       "zh-CN": {
         "tag": "字节跳动 · 账号与数据",
-        "title": "关掉火山引擎，豆包还在吗？",
-        "lead": "同一个登录入口背后，可能有两个主账号。等到注销、补交旧账单或删除聊天记录时，分清它们才真正要紧。",
-        "opening": "从一个个人开发者的云账号出发，再看头条里的豆包、共享登录和 PICO 设备。以下只比较中国大陆成年个人用户，企业组织与租户另有约定。",
-        "closing": "申请之前先确认三件事。准备关闭的账号是哪一个，失败后靠什么登录，保存的内容何时停止被使用？",
+        "title": "字节跳动关联账号的退出与数据处理",
+        "lead": "火山引擎与豆包的关联账号、豆包飞书的共享凭证及今日头条内的嵌入服务分别建立了不同层次的身份联系。终止登录、结清费用、删除记录和停止后续引用，均须根据具体对象认定。",
+        "opening": "比较中国大陆成年个人用户的关联主账号、共享登录与设备设置，企业组织和租户另行适用相应约定。",
+        "closing": "确认注销范围后，仍需核实失败后的恢复途径和既有数据的处理时间。",
         "compare": [
           [
             "火山引擎",
@@ -1399,7 +1399,7 @@
       },
       "en": {
         "tag": "ByteDance · Accounts and data",
-        "title": "Close Volcengine. Keep Doubao?",
+        "title": "Linked Accounts, Closure and Data Handling at ByteDance",
         "lead": "A familiar login can lead to another main account. That matters when a bill arrives late or a conversation disappears.",
         "opening": "Follow a mainland Chinese adult using personal cloud services, shared login, embedded AI and a PICO device. Organizational accounts are outside scope.",
         "closing": "Which identity will close, what login survives failure and when does data use stop?",
@@ -1433,10 +1433,10 @@
       ],
       "zh-CN": {
         "tag": "字节跳动 · 创作与分发",
-        "title": "同一条视频，换个入口就能商用吗？",
-        "lead": "文案在头条里写，配乐交给剪映，成片从西瓜发出。用户只看到一条视频，协议却分别管着它从哪里来、可以去哪里。",
-        "opening": "以下场景面向中国大陆成年个人创作者。涉及中视频伙伴计划的问答没有标注日期，只有在账号确实适用该说明时，相关比较才成立。",
-        "closing": "把生成来源、素材许可和实际分发站点一起记下来。它们决定了发布之前要检查什么，删除之后又该找谁确认。",
+        "title": "生成内容的来源限制与跨平台分发",
+        "lead": "生成工具、素材库、发布平台和收益计划各自规定了不同的使用条件。对同一件作品，生成入口决定初始适用条款，组成素材限定可分发范围，投稿和撤回记录则决定后续核查的依据。",
+        "opening": "范围限中国大陆成年个人创作者。未标日期的中视频伙伴计划说明，仅在确属适用版本时纳入相关比较。",
+        "closing": "生成来源、素材许可和实际发布记录分别限定使用、传播与撤回范围。",
         "compare": [
           [
             "写文案",
@@ -1454,7 +1454,7 @@
       },
       "en": {
         "tag": "ByteDance · Creation and distribution",
-        "title": "Does a new upload route change your rights?",
+        "title": "Source Restrictions and Cross-Platform Distribution",
         "lead": "Write in Toutiao, edit in Jianying and post through Xigua. One video can pass through several agreements.",
         "opening": "Mainland adult creators only. The partner FAQ is undated. Its comparisons are conditional on the rules still applying.",
         "closing": "Record origin, licenses and actual destinations to check before release and after removal.",
@@ -1491,10 +1491,10 @@
       ],
       "zh-CN": {
         "tag": "字节跳动 · 剪映与抖音",
-        "title": "视频是你剪的，配乐也能替别人授权吗？",
-        "lead": "你用剪映做了一条视频，发到抖音。有人想合拍，朋友存了副本。等你想收回这段音乐时，关掉下载还来得及吗？",
-        "opening": "跟着一个创作者，从选素材走到发布、删副本，再看会员到期、续费和订单同步。下文比较字节跳动旗下两款产品面向中国大陆成年个人用户的六份文件。剪映和抖音各有签约主体，使用同一个账号也要分开看。",
-        "closing": "回到那段配乐。发布之前，最有用的记录是一张能逐项说明哪些声音可以随片播放、哪些可以交给别人复用的清单。",
+        "title": "剪映与抖音的素材授权、上传许可及副本控制",
+        "lead": "作品从剪映制作到抖音发布，作者先接受素材许可，随后以权利授予者身份作出承诺。原许可是否涵盖再许可，决定了作品使用资格能否支持后续授权。",
+        "opening": "以剪映与抖音面向中国大陆成年个人用户的所选文件为限，分别核对制作、发布和后续处理依据。",
+        "closing": "成片使用权与组成素材的再许可应在发布前逐项核对。",
         "compare": [
           [
             "剪映制作",
@@ -1512,7 +1512,7 @@
       },
       "en": {
         "tag": "ByteDance · Jianying and Douyin",
-        "title": "You edited the video. Can you license the music?",
+        "title": "Licensing, Publication and Copy Control in Jianying and Douyin",
         "lead": "You post a Jianying edit on Douyin. A creator wants a duet and a friend saves a copy. Can switching off downloads bring back the song?",
         "opening": "Follow a creator from editing through sharing and deletion, then examine paid storage, renewal and order settings. We compare six documents for adult individuals in mainland China. Each ByteDance product has its own contracting parties.",
         "closing": "Before posting, make a list of which tracks may play inside the video and which may also be reused by others.",
@@ -1547,10 +1547,10 @@
       ],
       "zh-CN": {
         "tag": "数字商品退款",
-        "title": "没玩满两小时，为什么还退不了？",
-        "lead": "同一个周末，三个人想退游戏。一个只参加了测试，一个没打开过游戏，一个只玩了两款各一小时。他们要查的记录完全不同。",
-        "opening": "先把三张收据摊开。下面比较美国成年个人用户直接购买的数字商品，假设没有故障、封禁、违规或滥用。这里只检验所列政策条件，实际到账和法定权利另查。",
-        "closing": "提交申请前，核对付款渠道、商品类型、起算时刻和谁能操作。获准退款后，还有最后一个问题，退回来的钱什么时候能用？",
+        "title": "数字游戏退款条件的跨商店比较",
+        "lead": "Steam、Epic 和 PlayStation 的常规退款规则分别使用游玩时间、测试类别、下载状态及交易构成等条件。未曾游玩只能证明时长为零，不能排除预载、组合包或交易资格对退款的限制。",
+        "opening": "研究限定美国成年个人通过指定渠道直接购买数字商品的常规条件，另有说明时除外。",
+        "closing": "申请资格、退款接收人和退回资产的可用时间各有独立条件。",
         "compare": [
           [
             "Steam",
@@ -1568,7 +1568,7 @@
       },
       "en": {
         "tag": "Digital refunds",
-        "title": "Under two hours, still no refund?",
+        "title": "Digital Game Refund Eligibility across Stores",
         "lead": "One buyer tried a beta. Another never opened the game. A third played two titles for an hour each. Which records matter?",
         "opening": "Compare direct purchases by adult US customers. Assume no fault, ban, violation or abuse. We test specific policy conditions. Actual payment and statutory rights are separate questions.",
         "closing": "Check the seller, product, starting time and who can act. After approval, ask one last question. When can the returned funds be spent?",
@@ -1604,10 +1604,10 @@
       ],
       "zh-CN": {
         "tag": "通知与补救",
-        "title": "当清理通知寄进了停收的邮箱",
-        "lead": "网盘满了，平台要你赶快清理。偏偏收通知的邮箱也停了。你看不到信，平台能算你没回应吗？",
-        "opening": "把三个平台的条款并排读，有三件事常被说成同一件事。消息发出去了，用户有地方能读到，用户还来得及做点什么。少了中间一步，最后的沉默就很难解释。",
-        "closing": "判断一次通知有没有给人机会，最有用的证据是它走的渠道、用户能读到的时刻和最后期限。只有一条发送记录，回答不了全部三个问题。",
+        "title": "平台电子通知的可达性与处置条件",
+        "lead": "微软、淘宝和抖音分别将邮件、站内通信和账号提示用于不同处置程序。判断通知的证明作用，需要先核实发送时渠道是否可用，再核实具体条款要求发送、收悉还是收悉后仍未行动。",
+        "opening": "比较微软美国版及淘宝、抖音中国大陆协议中的部分处置程序，未将各自约定推广至其他服务。",
+        "closing": "送达、收悉和实际可用的回应时间需要分别举证。",
         "compare": [
           [
             "发出",
@@ -1625,7 +1625,7 @@
       },
       "en": {
         "tag": "Notices and remedies",
-        "title": "A cleanup warning sent to a blocked inbox",
+        "title": "Electronic Notice and Conditions for Account Action",
         "lead": "Your storage is full. You need to clear space. But the email telling you what to do goes to a mailbox that has stopped receiving mail. What does your silence mean?",
         "opening": "Three agreements separate events we often treat as one. A message goes out. Someone can read it. There is still time to act. Without the middle step, silence is hard to interpret.",
         "closing": "Look for the channel, the time the person could read the message and the deadline. A dispatch log alone cannot answer all three questions.",
@@ -1664,10 +1664,10 @@
       ],
       "zh-CN": {
         "tag": "期限与例外",
-        "title": "订阅今天到期，两年从哪天算？",
-        "lead": "上次登录是三年前。此后三年，你一直付着订阅费。今天订阅刚到期，你还有多久可以登录？",
-        "opening": "如果从上次登录起算，两年早过了。如果从订阅结束起算，今天才刚开始。微软的例子提醒我们，读期限时，要先找出是谁按下了计时键。淘宝的生效日、Apple 的首次开播，也藏着类似的问题。",
-        "closing": "读到一个期限，圈出动作和起点。还要看有没有另一个时钟同时在走。主账号保活未必保住每项服务，按时开播也要看第二个截止点。",
+        "title": "平台协议中的期间起算、届满与续费通知",
+        "lead": "微软账号存续、淘宝协议变更、Apple 租片与剪映续费分别涉及保护期、拒绝期限、观看期限和价格通知。比较这些规则时，期限长度只有和引发起算的事件结合，才能确定用户实际拥有的选择时间。",
+        "opening": "以各自协议中的具体起算事件为单位比较期限，不将不同地区的期间计算规则合并。",
+        "closing": "起算、暂停与终止应落实到各自的服务、通知和付款事件。",
         "compare": [
           [
             "起点",
@@ -1685,7 +1685,7 @@
       },
       "en": {
         "tag": "Time limits and exceptions",
-        "title": "My subscription ends today. When do my two years start?",
+        "title": "Time Limits, Expiry and Renewal Notices",
         "lead": "You last signed in three years ago. You paid for a subscription the whole time. It ends today. How long do you have to sign in?",
         "opening": "Count from the last login and the deadline has passed. Count from expiry and the window has just opened. The same question about a starting event appears in a Taobao amendment and an Apple rental.",
         "closing": "Circle the action and its starting event. Then check for another clock. A main account and individual services can have different deadlines, just as starting and finishing a movie do.",
@@ -1729,10 +1729,10 @@
       ],
       "zh-CN": {
         "tag": "付款与使用权",
-        "title": "付了 70 元，谁能留下这部电影？",
-        "lead": "家人用自己的账号买了一部电影。标价 100 元，余额抵了 30 元，余下 70 元从你的卡上扣。后来他退出了家庭共享。",
-        "opening": "你还留着收据。他还留着购买记录。电影究竟跟谁走？把这张收据放在微信的备份、抖音的同步设置旁边，会发现一件共同的事。付款、复制和上传都只说明发生了某个动作，后面还能做什么得另找依据。金额只为举例。",
-        "closing": "先辨认操作的人和操作的对象，再看下一步需要的许可。付款人、购买人、能访问内容的人，可能是三个不同的角色。",
+        "title": "数字内容的付款、许可与持续访问",
+        "lead": "同一笔数字交易中，付款人、许可取得人和实际使用者可以不同。Apple 家庭购买、微信软件备份、抖音作品同步和淘宝订单存续分别说明，确认一项行为发生后，仍须确定它产生的权利及其终止条件。",
+        "opening": "研究分别核对付款、复制、使用与访问的依据，各文本只适用于相应版本和交易。",
+        "closing": "付款与访问依附的关系可能不同。交易记录应保留各自的主体和存续条件。",
         "compare": [
           [
             "付款",
@@ -1750,7 +1750,7 @@
       },
       "en": {
         "tag": "Payment and access",
-        "title": "You paid 70. Who keeps the movie?",
+        "title": "Payment, Licensing and Continued Access to Digital Content",
         "lead": "A relative bought a movie for 100 using their account. Their credit covered 30. Your card covered the remaining 70. Then they left Family Sharing.",
         "opening": "You have a receipt. They have the purchase in their history. Who gets to watch? WeChat backups and Douyin sync illustrate the same gap. Paying, copying and uploading each describe an action. The rights that follow need separate evidence. Prices are illustrative.",
         "closing": "Identify who acted, what they acted on and the permission needed for the next step. Payer, purchaser and viewer can be three different people.",

@@ -48,13 +48,13 @@ theorem noDecision (f : Nat → Nat → Bool) :
 
 | Texts | Models | Proofs | Reports |
 | :---: | :---: | :---: | :---: |
-| **78** | **14** | **96** | **7** |
+| **92** | **18** | **186** | **9** |
 
 The first two columns count document versions and standalone agreement models. Each theorem cited by reports counts once. Models may cover only part of an agreement.
 
-- **Company review** · [What follows a work or a payment across nine ByteDance products?](https://charlie-wang-03.github.io/lean4terms/studies/bytedance.html)
-- **Focused company study** · [How far does a commercial-use label go?](https://charlie-wang-03.github.io/lean4terms/studies/commercial-assets.html) (Jianying · Paid assets)
-- **Comparative study** · [What makes a notice actionable?](https://charlie-wang-03.github.io/lean4terms/studies/notice-opportunity.html) (Microsoft · Taobao · Douyin)
+- **Company review** · [ByteDance Product Agreements: Authority, Responsibility and Redress across Nine Services](https://charlie-wang-03.github.io/lean4terms/studies/bytedance.html)
+- **Focused company study** · [Baidu Netdisk Membership and Automatic Renewal: Refund Priority and the Effect of Cancellation](https://charlie-wang-03.github.io/lean4terms/studies/baidu-netdisk.html) (Baidu Netdisk · Refunds and cancellation)
+- **Comparative study** · [Platform Notices and the Opportunity to Respond: Microsoft, Taobao and Douyin](https://charlie-wang-03.github.io/lean4terms/studies/notice-opportunity.html) (Microsoft · Taobao · Douyin)
 
 [Browse all reports](https://charlie-wang-03.github.io/lean4terms/discoveries.html) · English summaries and Chinese manuscripts
 <!-- research:end -->

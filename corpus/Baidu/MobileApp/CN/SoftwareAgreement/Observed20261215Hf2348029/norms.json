@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "4-1-1-5a6e16eb86",
+    "id": "BP01",
+    "article": "4.1.1",
+    "modality": "义务",
+    "actor": "用户",
+    "when": "发布、互动等服务",
+    "effect": "登录百度账号，发布贴吧帖子还须遵守贴吧协议和吧主等规则",
+    "start": 2793,
+    "end": 3150,
+    "span_sha256": "5a6e16eb86b2fc755c4050172845f295b9b68678ba7380725778e406ed87cdc2"
+  },
+  {
+    "clause": "4-4-3-e78bc152cf",
+    "id": "BP02",
+    "article": "4.4.3",
+    "modality": "权力",
+    "actor": "百度",
+    "when": "发现或接到违约举报投诉",
+    "effect": "可无通知删屏，按情节对违规账号警告、限制、封禁乃至注销并公告",
+    "start": 8276,
+    "end": 8401,
+    "span_sha256": "e78bc152cff8dcd0f0f82177166dd474f5e5eb78c2e8ede1260911faafdb9762"
+  }
+]

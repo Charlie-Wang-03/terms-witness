@@ -1,0 +1,245 @@
+{
+  "sources": {
+    "BA": {
+      "version": "baidu-account-useragreement-cn-82546a844516bcaf",
+      "spans": {
+        "BA01": "8a210b2994bb35e5a4f74a016695d601de726b5a1d1170ec9d45666d4feb01d4",
+        "BA03": "5d2c7c9bd36ec82904bc81b11783a1edd7a8b7b2c0f9913d9d1486ce7a551e9f",
+        "BA04": "bfbd7b528df2711c326ba169023735db3d6f6c4e900b835129e367246d342386",
+        "BA06": "09844a4836838af96d5979b7282f3cc5e8f4f04e21f89cb68cf784843931bb0b",
+        "BA08": "9cf4139ba0a088caf9057efbb1626ad707dca38601870749bdcd86c817a0e6ec",
+        "BA09": "3ab8230bf01c99694b1685081232f9c0df7a0f2b930afec1674b6e0efeabb27e",
+        "BA10": "dece2af70169305c9aeeb55481549a558982043fcd34a3916b7205d436319e82",
+        "BA@10425": "3a24d8b12e8dc0a7f08abf91f4ca6bbcaa19f4dd0c53a43f5a2bc6d2c70a9c0d",
+        "BA@3997": "5a1fc58676a1c76714131a57fb2738f819a1ee48f16c4c7cf4353842cc5da54b"
+      }
+    },
+    "BC": {
+      "version": "baidu-cloud-serviceagreement-cn-b03d7a0966c6ce48",
+      "spans": {
+        "BC01": "6ef45b75963b2a9354dc88541831b6e2578b679692b3bdc2fe26bc6db4fd68d2",
+        "BC02": "d190f0043a282db2e0be91ef7494c1d7956207e1ad68ebd5596954023ea0b68f"
+      }
+    },
+    "BE": {
+      "version": "baidu-wenxin-useragreement-cn-a37fd6d9546f00c6",
+      "spans": {
+        "BE01": "596caaf5eca18f0b2ae4ad0158e99a02209ab6224f2758464ed8a4209a01d18e",
+        "BE02": "685fb57826a216c8f185adf9fdb85f1eb70b2952d06f3f69fa56100cb4669978",
+        "BE03": "0a287816803216c79bb52f3f80f01118cbceeba727e8a2dd824f29b2d63440bb",
+        "BE04": "623925974d112bb0cd12297a34b83726a200e4b3d456d727be66aa5869f984dd"
+      }
+    },
+    "BF": {
+      "version": "baidu-translate-serviceagreement-cn-b2798c5d40f92933",
+      "spans": {
+        "BF01": "29251774ba64cd3ee45dd9e0b02c4631b387ccedd150f37555c7971cf1b6f7ff",
+        "BF02": "e794bb6902c9d447355906d349a0aeb2e8f11881d4dc1ff2f979c8e6043d4b64",
+        "BF03": "65d48a2b405044fa99a6516b946bdf4b6a8bb554a3afde19de53b337bb8eaa6a"
+      }
+    },
+    "BI": {
+      "version": "baidu-yiyan-membership-cn-6b765c3354772a11",
+      "spans": {
+        "BI02": "b64b05d7ae98d590dcc1088af54bf9a7022ebeb86c3d331037cb3ca676533857",
+        "BI03": "5c6b803769e53e8543e9a0c2ddd5ce91916dd6c1b18dbef2ff8da51348729b68",
+        "BI04": "89e66cd28abf7441b4077fe86f598103aa9cdc764c21dca377e295dd6a85821b"
+      }
+    },
+    "BM": {
+      "version": "baidu-maps-userterms-cn-d25f1adee609c8ce",
+      "spans": {
+        "BM01": "7476df8dd902df606400707b14f6e6b68f6376ff1052a5fefbd82572e12d6369",
+        "BM02": "89f2465ff07e4e89604ffe84e939288f022bd02413c388c579e44eb819d9b616"
+      }
+    },
+    "BN": {
+      "version": "baidu-netdisk-serviceagreement-cn-3bda766f70acd8c8",
+      "spans": {
+        "BN01": "f133dbfa5f9e2238f1bc32fc7c08b2c1a76e0eef4c505fc4ef9e3558e420ef5d",
+        "BN03": "17a4a1e7888351e0c5ad2d9ce04d7cc7a8c89998df610dbb1c7a5e32c3e1ec19",
+        "BN05": "456845e71fe7f7ea40ad0a99f8acc264f93f9fc819289db3d577eab7d734ce04",
+        "BN06": "4d9a21fb4cab1b4345cf435b07c89334fa77f8023116773ecab39dd41fd5e713"
+      }
+    },
+    "BO": {
+      "version": "baidu-cloud-onlineorder-cn-2a36f3962bcecc06",
+      "spans": {
+        "BO01": "4c5b8dd02596ffd6049577512f1139c83bfbdef19566765d469ecbc5a48fd645"
+      }
+    },
+    "BP": {
+      "version": "baidu-mobileapp-softwareagreement-cn-f23480294bb1c631",
+      "spans": {
+        "BP01": "5a6e16eb86b2fc755c4050172845f295b9b68678ba7380725778e406ed87cdc2",
+        "BP02": "e78bc152cff8dcd0f0f82177166dd474f5e5eb78c2e8ede1260911faafdb9762"
+      }
+    },
+    "BT": {
+      "version": "baidu-tieba-useragreement-cn-db0b0978d34cbc31",
+      "spans": {
+        "BT01": "9cf69d41e54c9daeee82392f37fd84e8599a4619ea00d336703137b7787362fe",
+        "BT02": "dc33572c8a451a2d56eb974340e3178a74620e0044624a56e6664d9224fec910",
+        "BT03": "ff20f953dfa8dd7b06561535150b73dcfa12296cad9964bc01bdcfbf207bbc46",
+        "BT04": "bb08597a809a561bd0390174cb826c6a80c3cf46d642350778f0ac259946b1dd"
+      }
+    },
+    "BV": {
+      "version": "baidu-netdisk-membership-cn-8a9eb67213b79301",
+      "spans": {
+        "BV02": "c887f3092ea3832855c2b59617085398f6c453088cf382f39cc2400de193bbfa",
+        "BV03": "95b3c6af34b00cf5307a9eeb7ef29ab6b29f0af9118a0df4de6b84daa745bc21",
+        "BV04": "c7c56f2adff3105b5540d16c7c89d541d1eed1402069755b5bcac33f8b193d8e",
+        "BV13": "45eb35134870229ced38cab85a1097f4dd811ad922de64cb948f84aff2797d18"
+      }
+    },
+    "BW": {
+      "version": "baidu-wenku-helpterms-cn-52beaa1997f0141c",
+      "spans": {
+        "BW01": "731b60fa46f21f5b233bba7cd501360853feb160e0e8db2d1806bccb170a02ec",
+        "BW02": "b7ad0a9de86365f26d141f4939f3dc0ddf277129ed5bef8c339517fe2172cb8b"
+      }
+    }
+  },
+  "theorems": {
+    "BaiduMatrix.yesBoth": [],
+    "BaiduMatrix.jointTrigger": [
+      "BA03",
+      "BA08",
+      "BA10",
+      "BN03",
+      "BP02"
+    ],
+    "BaiduMatrix.exactDisagreement": [
+      "BN03",
+      "BP02",
+      "BA03"
+    ],
+    "BaiduMatrix.feesNeedMore": [
+      "BV13",
+      "BN03"
+    ],
+    "BaiduMatrix.endpointCases": [
+      "BP02",
+      "BF02",
+      "BF03",
+      "BT03",
+      "BM02",
+      "BO01",
+      "BC02",
+      "BN03",
+      "BF01",
+      "BT04"
+    ],
+    "BaiduMatrix.labelInsufficient": [
+      "BP02",
+      "BN03"
+    ],
+    "BaiduMatrix.amendmentBoundary": [
+      "BP02",
+      "BN03",
+      "BV13"
+    ],
+    "BaiduMatrix.preservesSameAccount": [
+      "BP02",
+      "BN03"
+    ],
+    "BaiduMatrix.noDefaultWhenMissing": [
+      "BN03",
+      "BP02"
+    ],
+    "BaiduMatrix.simultaneousRulesSeparateMeasures": [
+      "BA01",
+      "BA10",
+      "BP01",
+      "BP02",
+      "BT03",
+      "BN03"
+    ],
+    "BaiduMatrix.noUniversalGrace": [
+      "BO01"
+    ],
+    "BaiduMatrix.pathsIndependent": [
+      "BO01",
+      "BC01",
+      "BC02",
+      "BN03"
+    ],
+    "BaiduMatrix.bridgeAccounts": [
+      "BE01",
+      "BE02",
+      "BI02",
+      "BI03"
+    ],
+    "BaiduMatrix.noPartition": [
+      "BE02"
+    ],
+    "BaiduMatrix.noBenefitByLink": [
+      "BI02",
+      "BI03",
+      "BE02",
+      "BV02"
+    ],
+    "BaiduMatrix.stackingDoesNotIdentifyOwner": [
+      "BI02",
+      "BI03",
+      "BI04"
+    ],
+    "BaiduMatrix.balanceBoundary": [
+      "BE03",
+      "BE04"
+    ],
+    "BaiduMatrix.scopeDelta": [
+      "BA09",
+      "BW02"
+    ],
+    "BaiduMatrix.retentionIsNotAVisibilityFlag": [
+      "BA09",
+      "BT01",
+      "BT02",
+      "BW02",
+      "BN05",
+      "BN06"
+    ],
+    "BaiduMatrix.matchedScreen": [
+      "BA06",
+      "BM01",
+      "BM02"
+    ],
+    "BaiduMatrix.counterexampleRequiresIndependentSignals": [
+      "BA04",
+      "BA06",
+      "BM02"
+    ],
+    "BaiduMatrix.obstruction": [
+      "BA@3997",
+      "BA08",
+      "BA@10425",
+      "BN03",
+      "BV13"
+    ],
+    "BaiduMatrix.singleChangeFails": [
+      "BA@3997",
+      "BA08",
+      "BA@10425",
+      "BN03",
+      "BV13"
+    ],
+    "BaiduMatrix.dualRepair": [
+      "BA@3997",
+      "BA08",
+      "BA@10425",
+      "BN03",
+      "BV13"
+    ],
+    "BaiduMatrix.copySurvives": [
+      "BW01",
+      "BT04",
+      "BV04"
+    ],
+    "BaiduMatrix.independentCeilings": [
+      "BN01",
+      "BV03"
+    ]
+  }
+}

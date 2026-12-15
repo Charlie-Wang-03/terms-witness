@@ -1,0 +1,50 @@
+[
+  {
+    "clause": "3-3-9cf69d41e5",
+    "id": "BT01",
+    "article": "3.3",
+    "modality": "归属",
+    "actor": "原权利人",
+    "when": "原创或合法授权的发帖内容",
+    "effect": "知识产权归用户或原著作权人",
+    "start": 3027,
+    "end": 3099,
+    "span_sha256": "9cf69d41e54c9daeee82392f37fd84e8599a4619ea00d336703137b7787362fe"
+  },
+  {
+    "clause": "3-4-dc33572c8a",
+    "id": "BT02",
+    "article": "3.4",
+    "modality": "许可",
+    "actor": "百度及关联方",
+    "when": "为持续改善服务",
+    "effect": "对上传发布传输内容合理使用，并可采取必要维权措施",
+    "start": 3100,
+    "end": 3204,
+    "span_sha256": "dc33572c8a451a2d56eb974340e3178a74620e0044624a56e6664d9224fec910"
+  },
+  {
+    "clause": "4-2-ff20f953df",
+    "id": "BT03",
+    "article": "4.2",
+    "modality": "权力",
+    "actor": "贴吧管理人员",
+    "when": "帖子命中所列情形",
+    "effect": "可直接删帖，严重时可关闭部分权限、暂停直到删除账号",
+    "start": 3485,
+    "end": 3573,
+    "span_sha256": "ff20f953dfa8dd7b06561535150b73dcfa12296cad9964bc01bdcfbf207bbc46"
+  },
+  {
+    "clause": "9-3-bb08597a80",
+    "id": "BT04",
+    "article": "9.3",
+    "modality": "权力",
+    "actor": "贴吧",
+    "when": "取消或终止贴吧服务",
+    "effect": "可不说明理由或通知，取消后使用权立即终止，存储信息可能无法恢复",
+    "start": 6672,
+    "end": 6809,
+    "span_sha256": "bb08597a809a561bd0390174cb826c6a80c3cf46d642350778f0ac259946b1dd"
+  }
+]

@@ -40,3 +40,10 @@ import Lean4Terms.Analysis.ByteDance.ConsentScope
 import Lean4Terms.Analysis.ByteDance.CloudRemedies
 import Lean4Terms.Analysis.ByteDance.ProtectionMandate
 import Lean4Terms.Analysis.ByteDance.CloudLossAllocation
+import Lean4Terms.Analysis.Baidu.Account
+import Lean4Terms.Analysis.Baidu.Storage
+import Lean4Terms.Analysis.Baidu.Membership
+import Lean4Terms.Analysis.Baidu.Renewal
+import Lean4Terms.Analysis.Baidu.LinkedAccounts
+import Lean4Terms.Analysis.Baidu.Priority
+import Lean4Terms.Analysis.Baidu.Continuity

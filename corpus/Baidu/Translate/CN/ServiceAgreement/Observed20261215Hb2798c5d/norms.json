@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "第二十五条-29251774ba",
+    "id": "BF01",
+    "article": "第二十五条",
+    "modality": "资格",
+    "actor": "用户",
+    "when": "使用部分翻译服务",
+    "effect": "依靠百度账号识别，注册并保护凭据，不得转授",
+    "start": 5052,
+    "end": 5623,
+    "span_sha256": "29251774ba64cd3ee45dd9e0b02c4631b387ccedd150f37555c7971cf1b6f7ff"
+  },
+  {
+    "clause": "第三十一条-e794bb6902",
+    "id": "BF02",
+    "article": "第三十一条",
+    "modality": "权力",
+    "actor": "百度翻译",
+    "when": "本协议服务",
+    "effect": "可不预告暂停或终止，暂时或永久冻结该账号在百度翻译的权限",
+    "start": 6844,
+    "end": 7122,
+    "span_sha256": "e794bb6902c9d447355906d349a0aeb2e8f11881d4dc1ff2f979c8e6043d4b64"
+  },
+  {
+    "clause": "第三十二条-65d48a2b40",
+    "id": "BF03",
+    "article": "第三十二条",
+    "modality": "权力",
+    "actor": "百度翻译",
+    "when": "永久冻结或注销权限后",
+    "effect": "可删除或另行处理账号相关内容及信息",
+    "start": 7123,
+    "end": 7191,
+    "span_sha256": "65d48a2b405044fa99a6516b946bdf4b6a8bb554a3afde19de53b337bb8eaa6a"
+  }
+]

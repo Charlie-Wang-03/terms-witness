@@ -37,7 +37,7 @@ def catalog():
 
 
 # Editorial choices only. All titles, routes, counts and proof text come from the research.
-FEATURED = {"overview": "bytedance", "focus": "commercial-assets", "topic": "notice-opportunity"}
+FEATURED = {"overview": "bytedance", "focus": "baidu-netdisk", "topic": "notice-opportunity"}
 READMES = {"en": "README.md", "zh-CN": "README.zh-CN.md"}
 
 

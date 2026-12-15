@@ -2,16 +2,16 @@
   "file": "research/articles/commercial-assets/report.md",
   "label": "剪映 · 付费素材",
   "service": "Jianying · Paid assets",
-  "claim": "一张商用标记能否同时满足三份协议的要求，取决于谁向谁作出了哪一项书面同意。",
-  "title": "How far does a commercial-use label go?",
-  "summary": "For a qualifying paid asset, the scope of written consent across the asset, membership and user agreements determines whether a commercial use clears all three. Removing an apparent conflict may change a previously decisive restriction.",
+  "claim": "剪映素材的商用许可、公司书面同意和付费服务的营利条件可以分别成立。仅调整会员协议的一项例外，仍可能留下其他限制。",
+  "title": "Jianying Paid Assets: Commercial Licences, Membership Benefits and Written Consent",
+  "summary": "For a mainland Chinese adult using a paid membership, a commercial asset licence may leave separate questions of written consent and use of the paid service for profit. The study tests three amendments and derives when preserving an existing membership restriction is incompatible with removing the underlying opposition. The result depends on the scope and priority readings, not on observed enforcement.",
   "keywords": "字节跳动 素材 商用 授权 会员 5.3 10.1 2025-08-21 2026-09-09 2025-08-29",
-  "review": "标记所引用的授权文字是否明确覆盖两处书面许可要求和服务用途？",
+  "review": "核实标记所指向的授权主体、展示版本、书面同意及付费服务的营利用途。",
   "form": "focus",
   "group": "ByteDance",
   "findings": {
     "priority": {
-      "section": "先让两条规定相遇，再谈谁优先",
+      "section": "二、素材许可与会员限制的适用顺位",
       "proofs": [
         "Repair.Jianying.Audit.directions",
         "Repair.Jianying.Audit.priorityUnknown",
@@ -19,7 +19,7 @@
       ]
     },
     "redraft": {
-      "section": "把三种改稿交给同一批作品",
+      "section": "三、例外范围与既有裁决的修订检验",
       "proofs": [
         "Repair.Jianying.Audit.rerun",
         "Repair.Jianying.Audit.separation",
@@ -27,7 +27,7 @@
       ]
     },
     "consent": {
-      "section": "会员这边改完了，为什么还要回到主协议？",
+      "section": "四、主协议书面许可与付费服务的营利条件",
       "proofs": [
         "Repair.Jianying.Audit.incorporation",
         "Repair.Jianying.Audit.twoKeys",
@@ -35,7 +35,7 @@
       ]
     },
     "cycle": {
-      "section": "只要“依约使用”就够了吗？",
+      "section": "五、守约前提与书面许可的循环依赖",
       "proofs": [
         "Repair.Jianying.Audit.cycle",
         "Repair.Jianying.Audit.loopBreak"

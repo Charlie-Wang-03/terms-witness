@@ -13,7 +13,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from research.inventory import paired_rules  # noqa: E402
 from research.studies import origins  # noqa: E402
-from lean4terms import agreements, china, derive, history, inventory, probes, semantics, studies  # noqa: E402
+from lean4terms import agreements, benchmark, china, derive, history, inventory, semantics, studies  # noqa: E402
 from lean4terms.corpus import digest, extract, load_versions, rule_source  # noqa: E402
 from lean4terms.partition import hongguo_text  # noqa: E402
 
@@ -309,7 +309,7 @@ def main():
         log["paired_rules"] = paired_rules.audit(folder)
         log["semantics"] = semantics.audit(folder)
         docs = [studies.load(folder / ("agreement-" + k + ".json")) for k in agreements.REGISTRY]
-        log["discovery"] = probes.audit(folder, docs)
+        log["discovery"] = benchmark.transfer(folder, docs, studies.load(benchmark.BASE), current=True)
         log["derivation"] = derive.audit(folder / "derivation", docs)
         spans = {(rule_source(r["id"]), r["start"], r["end"]) for r in rules.values()}
         log["counts"] = dict(rules=len(rules), spans=len(spans), analyses=len(studies.ANALYSES),

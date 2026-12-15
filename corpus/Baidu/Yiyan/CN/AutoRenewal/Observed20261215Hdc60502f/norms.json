@@ -1,0 +1,74 @@
+[
+  {
+    "clause": "2-3-61d87135f5",
+    "id": "BJ01",
+    "article": "2.3",
+    "modality": "优先",
+    "actor": "百度",
+    "when": "与文心一言会员等指名协议冲突",
+    "effect": "续费规则自定优先",
+    "start": 889,
+    "end": 1072,
+    "span_sha256": "61d87135f5f394d15f115689d3cd21e11500b22779c7983b5a858b9806c050dd"
+  },
+  {
+    "clause": "3-1-16c7e688a4",
+    "id": "BJ02",
+    "article": "3.1",
+    "modality": "时间规则",
+    "actor": "百度",
+    "when": "开通自动续费后",
+    "effect": "提前二十四小时划扣，显示可能延迟，依实际签约状态",
+    "start": 1282,
+    "end": 1458,
+    "span_sha256": "16c7e688a46e44a6907ec51b52598f384931cd22d771eb94e84ffe3d6e85d903"
+  },
+  {
+    "clause": "3-4-93c35c0dd6",
+    "id": "BJ03",
+    "article": "3.4",
+    "modality": "权力",
+    "actor": "百度",
+    "when": "扣款前",
+    "effect": "可通知，未取消视为同意尝试，成功后开通下一期",
+    "start": 1751,
+    "end": 1867,
+    "span_sha256": "93c35c0dd65e1eba80f524d901f4e9a5850ab324001dd6c93c2aa9851804bd56"
+  },
+  {
+    "clause": "5-3-1fca8f58e1",
+    "id": "BJ04",
+    "article": "5.3",
+    "modality": "费用",
+    "actor": "百度",
+    "when": "经自动续费默认方式支付",
+    "effect": "声明不退",
+    "start": 2431,
+    "end": 2541,
+    "span_sha256": "1fca8f58e1dc12a4893e678eb0c15d9ff04a7ce1d492588f9e6cd6f147bc4849"
+  },
+  {
+    "clause": "6-1-6-3-ea5193a44a",
+    "id": "BJ05",
+    "article": "6.1–6.3",
+    "modality": "退订",
+    "actor": "会员",
+    "when": "通过商店或应用渠道取消",
+    "effect": "成功保留当期，旧指令仍有效，相关费用不退",
+    "start": 2554,
+    "end": 2775,
+    "span_sha256": "ea5193a44aee4e892ebda1370b734523828905b35c59432ce34107883c97b686"
+  },
+  {
+    "clause": "7-3-272f62747e",
+    "id": "BJ06",
+    "article": "7.3",
+    "modality": "保留",
+    "actor": "百度",
+    "when": "终止前委托且已经执行完毕的指令",
+    "effect": "继续有效，相关费用不退",
+    "start": 2951,
+    "end": 3046,
+    "span_sha256": "272f62747e89c3e2847e23f2198aa3ef8d3b21a3b40a3f0aff9e051c53aaf666"
+  }
+]

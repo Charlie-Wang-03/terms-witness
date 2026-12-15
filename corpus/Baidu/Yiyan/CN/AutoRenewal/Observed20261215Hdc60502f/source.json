@@ -1,0 +1,20 @@
+{
+  "id": "baidu-yiyan-autorenewal-cn-dc60502f5b41a3a1",
+  "agreement_id": "baidu-yiyan-autorenewal-cn",
+  "official_url": "https://yiyanapp.baidu.com/talk/payprivacy/vipauto",
+  "retrieval_url": "https://yiyanapp.baidu.com/talk/payprivacy/vipauto",
+  "observed_at": "2026-12-15T08:05:40.507110+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "Unlabelled closing date 2023-10-25. Publication, update, commencement and applicability to later products are unconfirmed.",
+  "raw_sha256": "dc60502f5b41a3a1eb9e234e796cc5da7de671cd7a4306769b37ff4e5a7bae29",
+  "normalized_sha256": "1eaf997688d9194fe63f3d2440ab0bc7234dab2305a163a78c00e7fb30aa0dde",
+  "raw_bytes": 16050,
+  "normalized_bytes": 9299,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

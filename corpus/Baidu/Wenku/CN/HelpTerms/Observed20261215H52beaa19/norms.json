@@ -1,0 +1,26 @@
+[
+  {
+    "clause": "版权提示-3-4-731b60fa46",
+    "id": "BW01",
+    "article": "版权提示.3–4",
+    "modality": "权力",
+    "actor": "百度文库",
+    "when": "侵权异议及争议解决后申请",
+    "effect": "可删除内容，也可在争议解决后据申请恢复",
+    "start": 7965,
+    "end": 8209,
+    "span_sha256": "731b60fa46f21f5b233bba7cd501360853feb160e0e8db2d1806bccb170a02ec"
+  },
+  {
+    "clause": "使用条款-1-b7ad0a9de8",
+    "id": "BW02",
+    "article": "使用条款.1",
+    "modality": "许可",
+    "actor": "百度",
+    "when": "用户上传文库内容",
+    "effect": "声称全球免费永久不可撤销非独占使用和再许可",
+    "start": 8215,
+    "end": 8323,
+    "span_sha256": "b7ad0a9de86365f26d141f4939f3dc0ddf277129ed5bef8c339517fe2172cb8b"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "file": "research/articles/baidu-netdisk/report.md",
+  "label": "百度网盘 · 退款顺位与退订效力",
+  "service": "Baidu Netdisk · Refunds and cancellation",
+  "claim": "若不退款条款排除已核实差错的纠正，两份协议可能相互要求优先。按时退订对旧指令的效力，还取决于委托形成和执行的先后。",
+  "title": "Baidu Netdisk Membership and Automatic Renewal: Refund Priority and the Effect of Cancellation",
+  "summary": "If a verified duplicate counts as a renewal payment and the no-refund clause bars discretionary correction, the two agreements give incompatible priority instructions. Treating the duplicate as an error outside the price removes this conflict. Under an exact 24-hour debit schedule, timely cancellation can overlap with an earlier instruction. Amending only one of two independently applicable clauses leaves that overlap intact. Actual payment outcomes have not been verified.",
+  "keywords": "百度网盘 会员 自动续费 退款 退费 退订 重复扣款 取消 24小时 委托 支付指令 优先顺位 文心一言",
+  "review": "核对订购版本、额外划款与服务期的对应关系，以及退订生效时逐笔指令的形成、执行和撤销记录。",
+  "form": "focus",
+  "group": "Baidu",
+  "findings": {
+    "payment": {
+      "section": "一、续费价款的认定与技术差错救济",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Membership.filingBeforeConfirmation",
+        "Lean4Terms.Analysis.Baidu.Membership.reviewDoesNotGuaranteeRefund",
+        "Lean4Terms.Analysis.Baidu.Membership.distinctExceptionGrounds",
+        "Lean4Terms.Analysis.Baidu.Renewal.cooperationNotErased"
+      ]
+    },
+    "order": {
+      "section": "二、双向优先条款的适用条件",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Priority.guardedOrder",
+        "Lean4Terms.Analysis.Baidu.Priority.duplicateCollision",
+        "Lean4Terms.Analysis.Baidu.Priority.noStrictRanking",
+        "Lean4Terms.Analysis.Baidu.Priority.ordinaryCharge",
+        "Lean4Terms.Analysis.Baidu.Priority.pendingIsNotSettled",
+        "Lean4Terms.Analysis.Baidu.Priority.inFlightCanMatter",
+        "Lean4Terms.Analysis.Baidu.Membership.interruptionAloneIsInsufficient"
+      ]
+    },
+    "instruction": {
+      "section": "三、退订生效与既有扣款指令的存续",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Renewal.choiceDoesNotSettleInstruction",
+        "Lean4Terms.Analysis.Baidu.Renewal.unsuccessfulDebit",
+        "BaiduSettlement.boundary",
+        "BaiduSettlement.family",
+        "BaiduSettlement.receiptInsufficient",
+        "BaiduSettlement.sufficientBit",
+        "BaiduSettlement.atomicRemovesOverlap",
+        "BaiduSettlement.cutoffTie",
+        "BaiduSettlement.oneFactControls",
+        "BaiduSettlement.noFutureOrderNeeded"
+      ]
+    },
+    "notice": {
+      "section": "四、划扣安排与通知期限",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Renewal.schedulingAndAuthorization",
+        "BaiduSettlement.scheduleImpliesDay",
+        "BaiduSettlement.reverseFails",
+        "BaiduSettlement.noticeBudget",
+        "Lean4Terms.Analysis.Baidu.Continuity.receiptWithoutControl",
+        "Lean4Terms.Analysis.Baidu.Continuity.credentialIsNotTitle"
+      ]
+    },
+    "access": {
+      "section": "五、账号受限期间的退订途径",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.cancellationGap",
+        "Lean4Terms.Analysis.Baidu.LinkedAccounts.otherExit",
+        "Lean4Terms.Analysis.Baidu.Continuity.verificationDoesNotSupplyAccess",
+        "Lean4Terms.Analysis.Baidu.Continuity.supportIsNotCompletion",
+        "Lean4Terms.Analysis.Baidu.Continuity.cancellationIsNotAccountClosure",
+        "BaiduSettlement.accountOnlyFails",
+        "Lean4Terms.Analysis.Baidu.Membership.noEraseByNonpayment"
+      ],
+      "seeAlso": [
+        "baidu/scope"
+      ]
+    },
+    "survival": {
+      "section": "六、指令保留条款的比较与修订检验",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Renewal.oldInstructionAgreement",
+        "BaiduSettlement.oneEditInsufficient",
+        "BaiduSettlement.twoEditsWork",
+        "BaiduSettlement.bindingMatters",
+        "BaiduSettlement.noticeComparison"
+      ]
+    },
+    "amendment": {
+      "section": "七、按事项确定适用规则及结算责任",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.Priority.cannotRejectReserved",
+        "Lean4Terms.Analysis.Baidu.Priority.preservesUnrelated",
+        "Lean4Terms.Analysis.Baidu.Priority.repairAndControl",
+        "BaiduSettlement.completedOnly",
+        "BaiduSettlement.repairScope",
+        "BaiduSettlement.safeFallback"
+      ]
+    }
+  }
+}

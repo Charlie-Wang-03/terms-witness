@@ -1,0 +1,160 @@
+{
+  "sources": {
+    "BA": {
+      "version": "baidu-account-useragreement-cn-82546a844516bcaf",
+      "spans": {
+        "BA06": "09844a4836838af96d5979b7282f3cc5e8f4f04e21f89cb68cf784843931bb0b"
+      }
+    },
+    "BI": {
+      "version": "baidu-yiyan-membership-cn-6b765c3354772a11",
+      "spans": {
+        "BI01": "d09924a9cd1b6498bd63a6e34afcb60b3318dab4b80958a37fe73e59fd37d7a5",
+        "BI05": "cefc4d3378a6e3f2a80aacbbf6d078cb9b586379217e4f12c204aa67fbc57c90",
+        "BI06": "098de4fc6049c7159f8af2348cd70476e3dcca7ea7a6b5803ac59c21f80e06b8"
+      }
+    },
+    "BJ": {
+      "version": "baidu-yiyan-autorenewal-cn-dc60502f5b41a3a1",
+      "spans": {
+        "BJ01": "61d87135f5f394d15f115689d3cd21e11500b22779c7983b5a858b9806c050dd",
+        "BJ02": "16c7e688a46e44a6907ec51b52598f384931cd22d771eb94e84ffe3d6e85d903",
+        "BJ03": "93c35c0dd65e1eba80f524d901f4e9a5850ab324001dd6c93c2aa9851804bd56",
+        "BJ04": "1fca8f58e1dc12a4893e678eb0c15d9ff04a7ce1d492588f9e6cd6f147bc4849",
+        "BJ05": "ea5193a44aee4e892ebda1370b734523828905b35c59432ce34107883c97b686",
+        "BJ06": "272f62747e89c3e2847e23f2198aa3ef8d3b21a3b40a3f0aff9e051c53aaf666"
+      }
+    },
+    "BN": {
+      "version": "baidu-netdisk-serviceagreement-cn-3bda766f70acd8c8",
+      "spans": {
+        "BN03": "17a4a1e7888351e0c5ad2d9ce04d7cc7a8c89998df610dbb1c7a5e32c3e1ec19"
+      }
+    },
+    "BR": {
+      "version": "baidu-netdisk-autorenewal-cn-55c70bd230db296b",
+      "spans": {
+        "BR01": "e607128217e22c154840f0f98cc4b83424fa08232f99a5f306426e8a3a53c1fe",
+        "BR02": "b4069efe263ba85853686930dc31fbc195f4d45fe72727eb38237b78a9281c90",
+        "BR03": "fad1a7e80ea95c7ff92821c7a07aa061d18781a6dc30827a17f1558c281c0359",
+        "BR04": "db17d4f43cbf11d8e11f46ea35edf59b99ce78dc5193724f953987b8c0513376",
+        "BR05": "b0524b127d7b5c61093dbb4b5eac1deef6e8d273a4f7100941fa7ff4870686a1",
+        "BR07": "1ada76b9d6ca2302cc2bb62741eb5b26f4d4d555a8bca9fd0a1ddaacb41ec006",
+        "BR08": "5582ec41c62ac04aec94edbc736374d6a2c2498740e2d4ccfb9ab527c18cb241",
+        "BR09": "b98a0b1c5977159cb3aa04bd1eeefc93497a827ea96dc7ce892182850e7c8646",
+        "BR10": "9f5087716bdd6d596a4f794f116818dcc8e666a758894d3709f10c51e76cc3ea",
+        "BR12": "6e3b182472c2312452aae118f742f9187b5839dab0bc7a8cbe0ffcfb69d32501",
+        "BR13": "8f9c57cedda16051a2654c261180973e03df1cb5b96675a7e8fc5e7745648f64"
+      }
+    },
+    "BV": {
+      "version": "baidu-netdisk-membership-cn-8a9eb67213b79301",
+      "spans": {
+        "BV01": "1664b5c217e7b1dbb9efa5f755191292724b74a8660c35157817f94f713ffde7",
+        "BV14": "e49de90a6642c7552f8ab811ceb839442c760b7837cddb2e64a012b043691e2e"
+      }
+    }
+  },
+  "theorems": {
+    "BaiduSettlement.boundary": [
+      "BR03",
+      "BR09"
+    ],
+    "BaiduSettlement.family": [
+      "BR03",
+      "BR09",
+      "BR10"
+    ],
+    "BaiduSettlement.receiptInsufficient": [
+      "BR03",
+      "BR09"
+    ],
+    "BaiduSettlement.sufficientBit": [
+      "BR03",
+      "BR09"
+    ],
+    "BaiduSettlement.atomicRemovesOverlap": [
+      "BR03",
+      "BR09"
+    ],
+    "BaiduSettlement.completedOnly": [
+      "BR03",
+      "BR09",
+      "BJ06"
+    ],
+    "BaiduSettlement.cutoffTie": [
+      "BR03",
+      "BR09"
+    ],
+    "BaiduSettlement.repairScope": [
+      "BR03",
+      "BR04",
+      "BR05",
+      "BR08",
+      "BR09"
+    ],
+    "BaiduSettlement.oneFactControls": [
+      "BR01",
+      "BR04",
+      "BR08",
+      "BR09",
+      "BR13"
+    ],
+    "BaiduSettlement.scheduleImpliesDay": [
+      "BR03",
+      "BR12"
+    ],
+    "BaiduSettlement.reverseFails": [
+      "BR03",
+      "BR12"
+    ],
+    "BaiduSettlement.noticeBudget": [
+      "BR03",
+      "BR04",
+      "BV14"
+    ],
+    "BaiduSettlement.accountOnlyFails": [
+      "BR07",
+      "BR10",
+      "BN03"
+    ],
+    "BaiduSettlement.safeFallback": [
+      "BR07",
+      "BR10",
+      "BA06"
+    ],
+    "BaiduSettlement.oneEditInsufficient": [
+      "BR09",
+      "BR10",
+      "BJ05",
+      "BJ06"
+    ],
+    "BaiduSettlement.twoEditsWork": [
+      "BR03",
+      "BR09",
+      "BR10",
+      "BJ05",
+      "BJ06"
+    ],
+    "BaiduSettlement.bindingMatters": [
+      "BV01",
+      "BR02",
+      "BI01",
+      "BJ01",
+      "BI05",
+      "BI06",
+      "BJ04"
+    ],
+    "BaiduSettlement.noFutureOrderNeeded": [
+      "BR03",
+      "BR09",
+      "BR10"
+    ],
+    "BaiduSettlement.noticeComparison": [
+      "BJ02",
+      "BJ03",
+      "BR03",
+      "BR04"
+    ]
+  }
+}

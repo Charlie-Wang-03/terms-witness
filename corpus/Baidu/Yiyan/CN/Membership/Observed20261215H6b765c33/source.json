@@ -1,0 +1,20 @@
+{
+  "id": "baidu-yiyan-membership-cn-6b765c3354772a11",
+  "agreement_id": "baidu-yiyan-membership-cn",
+  "official_url": "https://yiyanapp.baidu.com/app/payprivacy/vip",
+  "retrieval_url": "https://yiyanapp.baidu.com/app/payprivacy/vip",
+  "observed_at": "2026-12-15T08:05:40.473755+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": null,
+  "date_evidence": "Unlabelled closing date 2023-10-25. Publication, update, commencement and applicability to later products are unconfirmed.",
+  "raw_sha256": "6b765c3354772a113767e8a155c4bcc03d9a23586865352514ce52e08f0ccd80",
+  "normalized_sha256": "27df41af401e1c6abbccb736ae52d8e4f39580a4a7c9a7153bbd5b8260db2d0a",
+  "raw_bytes": 33816,
+  "normalized_bytes": 25003,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

@@ -2,23 +2,23 @@
   "file": "research/inventory/combined-remedies.md",
   "label": "字节跳动 · 九款产品",
   "service": "ByteDance · Nine products",
-  "claim": "同步范围不能证明一篇作品的去向。按 TRAE 导言的一种解释，付款渠道也不足以确定某次争议应向谁提出。",
-  "title": "What follows a work or a payment across nine ByteDance products?",
-  "summary": "Permission to syndicate does not identify the selected posts. Under a causal reading of the TRAE terms, two disputes on the same payment channel can face different claim restrictions. Each of the ten agreements has its own scope.",
+  "claim": "九款产品的十份主协议显示，作品同步、联合付费和行为处分各有适用条件。初始授权与协议选择不足以证明每项后续处理的依据。",
+  "title": "ByteDance Product Agreements: Authority, Responsibility and Redress across Nine Services",
+  "summary": "The study compares ten main agreements across nine services. A grant covering all works may permit selective distribution. Under a causal reading of TRAE’s terms, payment records alone cannot identify the relevant service provider for a dispute. The analysis also separates permission for a specific act from account status and distinguishes participation from the power to impose sanctions. These are conditional findings about the texts, not observations of platform conduct.",
   "keywords": "抖音 豆包 剪映 火山引擎 西瓜视频 今日头条 扣子 TRAE 红果短剧 许可 参与 争议 账号 退款 自动执行 收回 软件许可",
-  "review": "哪些逐篇同步回执或服务交付记录足以区分报告中的两组事实？",
+  "review": "核对目的端逐篇处理记录、实际服务交付及争议起因，区分适用协议与个别操作结果。",
   "form": "overview",
   "group": "ByteDance",
   "findings": {
     "selection": {
-      "section": "一、从发布到撤回，同一篇文章需要两次核实",
+      "section": "一、作品同步授权与跨端撤回的效力",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.XiguaAgreement.partialSelection",
         "Lean4Terms.Analysis.ByteDance.ToutiaoAgreement.syncAsymmetry"
       ]
     },
     "dispute": {
-      "section": "二、从付款到索赔，同一张账单可能对应两种答案",
+      "section": "二、付费渠道、服务提供者与争议归属",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.TraeAgreement.routing",
         "Lean4Terms.Analysis.ByteDance.TraeAgreement.choiceOfTermsInsufficient",
@@ -30,7 +30,7 @@
       ]
     },
     "consent": {
-      "section": "三、把一次同意登记在账号上，为什么会改变结论",
+      "section": "三、书面许可的对象及其例外范围",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ConsentScope.asymmetricExceptions",
         "Lean4Terms.Analysis.ByteDance.ConsentScope.localExceptionsOnly",
@@ -42,7 +42,7 @@
       ]
     },
     "participation": {
-      "section": "四、同一套参与标准，能不能通用到处置决定",
+      "section": "四、参与方式、行为要件与平台处置权",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.Participation.indirectWitnesses",
         "Lean4Terms.Analysis.ByteDance.Participation.assistanceAcrossSystems",
@@ -53,7 +53,7 @@
       ]
     },
     "recall": {
-      "section": "附录一　一份发送记录，能否证明收回账号的条件已经满足？",
+      "section": "附录一　账号收回的起算事件与等待期限",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ToutiaoAgreement.noSendOnlyDecision",
         "Lean4Terms.Analysis.ByteDance.PublicationAndRecovery.uniformExactly",
@@ -61,7 +61,7 @@
       ]
     },
     "software": {
-      "section": "附录二　同一项许可，能从一个产品带到另一个产品吗？",
+      "section": "附录二　一般使用许可与访问方式限制",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.ServiceLicenses.commonResultExactly",
         "Lean4Terms.Analysis.ByteDance.ServiceLicenses.sharedAccessBoundary",
@@ -69,7 +69,7 @@
       ]
     },
     "refund": {
-      "section": "附录三　平台能决定退款，用户就能要求退款吗？",
+      "section": "附录三　扣子 Token 的退款裁量与用户请求权",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.CozeAgreement.purchaseDiscretion",
         "Lean4Terms.Analysis.ByteDance.CozeAgreement.exactRefundTension",
@@ -77,7 +77,7 @@
       ]
     },
     "automation": {
-      "section": "附录四　自动执行把哪一步留给了人？",
+      "section": "附录四　自动执行中的指令范围与人工确认",
       "proofs": [
         "Lean4Terms.Analysis.ByteDance.TraeAgreement.uncertainInstructionMatch",
         "Lean4Terms.Analysis.ByteDance.TraeLiteAgreement.missedOperation",

@@ -48,13 +48,13 @@ theorem noDecision (f : Nat → Nat → Bool) :
 
 | 版本 | 模型 | 定理 | 报告 |
 | :---: | :---: | :---: | :---: |
-| **78** | **14** | **96** | **7** |
+| **92** | **18** | **186** | **9** |
 
 版本和独立协议模型按全库统计，定理按报告引用去重。即使已有独立模型，也可能只有部分条款进入证明。
 
-- **企业综合报告** · [字节跳动的协议体系：九款产品中的规则结构、权利配置与制度缺口](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/bytedance.html)
-- **企业专项报告** · [剪映付费素材的商用许可困境](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/commercial-assets.html)
-- **跨企业专题报告** · [平台发出了通知，用户还有机会回应吗？](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/notice-opportunity.html)
+- **企业综合报告** · [字节跳动产品协议体系研究——九款产品的授权范围、责任分配与救济条件](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/bytedance.html)
+- **企业专项报告** · [百度网盘会员服务与自动续费协议研究——退款规则的适用顺位与退订效力](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/baidu-netdisk.html)
+- **跨企业专题报告** · [平台通知与用户回应机会——微软、淘宝和抖音协议的比较研究](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/notice-opportunity.html)
 
 [查看全部报告](https://charlie-wang-03.github.io/lean4terms/zh-CN/discoveries.html) · 按企业与专题检索
 <!-- research:end -->
