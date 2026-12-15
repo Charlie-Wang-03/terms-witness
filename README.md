@@ -79,7 +79,7 @@ Look for `account-cutoff/balance`, the manuscript path and an input fingerprint.
 
 One agent can formalize a clause while another searches for an exception that changes the result. Both start from the same commit and a specific claim. A maintainer can compare the input fingerprints, replay the proposed counterexample and check the proof without access to either conversation.
 
-[Reproduce a handoff](docs/agent-research.md) · [Research status](STATUS.md)
+[Verify a collaborative study](docs/agent-research.md) · [Research status](STATUS.md)
 
 The reports are drafts awaiting independent review of the interpretations. A proof alone cannot establish how a platform actually behaves or whether it has violated the law.
 

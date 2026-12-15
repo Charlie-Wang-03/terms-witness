@@ -27,11 +27,11 @@
 
 [企业综合报告](research/articles/baidu/report.md)对照十四份文本，区分统一登录、跨产品处分、权益归属和救济条件。[网盘专项报告](research/articles/baidu-netdisk/report.md)检验退款规则的适用顺位、退订后指令的效力及受限账号的解除途径。[协议与复算入口](research/inventory/README.md#百度企业研究)区分独立协议、其他产品选段及冻结样本。两篇报告均未认定真实扣款、数据损失或违法行为。
 
-## 接续研究
+## 研究范围与证据查询
 
-[按企业盘点](docs/agent-research.md#新会话从这里开始)分列主目录版本、独立模型与封存样本。企业研究页的协议与证明索引按企业汇集版本、模型及报告依据。新增企业依次参阅[研究范围](docs/new-company.md)、[来源与独立建模](docs/formalization.md)、[报告写作与验收](docs/report-writing.md)。索引收录不表示整份协议已完成建模或独立复核。
+[按企业盘点](docs/agent-research.md#按企业核对研究范围)分列主目录版本、独立模型与封存样本。企业研究页的协议与证明索引按企业汇集版本、模型及报告依据。新增企业依次参阅[研究范围](docs/new-company.md)、[来源与独立建模](docs/formalization.md)、[报告写作与验收](docs/report-writing.md)。索引收录不表示整份协议已完成建模或独立复核。
 
-可按[研究方法](docs/research-method.md)核对命题和反例，按[交接指南](docs/agent-research.md)复现论点与证据的依赖关系。[项目治理](GOVERNANCE.md)说明谁负责解释、技术验收和发布决定。
+可按[研究方法](docs/research-method.md)核对命题和反例，按[协作指南](docs/agent-research.md)复现论点与证据的依赖关系。[项目治理](GOVERNANCE.md)说明谁负责解释、技术验收和发布决定。
 
 ## 如何判断一项结论
 

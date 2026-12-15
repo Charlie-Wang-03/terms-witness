@@ -73,13 +73,13 @@ theorem noDecision (f : Nat → Nat → Bool) :
 python scripts/trace_reports.py --impact account-cutoff/balance
 ```
 
-结果会列出“同一张截图，两种可能”所在的报告、章节标识和输入指纹。加上 `--json` 可查看引用的定理和条款位置。要进一步验证证明，请按[复现指南](docs/README.md#reproduce-the-public-check)运行核验。
+结果会列出论点标识 `account-cutoff/balance`、报告路径和输入指纹。加上 `--json` 可查看引用的定理和条款位置。要进一步验证证明，请按[复现指南](docs/README.md#reproduce-the-public-check)运行核验。
 
 ## Agent 辅助研究
 
 两个 Agent 可以在同一份代码和条款上分工。一个提出形式化规则，另一个寻找能改变结论的例外。接手的维护者无需原始对话，就能核对输入指纹、重放候选反例并检查证明。
 
-[复现一次研究交接](docs/agent-research.md) · [查看研究状态](STATUS.md)
+[复算协作研究结果](docs/agent-research.md) · [查看研究状态](STATUS.md)
 
 报告仍为研究草稿，条款解释有待独立人审。仅凭模型中的证明，无法认定企业的实际行为或法律责任。
 

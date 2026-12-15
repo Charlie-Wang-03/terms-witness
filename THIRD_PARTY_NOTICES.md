@@ -14,7 +14,7 @@ Steam, Epic Games and PlayStation agreements, refund policies and supplementary 
 
 Runtime dependencies pinned in `uv.lock`: `z3-solver==4.15.4.0`, `jsonschema==4.25.1`, and their locked transitive dependencies. Lean `leanprover/lean4:v4.36.0` supplies Std. Consult each upstream package for its own license before distribution; the Lean4Terms license does not replace those licenses.
 
-The handoff PoC, original design documents, and original research inputs are retained in a private local archive and are not part of this public tree. This repository publishes the independently built root project and its selected, short source excerpts.
+This repository publishes the independently built root project and selected short source excerpts.
 
 The [Volcengine account study](research/studies/volcengine/README.md) uses version metadata and selected ranges from official terms, billing rules and guidance. The original texts remain with their rights holders. Raw pages and extracted text are excluded. The analysis is a research draft.
 

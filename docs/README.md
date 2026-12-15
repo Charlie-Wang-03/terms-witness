@@ -1,10 +1,10 @@
 # 仓库导航 · Repository guide
 
-[研究方法](research-method.md)讲从原文到报告的推理过程。[资料索引](sources.md)定位每项事实的维护位置。[协作指南](agent-research.md)说明如何由另一位研究者或 Agent 接续工作。
+[研究方法](research-method.md)讲从原文到报告的推理过程。[资料索引](sources.md)定位每项事实的维护位置。[协作指南](agent-research.md)说明贡献者如何分工、追踪证据和复算结果。
 
 ## 开始研究 · Start a study
 
-[新会话接续](agent-research.md#新会话从这里开始) → [新增企业](new-company.md) → [独立协议与证明](formalization.md) → [报告写作与验收](report-writing.md)
+[核对研究范围](agent-research.md#按企业核对研究范围) → [新增企业](new-company.md) → [独立协议与证明](formalization.md) → [报告写作与验收](report-writing.md)
 
 Start with `python scripts/company_index.py` to distinguish catalog editions, independent models and frozen trials. Follow the [company](new-company.md), [formalization](formalization.md) and [report](report-writing.md) guides in that order.
 

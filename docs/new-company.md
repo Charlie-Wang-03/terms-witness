@@ -35,7 +35,7 @@ python scripts/trace_reports.py --impact T
 
 新增报告时在[版面设置](../web/journal.json)的 `groups` 登记企业键和中英文名称。可在 `products`、`documents` 补充中文显示名，缺省沿用目录名。确有逐段解读需要时，在 `indexes` 中追加带独立短名和企业归属的索引稿。普通企业页不需要手写索引。索引不计为报告。维护[报告清单](../research/reports/README.md)后按[复现指南](README.md#reproduce-a-result)同步摘要、生成网站和核验。
 
-验收时从企业页进入版本页，核查文档日期的含义、原文链接、模型登记和引用该版本的章节。再从章节逆向核对定理和选段。两个方向都能定位到同一版本后，按[交接指南](agent-research.md)记录未解决的问题。
+验收时从企业页进入版本页，核查文档日期的含义、原文链接、模型登记和引用该版本的章节。再从章节逆向核对定理和选段。两个方向都能定位到同一版本后，按[协作指南](agent-research.md)记录未解决的问题。
 
 ## Starting a company study
 

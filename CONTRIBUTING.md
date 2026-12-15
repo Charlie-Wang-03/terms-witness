@@ -20,7 +20,7 @@ Issues and draft PRs are public. Share original work, public links and synthetic
 
 ## 提交与复验 · Changes and verification
 
-先读[研究方法](docs/research-method.md)，再按[资料索引](docs/sources.md)修改权威记录。请从 Fork 的工作分支提交草稿 PR。写明基线提交、实际修改、影响范围与未验证部分。多人或 Agent 协作可按[交接指南](docs/agent-research.md)复算输入摘要，注明负责文件、工具建议及人工复查结果。维护者按[治理说明](GOVERNANCE.md)记录采纳、排除或保留分歧的理由。
+先读[研究方法](docs/research-method.md)，再按[资料索引](docs/sources.md)修改权威记录。请从 Fork 的工作分支提交草稿 PR。写明基线提交、实际修改、影响范围与未验证部分。多人或 Agent 协作可按[协作指南](docs/agent-research.md)复算输入摘要，注明负责文件、工具建议及人工复查结果。维护者按[治理说明](GOVERNANCE.md)记录采纳、排除或保留分歧的理由。
 
 1. Read [README.md](README.md), [STATUS.md](STATUS.md), and [AGENTS.md](AGENTS.md). Confirm your working tree before editing.
 2. Start from a version in [the research catalog](research/studies/README.md). Edit the corresponding evidence and handwritten Lean modules. Regenerate derived records and artifacts with the project scripts; do not hand-edit generated Lean declarations, SMT results, or report indexes.
