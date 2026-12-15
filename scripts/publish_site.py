@@ -36,41 +36,79 @@ def catalog():
     return entries
 
 
-def overview(entries, metrics):
-    books = journal.load()
-    graph = trace_reports.resolve(books)
-    groups = {"overview": "企业综合 · Company", "focus": "企业专项 · Focus",
-              "topic": "跨企业专题 · Comparative"}
-    reports = [b for form in groups for b in books.values() if b["form"] == form]
-    versions = {s["version"] for s in graph["spans"].values()}
-    lines = [START, "## 研究报告 · Reports", "",
-             f"{len(reports)} 篇报告的 {len(graph['findings'])} 项论点关联 {len(versions)} 个文档版本、"
-             f"{len(graph['proofs'])} 条不同的 Lean 定理。"
-             "同一定理可以支撑多个章节。", "",
-             "| 类型 · Scope | 中文原稿 · Chinese text | Research question |",
-             "| --- | --- | --- |"]
-    for b in reports:
-        title, question = (b[key].replace("|", "&#124;") for key in ("name", "title"))
-        lines.append(f"| {groups[b['form']]} | [{title}]({b['file']}) | {question} |")
-    lines.extend(["", f"Across the repository, the [catalog](research/studies/catalog.json) lists "
-                  f"{metrics['catalog']} document versions. The [agreement registry](research/inventory/agreements.json) "
-                  f"contains {metrics['objects']} standalone Lean models. "
-                  "A model may cover only part of an agreement. Report counts refer to cited evidence only.",
-                  "", "<details><summary>实验与方法研究 · Experiments and methods</summary>", "",
-                  *[f"- [{r['zh-CN']['title']}]({r['file']}) · {r['en']['title']}" for r in entries],
-                  "", "</details>", END])
+# Editorial choices only. All titles, routes, counts and proof text come from the research.
+FEATURED = {"overview": "bytedance", "focus": "commercial-assets", "topic": "notice-opportunity"}
+READMES = {"en": "README.md", "zh-CN": "README.zh-CN.md"}
+
+
+def overview(books, graph, counts, locale):
+    chinese = locale == "zh-CN"
+
+    def pick(en, cn):
+        return cn if chinese else en
+
+    def url(path):
+        return site.SITE_URL + site.route(locale, path)
+
+    claim = "account-cutoff/balance"
+    theorem = "CutoffReceipt.noDecision"
+    require(theorem in graph["findings"][claim]["proofs"] and
+            "CutoffReceipt.extraField" in graph["findings"]["account-cutoff/queue"]["proofs"],
+            "Check the README example against the cited proofs")
+    module = graph["proofs"][theorem]["module"]
+    source = (ROOT / module).read_text(encoding="utf-8")
+    declaration = "theorem " + theorem.split(".")[-1] + " "
+    blocks = [b for b in source.split("\n\n") if b.startswith(declaration)]
+    require(len(blocks) == 1 and " := by" in blocks[0], "Check README proof excerpt")
+    caption = pick("Lean proof", "展开证明")
+    report = url(books[claim.split("/")[0]]["path"])
+    lines = [START, f"<details><summary>{caption} · <code>{theorem}</code></summary>", "",
+             "```lean", blocks[0].strip(), "```", "",
+             f"[{pick('Model and proof', '模型与证明')}]({module}) · "
+             f"[{pick('Clause references', '条款依据')}](research/articles/account-cutoff/evidence.json)",
+             "", "</details>", "",
+             f"[{pick('Read the study summary', '阅读火山引擎专项报告')}]({report}) →",
+             "", "## " + pick("Selected research", "研究概览与代表作"), ""]
+    reports = sum(b["form"] != "index" for b in books.values())
+    labels = pick(("Texts", "Models", "Proofs", "Reports"),
+                  ("版本", "模型", "定理", "报告"))
+    lines.extend(["| " + " | ".join(labels) + " |", "| :---: | :---: | :---: | :---: |",
+                  f"| **{counts['catalog']}** | **{counts['objects']}** | **{len(graph['proofs'])}** | **{reports}** |",
+                  "", pick("The first two columns count document versions and standalone agreement models. "
+                           "Each theorem cited by reports counts once. "
+                           "Models may cover only part of an agreement.",
+                           "版本和独立协议模型按全库统计，定理按报告引用去重。即使已有独立模型，也可能只有部分条款进入证明。"), ""])
+    for form, key in FEATURED.items():
+        require(key in books and books[key]["form"] == form, "Check README selection for " + form)
+        book = books[key]
+        kind = book["kind" if chinese else "type"]
+        if form == "topic" and chinese:
+            kind = "跨企业专题报告"
+        title = book["name" if chinese else "title"].replace("[", "\\[").replace("]", "\\]")
+        context = "" if chinese or form == "overview" else f" ({book['service']})"
+        lines.append(f"- **{kind}** · [{title}]({url(book['path'])}){context}")
+    lines.extend(["", f"[{pick('Browse all reports', '查看全部报告')}]({url('discoveries.html')}) · "
+                  + pick("English summaries and Chinese manuscripts", "按企业与专题检索"),
+                  END])
     return "\n".join(lines)
 
 
-def update_readme(block, sync):
-    path = ROOT / "README.md"
+def update_readme(path, block, sync):
     text = path.read_text(encoding="utf-8")
     require(text.count(START) == text.count(END) == 1 and text.index(START) < text.index(END),
-            "Missing README boundaries")
+            "Missing README boundaries in " + path.name)
     new = text[:text.index(START)] + block + text[text.index(END) + len(END):]
-    if sync:
+    if sync and text != new:
         path.write_text(new, encoding="utf-8", newline="\n")
-    require(sync or text == new, "README drift. Run uv run python scripts/publish_site.py --sync-docs")
+    require(sync or text == new, "README drift in " + path.name +
+            ". Run uv run python scripts/publish_site.py --sync-docs")
+
+
+def update_readmes(counts, sync):
+    books = journal.load()
+    graph = trace_reports.resolve(books)
+    for locale, name in READMES.items():
+        update_readme(ROOT / name, overview(books, graph, counts, locale), sync)
 
 
 def metrics():
@@ -103,7 +141,7 @@ def main():
     group.add_argument("--sync-docs", action="store_true")
     args = parser.parse_args()
     entries, counts = catalog(), metrics()
-    update_readme(overview(entries, counts), args.sync_docs)
+    update_readmes(counts, args.sync_docs)
     if args.sync_docs:
         return
     # Build from the generator in memory. Never take HTML or logs from a previous run.

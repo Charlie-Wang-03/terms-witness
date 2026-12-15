@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="284" viewBox="0 0 1200 284" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">从条款到修订验证</title>
+  <desc id="desc">定位条款，写出规则，搜索并重放反例，核验证明。对修订后的规则重跑同一组输入。</desc>
+  <rect x="1" y="1" width="1198" height="282" rx="16" fill="#faf9f3" stroke="#cad9ce" stroke-width="2"/>
+  <g fill="none" stroke="#79968b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M184 79H291l-10-9m10 9-10 9M416 79H523l-10-9m10 9-10 9M648 79H755l-10-9m10 9-10 9M880 79H987l-10-9m10 9-10 9"/>
+    <path d="M1064 185V210Q1064 228 1046 228H966M450 228H386Q368 228 368 210V185l-9 10m9-10 9 10" stroke="#ae8746"/>
+  </g>
+  <g fill="#e4eee5">
+    <circle cx="136" cy="79" r="44"/><circle cx="368" cy="79" r="44"/>
+    <circle cx="600" cy="79" r="44" fill="#f7e4d6"/><circle cx="832" cy="79" r="44"/>
+    <circle cx="1064" cy="79" r="44" fill="#153c37"/>
+  </g>
+  <g fill="none" stroke="#096b58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M119 55H144L153 64V103H119ZM144 55V65H153M128 76H144M128 86H139"/>
+    <path d="M356 63L339 79L356 95M380 63L397 79L380 95M374 56L362 102"/>
+    <g stroke="#ad4426">
+      <circle cx="595" cy="74" r="18"/><path d="M609 88L623 102M589 71H601M589 77H601M600 65L590 83"/>
+    </g>
+    <path d="M811 70a23 23 0 1 1 0 18M811 56V70H825"/>
+    <path d="M827 69L842 79L827 89Z" fill="#096b58" stroke-width="2"/>
+    <path d="M1042 79L1058 95L1087 64" stroke="#faf9f3" stroke-width="6"/>
+  </g>
+  <g font-family="Segoe UI,Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#153c37" text-anchor="middle" font-size="28" font-weight="600">
+    <text x="136" y="163">定位条款</text>
+    <text x="368" y="163">形式化规则</text>
+    <text x="600" y="163" fill="#a03e21">搜索反例</text>
+    <text x="832" y="163">独立重放</text>
+    <text x="1064" y="163">核验证明</text>
+    <text x="708" y="237" font-weight="500" font-size="25">修订规则，再用同一批输入验证</text>
+  </g>
+</svg>

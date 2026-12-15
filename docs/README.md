@@ -13,9 +13,24 @@
 | Check generalization | [First trial](../research/holdout/reproduce.md) and [second trial](../research/transfer/reproduce.md) | Frozen engines, first results and later adjudication |
 | Extend the work | [Contribution guide](../CONTRIBUTING.md), [governance](../GOVERNANCE.md) and [maintenance](maintenance.md) | Human review, safe submissions and handoffs |
 
+## Reproduce the public check
+
+从仓库根目录运行。需要 Python 3.12、[uv](https://docs.astral.sh/uv/) 和 [Lean 4](https://lean-lang.org/)，具体版本见 [lean-toolchain](../lean-toolchain)。请保留包含 `90caaf1` 的 Git 历史，以便[修订试验](../research/repair/README.md)核对冻结的引擎。
+
+Use a full Git checkout, Python 3.12, uv and the pinned Lean toolchain. Keep commit `90caaf1` in the checkout history for the [repair replay](../research/repair/README.md). The trace query in the [English](../README.md) and [Chinese](../README.zh-CN.md) introductions works with Python alone. To rebuild the proofs and both site editions in a clean checkout, run the following commands.
+
+```sh
+uv sync --frozen
+python scripts/clean_gate.py --require-no-private-cache
+```
+
+The offline check replays witnesses, builds Lean proofs, audits dependencies and runs the tests. Read `public/index.html` or `public/zh-CN/index.html` after it passes. Logs stay in `artifacts/runs/`. In a trusted checkout containing authorized source captures, use `python scripts/clean_gate.py` instead.
+
+本地已有获授权的留存原文时使用 `python scripts/clean_gate.py`。公开材料核验与原文核对范围见下文。源码中的定理只保证模型内的结果，条款解释需单独复核。
+
 ## Reproduce a result
 
-Start from the [root setup instructions](../README.md#reproduce-the-public-check). Choose the smallest check that answers the question. A focused check covers just that part of the project.
+Choose the smallest check that answers the question. A focused check covers just that part of the project.
 
 | Command after installation | Inspect |
 | --- | --- |
@@ -24,7 +39,7 @@ Start from the [root setup instructions](../README.md#reproduce-the-public-check
 | `uv run --frozen python research/studies/check.py` | Research models, agreement exports, finite comparisons and audited declarations |
 | `uv run --frozen python research/articles/check.py` | Proofs specific to reports |
 | `uv run --frozen python research/repair/verify.py` | [Revision experiments](../research/repair/README.md) and their original baseline |
-| `uv run --frozen python scripts/publish_site.py --sync-docs` | Refresh the generated README section after a reviewed change |
+| `uv run --frozen python scripts/publish_site.py --sync-docs` | Refresh the proof excerpt, counts and selected reports in both READMEs |
 | `uv run --frozen python scripts/publish_site.py` | Generate the website in `public/`. Repeat with `--check` for a fresh comparison |
 
 For authorized local captures, `uv run --frozen lean4terms corpus verify --mode full` covers the two original collections. Append `--full-source` to the studies or repair check for the captures in its scope. See [historical versions](../research/versions/README.md) for PDF extraction. Supplementary links without captures are outside these checks. Keep response bodies and extracted text out of Git.

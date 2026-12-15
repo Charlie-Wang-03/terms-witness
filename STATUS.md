@@ -2,6 +2,8 @@
 
 2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [对应提交的核验与部署](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml)
 
+[English](README.md) · [中文项目首页](README.zh-CN.md) · [完整复现指南](docs/README.md)
+
 ## 研究范围
 
 目前研究中国大陆中文及美国英文协议中与成年个人用户有关的规则。每项结论受产品、版本、主体、地域和模型解释限制。企业综合报告讨论多款产品的协议关系，企业专项报告检验具体产品或制度问题，跨企业专题报告在相同条件下比较不同企业。
@@ -21,4 +23,4 @@
 
 Lean 内核检查模型内的推导。有限搜索只描述指定的输入范围。自动核验无法确认条文解释、企业实际行为或法律后果。研究报告目前按草稿提供，独立语义复核仍待完成。[审查记录](research/publications/reviews.json)按实际审查的版本、对象和日期解释。拟议修订不表示企业已采纳。
 
-[公开验收](README.md#reproduce-the-public-check)检查公开证据之间的对应关系、模型与网站。完整来源核对需要有权使用的留存件。公开发布另需人工批准。历史核验结果仅适用于当时的提交，旧版记录可从 Git 历史查阅。
+[公开验收](docs/README.md#reproduce-the-public-check)检查公开证据之间的对应关系、模型与网站。完整来源核对需要有权使用的留存件。公开发布另需人工批准。历史核验结果仅适用于当时的提交，旧版记录可从 Git 历史查阅。

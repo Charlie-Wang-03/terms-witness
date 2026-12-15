@@ -1,88 +1,100 @@
-# Lean4Terms
+[简体中文](README.zh-CN.md) · [Research](https://charlie-wang-03.github.io/lean4terms/) · [Methods](https://charlie-wang-03.github.io/lean4terms/method.html) · [Contribute](#contribute)
 
-**企业协议与平台规则形式化研究 · Formal Verification of Enterprise Agreements**
+# ![Lean4Terms — Formal verification of enterprise agreements. Two identical receipts can hide different amounts of unbilled usage.](assets/readme/hero.svg)
 
-[中文研究站](https://charlie-wang-03.github.io/lean4terms/zh-CN/) · [English site](https://charlie-wang-03.github.io/lean4terms/) · [研究方法](docs/research-method.md) · [Repository guide](docs/README.md) · [参与贡献](CONTRIBUTING.md)
+[![Verification on main](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml)
+[![Lean 4](https://img.shields.io/badge/Lean-4-153c37)](lean-toolchain)
+[![Z3](https://img.shields.io/badge/SMT-Z3-4d605c)](pyproject.toml)
 
-多份协议共同适用时，一份协议保留的权利，会不会被另一份协议的例外抵消？改写一条规则消除了冲突，又有哪些人失去了原有保护？
+**What do a platform’s terms actually guarantee when several agreements apply at once?** Lean4Terms models selected US and mainland Chinese agreements in Lean 4. We search for counterexamples and test whether proposed revisions preserve existing rights.
 
-Lean4Terms 把特定版本的条款翻译为 Lean 4 中的规则，保留不同解释、例外和未知事实。我们搜索能推翻结论的条件，重放反例，再检验修订能否消除问题并保留原有权利。报告标明哪些判断已经证明、哪些依赖解释、哪些仍缺事实。
+## Can two zeroes prove that every charge has been billed?
 
-What can a set of agreements guarantee when their rules interact? Lean4Terms models versioned terms in Lean 4, searches for counterexamples and tests proposed revisions against the protections they should preserve. The studies cover selected mainland Chinese and US agreements. A proof establishes a result within its model. The interpretation, actual practice and legal effect each require separate evidence.
+In our model of Volcengine’s postpaid billing, a customer stops using the service and pays the first invoice. Could some usage still be waiting to appear on the next bill?
 
-![Source passages, formal models, Z3 search, witness replay, Lean checks and review](assets/readme/workflow.svg)
+| After payment | A | B |
+| --- | ---: | ---: |
+| Cash balance | ¥0 | ¥0 |
+| Amount overdue | ¥0 | ¥0 |
+| **Unbilled metered units** | **0** | **1** |
+
+Suppose the receipt shows only the first two rows. The two receipts look identical, yet only one account has been fully billed.
+
+**No yes-or-no rule using just those figures can be correct in every case.** Lean proves this for all usage amounts in the model. An extra field resolves the ambiguity exactly when it distinguishes zero unbilled usage from every positive amount.
+
+Both histories are hypothetical and assume that billing can be delayed.
 
 <!-- research:begin -->
-## 研究报告 · Reports
+<details><summary>Lean proof · <code>CutoffReceipt.noDecision</code></summary>
 
-7 篇报告的 30 项论点关联 21 个文档版本、96 条不同的 Lean 定理。同一定理可以支撑多个章节。
+```lean
+theorem noDecision (f : Nat → Nat → Bool) :
+    ¬ ∀ n, (run postEntry {cash := 1} (path n)).map
+      (fun b ↦ f b.cash b.invoiced) = some (decide (n = 0)) := by
+  intro all
+  have a := all 0
+  have b := all 1
+  rw [reachable] at a b
+  cases f 0 0 <;> simp_all [paid]
+```
 
-| 类型 · Scope | 中文原稿 · Chinese text | Research question |
-| --- | --- | --- |
-| 企业综合 · Company | [字节跳动的协议体系：九款产品中的规则结构、权利配置与制度缺口](research/inventory/combined-remedies.md) | What follows a work or a payment across nine ByteDance products? |
-| 企业专项 · Focus | [账号已经停用，欠费短信从何而来？](research/articles/account-cutoff/report.md) | Two zeroes cannot certify a final bill |
-| 企业专项 · Focus | [剪映付费素材的商用许可困境](research/articles/commercial-assets/report.md) | How far does a commercial-use label go? |
-| 企业专项 · Focus | [从禁止传播到禁止删除：内容治理条款的内在张力](research/inventory/content-governance.md) | When can an author resist circulation without deleting a post? |
-| 企业专项 · Focus | [从上传到维权：字节跳动内容产品的授权链条](research/inventory/creator-rights.md) | What changes when a grant starts at publication? |
-| 企业专项 · Focus | [火山引擎：一项责任限制如何在两份协议之间重新生效](research/inventory/volcengine-liability.md) | Can another agreement restore an exclusion? |
-| 跨企业专题 · Comparative | [平台发出了通知，用户还有机会回应吗？](research/articles/notice-opportunity/report.md) | What makes a notice actionable? |
-
-Across the repository, the [catalog](research/studies/catalog.json) lists 78 document versions. The [agreement registry](research/inventory/agreements.json) contains 14 standalone Lean models. A model may cover only part of an agreement. Report counts refer to cited evidence only.
-
-<details><summary>实验与方法研究 · Experiments and methods</summary>
-
-- [冲突归零，谁的权利变了？](research/repair/README.md) · Zero conflicts. Whose rights changed?
-- [推翻第一个反例之后](research/reasoning/README.md) · After the first counterexample fails
-- [一条例外能免掉另一项义务吗？](research/transfer/README.md) · Can an exception travel to another duty?
-- [注册完成，包括哪些步骤？](research/holdout/README.md) · When is registration complete?
-- [一份协议，哪些条款真的进入了证明？](research/inventory/README.md) · What reaches a proof?
-- [两张相同的回执，两个删除结果](research/semantics/README.md) · One receipt, two deletion outcomes
-- [有异议和已申诉，哪一步触发举证？](research/studies/discovery.md) · What triggers an evidence duty?
+[Model and proof](research/articles/account-cutoff/Receipt.lean) · [Clause references](research/articles/account-cutoff/evidence.json)
 
 </details>
+
+[Read the study summary](https://charlie-wang-03.github.io/lean4terms/studies/account-cutoff.html) →
+
+## Selected research
+
+| Texts | Models | Proofs | Reports |
+| :---: | :---: | :---: | :---: |
+| **78** | **14** | **96** | **7** |
+
+The first two columns count document versions and standalone agreement models. Each theorem cited by reports counts once. Models may cover only part of an agreement.
+
+- **Company review** · [What follows a work or a payment across nine ByteDance products?](https://charlie-wang-03.github.io/lean4terms/studies/bytedance.html)
+- **Focused company study** · [How far does a commercial-use label go?](https://charlie-wang-03.github.io/lean4terms/studies/commercial-assets.html) (Jianying · Paid assets)
+- **Comparative study** · [What makes a notice actionable?](https://charlie-wang-03.github.io/lean4terms/studies/notice-opportunity.html) (Microsoft · Taobao · Douyin)
+
+[Browse all reports](https://charlie-wang-03.github.io/lean4terms/discoveries.html) · English summaries and Chinese manuscripts
 <!-- research:end -->
 
-## 从报告追到证明 · Trace a claim
+## How it works
 
-安装 Python 3.12 与 [uv](https://docs.astral.sh/uv/)。以下查询只用公开记录。省略最后一行的 `--impact VP@3326` 可检查整份报告目录。
+![Trace a clause to a formal rule, search for a counterexample, replay it and check the proof in Lean.](assets/readme/workflow.svg)
 
-```sh
-uv sync --frozen
-uv run --frozen python scripts/trace_reports.py --impact VP@3326
-```
+We keep competing readings separate. A Z3 witness is a candidate until an independent evaluator replays it. Lean checks the formal argument. To evaluate a revision, we rerun the original counterexample and check which other permissions or restrictions changed.
 
-The query returns the affected sections and an input fingerprint. Add `--json` to inspect the source spans, theorem names and imported modules. This traces dependencies. Run the checks below to verify the proofs.
+## Trace a claim
 
-[版本与条款](corpus/) → [共用语义](Lean4Terms/Domains/) → [企业协议模型](Lean4Terms/Corporations/) → [推导与反例](Lean4Terms/Analysis/) → [报告与证据映射](research/reports/README.md)
-
-## Agent 辅助研究 · Agent-assisted research
-
-一个 Agent 可以沿条款定位提出形式化翻译。另一个可以固定同一份输入，寻找使推论失效的例外。接手者依据 Git 提交、证明依赖和输入摘要，复算争议点。人负责选择解释、审查证据并决定如何表述结论。
-
-[复现一次研究交接](docs/agent-research.md) · [Agent instructions](AGENTS.md)
-
-Use the trace as a shared, versioned brief. An agent can propose a formalization, another can challenge it, and a maintainer can rerun the checks without a chat transcript or a model API. Agents propose hypotheses. Lean checks formal proofs. Independent review requires a human.
-
-## Reproduce the public check
-
-Use [Lean 4.36.0](https://lean-lang.org/) and a Git checkout including commit `90caaf1`, the baseline for the [repair experiment](research/repair/README.md). After `uv sync --frozen`, run the same offline check as CI in a clean checkout.
+With [Python 3.12](pyproject.toml), run this from the repository root. The query uses public records and needs no model API or private agreement archive.
 
 ```sh
-python scripts/clean_gate.py --require-no-private-cache
+python scripts/trace_reports.py --impact account-cutoff/balance
 ```
 
-The check validates evidence links, replays solver witnesses, builds Lean proofs, audits dependencies, tests the tools and generates both language editions. Open `public/zh-CN/index.html` or `public/index.html`. Logs stay under `artifacts/runs/`. The [reproduction guide](docs/README.md) covers individual checks, archived experiments and local source verification.
+Look for `account-cutoff/balance`, the manuscript path and an input fingerprint. Add `--json` to inspect the cited theorems and clause locations. This query checks dependencies. [Run the proof checks](docs/README.md#reproduce-the-public-check) to verify the derivations.
 
-公开验收无需协议全文。本地已留存原文时运行 `python scripts/clean_gate.py`。有限搜索的结论受输入范围约束。当前报告为研究草稿，独立语义复核进展见[研究状态](STATUS.md)。
+## Agent-assisted research
 
-## 共同维护 · Contribute
+One agent can formalize a clause while another searches for an exception that changes the result. Both start from the same commit and a specific claim. A maintainer can compare the input fingerprints, replay the proposed counterexample and check the proof without access to either conversation.
 
-- **开源贡献者**可改进形式化翻译、证明、搜索与复算工具。Developers can extend models, proofs and tooling.
-- **企业相关岗位**可依据公开文件核实版本、主体和执行条件。Company practitioners can clarify public terms and procedures.
-- **法律与行业从业者**可提出替代解释，复核结论成立的条件。Domain reviewers can challenge interpretations and test their consequences.
+[Reproduce a handoff](docs/agent-research.md) · [Research status](STATUS.md)
 
-[贡献指南](CONTRIBUTING.md) · [维护与交接](GOVERNANCE.md) · [私密安全报告](SECURITY.md)
+The reports are drafts awaiting independent review of the interpretations. A proof alone cannot establish how a platform actually behaves or whether it has violated the law.
 
-项目由 [Yichuan Wang (@Charlie-Wang-03)](https://github.com/Charlie-Wang-03) 发起并维护。Cite the software using [CITATION.cff](CITATION.cff). For a report, include its title, section and Git revision.
+## Contribute
 
-Original code and models use [Apache-2.0](LICENSE). Original reports use [CC BY 4.0](reports/LICENSE.md). [Third-party terms](THIRD_PARTY_NOTICES.md) remain with their rights holders.
+| Your perspective | A useful contribution |
+| --- | --- |
+| Developers and researchers | [Propose a model or proof](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=model.yml) with a witness and a contrasting case. |
+| Company practitioners | [Clarify an edition or procedure](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=update.yml) using a public source and clause number. |
+| Legal and domain professionals | [Challenge an interpretation](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=review.yml) and explain which conclusion changes. No Lean required. |
+
+Read the [contribution guide](CONTRIBUTING.md) before posting. Use synthetic examples, disclose agent assistance and keep sensitive information out of public threads. [Report security issues privately](SECURITY.md).
+
+---
+
+Founder & Lead Maintainer · [Yichuan Wang](https://github.com/Charlie-Wang-03) · [Governance](GOVERNANCE.md) · [Cite this work](CITATION.cff)
+
+[Code and models · Apache-2.0](LICENSE) · [Original reports · CC BY 4.0](reports/LICENSE.md) · [Third-party rights](THIRD_PARTY_NOTICES.md)

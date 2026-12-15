@@ -4,13 +4,13 @@
 
 ## 拿到一份可核对的输入
 
-在安装好 [依赖](../README.md#reproduce-the-public-check) 的仓库根目录执行以下只读操作。
+在仓库根目录用 Python 3.12 执行以下只读操作。完整验证另见[安装与复现](README.md#reproduce-the-public-check)。
 
 ```sh
 git rev-parse HEAD
 git status --short
-uv run --frozen python scripts/trace_reports.py --impact VP@3326
-uv run --frozen python scripts/trace_reports.py --impact account-cutoff/queue --json
+python scripts/trace_reports.py --impact VP@3326
+python scripts/trace_reports.py --impact account-cutoff/queue --json
 ```
 
 前一个查询从一处条文定位到受影响的章节。后一个把范围收窄到其中一项论点。在提交 `e6ce98b` 对应的研究材料上，第一次查询命中 5 节，第二次只保留 1 节，关联 3 条定理。其他版本以实际输出为准。两次查询的范围不同，摘要也不同。可改用自己的[条款符号、定理名或模块路径](../research/reports/README.md)。未命中时检查尚未登记的依赖，不要据此宣布没有影响。

@@ -12,19 +12,28 @@ from scripts import check_contribution as intake, publish_site as pub, research_
 class PublicationTests(unittest.TestCase):
     def test_directory_and_readme_agree(self):
         rows = pub.catalog()
-        summary = pub.overview(rows, pub.metrics())
-        pub.update_readme(summary, False)
-        for book in pub.journal.load().values():
-            if book["form"] != "index":
-                self.assertEqual(summary.count("](" + book["file"] + ")"), 1)
-        with self.assertRaisesRegex(ValueError, "README drift"):
-            pub.update_readme(summary + " drift", False)
-        for locale in pub.site.LOCALES:
-            reader = pages.Reader(locale, rows, pub.metrics(), {}, {})
+        books = pub.journal.load()
+        graph = pub.trace_reports.resolve(books)
+        counts = pub.metrics()
+        self.assertEqual(set(pub.READMES), set(pub.site.LOCALES))
+        self.assertEqual(set(pub.FEATURED), {b["form"] for b in books.values() if b["form"] != "index"})
+        for locale, filename in pub.READMES.items():
+            summary = pub.overview(books, graph, counts, locale)
+            path = pub.ROOT / filename
+            pub.update_readme(path, summary, False)
+            with self.assertRaisesRegex(ValueError, "README drift"):
+                pub.update_readme(path, summary + " drift", False)
+            for key, book in books.items():
+                link = pub.site.SITE_URL + pub.site.route(locale, book["path"])
+                featured = key in pub.FEATURED.values() or key == "account-cutoff"
+                self.assertEqual(summary.count("](" + link + ")"), int(featured))
+            excerpt = summary.split("```lean\n")[1].split("\n```")[0]
+            model = pub.ROOT / graph["proofs"]["CutoffReceipt.noDecision"]["module"]
+            self.assertIn(excerpt, model.read_text(encoding="utf-8"))
+            reader = pages.Reader(locale, rows, counts, {}, {})
             index = reader.directory()
             for row in rows:
                 self.assertEqual(index.count('href="' + pages.destination(row) + '"'), 1)
-                self.assertIn(row["file"], summary)
 
     def test_generated_sources_are_not_new_authorities(self):
         row = pub.catalog()[0]
