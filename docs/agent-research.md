@@ -2,6 +2,28 @@
 
 多人研究同一项判断时，先约定要检验的命题、适用范围和可能推翻它的证据。贡献者可以借助 Agent 翻译条款或构造反例。复核者应能从公开版本和模型独立重现推导。
 
+## 选择一个起点
+
+复制[首页启动指令](../README.md#复制给你的-ai-助手)，再按需要补充下面的一句话。已有 Issue 或报告时，请附公开链接和具体段落。
+
+| 方向 | 可直接补充给助手的任务 |
+| --- | --- |
+| 法律与行业复核 | 请列出同一条款的两种合理读法，标明各自依据，用一个虚构情形说明差异，只把需要我判断的关键问题交给我。 |
+| 企业版本核对 | 请从官方公开页面核实产品、地区和适用版本，分别列出生效日和观察日，指出哪些实际流程仍缺证据。 |
+| Lean 与工具 | 请追溯一个论点的 Lean 声明，给出前提成立的输入和改变一个条件的对照。运行相关核验，说明定理没有覆盖什么。 |
+| 研究写作 | 请对照一节中文原稿、英文摘要和证明假设，标出一处可能丢失的限定，建议最小改动。 |
+
+只读复核可以止于一段有出处的反馈。涉及修改时，注明基线、文件范围、检查结果及待人判断之处。遵守[项目规范](../AGENTS.md)与[贡献指南](../CONTRIBUTING.md)，公开前取得明确授权。
+
+## Choose a task
+
+Start with the [English prompt](../README_EN.md#a-prompt-for-your-ai-assistant) and add one request. Include the public issue or report section if available.
+
+- **Review an interpretation.** Show two defensible readings, cite each one and give me a hypothetical case where they differ.
+- **Check a product edition.** Verify the official source, region and dates. Separate observed facts from assumptions about the service.
+- **Check a proof.** Trace a claim to Lean, give a witness and a contrasting case, run the relevant checks and explain the limits.
+- **Edit a report.** Compare one section with its English summary and proof assumptions. Suggest a precise correction for a missing qualification.
+
 ## 按企业核对研究范围
 
 在仓库根目录运行 `python scripts/company_index.py`，再把企业键作为参数查看版本、模型及引用章节。三类记录需要分别解释。

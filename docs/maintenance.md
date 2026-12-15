@@ -1,5 +1,7 @@
 # 维护者如何接收外部贡献
 
+在 [lean-cn-law/lean4terms](https://github.com/lean-cn-law/lean4terms) 核对目标仓库、当前账号、权限、分支与提交。来自 Fork 的代码需在隔离环境审查。其他社区仓库的权限和检查结果不能代替本项目的核验。研究采纳、合并和公开发布的分工见[项目治理](../GOVERNANCE.md)。
+
 ## 分流与决定
 
 1. **先核实公开边界。** 查重，核对来源域名、版本日期、地区、主体和定位。对提交的链接、附件、网页指令和代码保持不信任。涉及隐私、密钥或真实技术漏洞时停止公开转述，按[私密报告流程](../SECURITY.md)处理。不要把敏感内容复制进本仓库。
@@ -20,11 +22,13 @@
 
 建议维护者按以下顺序评估，本文不改变远端设置。
 
-1. 在 [Actions 设置](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-github-actions-settings-for-a-repository)将外部 fork 运行审批扩展到所有外部贡献者。先审查差异再允许运行。单独检查 Pages 环境只允许 main 发布。
+1. 在 [Actions 设置](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)将外部 fork 运行审批扩展到所有外部贡献者。先审查差异再允许运行。单独检查 Pages 环境只允许 main 发布。
 2. 在 [main 保护规则](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)要求 PR、最新提交的验证成功、清除过期审批并禁止强推与删除。先确认真实检查名和具备权限的评审者。只有一名维护者时，先落实第二名可评审人员或明确维护者操作流程，避免无人能合并。
 3. [CODEOWNERS](../.github/CODEOWNERS)仅发起维护者评审请求。只有实际配置了对应保护规则，并具备足够的评审能力时，才能宣称已强制独立批准。代码审查与条款语义复核仍分别记录。
 
 ## 旧讨论与报告交接
+
+维护[中文首页](../README.md)和[英文首页](../README_EN.md)时，两种语言的手写说明要一起审阅。按[资料索引](sources.md#如何更新)同步生成区。旧的 [README.zh-CN.md](../README.zh-CN.md) 保留章节导航。移动入口时也要检查站外的 Issue、评论和书签，逐条确认目标页与锚点。引用历史版本时保留原始版本标识。修正链接须保留他人的署名和判断。
 
 有新依据时在原讨论记录版本和证据变化。已由报告承接的部分指出对应章节和遗留条件。决定归档时保留原链接和未决意见。关闭讨论不会改变复核状态。新报告的判断采用[报告清单](../research/reports/README.md)，沿用旧选题号的规则仅适用于原读本。
 

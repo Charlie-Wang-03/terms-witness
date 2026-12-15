@@ -1,3 +1,9 @@
+## 从哪里开始审阅 / Start here
+
+请用一句话写出要核对的问题，链接到原讨论、Issue 或已有任务卡，并指明最值得先看的条款、定理、段落或测试。有关联 PR 时说明审阅顺序。
+
+State the review question, link the original discussion, issue or existing task card, and point to the first clause, theorem, paragraph or test to inspect. Note dependencies between PRs.
+
 ## 改了什么 / What changed?
 
 注明基线提交、报告章节或受影响的模块，说明结论如何变化。

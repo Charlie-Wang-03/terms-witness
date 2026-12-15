@@ -38,7 +38,7 @@ def catalog():
 
 # Editorial choices only. All titles, routes, counts and proof text come from the research.
 FEATURED = {"overview": "bytedance", "focus": "baidu-netdisk", "topic": "notice-opportunity"}
-READMES = {"en": "README.md", "zh-CN": "README.zh-CN.md"}
+READMES = {"zh-CN": "README.md", "en": "README_EN.md"}
 
 
 def overview(books, graph, counts, locale):
@@ -67,17 +67,25 @@ def overview(books, graph, counts, locale):
              f"[{pick('Model and proof', '模型与证明')}]({module}) · "
              f"[{pick('Clause references', '条款依据')}](research/articles/account-cutoff/evidence.json)",
              "", "</details>", "",
-             f"[{pick('Read the study summary', '阅读火山引擎专项报告')}]({report}) →",
-             "", "## " + pick("Selected research", "研究概览与代表作"), ""]
+             f"[{pick('Read the study summary', '阅读火山引擎专项报告')}]({report}) →", ""]
+    if chinese:
+        # Preserve the former English homepage's section link.
+        lines.extend(['<a name="selected-research"></a>', ""])
+    lines.extend(["## " + pick("Selected research", "研究概览与代表作"), ""])
     reports = sum(b["form"] != "index" for b in books.values())
-    labels = pick(("Texts", "Models", "Proofs", "Reports"),
-                  ("版本", "模型", "定理", "报告"))
-    lines.extend(["| " + " | ".join(labels) + " |", "| :---: | :---: | :---: | :---: |",
-                  f"| **{counts['catalog']}** | **{counts['objects']}** | **{len(graph['proofs'])}** | **{reports}** |",
-                  "", pick("The first two columns count document versions and standalone agreement models. "
-                           "Each theorem cited by reports counts once. "
-                           "Models may cover only part of an agreement.",
-                           "版本和独立协议模型按全库统计，定理按报告引用去重。即使已有独立模型，也可能只有部分条款进入证明。"), ""])
+    rows = [
+        (pick("Catalog editions", "主目录协议版本"), counts["catalog"], "research/studies/catalog.json"),
+        (pick("Standalone models", "独立协议模型"), counts["objects"], "research/inventory/agreements.json"),
+        (pick("Rules in cross-agreement studies", "组合研究登记规则"), len(studies.RULES), "research/studies/README.md"),
+        (pick("Theorems cited by reports", "报告引用定理"), len(graph["proofs"]), "research/reports/README.md"),
+        (pick("Current reports", "现行研究报告"), reports, url("discoveries.html")),
+        (pick("Report claims", "报告论点"), len(graph["findings"]), "research/reports/"),
+    ]
+    lines.extend([pick("| Research record | Count |", "| 研究记录 | 数量 |"), "| --- | ---: |"])
+    lines.extend(f"| [{label}]({target}) | **{count}** |" for label, count, target in rows)
+    lines.extend(["", pick("A model may cover only part of an agreement. We count each cited theorem once "
+                           "and exclude indexes from the report count.",
+                           "收录版本不代表已建模全文。多篇报告引用同一定理只计一次，证据索引不计入报告数。"), ""])
     for form, key in FEATURED.items():
         require(key in books and books[key]["form"] == form, "Check README selection for " + form)
         book = books[key]

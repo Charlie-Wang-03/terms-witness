@@ -2,6 +2,17 @@
 
 本文件约束本仓库内所有 Agent 工作。用户在当前会话中的明确指令优先。研究状态见 `STATUS.md`，实际执行结果以对应提交的核验记录为准。
 
+## 从社区任务开始
+
+Lean4Terms 是 LEAN-CHINA-LAW 社区的企业协议研究项目。仓库地址见 [lean-cn-law/lean4terms](https://github.com/lean-cn-law/lean4terms)。使用 Fork 时区分自己的远端与上游。其他社区仓库的任务、权限和发布流程各自独立。
+
+1. **查重。** 按下文检查基线。对照[现有报告](research/reports/README.md)、[研究状态](STATUS.md)、[讨论](https://github.com/lean-cn-law/lean4terms/discussions)、[问题](https://github.com/lean-cn-law/lean4terms/issues)和[进行中的 PR](https://github.com/lean-cn-law/lean4terms/pulls)。无法读取的部分明示未查。已有专题沿用原帖，避免为单条规则另开认领帖。
+2. **限定问题。** 选定产品、地区、版本和一句可被反驳的主张。用 `python scripts/company_index.py` 盘点资料，已有报告用 `python scripts/trace_reports.py --impact <论点标识>` 查依赖。与他人并行时先约定负责文件和共享登记表的整合人。
+3. **交付一项可复核的成果。** 按[协作指南](docs/agent-research.md)选择版本核对、例外、模型、证明或写作任务。写明支持与反对依据、受影响的结论、实际检查和未知项。仅做资料复核时可以交付附定位的回复草稿，无须为此编写代码。
+4. **交给人审。** 外部贡献者从 Fork 的工作分支准备一份聚焦的草稿 PR。Agent 先交付本地结果，只在用户已明确授权的范围内公开操作。独立复核人判断条款含义，维护者决定采纳、合并和发布。不得代签人审、冒用企业身份或把私有材料交给外部服务。
+
+For an English starting point, see the [project overview](README_EN.md), [contribution guide](CONTRIBUTING.md) and [task examples](docs/agent-research.md#choose-a-task). Check for overlapping work, keep the evidence public and reproducible, and get explicit authorization before posting.
+
 ## 研究优先
 
 Lean4Terms 系统研究企业用户协议、软件许可、隐私政策及关联规则。优先阅读原文、形式化具体规则、寻找并排除反例、验证改写方案、撰写公众能读懂的研究。重点关注规则冲突、解释歧义、权利不对称和执行空白。排除误报也是成果，不设漏洞数量目标。

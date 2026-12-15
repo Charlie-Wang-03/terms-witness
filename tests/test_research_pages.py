@@ -16,10 +16,28 @@ class PublicationTests(unittest.TestCase):
         graph = pub.trace_reports.resolve(books)
         counts = pub.metrics()
         self.assertEqual(set(pub.READMES), set(pub.site.LOCALES))
+        self.assertEqual(pub.READMES["zh-CN"], "README.md")
+        self.assertEqual(pub.READMES["en"], "README_EN.md")
+        legacy = (pub.ROOT / "README.zh-CN.md").read_text(encoding="utf-8")
+        self.assertIn("](README.md)", legacy)
+        self.assertNotIn(pub.START, legacy)
         self.assertEqual(set(pub.FEATURED), {b["form"] for b in books.values() if b["form"] != "index"})
         for locale, filename in pub.READMES.items():
             summary = pub.overview(books, graph, counts, locale)
             path = pub.ROOT / filename
+            other = "en" if locale == "zh-CN" else "zh-CN"
+            self.assertIn("](" + pub.READMES[other] + ")", path.read_text(encoding="utf-8"))
+            metrics = {
+                "research/studies/catalog.json": len(pub.studies.CATALOG),
+                "research/inventory/agreements.json": counts["objects"],
+                "research/studies/README.md": len(pub.studies.DATA["rules"]),
+                "research/reports/README.md": len(graph["proofs"]),
+                pub.site.SITE_URL + pub.site.route(locale, "discoveries.html"):
+                    sum(b["form"] != "index" for b in books.values()),
+                "research/reports/": len(graph["findings"]),
+            }
+            for target, value in metrics.items():
+                self.assertIn(f"]({target}) | **{value}** |", summary)
             pub.update_readme(path, summary, False)
             with self.assertRaisesRegex(ValueError, "README drift"):
                 pub.update_readme(path, summary + " drift", False)

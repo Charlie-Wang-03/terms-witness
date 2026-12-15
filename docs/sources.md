@@ -20,6 +20,8 @@
 
 ## 如何更新
 
+中文首页为 [README.md](../README.md)，英文首页为 [README_EN.md](../README_EN.md)。两份首页共用生成器，旧中文文件只保留书签导航。首页的版本数来自主目录，模型数来自独立协议登记，规则数按组合研究的规则标识统计。引用定理与论点按报告依赖去重，现行报告数排除证据索引。
+
 1. 在已审查的研究稿中写明原文定位、解释、推导、反例和限制。补充必要的手写语义、可满足见证及证明审计。两轮盲测封存的 src/lean4terms、Lean4Terms 及工具链以历史提交和原锁文件为准。新协议按[独立协议指南](formalization.md)在主目录登记。若扩展已有引擎文件，须按[修订研究的核验说明](../research/repair/README.md)单列变化，复核原有结果，保留原锁文件。
 2. 新报告在 research/reports 登记章节、证据与定理，按 web/journal.json 归类。只有方法实验在 web/research.json 登记唯一 id、产品、原稿、核验材料和双语摘要。研究稿中引入新语义时同步复查摘要及译文。运行 `uv run --frozen python scripts/publish_site.py --sync-docs` 同时更新两份 README 的标记区，检查证明摘录、统计和链接。选文调整只改 [FEATURED](../scripts/publish_site.py)，每种报告选一篇。示例定理直接取自登记模块，修改原证明时需同步审阅两种语言的解释。无需把统计量复制进其他文档。
 3. 用 `uv run --frozen python scripts/publish_site.py` 在本地构建，追加 `--check` 会重新核验并逐文件比对。阅读 `public/zh-CN/index.html` 和 `public/index.html`。出现意外文件时先检查来源，避免把旧材料一并发布。

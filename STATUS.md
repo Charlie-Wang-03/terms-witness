@@ -2,11 +2,13 @@
 
 2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [对应提交的核验与部署](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)
 
-[English](README.md) · [中文项目首页](README.zh-CN.md) · [完整复现指南](docs/README.md)
+[中文项目首页](README.md) · [English](README_EN.md) · [完整复现指南](docs/README.md) · [参与共建](CONTRIBUTING.md)
 
 ## 本期报告
 
-[报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。现行稿已通过编辑验收，按研究稿发布，仍待独立语义复核。报告数量、版本数、独立模型和引用定理的统计见[研究概览](README.zh-CN.md#研究概览与代表作)。早期读本、协议索引和冻结试验单独保留。
+[报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。现行稿已通过编辑验收，按研究稿发布，仍待独立语义复核。[研究概览](README.md#研究概览与代表作)从登记资料和报告依赖生成版本、独立模型、规则、引用定理、报告和论点的统计。早期读本、协议索引和冻结试验单独保留。
+
+复核现行报告请注明章节与版本。查找[早期公开复核问题](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue%20label%3A%22help%20wanted%22)时请沿用原问题编号，并核实后续研究是否改变了原来的前提。开放的 Issue 仅表示仍可讨论。
 
 ## 研究范围
 

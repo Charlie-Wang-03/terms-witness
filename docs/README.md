@@ -1,6 +1,14 @@
 # 仓库导航 · Repository guide
 
-[研究方法](research-method.md)讲从原文到报告的推理过程。[资料索引](sources.md)定位每项事实的维护位置。[协作指南](agent-research.md)说明贡献者如何分工、追踪证据和复算结果。
+[中文首页](../README.md) · [English](../README_EN.md) · [社区主项目](https://github.com/lean-cn-law/lean-cn-law) · [研究进展](../STATUS.md)
+
+| 我想做什么 | 从哪里开始 |
+| --- | --- |
+| 读懂报告中的一个判断 | [报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) → [研究方法](research-method.md) → [章节与证据](../research/reports/README.md) |
+| 提供版本或解释上的纠错 | [首次贡献](../CONTRIBUTING.md) → [查找原帖](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue) |
+| 用 Agent 协助核对 | [启动指令](../README.md#复制给你的-ai-助手) → [任务示例与影响查询](agent-research.md) |
+| 定位源数据并修改证明 | [资料索引](sources.md) → [建模指南](formalization.md) → [专项验证](#reproduce-a-result) |
+| 审阅一次贡献 | [治理与署名](../GOVERNANCE.md) → [维护者指南](maintenance.md) |
 
 ## 开始研究 · Start a study
 
@@ -23,7 +31,7 @@ Start with `python scripts/company_index.py` to distinguish catalog editions, in
 
 从仓库根目录运行。需要 Python 3.12、[uv](https://docs.astral.sh/uv/) 和 [Lean 4](https://lean-lang.org/)，具体版本见 [lean-toolchain](../lean-toolchain)。请保留包含 `90caaf1` 的 Git 历史，以便[修订试验](../research/repair/README.md)核对冻结的引擎。
 
-Use a full Git checkout, Python 3.12, uv and the pinned Lean toolchain. Keep commit `90caaf1` in the checkout history for the [repair replay](../research/repair/README.md). The trace query in the [English](../README.md) and [Chinese](../README.zh-CN.md) introductions works with Python alone. To rebuild the proofs and both site editions in a clean checkout, run the following commands.
+Use a full Git checkout, Python 3.12, uv and the pinned Lean toolchain. Keep commit `90caaf1` in the checkout history for the [repair replay](../research/repair/README.md). The trace query in the [English](../README_EN.md) and [Chinese](../README.md) introductions works with Python alone. To rebuild the proofs and both site editions in a clean checkout, run the following commands.
 
 ```sh
 uv sync --frozen
