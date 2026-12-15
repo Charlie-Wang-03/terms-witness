@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from lean4terms import reading, studies
 from lean4terms.site import ROOT, REPO_URL, LOCALES, link, route, h, page, safe_url
 from lean4terms.studies import require
-from scripts import trace_reports
+from scripts import company_index, trace_reports
 
 
 def settings():
@@ -127,9 +127,10 @@ NAV = [("index", "首页", "Home"),
 
 
 class Edition:
-    def __init__(self, books, lang, graph=None):
+    def __init__(self, books, lang, graph=None, companies=None):
         self.settings = settings()
         self.graph = graph if graph is not None else trace_reports.resolve(books)
+        self.companies = companies if companies is not None else company_index.build(self.graph)
         self.books = books
         self.lang = lang
         self.zh = lang == "zh-CN"
@@ -255,6 +256,93 @@ class Edition:
         return (f'<div class="issue-intro"><h1>{title}</h1><p>{lead}</p>{search}</div>'
                 f'<div class="catalogue">{"".join(parts)}</div>')
 
+    def company_name(self, key):
+        return self.t(*self.settings["groups"].get(key, [key, key]))
+
+    def evidence_directory(self):
+        s = self.t
+        links = []
+        for company, rows in self.companies.items():
+            label = h(self.company_name(company))
+            count = len(rows)
+            unit = s("个版本", "edition" if count == 1 else "editions")
+            links.append(f'<a href="evidence/{company}.html">{label}<small>{count} {unit}</small></a>')
+        return (f'<section id="evidence" class="edition-list"><h2>{s("协议与证明索引","Agreements and proofs")}</h2>'
+                f'<p>{s("从企业查找文档版本、独立模型和报告依据。仅有原文定位的版本也会列出。","Browse editions, independent models and report evidence. Some editions have only been indexed.")}</p>'
+                f'<div>{"".join(links)}</div></section>')
+
+    def edition_row(self, row):
+        s, v = self.t, row["source"]
+        document = row["document"]
+        label = self.settings["documents"].get(document, document) if self.zh else re.sub(
+            r"(?<=[a-z])(?=[A-Z])", " ", document)
+        for field, term in (("effective_on", s("生效","effective")), ("last_updated_on", s("更新","updated")),
+                            ("observed_at", s("观察","observed"))):
+            if v.get(field):
+                date = term + " " + v[field][:10]
+                break
+        model = row["model"]
+        state = s("独立模型","Independent model") if model else s("未登记独立模型","No independent model")
+
+        def code(path, text):
+            return f'<a href="{safe_url(REPO_URL + "/blob/main/" + path)}">{h(text)}</a>'
+
+        links = [f'<a href="{safe_url(v["official_url"])}">{s("官方页面","Official page")}</a>',
+                 code("corpus/"+row["path"]+"/outline.json", s("逐段定位","Text outline"))]
+        if model:
+            links.append(code(model, s("协议模型","Model")))
+        details = []
+        modules = {module.replace(".", "/")+".lean": list(names)
+                   for module, names in sorted(row["modules"].items())}
+        for name, path in row["linked"].items():
+            short = name.split(".")[-1]
+            if short not in modules.setdefault(path, []):
+                modules[path].append(short)
+        for path, names in modules.items():
+            details.append(code(path, path.split("/")[-1]) + f' · <code>{h(", ".join(names))}</code>')
+        related = [code(path, path.split("/")[-1]) for path in row["related"] if path not in modules]
+        if related:
+            label_studies = s("选段与早期研究", "Excerpt models and earlier studies")
+            details.append(label_studies + " · " + " · ".join(related))
+        for point in row["sections"].values():
+            url = link(route(self.lang, "evidence/"+row["company"]+".html"), point["url"])
+            details.append(f'<a lang="zh-CN" href="{url}">{h(point["section"])}</a>')
+        extra = "".join(f"<li>{item}</li>" for item in details)
+        return (f'<details><summary><strong>{h(label)}</strong><span>{h(row["region"])} · {h(date)} · {state}</span></summary>'
+                f'<p><code>{h(v["id"])}</code></p><p>{"　".join(links)}</p>'
+                + (f'<ul>{extra}</ul>' if extra else "") + '</details>')
+
+    def company_evidence(self, company):
+        s = self.t
+        title = self.company_name(company) + s(" · 协议与证明", " · Agreements and proofs")
+        rows = self.companies[company]
+        products = {}
+        for row in rows:
+            products.setdefault(row["product"], []).append(self.edition_row(row))
+        count = sum(bool(row["model"]) for row in rows)
+        coverage = (s(f"其中 {count} 个已有独立协议模型。", f"Independent models: {count}.") if count
+                    else s("尚未建立独立协议模型。", "No independent agreement models yet."))
+        lead = s(f"收录 {len(rows)} 个文档版本。", f"Document editions: {len(rows)}. ") + coverage
+        note = s("展开可查条文位置、相关证明与报告章节。模型只支持其覆盖范围内的判断。官方页面可能已换版。",
+                 "Expand an edition for source locations, proofs and report sections. Models can be partial. Official pages may have changed.")
+        body = [f'<div class="issue-intro"><a href="../companies.html#evidence">← {s("企业索引","Company index")}</a>'
+                f'<h1>{h(self.company_name(company))} <span class="register-title">{s("协议与证明", "Agreements and proofs")}</span></h1>'
+                f'<p>{lead}</p><p>{note}</p></div>']
+
+        def product_name(product):
+            return h(self.settings["products"].get(product, product) if self.zh else product)
+
+        if len(products) > 1:
+            jumps = "".join(f'<a href="#product-{k}">{product_name(k)}</a>' for k in products)
+            body.append(f'<nav class="product-jumps" aria-label="{s("产品","Products")}">{jumps}</nav>')
+        for book in self.books.values():
+            if book["form"] == "index" and book["group"] == company:
+                body.append(f'<p><a href="../{book["path"]}">{h(s(book["name"],book["title"]))} →</a></p>')
+        for product, items in products.items():
+            body.append(f'<section id="product-{product}" class="edition-product"><h2>{product_name(product)}</h2>{"".join(items)}</section>')
+        return page(title, "".join(body), self.lang, route(self.lang, "evidence/"+company+".html"),
+                    description=lead)
+
     def evidence(self, r):
         if r["form"] == "index":
             return ""
@@ -282,10 +370,10 @@ class Edition:
         kind = name.split("/")[0].split(".")[0]
         if kind == "studies":
             key = name.split("/")[-1][:-5]
-            kind = {"topic":"reports","index":"method"}.get(self.books[key]["form"],"companies")
+            kind = {"topic":"reports","index":"companies"}.get(self.books[key]["form"],"companies")
         if kind in {"research","reproduce","rules","sources","guide"}:
             kind = "method"
-        if kind == "versions":
+        if kind in {"versions", "evidence"}:
             kind = "companies"
         nav = ""
         for target, cn, en in NAV:
@@ -312,12 +400,11 @@ class Edition:
             page_title = {"companies":s("企业研究","Companies"), "reports":s("专题研究","Comparative studies"),
                           "discoveries":s("报告检索","Search reports")}[kind]
             head = re.sub(r'<title>.*?</title>',f'<title>{page_title} · Lean4Terms</title>',head)
-            body = self.directory(kind)+archive
+            body = self.directory(kind) + (self.evidence_directory() if kind == "companies" else "") + archive
         elif name == "method.html":
-            idx = self.settings["index"]
             groups = [
                 (s("原文与条款", "Sources"), [
-                    (f'studies/{idx["id"]}.html', s("协议建模索引", "Agreement models")),
+                    ("companies.html#evidence", s("协议与证明索引", "Agreements and proofs")),
                     ("sources.html", s("来源与短引", "Source excerpts")),
                     ("china-platforms.html", s("中国大陆平台研究", "Mainland China studies"))]),
                 (s("证明与复算", "Verification"), [
@@ -359,8 +446,13 @@ def moved(lang, old, target):
 def render(pages):
     books = load()
     graph = trace_reports.resolve(books)
+    companies = company_index.build(graph)
     for lang in LOCALES:
-        ed = Edition(books,lang,graph)
+        ed = Edition(books,lang,graph,companies)
+        for company in companies:
+            dest = route(lang, "evidence/" + company + ".html")
+            require(dest not in pages, dest)
+            pages[dest] = ed.company_evidence(company)
         pages[route(lang, "guide.html")] = moved(lang, "guide.html", "method.html")
         pages[route(lang, "research.html")] = moved(lang, "research.html", "method.html#experiments")
         dest = route(lang,"discoveries.html")

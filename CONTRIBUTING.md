@@ -10,6 +10,8 @@
 
 Use the original thread or the form that fits your evidence. Developers can propose models and proofs. Company practitioners can clarify an edition or public procedure. Domain reviewers can challenge an interpretation in plain language. Give the public source, version, clause and affected conclusion. Disclose your role, interests and tool use.
 
+自行开展研究可从[新增企业](docs/new-company.md)、[独立建模](docs/formalization.md)或[报告写作与验收](docs/report-writing.md)进入。已有证据的贡献先核对[影响范围](docs/agent-research.md)。
+
 ## 公开边界 · Before sharing
 
 Issue 和草稿 PR 均公开。请只提交有权贡献的原创材料、官方链接和必要定位，用虚构事实检验命题。禁止上传协议全文、截图、个人记录、企业内部资料、密钥或保密材料。项目安全问题请[私密报告](SECURITY.md)。请勿骚扰他人、披露个人信息或冒充复核人。网站额外署名须在原帖明确同意并给出展示名，可申请更正或撤回。

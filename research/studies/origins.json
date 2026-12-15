@@ -1,0 +1,158 @@
+{
+  "Alibaba/Taobao/CN": [
+    {
+      "host": "terms.alicdn.com"
+    }
+  ],
+  "Apple/MediaServices/US": [
+    {
+      "host": "www.apple.com"
+    }
+  ],
+  "ByteDance/Coze/CN": [
+    {
+      "host": "www.coze.cn"
+    },
+    {
+      "host": "docs.coze.cn"
+    }
+  ],
+  "ByteDance/Doubao/CN": [
+    {
+      "host": "www.doubao.com"
+    },
+    {
+      "host": "lf9-cdn-tos.draftstatic.com"
+    }
+  ],
+  "ByteDance/Douyin/CN": [
+    {
+      "entry": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448",
+      "target": "https://www.douyin.com/draft/douyin_agreement/douyin_agreement_user.html?id=6773906068725565448&ug_source=yd_dy_hjrjy"
+    },
+    {
+      "host": "www.douyin.com"
+    }
+  ],
+  "ByteDance/Feishu/CN": [
+    {
+      "host": "www.feishu.cn",
+      "normalizer": "feishu_embedded_text_v1"
+    }
+  ],
+  "ByteDance/Hongguo/CN": [
+    {
+      "entry": "https://web.qznovel.com/wap-hongguo/dr-agreement-v2-ad.html",
+      "normalizer": "hongguo_document_v1",
+      "target": "https://reading.snssdk.com/sdk/generic-copywriting/invoke/getRecordDetail?id=6763e6f5db2a990038bf4519&version="
+    }
+  ],
+  "ByteDance/Jianying/CN": [
+    {
+      "entry": "https://lv.ulikecam.com/clause/agreement/pro",
+      "target": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/a48be925-676a-49ce-9789-eaadba6bf363.html"
+    },
+    {
+      "entry": "https://lv.ulikecam.com/clause/policy/pro",
+      "target": "https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/jianying_privacy_policy.html"
+    },
+    {
+      "host": "sf1-cdn-tos.douyinstatic.com"
+    },
+    {
+      "host": "lf9-cdn-tos.draftstatic.com"
+    }
+  ],
+  "ByteDance/PICO/CN": [
+    {
+      "host": "lf3-cdn-tos.draftstatic.com"
+    },
+    {
+      "host": "lf26-cdn-tos.draftstatic.com"
+    }
+  ],
+  "ByteDance/Toutiao/CN": [
+    {
+      "host": "www.toutiao.com"
+    },
+    {
+      "host": "lf9-cdn-tos.draftstatic.com"
+    }
+  ],
+  "ByteDance/Trae/CN": [
+    {
+      "host": "docs.trae.cn"
+    }
+  ],
+  "ByteDance/TraeLite/CN": [
+    {
+      "host": "docs.coze.cn"
+    },
+    {
+      "entry": "https://docs-lite.trae.cn/guides/personal_payment_agreement",
+      "target": "https://docs-lite.trae.cn/guides_personal_payment_agreement"
+    }
+  ],
+  "ByteDance/Volcengine/CN": [
+    {
+      "host": "docs.volcengine.com"
+    }
+  ],
+  "ByteDance/Xigua/CN": [
+    {
+      "host": "www.ixigua.com",
+      "normalizer": "rendered_htmlparser_text_nfc_v1"
+    },
+    {
+      "host": "h5.ixigua.com",
+      "normalizer": "rendered_htmlparser_text_nfc_v1"
+    },
+    {
+      "host": "studio.ixigua.com",
+      "normalizer": "rendered_htmlparser_text_nfc_v1"
+    }
+  ],
+  "EpicGames/Account/US": [
+    {
+      "host": "legal.epicgames.com"
+    }
+  ],
+  "EpicGames/Store/US": [
+    {
+      "host": "legal.epicgames.com"
+    }
+  ],
+  "Microsoft/Account/US": [
+    {
+      "host": "support.microsoft.com"
+    },
+    {
+      "host": "www.microsoft.com"
+    }
+  ],
+  "Sony/PlayStation/US": [
+    {
+      "host": "www.playstation.com"
+    }
+  ],
+  "Tencent/WeChat/CN": [
+    {
+      "host": "weixin.qq.com"
+    }
+  ],
+  "USDS/CapCut/US": [
+    {
+      "host": "www.capcut.com"
+    }
+  ],
+  "USDS/TikTok/US": [
+    {
+      "host": "t.tiktok.com"
+    }
+  ],
+  "Valve/Steam/US": [
+    {
+      "host": "store.steampowered.com"
+    }
+  ]
+}

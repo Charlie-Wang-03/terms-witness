@@ -27,9 +27,11 @@ def catalog(settings):
         require(item["form"] in ("overview", "focus", "topic") and item["findings"], path.name)
         require("id" not in item, "Use filename as report id")
         items[path.stem] = dict(id=path.stem, **item)
-    index = settings["index"]
-    require(items and index["form"] == "index" and index["id"] not in items, "Evidence index")
-    items[index["id"]] = index.copy()
+    companies = {path.split("/")[0] for path in studies.CATALOG}
+    for index in settings["indexes"]:
+        require(index["form"] == "index" and index["id"] not in items and
+                index["group"] in companies and "findings" not in index, "Evidence index")
+        items[index["id"]] = index.copy()
     for key, r in items.items():
         require(re.fullmatch(KEY, key) and re.fullmatch(
             r"research/(inventory/[\w-]+|articles/[\w-]+/report)\.md", r["file"]), key)

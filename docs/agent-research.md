@@ -2,6 +2,23 @@
 
 研究交接从一条可以被推翻的命题开始。交给下一位研究者的是命题、输入和检验方法。即使拿不到上一轮对话，对方也能从同一个提交开始，找到影响这条命题的条款和证明。
 
+## 新会话从这里开始
+
+从 Git 根目录读取 [AGENTS.md](../AGENTS.md)、[研究状态](../STATUS.md)和[资料索引](sources.md)。先看本次授权与当前工作树，不能把上次对话中的推送许可带到下一次任务。以下盘点不必安装项目依赖。
+
+```sh
+git rev-parse --show-toplevel
+git status --short --branch
+git rev-parse HEAD
+python scripts/company_index.py
+```
+
+- 把输出中的企业键附在最后一条命令后。沿版本路径查看原文位置和模型。若只有封存样本，按[新企业流程](new-company.md)独立核实来源，保留旧输入。查不到产品时先查同一服务的其他名称。
+- 若已有报告，把论点标识交给下节的影响查询。若只有部分建模，检查尚无证明的关键条款。优先选择能改变判断的最小检验。新内容分别使用[独立建模](formalization.md)或[写作验收](report-writing.md)流程。
+- 缺少留存件时仍可追踪公开输入、构建证明和查找反例。明确标出哪项原文或实施事实尚未核对。接续前只读取获准使用的本地记录，公开复验无需个人技能、对话或私人日志。
+
+**目录改名后。** 在新目录重新打开项目，用上面的命令确认根目录、分支和原提交。移动完整目录时保留隐藏的 Git 数据及获准留存的资料。虚拟环境可能仍记录旧的绝对路径，先把原有 `.venv` 移到仓库外暂存，再运行 `uv sync --frozen`、`uv run --frozen lean4terms doctor` 与 `lake build`。不同操作系统分别建立环境。若构建缓存仍指向旧路径，可将 `.lake` 同样移出后重新构建。按[复现指南](README.md#reproduce-the-public-check)选择本地或纯公开验收。不要把旧备份提交到仓库。
+
 ## 拿到一份可核对的输入
 
 在仓库根目录用 Python 3.12 执行以下只读操作。完整验证另见[安装与复现](README.md#reproduce-the-public-check)。
@@ -43,6 +60,7 @@ python scripts/trace_reports.py --impact account-cutoff/queue --json
 可行见证、反例与对照 / Feasible witness, counterexample and control
 Agent 建议、人工核查和待证事项 / Agent proposal, human checks and unknowns
 实际运行的验证与结果 / Commands run and results
+下一项可推翻判断的检验、所需输入与授权边界 / Next test, inputs and authorization
 ```
 
 运行 [专项核验或公开总验收](README.md)。如需修改报告，把判断写到[唯一归属章节](research-method.md)，同步检查直接依赖及引用它的比较讨论。

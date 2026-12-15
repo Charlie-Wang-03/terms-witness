@@ -33,6 +33,8 @@
 
 每项判断只在一个章节完整展开。正文要让读者看出哪一步靠阅读就能确认，哪一步需要穷举、构造相反见证或证明对所有输入都成立。先交代条款对当事人的影响和依据，再给出推导、反证、修订和剩余不确定性。将模型符号与复算入口留在[证据映射](../research/reports/README.md)。技术结果、独立语义复核、法律评价与公开批准分别标明。
 
+审阅正文时使用[写作与验收指南](report-writing.md)，核查问题归属、反例、利益影响与修订效果。模型登记见[独立协议指南](formalization.md)。
+
 ## For reviewers
 
 Trace a claim to the cited edition and ask which assumptions would reverse it. Test the strongest competing reading on the same facts. Check the proposed revision on the original counterexample and on cases whose protections should remain intact. State what the proof covers and what still depends on interpretation or practice. See [contributing](../CONTRIBUTING.md) for review and attribution.

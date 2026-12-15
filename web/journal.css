@@ -135,3 +135,18 @@ main h1,main h2,main h3{text-wrap:balance;line-height:1.36}
  .opening-actions{gap:1rem}
 
 }
+
+/* Edition registers share the reading column and work without JavaScript. */
+.edition-list,.edition-product{border-top:1px solid var(--line);margin:2.5rem 0;padding-top:1rem}
+.edition-list>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:0 2rem}
+.edition-list a{padding:.85rem 0;display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line)}
+.edition-list small,.edition-product summary span{color:var(--muted);font-size:.88rem;font-weight:400}
+.edition-product details{border-bottom:1px solid var(--line);line-height:1.8;padding:.8rem 0}
+.edition-product summary{cursor:pointer;color:var(--accent)}
+.edition-product summary span{margin-inline-start:1.5rem;display:inline-block}
+.edition-product li{margin:.45rem 0}
+.edition-product code{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px){.edition-product summary span{display:block;margin-inline-start:1.15rem}}
+.register-title{display:block;color:var(--muted);font-size:.54em;line-height:1.7}
+.product-jumps{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;margin:1.2rem 0}
+.edition-product,.edition-list{scroll-margin-top:5rem}

@@ -8,6 +8,14 @@ Lean4Terms 系统研究企业用户协议、软件许可、隐私政策及关联
 
 后续工作按当前授权的研究问题推进。仅当研究扩展、证据可靠性或内容交付有具体需要时才改工程、增加测试或依赖。避免无关维护和重复登记。研究成果分别归入企业综合报告、企业专项报告或跨企业专题报告。每个论点有一处正文，交代依据、推导、反例、限制和修订效果。通用页面介绍研究与协作，具体案例留在报告中。
 
+## 新会话接续
+
+从当前仓库根目录工作，不依赖固定文件夹名、旧会话、个人技能或完整留存件。先执行下节的环境和权限检查，再按[接续步骤](docs/agent-research.md#新会话从这里开始)运行 `python scripts/company_index.py`。核对用户所指的企业、产品与版本，分清主目录和封存试验，确认可写范围、尚未证明的判断和下一项有区分力的检验。未命中报告时继续查来源与模型。
+
+- 新企业从[企业研究指南](docs/new-company.md)进入。新增来源按企业、产品、地区登记，自建独立协议按[建模指南](docs/formalization.md)处理，不直接套用早期登记库。
+- 涉及写稿或验收，按[研究写作与验收](docs/report-writing.md)定位唯一正文。若当前机器安装了本项目的研究编辑技能，结合本地授权可读的最新编辑要求。不得复制内部记录到公开文件。
+- 结束时按[最小交接记录](docs/agent-research.md#最小交接记录)交代实际基线、改动、已核验范围和下一步。历史发布授权不延续。
+
 ## 1. 首先执行
 
 1. 涉及研究交接时按[可复算的协作说明](docs/agent-research.md)确认范围、基线与负责文件。阅读 `README.md`、`STATUS.md`、`CONTRIBUTING.md` 与 `THIRD_PARTY_NOTICES.md`。
@@ -53,7 +61,7 @@ Lean4Terms 系统研究企业用户协议、软件许可、隐私政策及关联
 - 人工事实来源：`data/` 中经审查的数据、`corpus/` 与 `research/studies/` 中的研究记录、`Lean4Terms/` 四层中的手写语义。
 - `Lean4Terms/Generated/`、生成的报告/页面索引和 SMT 输出只由确定性生成器改写，不手工修补。
 - 生成器默认只把已审查 IR 变成声明、参数、来源映射和见证；不从自由文本推断法律含义。
-- 正式企业模型置于 `Lean4Terms/Corporations/`，按 `models/registry.json`、`proofs/registry.json` 与 `Lean4Terms/AxiomAudit.lean` 对应核验。中国平台专题从 `research/china-platforms/evidence.json` 关联短引、案例与手写模型，由同目录的 `check.py` 核验。组合分析由 `research/studies/check.py` 核对证据与定理。各组共同浏览、分组核算，专题不会自动升级为正式发现。
+- 企业模型置于 `Lean4Terms/Corporations/`。新独立协议使用 `research/inventory/agreements.json`，组合证明使用同目录的 `combinations.json`。首批正式模型按 `models/registry.json`、`proofs/registry.json` 与 `Lean4Terms/AxiomAudit.lean` 对应核验。中国平台专题从 `research/china-platforms/evidence.json` 关联短引、案例与手写模型，由同目录的 `check.py` 核验。组合分析由 `research/studies/check.py` 核对证据与定理。各组共同浏览、分组核算，专题不会自动升级为正式发现。
 - 按记录关系、来源和证明覆盖验证完整性。不得用当前条目总数、页面数、行列数或固定文章步数作为扩展上限。新增研究需要相应的真实模型、证据与检查，展示层不得自行补造结论。
 - `schemas/`、proof registry 与数据变更要同步验证；同一事实只保留一个权威字段，其他产物派生。
 

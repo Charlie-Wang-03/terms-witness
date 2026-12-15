@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from research.inventory import paired_rules  # noqa: E402
+from research.studies import origins  # noqa: E402
 from lean4terms import agreements, china, derive, history, inventory, probes, semantics, studies  # noqa: E402
 from lean4terms.corpus import digest, extract, load_versions, rule_source  # noqa: E402
 from lean4terms.partition import hongguo_text  # noqa: E402
@@ -33,59 +34,26 @@ def feishu_text(raw):
     return item["text"]
 
 
-def check_rules(data, full, stores, bytedance):
-    versions = {v["id"]: v for v in load_versions() + china.load()["source_versions"]}
-    cdn = "lf9-cdn-tos.draftstatic.com"
-    targets = {"lv.ulikecam.com": cdn, cdn: cdn, "www.douyin.com": "www.douyin.com",
-               "sf1-cdn-tos.douyinstatic.com": "sf1-cdn-tos.douyinstatic.com"}
-    for host in ("www.feishu.cn", "docs.coze.cn", "www.coze.cn", "docs-lite.trae.cn",
-                 "docs.trae.cn", "lf26-cdn-tos.draftstatic.com", "www.doubao.com", "www.toutiao.com", "docs.volcengine.com",
-                 "www.ixigua.com", "h5.ixigua.com", "studio.ixigua.com", "lf3-cdn-tos.draftstatic.com"):
-        targets[host] = host
-    targets["web.qznovel.com"] = "reading.snssdk.com"
-    for v in bytedance:
-        entry, final = (urlsplit(v[k]) for k in ("official_url", "retrieval_url"))
-        require(entry.scheme == final.scheme == "https" and targets.get(entry.netloc) == final.netloc
-                and v["country_version"] == "CN" and v["language"] == "zh-CN", v["id"] + " scope")
-    for v in stores:
+def check_rules(data, full, edition=None):
+    versions = studies.unique((v["id"], v) for v in load_versions() + china.load()["source_versions"]
+                              + studies.EXTRA)
+    require(versions.keys() == set(data["version_ids"].values()), "Source coverage")
+    origins.verify(versions)
+    for v in studies.EXTRA:
         vid = v["id"]
-        url = urlsplit(v["official_url"])
-        require(url.scheme == "https" and url.netloc in
-                {"store.steampowered.com", "legal.epicgames.com", "www.playstation.com",
-                 "www.capcut.com", "t.tiktok.com"}
-                and v["retrieval_url"] == v["official_url"]
-                and v["country_version"] == "US" and v["language"] == "en", vid + " scope")
-    for v in stores + bytedance:
-        vid = v["id"]
-        embedded = urlsplit(v["official_url"]).netloc == "www.feishu.cn"
-        plain = "feishu_embedded_text_v1" if embedded else "htmlparser_text_nfc_v1"
-        if urlsplit(v["official_url"]).netloc == "web.qznovel.com":
-            require(v["official_url"] == "https://web.qznovel.com/wap-hongguo/dr-agreement-v2-ad.html"
-                    and v["retrieval_url"] == "https://reading.snssdk.com/sdk/generic-copywriting/"
-                    "invoke/getRecordDetail?id=6763e6f5db2a990038bf4519&version=", vid + " document")
-            plain = "hongguo_document_v1"
-        rendered = v["normalizer"] == "rendered_htmlparser_text_nfc_v1"
-        require(rendered == ("rendered_sha256" in v), vid + " extraction mode")
-        if rendered:
-            require(urlsplit(v["official_url"]).netloc in
-                    {"www.ixigua.com", "h5.ixigua.com", "studio.ixigua.com"}
-                    and v["rendered_bytes"] > 0 and v["capture_note"]
-                    and re.fullmatch("[a-f0-9]{64}", v["rendered_sha256"]), vid + " DOM")
-        require(vid not in versions and vid in data["version_ids"].values()
-                and re.fullmatch("[a-z0-9-]+", vid)
+        rendered = v["normalizer"] == origins.DOM
+        require(re.fullmatch("[a-z0-9-]+", vid)
                 and vid == v["agreement_id"] + "-" + v["rendered_sha256" if rendered else "raw_sha256"][:16]
-                and (rendered or v["normalizer"] == plain)
                 and datetime.fromisoformat(v["observed_at"]).tzinfo and v["date_evidence"]
                 and all(re.fullmatch("[a-f0-9]{64}", v[k + "_sha256"]) and v[k + "_bytes"] > 0
                         for k in ("raw", "normalized")), vid + " version")
-        versions[vid] = v
     texts, rules, sources = {}, {}, {}
     for key, vid in data["version_ids"].items():
         v = versions[vid]
         sources[key] = {k: v[k] for k in ("id", "raw_sha256", "normalized_sha256")}
         if "rendered_sha256" in v:
             sources[key]["rendered_sha256"] = v["rendered_sha256"]
-        if full:
+        if full and (edition is None or key == edition):
             hongguo = v["normalizer"] == "hongguo_document_v1"
             raw = (ROOT / ".cache/sources" / (vid + (".json" if hongguo else ".html"))).read_bytes()
             require(len(raw) == v["raw_bytes"] and digest(raw) == v["raw_sha256"], vid + " raw")
@@ -108,12 +76,26 @@ def check_rules(data, full, stores, bytedance):
         require(0 <= lo < hi <= v["normalized_bytes"] and
                 re.fullmatch(r"[0-9a-f]{64}", r["span_sha256"]), rid + " locator")
         require(all(r[k].strip() for k in ("article", "actor", "when", "modality", "effect")), rid)
-        if full:
+        if full and (edition is None or rule_source(rid) == edition):
             text = texts[rule_source(rid)]
             require(hi <= len(text) and digest(text[lo:hi].encode()) == r["span_sha256"], rid)
         rules[rid] = r
     require(sources and {rule_source(r) for r in rules} == set(sources), "missing rules")
     return rules, sources
+
+
+def check_outline(alias, create):
+    docs = inventory.editions()
+    path, version = docs[alias]
+    profile = studies.load(inventory.HOME / "profiles.json")[alias]
+    spans = inventory.evidence(docs)[alias]
+    doc, text = inventory.outline(alias, version, profile, spans)
+    inventory.validate(doc, version, profile, spans, text)
+    target = ROOT / "corpus" / path / "outline.json"
+    if create:
+        with target.open("x", encoding="utf-8", newline="\n") as out:
+            out.write(inventory.serialize(doc))
+    require(studies.load(target) == doc, alias + " outline drift")
 
 
 def check_links():
@@ -275,14 +257,23 @@ def check_lean(names, folder, log):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full-source", action="store_true")
+    parser.add_argument("--sources-only", action="store_true",
+                        help="Check origin policy, version metadata and selected ranges without running Lean")
+    parser.add_argument("--edition", choices=studies.SOURCES,
+                        help="With --sources-only --full-source, read just this capture and check its outline")
+    parser.add_argument("--init-outline", action="store_true", help="Create a missing outline for --edition")
     args = parser.parse_args()
+    if args.edition and not (args.sources_only and args.full_source):
+        parser.error("--edition requires --sources-only --full-source")
+    if args.init_outline and not args.edition:
+        parser.error("--init-outline requires --edition")
     start = datetime.now(timezone.utc)
     folder = ROOT / "artifacts/runs" / ("studies-" + start.strftime("%Y%m%dT%H%M%S%fZ"))
     folder.mkdir(parents=True)
     log = dict(started_at=start.isoformat(), cwd=".", argv=sys.argv, python=sys.version,
                full_source=args.full_source, exit_code=1)
     try:
-        paths = [Path(__file__).resolve(), Path(paired_rules.__file__), ROOT / "src/lean4terms/studies.py",
+        paths = [Path(__file__).resolve(), Path(origins.__file__), Path(paired_rules.__file__), ROOT / "src/lean4terms/studies.py",
                  *(ROOT / "src/lean4terms" / (m + ".py") for m in (
                      "probes", "projection", "discovery", "discovery_replay", "certify", "analyzers", "finite",
                      "derive", "relate", "constraints", "derive_proof", "derive_replay")),
@@ -300,9 +291,14 @@ def main():
                  *(ROOT / "data/versions").glob("*.json"), *(ROOT / "corpus").rglob("*.json"),
                  *(ROOT / "Lean4Terms").rglob("*.lean")]
         log["inputs"] = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in sorted(paths)}
-        rules, log["sources"] = check_rules(studies.DATA, args.full_source,
-                                            [v for v in studies.EXTRA if v["country_version"] == "US"],
-                                            [v for v in studies.EXTRA if v["country_version"] == "CN"])
+        rules, log["sources"] = check_rules(studies.DATA, args.full_source, args.edition)
+        if args.sources_only:
+            if args.edition:
+                check_outline(args.edition, args.init_outline)
+            log.update(exit_code=0, scope="sources-only", capture_alias=args.edition)
+            print(folder.relative_to(ROOT), len(log["sources"]), "sources,", len(rules),
+                  "rules, captures:", args.edition or ("all" if args.full_source else "none"))
+            return
         log["online_only"] = {k: i["supplements"] for k, i in studies.INTERPRETATIONS.items()
                               if i.get("supplements")}
         names = check_links()

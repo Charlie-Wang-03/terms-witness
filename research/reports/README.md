@@ -49,6 +49,8 @@ uv run --frozen python scripts/trace_reports.py --impact bytedance/selection --j
 
 ## 增加一份报告
 
+先用[写作与验收指南](../../docs/report-writing.md)确定论证是否成立、体裁和唯一正文。企业版本和证明索引自动派生，详见[新增企业](../../docs/new-company.md#在网站查证)。
+
 在本目录新增一份稳定英文短名的 JSON 清单，可参照 [account-cutoff.json](account-cutoff.json)。`file` 指向唯一中文稿，标题由正文提取。每个 `findings` 键保留稳定标识，`section` 精确匹配一个二级标题，`proofs` 引用已登记定理全名。改标题时同步修改对应的定位，保留论点标识。若命题或适用版本实质改变，应保留旧论点，另给新论点标识，并注明关系。不要把尚待证明的假说挂在不相关的已有证明下。
 
 - `overview` 归企业综合报告，讨论同一企业跨产品的制度关系。

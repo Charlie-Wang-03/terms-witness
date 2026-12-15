@@ -48,6 +48,6 @@ class ChainTests(unittest.TestCase):
 
     def test_duplicate_report_type_is_not_accepted(self):
         settings = journal.settings()
-        settings["index"]["form"] = "focus"
+        settings["indexes"][0]["form"] = "focus"
         with self.assertRaises(ValueError):
             trace.catalog(settings)

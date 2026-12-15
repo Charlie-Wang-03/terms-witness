@@ -7,20 +7,39 @@
     "notice": [
       "通知与回应机会",
       "Notice and response"
+    ],
+    "Alibaba": [
+      "阿里巴巴",
+      "Alibaba"
+    ],
+    "Apple": [
+      "苹果",
+      "Apple"
+    ],
+    "Microsoft": [
+      "微软",
+      "Microsoft"
+    ],
+    "EpicGames": [
+      "Epic Games",
+      "Epic Games"
+    ],
+    "Tencent": [
+      "腾讯",
+      "Tencent"
+    ],
+    "Sony": [
+      "索尼",
+      "Sony"
+    ],
+    "Valve": [
+      "Valve",
+      "Valve"
+    ],
+    "USDS": [
+      "USDS",
+      "USDS"
     ]
-  },
-  "index": {
-    "id": "agreements",
-    "file": "research/inventory/mainland-agreements.md",
-    "label": "字节跳动 · 协议版本",
-    "service": "ByteDance · Editions",
-    "claim": "逐段查看十份主协议的原文位置、解释和证明范围，区分正文建模与专项证明。",
-    "title": "Which clauses enter a targeted proof?",
-    "summary": "This register separates clause location, rule encoding and use in targeted proofs. A reference to a clause does not certify every action in it. The 2024 Coze edition is historical. TRAE Lite is a separate edition.",
-    "keywords": "字节跳动 抖音 豆包 剪映 火山引擎 西瓜视频 今日头条 扣子 TRAE 红果短剧 版本 账号收回",
-    "review": "核对版本、条款定位和特定交易实际适用的协议。",
-    "form": "index",
-    "group": "ByteDance"
   },
   "archive": {
     "volcengine": "account-cutoff",
@@ -36,5 +55,92 @@
     "syndication": "creator-rights",
     "licenses": "commercial-assets",
     "agreements": "agreements"
+  },
+  "indexes": [
+    {
+      "id": "agreements",
+      "file": "research/inventory/mainland-agreements.md",
+      "label": "字节跳动 · 协议版本",
+      "service": "ByteDance · Editions",
+      "claim": "逐段查看十份主协议的原文位置、解释和证明范围，区分正文建模与专项证明。",
+      "title": "Which clauses enter a targeted proof?",
+      "summary": "This register separates clause location, rule encoding and use in targeted proofs. A reference to a clause does not certify every action in it. The 2024 Coze edition is historical. TRAE Lite is a separate edition.",
+      "keywords": "字节跳动 抖音 豆包 剪映 火山引擎 西瓜视频 今日头条 扣子 TRAE 红果短剧 版本 账号收回",
+      "review": "核对版本、条款定位和特定交易实际适用的协议。",
+      "form": "index",
+      "group": "ByteDance"
+    }
+  ],
+  "products": {
+    "Doubao": "豆包",
+    "Douyin": "抖音",
+    "Coze": "扣子",
+    "Jianying": "剪映",
+    "Taobao": "淘宝",
+    "Feishu": "飞书",
+    "Hongguo": "红果短剧",
+    "Toutiao": "今日头条",
+    "TraeLite": "TRAE Lite",
+    "Trae": "TRAE",
+    "Volcengine": "火山引擎",
+    "Xigua": "西瓜视频",
+    "WeChat": "微信",
+    "MediaServices": "媒体服务",
+    "Account": "账号",
+    "Store": "商店"
+  },
+  "documents": {
+    "AccountBalance": "账户余额",
+    "AccountCancellation": "账号注销",
+    "AccountRoles": "账号角色",
+    "AccountUpgrade": "账号升级",
+    "ActivityPolicy": "活跃度政策",
+    "ArkPlatform": "方舟平台",
+    "AssetLicense": "素材许可",
+    "BrandTransition": "品牌变更",
+    "Cancellation": "注销",
+    "CancellationFAQ": "注销常见问题",
+    "ClosureProcedure": "关闭程序",
+    "CloudDrive": "云盘",
+    "DeviceLicense": "设备许可",
+    "DoubaoAssistant": "豆包助手",
+    "DoubaoLink": "豆包关联",
+    "DoubaoQuota": "豆包额度",
+    "EnterpriseOrganization": "企业组织",
+    "Environment": "环境",
+    "FeishuLogin": "飞书登录",
+    "FundsFAQ": "资金常见问题",
+    "Identity": "身份",
+    "IdentityUpgrade": "身份升级",
+    "License": "许可",
+    "Linking": "关联",
+    "Materials": "材料",
+    "Membership": "会员",
+    "Memory": "记忆",
+    "PaidServices": "付费服务",
+    "PartnerProgram": "合作伙伴计划",
+    "PersonalSubscription": "个人订阅",
+    "Privacy": "隐私",
+    "PrivacyPolicy": "隐私政策",
+    "ProductsAndServices": "产品与服务",
+    "RefundPolicy": "退款政策",
+    "RefundRoute": "退款途径",
+    "Registration": "注册",
+    "RemoteSessions": "远程会话",
+    "Renewal": "续费",
+    "ResourceGuide": "资源指南",
+    "Sanctions": "处置",
+    "ServiceAgreement": "服务协议",
+    "Services": "服务",
+    "ServicesAgreement": "服务协议",
+    "SpecificModels": "特定模型",
+    "SubscriberAgreement": "订户协议",
+    "Terms": "条款",
+    "TopUp": "充值",
+    "Training": "训练",
+    "Unsubscription": "退订",
+    "UserAgreement": "用户协议",
+    "Withdrawal": "提现",
+    "WorkTasks": "工作任务"
   }
 }
