@@ -16,7 +16,7 @@
 | 早期公众读本 | [研究选题](../research/publications/index.json)、对应研究稿及[双语表达](../web/study.json) | [企业与专题索引](../web/features.json)按选题编号组织。每个问题归属一个专题，其他入口只链接 |
 | 早期中文长文 | [企业深读](../web/essays/companies/)、[行业专题](../web/essays/reports/)和[研究解读](../web/essays/research/)按既有页面名维护正文 | 标题仍由各自目录提供。企业稿和专题稿首段为导语，二级标题与段落之间空一行。对照表由三级标题题注和紧随其后的竖线分列数据组成，首行为表头。段末用 `[H03]` 一类标识引用已有规则，用 `[Q40]` 一类标识链接对应的推演和证明，用 `[repair]` 一类研究目录标识链接延伸研究。版本、条号、概述和原文链接由[发布层](../scripts/longform.py)派生。研究解读与原研究稿共同复核，不新增证明或审查状态 |
 | 复核与署名 | [复核记录](../research/publications/reviews.json)按事件追加。[参与资料](../web/review.json)仅维护已有讨论出处与获同意的社区署名。项目维护职责见[治理说明](../GOVERNANCE.md) | 编辑意见、独立意见和失效意见分别展示。GitHub 留言不自动进入页面 |
-| 当次检查与上线 | [STATUS.md](../STATUS.md)概述研究范围与验证边界，线上以[对应 SHA 的工作流](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml)和 Pages 环境为准 | 历史报告保留当时口径。执行日志、完整原文、访谈和私密规划不提交 |
+| 当次检查与上线 | [STATUS.md](../STATUS.md)概述研究范围与验证边界，线上以[对应 SHA 的工作流](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)和 Pages 环境为准 | 历史报告保留当时口径。执行日志、完整原文、访谈和私密规划不提交 |
 
 ## 如何更新
 

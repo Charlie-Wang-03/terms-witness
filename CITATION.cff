@@ -6,8 +6,8 @@ authors:
   - family-names: Wang
     given-names: Yichuan
     website: "https://github.com/Charlie-Wang-03"
-repository-code: "https://github.com/Charlie-Wang-03/lean4terms"
-url: "https://charlie-wang-03.github.io/lean4terms/"
+repository-code: "https://github.com/lean-cn-law/lean4terms"
+url: "https://lean-cn-law.com/lean4terms/"
 license: Apache-2.0
 keywords:
   - Lean 4

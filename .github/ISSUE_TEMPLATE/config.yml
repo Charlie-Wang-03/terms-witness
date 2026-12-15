@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: "项目安全问题 · Private project security report"
-    url: https://github.com/Charlie-Wang-03/lean4terms/security/advisories/new
+    url: https://github.com/lean-cn-law/lean4terms/security/advisories/new
     about: "请勿公开技术漏洞或敏感细节。 Report project vulnerabilities privately."
   - name: "研究建议与协作 · Research proposals"
-    url: https://github.com/Charlie-Wang-03/lean4terms/discussions
+    url: https://github.com/lean-cn-law/lean4terms/discussions
     about: "仅限可以公开的内容。 Public information only."

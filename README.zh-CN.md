@@ -1,8 +1,8 @@
-[English](README.md) · [研究站](https://charlie-wang-03.github.io/lean4terms/zh-CN/) · [研究方法](https://charlie-wang-03.github.io/lean4terms/zh-CN/method.html) · [参与贡献](#参与贡献)
+[English](README.md) · [研究站](https://lean-cn-law.com/lean4terms/zh-CN/) · [研究方法](https://lean-cn-law.com/lean4terms/zh-CN/method.html) · [参与贡献](#参与贡献)
 
 # ![Lean4Terms · 企业协议与平台规则形式化研究。两张数字相同的回执，背后可能有不同的待出账用量。](assets/readme/hero.svg)
 
-[![主分支核验](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml)
+[![主分支核验](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-4-153c37)](lean-toolchain)
 [![Z3](https://img.shields.io/badge/SMT-Z3-4d605c)](pyproject.toml)
 
@@ -42,7 +42,7 @@ theorem noDecision (f : Nat → Nat → Bool) :
 
 </details>
 
-[阅读火山引擎专项报告](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/account-cutoff.html) →
+[阅读火山引擎专项报告](https://lean-cn-law.com/lean4terms/zh-CN/studies/account-cutoff.html) →
 
 ## 研究概览与代表作
 
@@ -52,11 +52,11 @@ theorem noDecision (f : Nat → Nat → Bool) :
 
 版本和独立协议模型按全库统计，定理按报告引用去重。即使已有独立模型，也可能只有部分条款进入证明。
 
-- **企业综合报告** · [字节跳动产品协议体系研究——九款产品的授权范围、责任分配与救济条件](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/bytedance.html)
-- **企业专项报告** · [百度网盘会员服务与自动续费协议研究——退款规则的适用顺位与退订效力](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/baidu-netdisk.html)
-- **跨企业专题报告** · [平台通知与用户回应机会——微软、淘宝和抖音协议的比较研究](https://charlie-wang-03.github.io/lean4terms/zh-CN/studies/notice-opportunity.html)
+- **企业综合报告** · [字节跳动产品协议体系研究——九款产品的授权范围、责任分配与救济条件](https://lean-cn-law.com/lean4terms/zh-CN/studies/bytedance.html)
+- **企业专项报告** · [百度网盘会员服务与自动续费协议研究——退款规则的适用顺位与退订效力](https://lean-cn-law.com/lean4terms/zh-CN/studies/baidu-netdisk.html)
+- **跨企业专题报告** · [平台通知与用户回应机会——微软、淘宝和抖音协议的比较研究](https://lean-cn-law.com/lean4terms/zh-CN/studies/notice-opportunity.html)
 
-[查看全部报告](https://charlie-wang-03.github.io/lean4terms/zh-CN/discoveries.html) · 按企业与专题检索
+[查看全部报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) · 按企业与专题检索
 <!-- research:end -->
 
 ## 如何从条款得到证明
@@ -87,9 +87,9 @@ python scripts/trace_reports.py --impact account-cutoff/balance
 
 | 参与者 | 可以从哪里开始 |
 | --- | --- |
-| 开发者与研究者 | [提出模型或证明](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=model.yml)，附一个前提成立的输入和一组对照。 |
-| 企业相关岗位 | [核实协议版本或执行条件](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=update.yml)，注明公开来源与条款位置。 |
-| 法律及行业从业者 | [提出另一种解释](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=review.yml)，说明它会改变哪项结论。无需编写 Lean。 |
+| 开发者与研究者 | [提出模型或证明](https://github.com/lean-cn-law/lean4terms/issues/new?template=model.yml)，附一个前提成立的输入和一组对照。 |
+| 企业相关岗位 | [核实协议版本或执行条件](https://github.com/lean-cn-law/lean4terms/issues/new?template=update.yml)，注明公开来源与条款位置。 |
+| 法律及行业从业者 | [提出另一种解释](https://github.com/lean-cn-law/lean4terms/issues/new?template=review.yml)，说明它会改变哪项结论。无需编写 Lean。 |
 
 提交前请阅读[贡献指南](CONTRIBUTING.md)，使用虚构情形，说明 Agent 参与范围。请勿公开敏感信息。项目安全问题请走[私密报告渠道](SECURITY.md)。
 

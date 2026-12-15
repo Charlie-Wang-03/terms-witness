@@ -1,8 +1,8 @@
-[简体中文](README.zh-CN.md) · [Research](https://charlie-wang-03.github.io/lean4terms/) · [Methods](https://charlie-wang-03.github.io/lean4terms/method.html) · [Contribute](#contribute)
+[简体中文](README.zh-CN.md) · [Research](https://lean-cn-law.com/lean4terms/) · [Methods](https://lean-cn-law.com/lean4terms/method.html) · [Contribute](#contribute)
 
 # ![Lean4Terms — Formal verification of enterprise agreements. Two identical receipts can hide different amounts of unbilled usage.](assets/readme/hero.svg)
 
-[![Verification on main](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml)
+[![Verification on main](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-4-153c37)](lean-toolchain)
 [![Z3](https://img.shields.io/badge/SMT-Z3-4d605c)](pyproject.toml)
 
@@ -42,7 +42,7 @@ theorem noDecision (f : Nat → Nat → Bool) :
 
 </details>
 
-[Read the study summary](https://charlie-wang-03.github.io/lean4terms/studies/account-cutoff.html) →
+[Read the study summary](https://lean-cn-law.com/lean4terms/studies/account-cutoff.html) →
 
 ## Selected research
 
@@ -52,11 +52,11 @@ theorem noDecision (f : Nat → Nat → Bool) :
 
 The first two columns count document versions and standalone agreement models. Each theorem cited by reports counts once. Models may cover only part of an agreement.
 
-- **Company review** · [ByteDance Product Agreements: Authority, Responsibility and Redress across Nine Services](https://charlie-wang-03.github.io/lean4terms/studies/bytedance.html)
-- **Focused company study** · [Baidu Netdisk Membership and Automatic Renewal: Refund Priority and the Effect of Cancellation](https://charlie-wang-03.github.io/lean4terms/studies/baidu-netdisk.html) (Baidu Netdisk · Refunds and cancellation)
-- **Comparative study** · [Platform Notices and the Opportunity to Respond: Microsoft, Taobao and Douyin](https://charlie-wang-03.github.io/lean4terms/studies/notice-opportunity.html) (Microsoft · Taobao · Douyin)
+- **Company review** · [ByteDance Product Agreements: Authority, Responsibility and Redress across Nine Services](https://lean-cn-law.com/lean4terms/studies/bytedance.html)
+- **Focused company study** · [Baidu Netdisk Membership and Automatic Renewal: Refund Priority and the Effect of Cancellation](https://lean-cn-law.com/lean4terms/studies/baidu-netdisk.html) (Baidu Netdisk · Refunds and cancellation)
+- **Comparative study** · [Platform Notices and the Opportunity to Respond: Microsoft, Taobao and Douyin](https://lean-cn-law.com/lean4terms/studies/notice-opportunity.html) (Microsoft · Taobao · Douyin)
 
-[Browse all reports](https://charlie-wang-03.github.io/lean4terms/discoveries.html) · English summaries and Chinese manuscripts
+[Browse all reports](https://lean-cn-law.com/lean4terms/discoveries.html) · English summaries and Chinese manuscripts
 <!-- research:end -->
 
 ## How it works
@@ -87,9 +87,9 @@ The reports are drafts awaiting independent review of the interpretations. A pro
 
 | Your perspective | A useful contribution |
 | --- | --- |
-| Developers and researchers | [Propose a model or proof](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=model.yml) with a witness and a contrasting case. |
-| Company practitioners | [Clarify an edition or procedure](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=update.yml) using a public source and clause number. |
-| Legal and domain professionals | [Challenge an interpretation](https://github.com/Charlie-Wang-03/lean4terms/issues/new?template=review.yml) and explain which conclusion changes. No Lean required. |
+| Developers and researchers | [Propose a model or proof](https://github.com/lean-cn-law/lean4terms/issues/new?template=model.yml) with a witness and a contrasting case. |
+| Company practitioners | [Clarify an edition or procedure](https://github.com/lean-cn-law/lean4terms/issues/new?template=update.yml) using a public source and clause number. |
+| Legal and domain professionals | [Challenge an interpretation](https://github.com/lean-cn-law/lean4terms/issues/new?template=review.yml) and explain which conclusion changes. No Lean required. |
 
 Read the [contribution guide](CONTRIBUTING.md) before posting. Use synthetic examples, disclose agent assistance and keep sensitive information out of public threads. [Report security issues privately](SECURITY.md).
 

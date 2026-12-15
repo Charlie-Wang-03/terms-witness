@@ -1,12 +1,12 @@
 # Lean4Terms 研究状态
 
-2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [对应提交的核验与部署](https://github.com/Charlie-Wang-03/lean4terms/actions/workflows/ci.yml)
+2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [对应提交的核验与部署](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)
 
 [English](README.md) · [中文项目首页](README.zh-CN.md) · [完整复现指南](docs/README.md)
 
 ## 本期报告
 
-[报告目录](https://charlie-wang-03.github.io/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。现行稿已通过编辑验收，按研究稿发布，仍待独立语义复核。报告数量、版本数、独立模型和引用定理的统计见[研究概览](README.zh-CN.md#研究概览与代表作)。早期读本、协议索引和冻结试验单独保留。
+[报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。现行稿已通过编辑验收，按研究稿发布，仍待独立语义复核。报告数量、版本数、独立模型和引用定理的统计见[研究概览](README.zh-CN.md#研究概览与代表作)。早期读本、协议索引和冻结试验单独保留。
 
 ## 研究范围
 
