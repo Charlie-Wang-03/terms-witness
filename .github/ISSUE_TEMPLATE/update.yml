@@ -1,6 +1,7 @@
 name: "协议与版本 · Sources"
 description: "补充公开协议、版本变化或适用范围。 Propose a source or clarify scope."
 title: "[版本] "
+labels: ["area: sources"]
 body:
   - type: markdown
     attributes:
@@ -23,7 +24,7 @@ body:
     id: reasoning
     attributes:
       label: "研究依据、适用条件或变化 / Research relevance, scope or change"
-      description: "注明条号。区分看到更新的日期和生效时间，未知请注明。 Cite sections. Separate observation and effective dates. Mark unknowns."
+      description: "标明新旧条号和受影响的结论。区分观察日和生效日，未知请注明。 Give clause references and the affected claim. Separate observation and effective dates. Mark unknowns."
     validations:
       required: true
   - type: input

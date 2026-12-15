@@ -1,6 +1,7 @@
 name: "复核与纠错 · Review"
 description: "指出遗漏、其他解释或误报。 Challenge an assumption or supply evidence."
 title: "[复核] "
+labels: ["area: review"]
 body:
   - type: markdown
     attributes:
@@ -11,6 +12,7 @@ body:
     id: target
     attributes:
       label: "条款、报告章节或争议点 / Clause, section or disputed reading"
+      description: "链接到具体段落或论点。校对译文时请标明语言。 Link the passage or claim. Specify the language for translation corrections."
     validations:
       required: true
   - type: textarea

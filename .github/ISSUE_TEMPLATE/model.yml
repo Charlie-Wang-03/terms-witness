@@ -1,6 +1,7 @@
 name: "形式化建议 · Model"
 description: "检查前提、反例或改写方案。 Suggest a model, example or proof."
 title: "[模型] "
+labels: ["area: model"]
 body:
   - type: markdown
     attributes:
@@ -11,6 +12,7 @@ body:
     id: target
     attributes:
       label: "报告章节、模型或待检验的命题 / Section, model or claim"
+      description: "给出报告链接、论点标识或 Lean 声明，指出哪一步需要复算。 Link the report, claim or Lean declaration and identify the step to replay."
     validations:
       required: true
   - type: textarea

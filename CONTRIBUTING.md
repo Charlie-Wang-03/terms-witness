@@ -16,17 +16,35 @@ For a [first contribution](https://lean-cn-law.com/lean4terms/contribute.html), 
 | 企业相关岗位 | 公开协议、版本差异及执行条件。区分个人意见与授权说明，指出适用产品、主体、地区和日期 | [协议与版本 · Sources](https://github.com/lean-cn-law/lean4terms/issues/new?template=update.yml) |
 | 法律及其他行业从业者 | 指出遗漏的例外、不同解释或误报，说明会改变哪个结论。无需编写 Lean | [解释与复核 · Review](https://github.com/lean-cn-law/lean4terms/issues/new?template=review.yml) |
 | 研究者与编辑 | 对照原稿、英文摘要、证据和证明范围，指出遗漏的条件或误导性的表述 | [报告写作 · Writing](docs/report-writing.md) |
+| 工具与网站贡献者 | 用公开文件或虚构输入复现一次失败，说明环境、最短步骤和预期结果 | [工具与复现 · Tooling](https://github.com/lean-cn-law/lean4terms/issues/new?template=tooling.yml) |
 
 Use the original thread or the form that fits your evidence. Developers can propose models and proofs. Company practitioners can clarify an edition or public procedure. Domain reviewers can challenge an interpretation in plain language. Give the public source, version, clause and affected conclusion. Disclose your role, interests and tool use.
 
-## 如何分工 · Coordinate a topic
+<a name="claim"></a>
 
-1. **选题与查重。** 研究设想、方法和解释分歧在 [Discussions](https://github.com/lean-cn-law/lean4terms/discussions) 交流。具体反例、来源变动和纠错使用上表的 Issue 表单。涉及项目安全请用[私密渠道](SECURITY.md)。
-2. **说明范围。** 先查[已有 PR](https://github.com/lean-cn-law/lean4terms/pulls)和[研究进展](STATUS.md)。参与已有专题时，在原帖写明负责的版本、问题与文件。若维护者提供了对应的 Projects 卡片，在卡片同步进度和 PR 链接。避免为单条规则另开认领帖。
-3. **按专题提交。** 同一判断依赖的条款、模型、证据和验证放入一份可独立审阅的草稿 PR。共享工具改造、另一项研究或大篇幅公众写作可拆开并注明依赖。多人协作先约定谁整合公共登记表。修订会改变报告结论时，必须标明受影响的章节和仍需更新的内容。
-4. **把结果带回原帖。** 附可公开的证据、提交或 PR，说明哪些解释得到支持、哪些被排除、还有什么未知。维护者按[治理说明](GOVERNANCE.md)反馈处理结果。复核意见和网站署名分别征得同意。
+## 认领与交接 · Claim a task
 
-Use Discussions for proposals and Issues for concrete evidence or corrections. Check existing PRs before starting. Coordinate in the original thread or on its project card when available. Keep one reviewable topic per PR, link dependent work and report back with results and remaining questions.
+只想补充一句有依据的纠错，可以直接回复。准备投入一段时间时，先看[研究方向和任务](docs/ROADMAP.md)、[已有 PR](https://github.com/lean-cn-law/lean4terms/pulls)和[研究进展](STATUS.md)。选题、方法和开放的解释分歧放在 [Discussions](https://github.com/lean-cn-law/lean4terms/discussions)。有了具体反例、来源变动或可复现问题，再用上表的表单并链接原讨论。已有专题请沿用原帖。
+
+在原帖复制并补全下面这段话。没有仓库写权限也可以参与。
+
+> 我准备核对〔产品、地区、版本和问题〕。我会交付〔带定位的回复或草稿 PR〕，涉及〔章节或文件〕。预计〔日期〕回来更新。欢迎其他人独立检查〔另一项条件〕。
+
+先读最新回复。范围重叠时，约定各自核对的条件和公共登记表的整合人。认领后仍欢迎独立意见。若要暂停，在原帖留下已核对的公开依据、未解问题和可接手的部分。由维护者[更新状态](docs/maintenance.md#triage)，无需另开认领帖。
+
+For a quick correction, just reply. To [pick up a task](docs/ROADMAP.md#choose-a-task), check recent replies and open PRs, then comment on the original thread. “I’ll check [edition and question], share [a reply or draft PR] covering [files or section] and report back by [date].” Agree on overlaps. If you stop, leave public evidence and the next open question for someone else.
+
+<a name="topic-pr"></a>
+
+## 按专题提交 · One topic per PR
+
+外部贡献者从 Fork 的工作分支发起草稿 PR。标题写清研究对象和要验证的变化。例如 `fix(microsoft): 区分订阅到期日与最后登录日`、`research(notices): 对照两种通知送达条件` 或 `docs(contributing): 补充认领示例`。这些标题仅作示例。
+
+1. 用 `Refs #编号` 或讨论链接标明来处。列出基线、先读哪一段，以及什么结果会推翻判断。部分解决时保留原帖，避免使用自动关闭关键词。
+2. 同一判断依赖的条款、证据、模型和检查一起提交。共享工具改造、另一专题或大篇幅公众写作分开审阅，互链 PR 并说明顺序。结论变化时指出受影响的章节和待更新处。
+3. 在原帖链接交付物，说明支持和反对依据、实际检查和未知项。无需改文件的复核以回复交付。维护者按[治理说明](GOVERNANCE.md)反馈采纳、更正、排除误报或保留分歧的理由。公开转述和额外署名分别征得同意。
+
+Use Discussions for proposals and Issues for concrete evidence or corrections. Open a draft PR from a fork for one question. Link the original thread with `Refs #number`, keep evidence, model and checks together, and give the review order for dependent PRs. Report the result and uncertainties back on the thread. A sourced reply alone can complete a review task.
 
 从[新增企业](docs/new-company.md)、[独立建模](docs/formalization.md)或[报告写作](docs/report-writing.md)进入。使用助手时可以复制[启动指令](README.md#复制给你的-ai-助手)，再选择[具体任务](docs/agent-research.md#选择一个起点)。[English prompt](README_EN.md#a-prompt-for-your-ai-assistant) · [Task examples](docs/agent-research.md#choose-a-task)
 

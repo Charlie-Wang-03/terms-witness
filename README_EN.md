@@ -128,7 +128,7 @@ python scripts/clean_gate.py --require-no-private-cache
 
 Browse [companies and agreements](research/inventory/README.md). Compare [editions](research/versions/README.md), study [how agreements interact](research/studies/README.md) or [test a revision](research/repair/README.md). Before adding a company, [check the existing evidence](docs/new-company.md).
 
-[Discuss a topic](https://github.com/lean-cn-law/lean4terms/discussions) · [Share evidence](https://github.com/lean-cn-law/lean4terms/issues) · [Review open changes](https://github.com/lean-cn-law/lean4terms/pulls)
+[Choose a research task](docs/ROADMAP.md#choose-a-task) · [Claim it in the thread](CONTRIBUTING.md#claim) · [Discuss a new topic](https://github.com/lean-cn-law/lean4terms/discussions) · [Review open PRs](https://github.com/lean-cn-law/lean4terms/pulls)
 
 ## Community and contributors
 

@@ -138,7 +138,7 @@ python scripts/clean_gate.py --require-no-private-cache
 
 从[已有企业与协议](research/inventory/README.md)出发，可以对照[新旧版本](research/versions/README.md)、研究[多份协议如何共同适用](research/studies/README.md)，也可以[检验条款改写](research/repair/README.md)。新增企业请先[盘点已有证据](docs/new-company.md)。
 
-[讨论选题](https://github.com/lean-cn-law/lean4terms/discussions) · [补充问题与依据](https://github.com/lean-cn-law/lean4terms/issues) · [查看进行中的改动](https://github.com/lean-cn-law/lean4terms/pulls)
+[按研究方向选任务](docs/ROADMAP.md) · [在原帖认领](CONTRIBUTING.md#claim) · [讨论新选题](https://github.com/lean-cn-law/lean4terms/discussions) · [审阅专题 PR](https://github.com/lean-cn-law/lean4terms/pulls)
 
 ## 社区与贡献者
 

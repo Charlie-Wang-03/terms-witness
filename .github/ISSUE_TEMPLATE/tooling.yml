@@ -1,0 +1,38 @@
+name: "工具与复现 · Tooling"
+description: "报告构建、核验脚本或网站的可复现问题。 Report a build, check or website problem."
+title: "[工具] "
+labels: ["area: tooling"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先[查重](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue)。安全问题请[私密报告](https://github.com/lean-cn-law/lean4terms/security/advisories/new)。
+        Search existing issues first. Report security problems privately.
+  - type: input
+    id: target
+    attributes:
+      label: "提交号或页面地址、操作环境 / Commit or page URL and environment"
+      description: "注明相关系统与工具版本，省略用户名和本机路径。 Include relevant versions. Omit usernames and local paths."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "最小复现步骤 / Minimal steps"
+      description: "使用公开文件或虚构输入，列出命令或点击路径。 Give commands or clicks using public files or synthetic inputs."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "预期与实际结果 / Expected and actual results"
+      description: "指出首次失败的位置和简短错误摘要。 Identify the first failure and summarize the error."
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_check
+    attributes:
+      label: "公开前检查 / Before posting"
+      options:
+        - label: "我有权公开这份描述，已移除日志、截图、密钥、个人和内部资料。 I may share this report and removed logs, screenshots, secrets, personal and internal data."
+          required: true

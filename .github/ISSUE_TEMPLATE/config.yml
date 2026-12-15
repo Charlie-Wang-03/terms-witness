@@ -5,4 +5,7 @@ contact_links:
     about: "请勿公开技术漏洞或敏感细节。 Report project vulnerabilities privately."
   - name: "研究建议与协作 · Research proposals"
     url: https://github.com/lean-cn-law/lean4terms/discussions
-    about: "仅限可以公开的内容。 Public information only."
+    about: "讨论新选题、方法和不同读法，仅使用公开资料。 Discuss topics, methods and interpretations using public sources."
+  - name: "参与已有专题 · Join a topic"
+    url: https://github.com/lean-cn-law/lean4terms/blob/main/docs/ROADMAP.md
+    about: "选一项工作，在原帖留言认领或直接补充依据。 Pick a task and reply on the original thread."
