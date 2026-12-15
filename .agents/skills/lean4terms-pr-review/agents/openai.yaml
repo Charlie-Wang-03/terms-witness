@@ -1,0 +1,4 @@
+interface:
+  display_name: "审查专题 PR"
+  short_description: "只读核查专题变更的证据、证明、公开边界和未验证事项"
+  default_prompt: "使用 $lean4terms-pr-review。只读审查这组变更，列出可定位的问题、已完成的检查与待人判断的事项。"

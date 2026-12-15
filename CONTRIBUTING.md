@@ -46,7 +46,9 @@ For a quick correction, just reply. To [pick up a task](docs/ROADMAP.md#choose-a
 
 Use Discussions for proposals and Issues for concrete evidence or corrections. Open a draft PR from a fork for one question. Link the original thread with `Refs #number`, keep evidence, model and checks together, and give the review order for dependent PRs. Report the result and uncertainties back on the thread. A sourced reply alone can complete a review task.
 
-从[新增企业](docs/new-company.md)、[独立建模](docs/formalization.md)或[报告写作](docs/report-writing.md)进入。使用助手时可以复制[启动指令](README.md#复制给你的-ai-助手)，再选择[具体任务](docs/agent-research.md#选择一个起点)。[English prompt](README_EN.md#a-prompt-for-your-ai-assistant) · [Task examples](docs/agent-research.md#choose-a-task)
+从[新增企业](docs/new-company.md)、[独立建模](docs/formalization.md)或[报告写作](docs/report-writing.md)进入。使用助手时可以复制[启动指令](README.md#复制给你的-ai-助手)，或从[项目技能](.agents/skills/README.md)选择任务。附原帖和实际版本，说明只要回复草稿、需要修改文件还是只读审查。提交前亲自核对依据并说明使用了哪些工具。
+
+[English prompt](README_EN.md#a-prompt-for-your-ai-assistant) · [Project skills](.agents/skills/README.md#using-the-skills) · [Task examples](docs/agent-research.md#choose-a-task)
 
 ## 公开边界 · Before sharing
 

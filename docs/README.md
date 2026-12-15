@@ -7,7 +7,7 @@
 | 找到能参与的专题 | [方向与任务](ROADMAP.md) → [认领和交接](../CONTRIBUTING.md#claim) → [专题 PR](../CONTRIBUTING.md#topic-pr) |
 | 读懂报告中的一个判断 | [报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) → [研究方法](research-method.md) → [章节与证据](../research/reports/README.md) |
 | 提供版本或解释上的纠错 | [首次贡献](../CONTRIBUTING.md) → [查找原帖](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue) |
-| 用 Agent 协助核对 | [启动指令](../README.md#复制给你的-ai-助手) → [任务示例与影响查询](agent-research.md) |
+| 用 Agent 协助核对 | [启动指令](../README.md#复制给你的-ai-助手) → [项目技能](../.agents/skills/README.md) → [任务示例与影响查询](agent-research.md) |
 | 定位源数据并修改证明 | [资料索引](sources.md) → [建模指南](formalization.md) → [专项验证](#reproduce-a-result) |
 | 审阅一次贡献 | [治理与署名](../GOVERNANCE.md) → [维护者指南](maintenance.md) |
 

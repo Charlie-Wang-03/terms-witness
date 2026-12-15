@@ -1,0 +1,4 @@
+interface:
+  display_name: "参与 Lean4Terms"
+  short_description: "查重并选定一个企业协议问题，交付可复核的本地成果和交接说明"
+  default_prompt: "使用 $lean4terms-start。我第一次参与。请从公开任务选一项无需编程的复核，完成一份有依据的回复草稿。"

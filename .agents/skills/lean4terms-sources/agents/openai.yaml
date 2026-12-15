@@ -1,0 +1,4 @@
+interface:
+  display_name: "核对协议版本"
+  short_description: "确认企业产品、地区、官方版本、条款位置和变动影响，保留未知项"
+  default_prompt: "使用 $lean4terms-sources。核对指定产品的协议版本和条款位置，找出受影响的论点及仍需补证的部分。"

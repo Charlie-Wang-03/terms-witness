@@ -1,0 +1,4 @@
+interface:
+  display_name: "撰写与核对报告"
+  short_description: "追溯研究论点与证明，确定报告归属并核对中英文论证的限定条件"
+  default_prompt: "使用 $lean4terms-report。对照指定报告的论证、证据和英文摘要，标出遗漏的条件并建议最小修订。"

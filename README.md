@@ -96,12 +96,14 @@ theorem noDecision (f : Nat → Nat → Bool) :
 
 ```text
 请读 https://github.com/lean-cn-law/lean4terms 最新 main 的
-AGENTS.md、CONTRIBUTING.md 和 STATUS.md。
+AGENTS.md 和 .agents/skills/lean4terms-start/SKILL.md。
 先查已有报告、讨论、Issue 和 PR，选一个未解决的具体问题。
 完成一项可独立核对的贡献，列出版本、条款位置、例外、实际检查和未知项。
 只用获准公开的材料，不上传协议全文、个人资料或内部记录。
 先给我看结果，公开提交前征得我的同意。
 ```
+
+在仓库中也可以直接调用 [`$lean4terms-start`](.agents/skills/lean4terms-start/SKILL.md)。已有具体问题时，从[项目技能目录](.agents/skills/README.md)选择版本核对、条款复核、形式化、反例与修订、写作或 PR 审查。
 
 [按专长补充任务](docs/agent-research.md#选择一个起点) · [贡献指南](CONTRIBUTING.md) · [Agent 工作规范](AGENTS.md)
 

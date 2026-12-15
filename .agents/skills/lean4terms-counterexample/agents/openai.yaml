@@ -1,0 +1,4 @@
+interface:
+  display_name: "检验反例与修订"
+  short_description: "重放反例、识别误报，比较条款修订前后的冲突与既有保护"
+  default_prompt: "使用 $lean4terms-counterexample。检验这个反例及其对照，核实改写后是否保留原有保护，说明证明边界。"

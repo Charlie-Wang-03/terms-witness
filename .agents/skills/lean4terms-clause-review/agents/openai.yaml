@@ -1,0 +1,4 @@
+interface:
+  display_name: "复核条款解释"
+  short_description: "对照条款、例外和竞争解释，用一个虚构情形复核条件与结论"
+  default_prompt: "使用 $lean4terms-clause-review。请复核这个问题中的条款解释，给出最强反解、对照和可供人审的回复草稿。"

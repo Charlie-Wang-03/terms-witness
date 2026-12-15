@@ -87,7 +87,7 @@ Start with a [good first issue](https://github.com/lean-cn-law/lean4terms/issues
 ### A prompt for your AI assistant
 
 ```text
-Read AGENTS.md, CONTRIBUTING.md and STATUS.md on the latest main of
+Read AGENTS.md and .agents/skills/lean4terms-start/SKILL.md on the latest main of
 https://github.com/lean-cn-law/lean4terms.
 Check reports, discussions, issues and PRs for existing work.
 Pick one open question and make a contribution someone else can verify.
@@ -96,6 +96,8 @@ Use only material cleared for public sharing. Keep full agreements,
 personal data and internal notes local. Show me the result and get my
 approval before posting or pushing anything.
 ```
+
+In a checkout, try [`$lean4terms-start`](.agents/skills/lean4terms-start/SKILL.md) or pick a [project skill](.agents/skills/README.md#using-the-skills) for sources, interpretation, formalization, counterexamples and repairs, writing or PR review.
 
 [Choose a task](docs/agent-research.md#choose-a-task) · [Contribution guide](CONTRIBUTING.md) · [Agent instructions](AGENTS.md)
 

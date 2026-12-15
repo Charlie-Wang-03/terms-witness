@@ -6,6 +6,8 @@
 
 复制[首页启动指令](../README.md#复制给你的-ai-助手)，再按需要补充下面的一句话。已有 Issue 或报告时，请附公开链接和具体段落。
 
+也可以在仓库里调用 [`$lean4terms-start`](../.agents/skills/lean4terms-start/SKILL.md)。如果助手没有读到[项目技能](../.agents/skills/README.md)，直接给它相应文件的路径。请说明允许修改的范围，注明哪些只需草拟或只读审查。
+
 | 方向 | 可直接补充给助手的任务 |
 | --- | --- |
 | 法律与行业复核 | 请列出同一条款的两种合理读法，标明各自依据，用一个虚构情形说明差异，只把需要我判断的关键问题交给我。 |
@@ -18,6 +20,8 @@
 ## Choose a task
 
 Start with the [English prompt](../README_EN.md#a-prompt-for-your-ai-assistant) and add one request. Include the public issue or report section if available.
+
+For an existing task, use a [project skill](../.agents/skills/README.md#using-the-skills) directly. For example, ask `$lean4terms-sources` to check an edition, then ask `$lean4terms-formalize` to trace the relevant rule. Give each step the same version and locator. Ask for a draft or read-only review if no file changes are needed.
 
 - **Review an interpretation.** Show two defensible readings, cite each one and give me a hypothetical case where they differ.
 - **Check a product edition.** Verify the official source, region and dates. Separate observed facts from assumptions about the service.
