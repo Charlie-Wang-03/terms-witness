@@ -1,5 +1,3 @@
-<p><a href="https://github.com/lean-cn-law/lean-cn-law"><img src="https://raw.githubusercontent.com/lean-cn-law/lean-cn-law/main/site/assets/logo.svg" height="36" alt="LEAN-CHINA-LAW"></a></p>
-
 # Lean4Terms · 企业协议与平台规则形式化研究
 
 [**在线研究站**](https://lean-cn-law.com/lean4terms/zh-CN/) · [研究报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) · [研究进展](STATUS.md) · [参与共建](#参与共建) · [**English**](README_EN.md)
@@ -15,81 +13,51 @@
 [![CC BY 4.0](https://img.shields.io/badge/Reports-CC_BY_4.0-4d605c)](reports/LICENSE.md)
 [![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean4terms?label=Stars&color=b38c45)](https://github.com/lean-cn-law/lean4terms)
 
-**同买两张票，退了一张，另一张为什么只退八成？** Lean4Terms 从真实争议和可能造成重大损失的情形出发，研究企业协议与平台规则。我们用 Lean 4 和 Z3 检验哪些条件改变了结果，哪些看似可行的路径会被例外阻断，以及修订怎样保护交易双方。
+Lean4Terms 研究企业协议和平台规则如何影响个人与企业的财产和救济。我们从真实争议入手，核对当时的约定，用 Lean 4 检验哪些事实足以改变结果，再测试改写会不会误伤另一方。
 
 ## 从现实争议开始
 
-- [演唱会退票](research/articles/ticket-refund/report.md) · 法院判补第二张票款的两成。即使知道发出多少张、退过哪一张，也可能分不清原购和再购。
-- [房产中介索赔](research/articles/broker-source/report.md) · 带看后三天经别家成交，二审未支持违约金请求。什么证据足以分辨独立成交与利用中介服务？
-- [直播平台欠付与独家义务](research/articles/stream-exit/report.md) · 平台应付合作费，主播仍承担连带清偿责任。多设一个送达渠道能解决什么？
+| 研究稿 | 法院如何处理 | 模型多回答了什么 |
+| --- | --- | --- |
+| [同买两张演唱会门票](https://lean-cn-law.com/lean4terms/zh-CN/studies/ticket-refund.html) | 第二张只退了八成，法院判补余下两成 | 要区分原购和退后再购，即使保留所有已退票号也可能缺信息。 |
+| [带看三天后经另一家中介成交](https://lean-cn-law.com/lean4terms/zh-CN/studies/broker-source.html) | 二审认可防跳单条款，未支持中介 1.65 万元索赔 | 带看、成交价等六项记录仍可能对应相反结果。哪些情况确实需要补查信息来源？ |
+| [平台欠费，主播转投竞品](https://lean-cn-law.com/lean4terms/zh-CN/studies/stream-exit.html) | 平台应付合作费，经纪公司应付 260 万元违约金，主播对后者承担连带清偿责任 | 增设通知渠道能改善送达。缺少解除依据时，回执也无法让独家义务自动终止。 |
 
-三篇研究稿依据中国大陆公开司法材料中的约定，分别检验案例与合成对照。完整合同和产品实现仍需核实。[案例调查](research/disputes/README.md) · [既有研究复评](research/disputes/reassessment.md) · [选题方法](docs/research-method.md)
+三篇研究稿依据中国大陆法院公开材料中的约定。判决金额与实际支付须分开核对。完整合同、卷宗及产品实现尚未核实，条款解释待独立复核。
 
-以下是从协议主动发现问题的另一条路径。
+[案例调查与选题依据](research/disputes/README.md) · [机场贵宾厅事件核查](research/disputes/lounge.md) · [既有研究复评](research/disputes/reassessment.md) · [研究方法](docs/research-method.md)
 
-<a name="commercial-use"></a>
+## 退过哪张票，为什么还不够？
 
-## 素材标着「可商用」，我能用剪映会员接这笔 10 万元的广告单吗？
+[最高法发布的案例四](https://www.court.gov.cn/zixun/xiangqing/467931.html)中，方某同时买了两张票。法院把“一次”的限制落在退票后再购同场的情形。**如果要按这种解释办理退款，系统至少要能区分下面两段历史。**
 
-假设你是一名独立创作者，客户愿意支付 **10 万元**，请你制作一条信息流广告，验收后付款。你用自己的剪映 VIP 在客户端里剪辑原创画面，只添加了一张标有「可商用」的付费贴纸。
+假设同一人、同一账户、同一场次和销售阶段，允许逐张退，申请均在 48 小时内且符合其他条件。票号按成交顺序从 0 起编。现在都要退 1 号票。
 
-验收前，你向客户出示了贴纸的商用许可。客户还有一个疑问。
+| 交易顺序 | 已出票数 | 已退票号 | 只限制退后再购 |
+| --- | ---: | --- | --- |
+| 同买 0 和 1，退 0（重建同购关系） | 2 | 0 | 通过 |
+| 买 0，退 0，再买 1（合成对照） | 2 | 0 | 拒绝 |
 
-> 贴纸可以用在广告里。那你能用个人会员权益，收钱替我们做广告吗？
+两行输入都是 `2、[0]、1`。Lean 证明，任何只读这三项、必须给出是或否的函数，至少会答错一次。
 
-**仅凭贴纸的用途标记，无法断定会员服务也允许用于营利。** 双方对授权范围理解不一，验收和付款就可能卡在这里。
-
-```mermaid
-flowchart TB
-    ad(["同一笔广告制作订单"]) --> asset["素材协议 §3.2.2<br/>贴纸能用于广告吗？"]
-    ad --> content["用户服务协议 §5.3（7）<br/>公司已书面许可吗？"]
-    ad --> service["会员协议 §6.5（2）<br/>能用会员服务营利吗？"]
-    classDef job fill:#103731,color:#faf9f3,stroke:#103731
-    classDef grant fill:#dcece1,color:#103731,stroke:#49816d
-    classDef check fill:#fcf1d9,color:#513810,stroke:#b38c45
-    class ad job
-    class asset grant
-    class content,service check
-```
-
-[素材协议第 3.2.2 条](https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html)将信息流广告列入有限许可。假定你是中国大陆成年个人会员，贴纸由公司持权，用途、渠道、期限等条件都满足。如果这项许可与会员协议第 10.1 条的商用限制同时适用，怎么办？
-
-我们在模型里试了一种[改写方案](research/articles/commercial-assets/report.md#repair)，让第 10.1 条明确豁免已获许可的这次使用。**即使消除了这处冲突，仍有两个条件需要核对。** 假定[用户服务协议第 5.3（7）项](https://lv.ulikecam.com/clause/agreement/pro)覆盖这次内容使用，且制作广告构成利用付费权益营利，就要同时看公司的书面许可和[会员协议第 6.5（2）项](https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/f445affd-403f-4ddd-8f86-b7e29f5c6523.html)的商用例外。Lean 验证了以下四种组合。
-
-| 公司书面许可使用该内容 | 单项服务允许此次商用 | 内容商用限制 | 因营利而取消相关权益的依据 |
-| --- | --- | --- | --- |
-| 有 | 允许 | 不适用 | 排除 |
-| 有 | 不允许 | 不适用 | 仍在 |
-| 无 | 允许 | 仍在 | 排除 |
-| 无 | 不允许 | 仍在 | 仍在 |
-
-**一份授权可以同时回答两个问题。** 例如，公司在使用前就写明，会员本人可以使用这张贴纸，并可利用该项会员权益为客户有偿制作这类广告。如果找不到当时的权益说明，缺少证据的那一项应记为「未知」。
-
-*订单与金额均为虚构。研究只检验本次制作，不涵盖素材转授、客户另行使用或站外分发。表中仍有处置依据不代表平台已采取措施。条款解释待独立复核。*
+**一种修订是在首次退款成功时记下当时的出票总数。** 在顺序处理、票号不复用的模型里，这能保留此前已购票的资格，也会把处理期间新购的票算进去。若另场演出要求同一订单整单退，第一行可能连第一步单退都走不通。公开材料没有说明涉案平台实际采用了什么算法。
 
 <!-- research:begin -->
-<details><summary>展开证明 · <code>Repair.Jianying.Audit.twoKeys</code></summary>
+<details><summary>展开证明 · <code>Ticket.missingOrder</code></summary>
 
 ```lean
-theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
-    (scope : c.covered = .yes) (gain : c.profit = .yes) :
-    settledUse u c ↔ c.permission = .yes ∧ c.serviceAllows = .yes := by
-  have yes := hit
-  simp [Book.target, collides] at yes
-  have hr := yes.1.2
-  simp [book, allKnown] at hr
-  have gate := (qualifiesIff _).mpr ((binding u).1.mp yes.1.1)
-  unfold settledUse amended
-  rw [(safe u).keepGrant, yes.1.1, mainRule, profitRule, scope, gain, hr.1]
-  simp only [applyEdit, gate, yes.1.2, beq_self_eq_true, Bool.and_self, ite_true]
-  cases c.permission <;> cases c.serviceAllows <;> decide
+theorem missingOrder (f : Nat → List Nat → Nat → Bool) :
+    ¬ (f together.issued together.paid 1 = cohort together 1 true ∧
+       f later.issued later.paid 1 = cohort later 1 true) := by
+  change ¬ (f 2 [0] 1 = true ∧ f 2 [0] 1 = false)
+  simp
 ```
 
-[模型与证明](research/articles/commercial-assets/Priority.lean) · [条款依据](research/articles/commercial-assets/evidence.json)
+[模型与证明](research/articles/ticket-refund/Ticket.lean) · [条款依据](research/articles/ticket-refund/evidence.json)
 
 </details>
 
-[阅读剪映付费素材专项报告](https://lean-cn-law.com/lean4terms/zh-CN/studies/commercial-assets.html) →
+[阅读退票案完整研究与修订验证](https://lean-cn-law.com/lean4terms/zh-CN/studies/ticket-refund.html) →
 
 <a name="selected-research"></a>
 
@@ -109,6 +77,11 @@ theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
 - **企业综合报告** · [字节跳动产品协议体系研究——九款产品的授权范围、责任分配与救济条件](https://lean-cn-law.com/lean4terms/zh-CN/studies/bytedance.html)
 - **企业专项报告** · [百度网盘会员服务与自动续费协议研究——退款规则的适用顺位与退订效力](https://lean-cn-law.com/lean4terms/zh-CN/studies/baidu-netdisk.html)
 - **跨企业专题报告** · [平台通知与用户回应机会——微软、淘宝和抖音协议的比较研究](https://lean-cn-law.com/lean4terms/zh-CN/studies/notice-opportunity.html)
+
+<a name="commercial-use"></a>
+<a name="素材标着可商用我能用剪映会员接这笔-10-万元的广告单吗"></a>
+
+[剪映 · 素材可商用，能否用个人会员接广告单？](https://lean-cn-law.com/lean4terms/zh-CN/studies/commercial-assets.html) · [Lean 证明](research/articles/commercial-assets/Priority.lean)
 
 <a name="can-two-zeroes-prove-that-every-charge-has-been-billed"></a>
 <a name="余额和欠费都是零能证明账单已经出齐吗"></a>
@@ -153,6 +126,8 @@ AGENTS.md 和 .agents/skills/lean4terms-start/SKILL.md。
 
 ## 研究方法与证据
 
+先查明谁会损失什么，哪些相反案例或例外可能推翻判断。再按下图核验相关规则。
+
 ![从版本与条款出发，分别形式化合理解释，搜索并重放反例，再由 Lean 检查证明。](assets/readme/workflow.zh-CN.svg)
 
 同一条款有多种合理解释时，我们分别建模。Z3 找到的候选反例先由独立求值程序重放，再交给 Lean 检查。验证改写时，我们还要检查它是否意外改变了其他许可或限制。排除误报同样值得记录。
@@ -163,10 +138,10 @@ AGENTS.md 和 .agents/skills/lean4terms-start/SKILL.md。
 
 ## 快速开始与复现
 
-用 Python 3.12 在仓库根目录追踪剪映案例中的两项授权条件。查询只读公开记录，无需安装 Lean、取得协议全文或调用大模型。
+用 Python 3.12 在仓库根目录追踪退票案中两条交易记录的证据和证明。查询只读公开记录，无需安装 Lean、取得协议全文或调用大模型。
 
 ```sh
-python -B -X utf8 scripts/trace_reports.py --impact commercial-assets/consent
+python -B -X utf8 scripts/trace_reports.py --impact ticket-refund/order
 ```
 
 结果会列出论点标识、报告路径和输入指纹。加上 `--json` 可查看引用的定理和条款位置。要验证证明，请准备包含完整历史的 Git 仓库、[uv](https://docs.astral.sh/uv/) 和 [Lean 工具链](lean-toolchain)，在没有私有语料的干净副本中运行以下命令。

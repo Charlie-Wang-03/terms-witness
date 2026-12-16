@@ -4,6 +4,7 @@
 
 | 要核实的内容 | 维护位置 | 由此产生的内容与检查 |
 | --- | --- | --- |
+| 现实争议与司法材料 | [案例调查](../research/disputes/README.md)记录线索、反证与取舍。入选后按[专题证据](../research/articles/README.md)在相邻 evidence.json 中分列案件记载、判断、假设和独立对照 | 法院节录单独定位，不计入主目录协议版本。用 `python scripts/trace_reports.py --impact ticket-refund/order --json` 查章节、定理和片段。获授权的本地页面另用 [case_evidence.py](../research/articles/case_evidence.py) 比对 |
 | 来源范围 | [来源登记](../research/studies/origins.json)区分企业、产品和地区，约束入口、跳转与解析方式 | [来源核验](../research/studies/origins.py)覆盖主目录。原始试验与历史版本保留独立封存，登记步骤见[建模指南](formalization.md) |
 | 协议及版本 | [版本目录](../research/studies/catalog.json)记录路径和版本引用。首批版本在 [data/versions](../data/versions) 和[中国平台证据](../research/china-platforms/evidence.json)，其他版本在对应 corpus 目录的 source.json | 以版本 ID 关联条款。分开记录发布、更新、生效与观察时间。不得以观察日代替生效日 |
 | 段落、选段和正式协议 | [盘点方法](../research/inventory/README.md)、各版本的 outline.json、norms.json、reading.json 与 [Lean 协议登记](../research/inventory/agreements.json) | 按字符范围和哈希定位。段落索引、规则提取、进入证明的依赖分别检查 |
@@ -23,7 +24,7 @@
 中文首页为 [README.md](../README.md)，英文首页为 [README_EN.md](../README_EN.md)。两份首页共用生成器，旧中文文件只保留书签导航。首页的版本数来自主目录，模型数来自独立协议登记，规则数按组合研究的规则标识统计。引用定理与论点按报告依赖去重，现行报告数排除证据索引。
 
 1. 在已审查的研究稿中写明原文定位、解释、推导、反例和限制。补充必要的手写语义、可满足见证及证明审计。两轮盲测封存的 src/lean4terms、Lean4Terms 及工具链以历史提交和原锁文件为准。新协议按[独立协议指南](formalization.md)在主目录登记。若扩展已有引擎文件，须按[修订研究的核验说明](../research/repair/README.md)单列变化，复核原有结果，保留原锁文件。
-2. 新报告在 research/reports 登记章节、证据与定理，按 web/journal.json 归类。只有方法实验在 web/research.json 登记唯一 id、产品、原稿、核验材料和双语摘要。研究稿中引入新语义时同步复查摘要及译文。运行 `uv run --frozen python scripts/publish_site.py --sync-docs` 同时更新两份 README 的标记区，检查证明摘录、统计和链接。选文调整只改 [FEATURED](../scripts/publish_site.py)，每种报告选一篇。示例定理直接取自登记模块，修改原证明时需同步审阅两种语言的解释。无需把统计量复制进其他文档。
+2. 新报告在 research/reports 登记章节、证据与定理，按 web/journal.json 归类。只有方法实验在 web/research.json 登记唯一 id、产品、原稿、核验材料和双语摘要。研究稿中引入新语义时同步复查摘要及译文。运行 `uv run --frozen python scripts/publish_site.py --sync-docs` 同时更新两份 README 的标记区，检查证明摘录、统计和链接。首页的司法案例与检索优先顺序见 [CASE_STUDIES](../scripts/journal.py)，同步复核两种语言的提问及 README 开篇链接。分类代表作调整只改 [FEATURED](../scripts/publish_site.py)，每种报告选一篇。示例定理直接取自登记模块，修改原证明时需同步审阅两种语言的解释。无需把统计量复制进其他文档。
 3. 用 `uv run --frozen python scripts/publish_site.py` 在本地构建，追加 `--check` 会重新核验并逐文件比对。阅读 `public/zh-CN/index.html` 和 `public/index.html`。出现意外文件时先检查来源，避免把旧材料一并发布。
 4. 提交前运行 [公开验收](README.md#reproduce-the-public-check)。验收会检查两份 README 是否与研究记录同步。公开验收重新检查修订研究和实验封存指纹，不自动重跑两轮盲测或重新采集第三方原文。语料核验、人工语义复核、法律评估和发布许可分别记录。
 

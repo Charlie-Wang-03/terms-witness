@@ -4,6 +4,7 @@
 
 | 我想做什么 | 从哪里开始 |
 | --- | --- |
+| 从案件查到证明 | [双向案例调查](../research/disputes/README.md) → [退票案原稿](../research/articles/ticket-refund/report.md) → [证据及解释](../research/articles/ticket-refund/evidence.json) → [Lean 证明](../research/articles/ticket-refund/Ticket.lean) |
 | 找到能参与的专题 | [方向与任务](ROADMAP.md) → [认领和交接](../CONTRIBUTING.md#claim) → [专题 PR](../CONTRIBUTING.md#topic-pr) |
 | 读懂报告中的一个判断 | [报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) → [研究方法](research-method.md) → [章节与证据](../research/reports/README.md) |
 | 提供版本或解释上的纠错 | [首次贡献](../CONTRIBUTING.md) → [查找原帖](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue) |
@@ -13,9 +14,11 @@
 
 ## 开始研究 · Start a study
 
+从[争议与损失](research-method.md)确定一个可被反驳的问题。先找相反结果，再核实案时协议。只有法院节录时，按[专题证据](../research/articles/README.md)保留原文范围和缺口。研究需要扩展到企业其他产品时，沿下列路径核查。
+
 [核对研究范围](agent-research.md#按企业核对研究范围) → [新增企业](new-company.md) → [独立协议与证明](formalization.md) → [报告写作与验收](report-writing.md)
 
-Start with `python scripts/company_index.py` to distinguish catalog editions, independent models and frozen trials. Follow the [company](new-company.md), [formalization](formalization.md) and [report](report-writing.md) guides in that order.
+Start with a loss and a claim that evidence could overturn. Compare [disputes](../research/disputes/README.md) and distinguish quoted terms from complete contracts. Use `python scripts/company_index.py` to distinguish catalog editions, independent models and frozen trials. Follow the [company](new-company.md), [formalization](formalization.md) and [report](report-writing.md) guides in that order.
 
 ## Follow the evidence
 
@@ -51,6 +54,8 @@ Use [scoped verification](maintenance.md#verification) during research and for f
 
 | Command after installation | Inspect |
 | --- | --- |
+| `python scripts/trace_reports.py --impact ticket-refund/order --json` | Follow the two histories in the README to the case extract and the cited declarations. This query reads the mapping only |
+| `python scripts/clean_gate.py --research ticket-refund --research broker-source --research stream-exit` | Check all three case studies, including Lean proofs, dependencies and links to the manuscripts |
 | `python scripts/clean_gate.py --research BDP` | Agreement exports, affected combinations, article proofs, replays and report references for a changed agreement |
 | `python scripts/clean_gate.py --research baidu-cloud/clock` | Registered proofs supporting one finding, including proofs shared with another report |
 | `python scripts/company_index.py Baidu` | Compare catalog editions, independent models, report sections and the earlier frozen trial |
