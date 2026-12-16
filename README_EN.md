@@ -15,43 +15,69 @@
 
 **When several agreements apply, does a right promised in one still hold?** Lean4Terms is a LEAN-CHINA-LAW community project that studies enterprise agreements and platform rules. We use Lean 4 and Z3 to model selected terms of service, software licenses, privacy policies and related rules in mainland China and the US. We look for counterexamples and test whether proposed revisions preserve existing rights.
 
-![Two receipts with identical balances and amounts overdue conceal different amounts of unbilled usage.](assets/readme/hero.svg)
+<a name="commercial-use"></a>
 
-## Can two zeroes prove that every charge has been billed?
+## Can I use my Jianying membership for a ¥100,000 ad if the sticker says “commercial use”?
 
-In our model of Volcengine’s postpaid billing, a customer stops using the service and pays the first invoice. Could some usage still be waiting to appear on the next bill?
+Imagine you are a freelance creator. A client will pay you **¥100,000 to make an in-feed ad** once they accept the work. You edit your own footage in the Jianying app using your personal VIP membership. The only asset you add is a paid sticker marked for commercial use.
 
-| After payment | A | B |
-| --- | ---: | ---: |
-| Cash balance | ¥0 | ¥0 |
-| Amount overdue | ¥0 | ¥0 |
-| **Unbilled metered units** | **0** | **1** |
+You show the client the sticker licence. They ask one more question.
 
-Suppose the receipt shows only the first two rows. The two receipts look identical, yet only one account has been fully billed.
+> Does that also show you can use your personal membership benefits to make ads for paying clients?
 
-**No yes-or-no rule using just those figures can be correct in every case.** Lean proves this for all usage amounts in the model. An extra field resolves the ambiguity exactly when it distinguishes zero unbilled usage from every positive amount.
+**The sticker label alone cannot establish that the membership service permits work for profit.** A disagreement about that scope could delay acceptance and payment.
 
-Both histories are hypothetical and assume that billing can be delayed. The reports are research drafts awaiting independent review of the interpretations.
-
-<!-- research:begin -->
-<details><summary>Lean proof · <code>CutoffReceipt.noDecision</code></summary>
-
-```lean
-theorem noDecision (f : Nat → Nat → Bool) :
-    ¬ ∀ n, (run postEntry {cash := 1} (path n)).map
-      (fun b ↦ f b.cash b.invoiced) = some (decide (n = 0)) := by
-  intro all
-  have a := all 0
-  have b := all 1
-  rw [reachable] at a b
-  cases f 0 0 <;> simp_all [paid]
+```mermaid
+flowchart TB
+    ad(["One paid ad commission"]) --> asset["Asset licence §3.2.2<br/>Sticker licensed for ads?"]
+    ad --> content["User terms §5.3(7)<br/>Written consent given?"]
+    ad --> service["Membership §6.5(2)<br/>For-profit use allowed?"]
+    classDef job fill:#103731,color:#faf9f3,stroke:#103731
+    classDef grant fill:#dcece1,color:#103731,stroke:#49816d
+    classDef check fill:#fcf1d9,color:#513810,stroke:#b38c45
+    class ad job
+    class asset grant
+    class content,service check
 ```
 
-[Model and proof](research/articles/account-cutoff/Receipt.lean) · [Clause references](research/articles/account-cutoff/evidence.json)
+[Asset licence §3.2.2](https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html) lists in-feed ads among permitted uses. Assume an adult member in mainland China, a company-owned sticker and a valid licence covering this use, channel and period. What if the commercial restriction in membership §10.1 also applies?
+
+We tested a [proposed amendment](research/articles/commercial-assets/report.md#repair) that exempts this licensed use from §10.1. **Even after resolving that conflict, two conditions remain.** Assume [user terms §5.3(7)](https://lv.ulikecam.com/clause/agreement/pro) cover this use and the creator uses paid benefits for profit. We then need to check written consent and the commercial-use exception in [membership §6.5(2)](https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/f445affd-403f-4ddd-8f86-b7e29f5c6523.html). Lean verifies the four combinations below.
+
+| Written consent for the content | Service permits this use | Content restriction | Grounds to cancel benefits for profit-making use |
+| --- | --- | --- | --- |
+| Yes | Yes | Inactive | Excluded |
+| Yes | No | Inactive | Remain |
+| No | Yes | Applies | Excluded |
+| No | No | Applies | Remain |
+
+**One grant can cover both conditions.** For example, the company could expressly allow the member to use this sticker and the relevant VIP benefit to produce this kind of ad for paying clients. If the offer shown at purchase is missing, record any unsupported condition as unknown.
+
+*The order and price are fictional. The model covers production only. It excludes sublicensing, separate use by the client and off-platform distribution. Grounds for action do not establish actual enforcement. The interpretations await independent review.*
+
+<!-- research:begin -->
+<details><summary>Lean proof · <code>Repair.Jianying.Audit.twoKeys</code></summary>
+
+```lean
+theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
+    (scope : c.covered = .yes) (gain : c.profit = .yes) :
+    settledUse u c ↔ c.permission = .yes ∧ c.serviceAllows = .yes := by
+  have yes := hit
+  simp [Book.target, collides] at yes
+  have hr := yes.1.2
+  simp [book, allKnown] at hr
+  have gate := (qualifiesIff _).mpr ((binding u).1.mp yes.1.1)
+  unfold settledUse amended
+  rw [(safe u).keepGrant, yes.1.1, mainRule, profitRule, scope, gain, hr.1]
+  simp only [applyEdit, gate, yes.1.2, beq_self_eq_true, Bool.and_self, ite_true]
+  cases c.permission <;> cases c.serviceAllows <;> decide
+```
+
+[Model and proof](research/articles/commercial-assets/Priority.lean) · [Clause references](research/articles/commercial-assets/evidence.json)
 
 </details>
 
-[Read the study summary](https://lean-cn-law.com/lean4terms/studies/account-cutoff.html) →
+[Read the Jianying study summary](https://lean-cn-law.com/lean4terms/studies/commercial-assets.html) →
 
 ## Selected research
 
@@ -69,6 +95,10 @@ A model may cover only part of an agreement. We count each cited theorem once an
 - **Company review** · [ByteDance Product Agreements: Authority, Responsibility and Redress across Nine Services](https://lean-cn-law.com/lean4terms/studies/bytedance.html)
 - **Focused company study** · [Baidu Netdisk Membership and Automatic Renewal: Refund Priority and the Effect of Cancellation](https://lean-cn-law.com/lean4terms/studies/baidu-netdisk.html) (Baidu Netdisk · Refunds and cancellation)
 - **Comparative study** · [Platform Notices and the Opportunity to Respond: Microsoft, Taobao and Douyin](https://lean-cn-law.com/lean4terms/studies/notice-opportunity.html) (Microsoft · Taobao · Douyin)
+
+<a name="can-two-zeroes-prove-that-every-charge-has-been-billed"></a>
+
+Further reading · [Volcengine · Can two zeroes prove that every charge has been billed?](https://lean-cn-law.com/lean4terms/studies/account-cutoff.html)
 
 [Browse all reports](https://lean-cn-law.com/lean4terms/discoveries.html) · English summaries and Chinese manuscripts
 <!-- research:end -->
@@ -111,10 +141,10 @@ We model competing readings separately. An independent evaluator replays each ca
 
 ## Trace a claim
 
-With Python 3.12, run this from the repository root to trace the receipt example. It reads public records and needs no Lean installation, private archive or model API.
+With Python 3.12, run this from the repository root to trace the two conditions in the Jianying example. It reads public records and needs no Lean installation, private archive or model API.
 
 ```sh
-python scripts/trace_reports.py --impact account-cutoff/balance
+python -B -X utf8 scripts/trace_reports.py --impact commercial-assets/consent
 ```
 
 Look for the claim ID, manuscript path and input fingerprint. Add `--json` to inspect the cited theorems and clause locations. To check the proofs, use a clean checkout with full Git history and no private captures. Install [uv](https://docs.astral.sh/uv/) and the [pinned Lean toolchain](lean-toolchain), then run these commands.

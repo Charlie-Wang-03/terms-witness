@@ -50,12 +50,12 @@ def overview(books, graph, counts, locale):
     def url(path):
         return site.SITE_URL + site.route(locale, path)
 
-    claim = "account-cutoff/balance"
-    theorem = "CutoffReceipt.noDecision"
-    require(theorem in graph["findings"][claim]["proofs"] and
-            "CutoffReceipt.extraField" in graph["findings"]["account-cutoff/queue"]["proofs"],
+    claim = "commercial-assets/consent"
+    theorem = "Repair.Jianying.Audit.twoKeys"
+    require(theorem in graph["findings"][claim]["proofs"],
             "Check the README example against the cited proofs")
-    module = graph["proofs"][theorem]["module"]
+    proof = graph["proofs"][theorem]
+    module = proof["module"]
     source = (ROOT / module).read_text(encoding="utf-8")
     declaration = "theorem " + theorem.split(".")[-1] + " "
     blocks = [b for b in source.split("\n\n") if b.startswith(declaration)]
@@ -65,9 +65,9 @@ def overview(books, graph, counts, locale):
     lines = [START, f"<details><summary>{caption} · <code>{theorem}</code></summary>", "",
              "```lean", blocks[0].strip(), "```", "",
              f"[{pick('Model and proof', '模型与证明')}]({module}) · "
-             f"[{pick('Clause references', '条款依据')}](research/articles/account-cutoff/evidence.json)",
+             f"[{pick('Clause references', '条款依据')}]({proof['registry']})",
              "", "</details>", "",
-             f"[{pick('Read the study summary', '阅读火山引擎专项报告')}]({report}) →", ""]
+             f"[{pick('Read the Jianying study summary', '阅读剪映付费素材专项报告')}]({report}) →", ""]
     if chinese:
         # Preserve the former English homepage's section link.
         lines.extend(['<a name="selected-research"></a>', ""])
@@ -95,7 +95,14 @@ def overview(books, graph, counts, locale):
         title = book["name" if chinese else "title"].replace("[", "\\[").replace("]", "\\]")
         context = "" if chinese or form == "overview" else f" ({book['service']})"
         lines.append(f"- **{kind}** · [{title}]({url(book['path'])}){context}")
-    lines.extend(["", f"[{pick('Browse all reports', '查看全部报告')}]({url('discoveries.html')}) · "
+    # Keep bookmarks to the previous worked example pointing to its study.
+    lines.extend(["", '<a name="can-two-zeroes-prove-that-every-charge-has-been-billed"></a>'])
+    if chinese:
+        lines.append('<a name="余额和欠费都是零能证明账单已经出齐吗"></a>')
+    billing = pick("Volcengine · Can two zeroes prove that every charge has been billed?",
+                   "火山引擎 · 余额和欠费都是零，能证明账单已经出齐吗？")
+    lines.extend(["", f"{pick('Further reading', '延伸阅读')} · [{billing}]({url(books['account-cutoff']['path'])})",
+                  "", f"[{pick('Browse all reports', '查看全部报告')}]({url('discoveries.html')}) · "
                   + pick("English summaries and Chinese manuscripts", "按企业与专题检索"),
                   END])
     return "\n".join(lines)

@@ -43,11 +43,15 @@ class PublicationTests(unittest.TestCase):
                 pub.update_readme(path, summary + " drift", False)
             for key, book in books.items():
                 link = pub.site.SITE_URL + pub.site.route(locale, book["path"])
-                featured = key in pub.FEATURED.values() or key == "account-cutoff"
+                featured = key in pub.FEATURED.values() or key in {"commercial-assets", "account-cutoff"}
                 self.assertEqual(summary.count("](" + link + ")"), int(featured))
             excerpt = summary.split("```lean\n")[1].split("\n```")[0]
-            model = pub.ROOT / graph["proofs"]["CutoffReceipt.noDecision"]["module"]
+            proof = graph["proofs"]["Repair.Jianying.Audit.twoKeys"]
+            model = pub.ROOT / proof["module"]
+            self.assertTrue(excerpt.startswith("theorem twoKeys "))
             self.assertIn(excerpt, model.read_text(encoding="utf-8"))
+            self.assertIn("](" + proof["registry"] + ")", summary)
+            self.assertIn("--impact commercial-assets/consent", path.read_text(encoding="utf-8"))
             reader = pages.Reader(locale, rows, counts, {}, {})
             index = reader.directory()
             for row in rows:

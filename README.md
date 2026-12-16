@@ -15,45 +15,69 @@
 
 **多份协议同时适用，一份协议承诺的权利还成立吗？** Lean4Terms 是 LEAN-CHINA-LAW 开源社区研究企业协议与平台规则的项目。我们选取中国大陆和美国的用户协议、软件许可、隐私政策及关联规则，用 Lean 4 和 Z3 检验适用条件与例外，寻找反例，再验证改写能否保留原有保障。
 
-![两张回执的余额和欠费都相同，虚线下方的待出账用量却不同。](assets/readme/hero.svg)
+<a name="commercial-use"></a>
 
-<a name="can-two-zeroes-prove-that-every-charge-has-been-billed"></a>
+## 素材标着「可商用」，我能用剪映会员接这笔 10 万元的广告单吗？
 
-## 余额和欠费都是零，能证明账单已经出齐吗？
+假设你是一名独立创作者，客户愿意支付 **10 万元**，请你制作一条信息流广告，验收后付款。你用自己的剪映 VIP 在客户端里剪辑原创画面，只添加了一张标有「可商用」的付费贴纸。
 
-在火山引擎的后付费模型中，用户停用服务，付清了第一张账单。停用前的用量，会不会还有一部分要等到下期才出账？
+验收前，你向客户出示了贴纸的商用许可。客户还有一个疑问。
 
-| 扣款完成后 | A | B |
-| --- | ---: | ---: |
-| 现金余额 | 0 元 | 0 元 |
-| 欠费金额 | 0 元 | 0 元 |
-| **已计量但未出账** | **0 次** | **1 次** |
+> 贴纸可以用在广告里。那你能用个人会员权益，收钱替我们做广告吗？
 
-假设回执只显示前两行。两张回执看起来完全一样，只有 A 的用量已经全部入账。
+**仅凭贴纸的用途标记，无法断定会员服务也允许用于营利。** 双方对授权范围理解不一，验收和付款就可能卡在这里。
 
-**只凭这两个数字判断账单是否出齐，无论怎样设计算法，总会有判错的情形。** Lean 对模型中的所有用量证明了这一点。新增字段无须显示确切用量，只要能把零与每一种非零待出账用量区分开来，就能解决这个问题。
-
-这里假设服务允许延迟出账，两种情形均为模型构造。报告仍为研究稿，条款解释有待独立人审。
-
-<!-- research:begin -->
-<details><summary>展开证明 · <code>CutoffReceipt.noDecision</code></summary>
-
-```lean
-theorem noDecision (f : Nat → Nat → Bool) :
-    ¬ ∀ n, (run postEntry {cash := 1} (path n)).map
-      (fun b ↦ f b.cash b.invoiced) = some (decide (n = 0)) := by
-  intro all
-  have a := all 0
-  have b := all 1
-  rw [reachable] at a b
-  cases f 0 0 <;> simp_all [paid]
+```mermaid
+flowchart TB
+    ad(["同一笔广告制作订单"]) --> asset["素材协议 §3.2.2<br/>贴纸能用于广告吗？"]
+    ad --> content["用户服务协议 §5.3（7）<br/>公司已书面许可吗？"]
+    ad --> service["会员协议 §6.5（2）<br/>能用会员服务营利吗？"]
+    classDef job fill:#103731,color:#faf9f3,stroke:#103731
+    classDef grant fill:#dcece1,color:#103731,stroke:#49816d
+    classDef check fill:#fcf1d9,color:#513810,stroke:#b38c45
+    class ad job
+    class asset grant
+    class content,service check
 ```
 
-[模型与证明](research/articles/account-cutoff/Receipt.lean) · [条款依据](research/articles/account-cutoff/evidence.json)
+[素材协议第 3.2.2 条](https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html)将信息流广告列入有限许可。假定你是中国大陆成年个人会员，贴纸由公司持权，用途、渠道、期限等条件都满足。如果这项许可与会员协议第 10.1 条的商用限制同时适用，怎么办？
+
+我们在模型里试了一种[改写方案](research/articles/commercial-assets/report.md#repair)，让第 10.1 条明确豁免已获许可的这次使用。**即使消除了这处冲突，仍有两个条件需要核对。** 假定[用户服务协议第 5.3（7）项](https://lv.ulikecam.com/clause/agreement/pro)覆盖这次内容使用，且制作广告构成利用付费权益营利，就要同时看公司的书面许可和[会员协议第 6.5（2）项](https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/f445affd-403f-4ddd-8f86-b7e29f5c6523.html)的商用例外。Lean 验证了以下四种组合。
+
+| 公司书面许可使用该内容 | 单项服务允许此次商用 | 内容商用限制 | 因营利而取消相关权益的依据 |
+| --- | --- | --- | --- |
+| 有 | 允许 | 不适用 | 排除 |
+| 有 | 不允许 | 不适用 | 仍在 |
+| 无 | 允许 | 仍在 | 排除 |
+| 无 | 不允许 | 仍在 | 仍在 |
+
+**一份授权可以同时回答两个问题。** 例如，公司在使用前就写明，会员本人可以使用这张贴纸，并可利用该项会员权益为客户有偿制作这类广告。如果找不到当时的权益说明，缺少证据的那一项应记为「未知」。
+
+*订单与金额均为虚构。研究只检验本次制作，不涵盖素材转授、客户另行使用或站外分发。表中仍有处置依据不代表平台已采取措施。条款解释待独立复核。*
+
+<!-- research:begin -->
+<details><summary>展开证明 · <code>Repair.Jianying.Audit.twoKeys</code></summary>
+
+```lean
+theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
+    (scope : c.covered = .yes) (gain : c.profit = .yes) :
+    settledUse u c ↔ c.permission = .yes ∧ c.serviceAllows = .yes := by
+  have yes := hit
+  simp [Book.target, collides] at yes
+  have hr := yes.1.2
+  simp [book, allKnown] at hr
+  have gate := (qualifiesIff _).mpr ((binding u).1.mp yes.1.1)
+  unfold settledUse amended
+  rw [(safe u).keepGrant, yes.1.1, mainRule, profitRule, scope, gain, hr.1]
+  simp only [applyEdit, gate, yes.1.2, beq_self_eq_true, Bool.and_self, ite_true]
+  cases c.permission <;> cases c.serviceAllows <;> decide
+```
+
+[模型与证明](research/articles/commercial-assets/Priority.lean) · [条款依据](research/articles/commercial-assets/evidence.json)
 
 </details>
 
-[阅读火山引擎专项报告](https://lean-cn-law.com/lean4terms/zh-CN/studies/account-cutoff.html) →
+[阅读剪映付费素材专项报告](https://lean-cn-law.com/lean4terms/zh-CN/studies/commercial-assets.html) →
 
 <a name="selected-research"></a>
 
@@ -73,6 +97,11 @@ theorem noDecision (f : Nat → Nat → Bool) :
 - **企业综合报告** · [字节跳动产品协议体系研究——九款产品的授权范围、责任分配与救济条件](https://lean-cn-law.com/lean4terms/zh-CN/studies/bytedance.html)
 - **企业专项报告** · [百度网盘会员服务与自动续费协议研究——退款规则的适用顺位与退订效力](https://lean-cn-law.com/lean4terms/zh-CN/studies/baidu-netdisk.html)
 - **跨企业专题报告** · [平台通知与用户回应机会——微软、淘宝和抖音协议的比较研究](https://lean-cn-law.com/lean4terms/zh-CN/studies/notice-opportunity.html)
+
+<a name="can-two-zeroes-prove-that-every-charge-has-been-billed"></a>
+<a name="余额和欠费都是零能证明账单已经出齐吗"></a>
+
+延伸阅读 · [火山引擎 · 余额和欠费都是零，能证明账单已经出齐吗？](https://lean-cn-law.com/lean4terms/zh-CN/studies/account-cutoff.html)
 
 [查看全部报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) · 按企业与专题检索
 <!-- research:end -->
@@ -121,10 +150,10 @@ AGENTS.md 和 .agents/skills/lean4terms-start/SKILL.md。
 
 ## 快速开始与复现
 
-用 Python 3.12 在仓库根目录追踪上面的回执问题。查询只读公开记录，无需安装 Lean、取得协议全文或调用大模型。
+用 Python 3.12 在仓库根目录追踪剪映案例中的两项授权条件。查询只读公开记录，无需安装 Lean、取得协议全文或调用大模型。
 
 ```sh
-python scripts/trace_reports.py --impact account-cutoff/balance
+python -B -X utf8 scripts/trace_reports.py --impact commercial-assets/consent
 ```
 
 结果会列出论点标识、报告路径和输入指纹。加上 `--json` 可查看引用的定理和条款位置。要验证证明，请准备包含完整历史的 Git 仓库、[uv](https://docs.astral.sh/uv/) 和 [Lean 工具链](lean-toolchain)，在没有私有语料的干净副本中运行以下命令。

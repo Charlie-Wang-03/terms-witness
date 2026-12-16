@@ -2,9 +2,13 @@
 
 中文介绍已移至 [README.md](README.md)。[English](README_EN.md) · [在线研究站](https://lean-cn-law.com/lean4terms/zh-CN/)
 
+## 剪映会员与付费素材的商业使用
+
+[查看广告制作案例与 Lean 证明](README.md#commercial-use)
+
 ## 余额和欠费都是零，能证明账单已经出齐吗？
 
-[查看回执案例与 Lean 证明](README.md#余额和欠费都是零能证明账单已经出齐吗)
+[查看火山引擎回执案例](README.md#余额和欠费都是零能证明账单已经出齐吗)
 
 ## 研究概览与代表作
 
