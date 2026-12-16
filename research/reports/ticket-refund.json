@@ -1,0 +1,40 @@
+{
+  "file": "research/articles/ticket-refund/report.md",
+  "label": "票务平台 · 同购与再购",
+  "service": "Ticketing · Repeat purchases",
+  "claim": "同时买的两张票，退掉一张，另一张就算再购吗？仅看退款记录可能把原票当成新票。",
+  "title": "Concert refunds and the timing of repeat purchases",
+  "summary": "A court ordered the remaining 20% of a second ticket refunded. Two histories with identical issue counts and refunded IDs require opposite answers under a repurchase restriction. Freezing the boundary at first settlement preserves earlier units and excludes later ones across arbitrary serialized events. An unrelated concert required whole-order returns. The model assumes verified timing and order rules and does not reconstruct the platform.",
+  "keywords": "方某 票务 退票 48小时 498 预售",
+  "review": "请核对原始购票提示、同单与否、首次退票的生效时点和实际免费窗口。",
+  "form": "focus",
+  "group": "ticket-refund",
+  "findings": {
+    "order": {
+      "section": "第二张票买在什么时候",
+      "proofs": [
+        "Ticket.twoPaths",
+        "Ticket.missingOrder",
+        "Ticket.witnesses"
+      ]
+    },
+    "channel": {
+      "section": "哪些退票路径实际走不通",
+      "proofs": [
+        "Ticket.controls",
+        "Ticket.denial"
+      ]
+    },
+    "freeze": {
+      "section": "固定首次退款的范围有什么作用",
+      "proofs": [
+        "Ticket.first",
+        "Ticket.independent",
+        "Ticket.frozen",
+        "Ticket.boundary",
+        "Ticket.sound",
+        "Ticket.rollingLeak"
+      ]
+    }
+  }
+}

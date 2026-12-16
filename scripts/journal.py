@@ -9,6 +9,9 @@ from lean4terms.studies import require
 from scripts import company_index, trace_reports
 
 
+CASE_STUDIES = ("ticket-refund", "broker-source", "stream-exit")
+
+
 def settings():
     return studies.load(ROOT / "web/journal.json")
 
@@ -152,6 +155,8 @@ class Edition:
                 references.extend([span["article"], span["version"]])
         references = sorted(set(references))
         words = [r[k] for k in ("keywords","label","name","service","title","kind","type")]
+        if key in CASE_STUDIES:
+            words.extend(["司法案例 真实争议 研究稿", "court case dispute", r["claim"], r["summary"]])
         terms = h(" ".join(words + references + group + [x["section"] for x in r["findings"].values()]))
         if compact:
             return f'<p data-terms="{terms}"><small>{kind}　/　{tag}</small><a href="{url}">{title}</a></p>'
@@ -194,17 +199,18 @@ class Edition:
         s = self.t
         values = [
             (sum(r["form"] != "index" for r in self.books.values()), s("报告", "Reports")),
-            (len({span["version"] for span in self.graph["spans"].values()}), s("文档版本", "Editions")),
+            (len({span["version"] for span in self.graph["spans"].values()}), s("引用文献", "Cited editions")),
             (len(self.graph["proofs"]), s("关联定理", "Linked theorems"))]
         counts = "".join(f"<div><dt>{label}</dt><dd>{n}</dd></div>" for n,label in values)
 
-        steps = [
-            (s("条款原文","Source text"), s("版本、主体与适用范围","Edition, parties and scope")),
-            (s("形式化翻译","Formalization"), s("Lean 4 中的条件、权利与义务","Conditions, rights and duties in Lean 4")),
-            (s("组合推理","Joint analysis"), s("跨条款检验冲突与遗漏","Conflicts and gaps across clauses")),
-            (s("反例与修订","Counterexamples"), s("界定影响，验证修订方案","Test impact and proposed revisions")),
-            (s("研究报告","Research reports"), s("论证、证据与结论边界","Arguments, evidence and limits"))]
-        process = "".join(f'<li><strong>{label}</strong><span>{note}</span></li>' for label,note in steps)
+        questions = [
+            s("同买两张票，为什么第二张只退八成？", "Why was the second ticket only 80% refunded?"),
+            s("带看后三天经别家成交，算跳单吗？", "Does closing through another broker prove a breach?"),
+            s("平台还欠合作费，主播能否转投竞品？", "Can a streamer leave if fees remain unpaid?")]
+        cases = "".join(
+            f'<li><a href="{h(self.books[key]["path"])}">'
+            f'<span>{h(self.books[key]["label" if self.zh else "service"])}</span>{h(question)} →</a></li>'
+            for key, question in zip(CASE_STUDIES, questions, strict=True))
         return f"""<nav class="community-project" aria-label="LEAN-CHINA-LAW">
           <strong>LEAN-CHINA-LAW</strong>
           <span>{s("中国法律体系形式化建模与立法验证","Formal modeling and legislative verification of Chinese law")}</span>
@@ -213,18 +219,31 @@ class Edition:
         </nav>
         <section class="opening">
           <div><div class="rubric">Lean4Terms</div>
-          <h1>{s("企业条款的<br>形式化研究","Formal analysis of<br>enterprise terms")}</h1>
-          <p>{s("一份协议中的承诺，在所有相关条款同时适用时，是否依然成立？我们用 Lean 4 写出条款之间的逻辑关系，寻找足以推翻推论的反例，检验怎样修改条文才能弥补缺口。","Do the promises in an agreement hold when all relevant clauses apply together? We use Lean 4 to express their relationships, find counterexamples and test proposed revisions.")}</p>
+          <h1>{s("从现实争议<br>读懂企业协议","Real disputes and<br>enterprise terms")}</h1>
+          <p>{s("退票、索赔、解约，哪一项事实能改变结果？我们核对法院记载的约定，用 Lean 4 检验相反情形，再看修订会让谁受益、谁承担代价。","What changes the outcome of a refund, a claim or an early exit? We trace the terms recorded by courts, test counterexamples in Lean 4 and examine who benefits from a revision and who bears its costs.")}</p>
           <div class="opening-actions" id="join">
-          <a class="primary-read" href="method.html">{s("研究方法","Research method")}　→</a>
+          <a class="primary-read" href="discoveries.html">{s("浏览研究报告","Browse studies")} →</a>
+          <a class="lesson-link" href="method.html">{s("研究方法","Our method")} →</a>
           <a class="lesson-link" href="contribute.html">{s("参与贡献","Contribute")} →</a></div></div>
-          <ol class="pipeline">{process}</ol></section>
+          <section class="case-list" aria-labelledby="case-title">
+          <h2 id="case-title">{s("司法案例 · 研究稿","Court cases · Research drafts")}</h2>
+          <ol>{cases}</ol></section></section>
+        <section class="portals"><div><h2>{s("判决能说明什么？","What do the judgments establish?")}</h2>
+        <p>{s("法院判补退第二张票款的两成。我们能从约定推导出区分原购与再购需要哪些记录。平台用了什么算法、买家实际收到多少钱，公开案例没有交代。","The court ordered a refund of the remaining 20% on the second ticket. We can test which records distinguish earlier purchases from later ones. The case gives neither the platform’s algorithm nor proof of payment.")}</p>
+        <a href="{REPO_URL}/blob/main/research/disputes/README.md">{s("案例调查与反证","Survey and counterevidence (Chinese)")} ↗</a> ·
+        <a href="{REPO_URL}/blob/main/research/disputes/lounge.md">{s("机场贵宾厅事件核查","Airport lounge inquiry (Chinese)")} ↗</a></div>
+        <div><h2>{s("仍需流程证据","Open questions")}</h2>
+        <p>{s("零欠费能否安全注销？退订后还有扣款指令吗？通知发出后还剩多久回应？这些是模型问题，尚待真实流程核对。","Can a zero balance hide a later bill? Can payment instructions survive cancellation? Is there time to respond? Operational evidence is still needed.")}</p>
+        <a href="studies/account-cutoff.html">{s("注销","Billing")}</a> ·
+        <a href="studies/baidu-netdisk.html">{s("退订","Cancellation")}</a> ·
+        <a href="studies/notice-opportunity.html">{s("通知","Notices")}</a> ·
+        <a href="{REPO_URL}/blob/main/research/disputes/reassessment.md">{s("既有研究复评","Reassessment (Chinese)")} ↗</a></div></section>
         <section class="portals"><div><h2><a href="companies.html">{s("企业研究","Company studies")} →</a></h2>
         <p>{s("综合报告梳理一家企业多款产品之间的协议关系。专项报告聚焦某款产品或某项规则，追踪条文依据，检验不同解释下的结论。","Company reviews map the agreements governing a company’s products. Focused studies examine a single product or rule and test how alternative readings affect the outcome.")}</p></div>
         <div><h2><a href="reports.html">{s("专题研究","Comparative studies")} →</a></h2>
         <p>{s("跨企业专题报告围绕同一个问题，先划定可比的产品、主体与适用条件，再比较各家条款的写法、共同缺口和修订思路。","Comparative studies define a common question and establish which products, parties and conditions can be compared. They examine differences in wording, recurring gaps and possible revisions.")}</p></div></section>
         <section class="report-scope"><div><h2>{s("报告与证据","Reports and evidence")}</h2>
-          <p>{s("按报告引用的文档版本和定理分别去重。这里的数量无法衡量协议全文的形式化覆盖率。","Editions and theorems cited by reports are counted separately and deduplicated. These figures do not measure clause coverage.")}</p>
+          <p>{s("文献包括法院案例和独立对照，按版本去重。数量不反映实际损失或协议覆盖率。","Cited editions include case records and separate comparisons. Counts do not measure losses or clause coverage.")}</p>
           <a class="lesson-link" href="discoveries.html">{s("按企业、条号或关键词检索","Search by company, clause or term")} →</a></div>
           <dl>{counts}</dl>
         </section>"""
@@ -242,7 +261,7 @@ class Edition:
             forms = ("topic",)
         else:
             title = s("报告检索", "Search reports")
-            lead = s("按企业、产品、问题、版本日期或条号查找。用空格组合条件。","Search by company, product, subject, edition date or clause. Separate terms with spaces.")
+            lead = s("输入“司法案例”查找基于裁判的研究稿。也可按企业、产品、问题、版本日期或条号查找，用空格组合条件。","Search for “court case” to find studies based on judgments. Combine a company, product, issue, edition date or clause with spaces.")
             forms = ("overview", "focus", "topic")
         search = f"""<div class="issue-filter" hidden><label>{s("检索报告" if lookup else "筛选本页","Search reports" if lookup else "Filter this page")}
            <input type="search" placeholder="{s('输入检索词','Enter search terms')}"></label>
@@ -251,8 +270,9 @@ class Edition:
             search = ""
         parts = []
         if lookup:
+            ordered = [*CASE_STUDIES, *(k for k in self.books if k not in CASE_STUDIES)]
             parts.append('<div class="report-results">'+''.join(self.item(k, "discoveries.html", True)
-                for k,r in self.books.items() if r["form"] in forms)+'</div>')
+                for k in ordered if self.books[k]["form"] in forms)+'</div>')
         else:
             for group, names in self.settings["groups"].items():
                 rows = [self.item(k,kind+".html") for form in forms for k,r in self.books.items()
@@ -391,7 +411,11 @@ class Edition:
         body, foot = main.split('</main>',1)
         if name == 'index.html':
             body = self.home()
-            title = s("企业条款形式化研究", "Formal research on enterprise terms")
+            title = s("从现实争议读懂企业协议", "Real disputes and enterprise terms")
+            description = s("从退票、房产中介索赔和直播解约争议出发，用 Lean 4 核对企业协议、反例和修订方案。",
+                            "Explore ticket refunds, brokerage claims and streaming contracts through court records and Lean 4 proofs.")
+            head = re.sub(r'<meta name="description" content="[^"]*">',
+                          f'<meta name="description" content="{h(description)}">', head)
             head = re.sub(r'<title>.*?</title>',f'<title>{title} · Lean4Terms</title>',head)
         elif name in ('companies.html','reports.html','discoveries.html'):
             archive = ""
@@ -410,6 +434,7 @@ class Edition:
         elif name == "method.html":
             groups = [
                 (s("原文与条款", "Sources"), [
+                    (REPO_URL + "/blob/main/docs/research-method.md", s("选题与司法案例核对", "Evaluating court evidence (Chinese)")),
                     ("companies.html#evidence", s("协议与证明索引", "Agreements and proofs")),
                     ("sources.html", s("来源与短引", "Source excerpts")),
                     ("china-platforms.html", s("中国大陆平台研究", "Mainland China studies"))]),

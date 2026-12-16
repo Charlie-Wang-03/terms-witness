@@ -1,5 +1,3 @@
-<p><a href="https://github.com/lean-cn-law/lean-cn-law"><img src="https://raw.githubusercontent.com/lean-cn-law/lean-cn-law/main/site/assets/logo.svg" height="36" alt="LEAN-CHINA-LAW"></a></p>
-
 # Lean4Terms · Formal verification of enterprise agreements
 
 [**Research site**](https://lean-cn-law.com/lean4terms/) · [Reports](https://lean-cn-law.com/lean4terms/discoveries.html) · [Research status](STATUS.md) · [Contribute](#contribute) · [**简体中文**](README.md)
@@ -15,71 +13,51 @@
 [![CC BY 4.0](https://img.shields.io/badge/Reports-CC_BY_4.0-4d605c)](reports/LICENSE.md)
 [![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean4terms?label=Stars&color=b38c45)](https://github.com/lean-cn-law/lean4terms)
 
-**When several agreements apply, does a right promised in one still hold?** Lean4Terms is a LEAN-CHINA-LAW community project that studies enterprise agreements and platform rules. We use Lean 4 and Z3 to model selected terms of service, software licenses, privacy policies and related rules in mainland China and the US. We look for counterexamples and test whether proposed revisions preserve existing rights.
+Lean4Terms studies how enterprise agreements and platform rules affect money and access to remedies. We start with a dispute, recover the terms in force and use Lean 4 to test which facts change the result and how a revision affects both parties.
 
-<a name="commercial-use"></a>
+## Start with a dispute
 
-## Can I use my Jianying membership for a ¥100,000 ad if the sticker says “commercial use”?
+| Study | Court outcome | What the model adds |
+| --- | --- | --- |
+| [Two concert tickets bought together](https://lean-cn-law.com/lean4terms/studies/ticket-refund.html) | The court ordered the remaining 20% of the second ticket refunded. | Even a complete list of refunded ticket IDs can leave the order of events unknown. |
+| [Closing through another broker](https://lean-cn-law.com/lean4terms/studies/broker-source.html) | The appeal court upheld the clause but rejected the broker’s CNY 16,500 claim. | Six facts including the viewing and sale price can leave the source of the deal unresolved. When is more evidence necessary? |
+| [Leaving an exclusive streaming deal](https://lean-cn-law.com/lean4terms/studies/stream-exit.html) | The platform owed fees. The agency owed CNY 2.6 million in damages, with the streamer jointly and severally liable. | An extra notice channel can help prove delivery. A receipt alone cannot supply missing grounds for termination. |
 
-Imagine you are a freelance creator. A client will pay you **¥100,000 to make an in-feed ad** once they accept the work. You edit your own footage in the Jianying app using your personal VIP membership. The only asset you add is a paid sticker marked for commercial use.
+These drafts use terms quoted in public court records from mainland China. Amounts awarded do not establish payment. The complete contracts, case files and platform implementations remain unverified. Independent interpretation review is pending.
 
-You show the client the sticker licence. They ask one more question.
+[Case survey](research/disputes/README.md) · [Airport lounge fact check](research/disputes/lounge.md) · [Reassessment of earlier work](research/disputes/reassessment.md) · [Research method](docs/research-method.md) (Chinese)
 
-> Does that also show you can use your personal membership benefits to make ads for paying clients?
+## Why keep more than a list of refunded tickets?
 
-**The sticker label alone cannot establish that the membership service permits work for profit.** A disagreement about that scope could delay acceptance and payment.
+In [Case 4 published by the Supreme People’s Court](https://www.court.gov.cn/zixun/xiangqing/467931.html), the buyer bought two tickets together. The court read the restriction as applying to repeat purchases after a refund. **Applying that reading requires distinguishing these histories.**
 
-```mermaid
-flowchart TB
-    ad(["One paid ad commission"]) --> asset["Asset licence §3.2.2<br/>Sticker licensed for ads?"]
-    ad --> content["User terms §5.3(7)<br/>Written consent given?"]
-    ad --> service["Membership §6.5(2)<br/>For-profit use allowed?"]
-    classDef job fill:#103731,color:#faf9f3,stroke:#103731
-    classDef grant fill:#dcece1,color:#103731,stroke:#49816d
-    classDef check fill:#fcf1d9,color:#513810,stroke:#b38c45
-    class ad job
-    class asset grant
-    class content,service check
-```
+Assume the same buyer, account, show and sale phase. Individual returns are allowed, both requests fall within 48 hours and all other conditions hold. Tickets are numbered from zero in purchase order. The buyer now wants to return ticket 1.
 
-[Asset licence §3.2.2](https://sf1-cdn-tos.douyinstatic.com/obj/ies-hotsoon-draft/vco/f72e9cd9-cc19-4db7-ba74-0794833ce854.html) lists in-feed ads among permitted uses. Assume an adult member in mainland China, a company-owned sticker and a valid licence covering this use, channel and period. What if the commercial restriction in membership §10.1 also applies?
+| History | Issued | Refunded ID | Restrict repurchases only |
+| --- | ---: | --- | --- |
+| Buy 0 and 1 together, return 0 (reconstruction) | 2 | 0 | Accept |
+| Buy 0, return 0, buy 1 (synthetic control) | 2 | 0 | Decline |
 
-We tested a [proposed amendment](research/articles/commercial-assets/report.md#repair) that exempts this licensed use from §10.1. **Even after resolving that conflict, two conditions remain.** Assume [user terms §5.3(7)](https://lv.ulikecam.com/clause/agreement/pro) cover this use and the creator uses paid benefits for profit. We then need to check written consent and the commercial-use exception in [membership §6.5(2)](https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/vco/f445affd-403f-4ddd-8f86-b7e29f5c6523.html). Lean verifies the four combinations below.
+Both inputs are `2, [0], 1`. Lean proves that every yes-or-no function of these three fields alone gets at least one answer wrong.
 
-| Written consent for the content | Service permits this use | Content restriction | Grounds to cancel benefits for profit-making use |
-| --- | --- | --- | --- |
-| Yes | Yes | Inactive | Excluded |
-| Yes | No | Inactive | Remain |
-| No | Yes | Applies | Excluded |
-| No | No | Applies | Remain |
-
-**One grant can cover both conditions.** For example, the company could expressly allow the member to use this sticker and the relevant VIP benefit to produce this kind of ad for paying clients. If the offer shown at purchase is missing, record any unsupported condition as unknown.
-
-*The order and price are fictional. The model covers production only. It excludes sublicensing, separate use by the client and off-platform distribution. Grounds for action do not establish actual enforcement. The interpretations await independent review.*
+**One proposed revision records the issue count at the first successful refund.** With serialized events and no ID reuse, it preserves eligibility for earlier tickets, including purchases made while the refund was pending. A different concert requiring whole-order returns could block the first partial return altogether. The case record does not reveal the platform’s algorithm.
 
 <!-- research:begin -->
-<details><summary>Lean proof · <code>Repair.Jianying.Audit.twoKeys</code></summary>
+<details><summary>Lean proof · <code>Ticket.missingOrder</code></summary>
 
 ```lean
-theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
-    (scope : c.covered = .yes) (gain : c.profit = .yes) :
-    settledUse u c ↔ c.permission = .yes ∧ c.serviceAllows = .yes := by
-  have yes := hit
-  simp [Book.target, collides] at yes
-  have hr := yes.1.2
-  simp [book, allKnown] at hr
-  have gate := (qualifiesIff _).mpr ((binding u).1.mp yes.1.1)
-  unfold settledUse amended
-  rw [(safe u).keepGrant, yes.1.1, mainRule, profitRule, scope, gain, hr.1]
-  simp only [applyEdit, gate, yes.1.2, beq_self_eq_true, Bool.and_self, ite_true]
-  cases c.permission <;> cases c.serviceAllows <;> decide
+theorem missingOrder (f : Nat → List Nat → Nat → Bool) :
+    ¬ (f together.issued together.paid 1 = cohort together 1 true ∧
+       f later.issued later.paid 1 = cohort later 1 true) := by
+  change ¬ (f 2 [0] 1 = true ∧ f 2 [0] 1 = false)
+  simp
 ```
 
-[Model and proof](research/articles/commercial-assets/Priority.lean) · [Clause references](research/articles/commercial-assets/evidence.json)
+[Model and proof](research/articles/ticket-refund/Ticket.lean) · [Clause references](research/articles/ticket-refund/evidence.json)
 
 </details>
 
-[Read the Jianying study summary](https://lean-cn-law.com/lean4terms/studies/commercial-assets.html) →
+[Read the ticket study summary](https://lean-cn-law.com/lean4terms/studies/ticket-refund.html) →
 
 ## Selected research
 
@@ -88,15 +66,20 @@ theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
 | [Catalog editions](research/studies/catalog.json) | **95** |
 | [Standalone models](research/inventory/agreements.json) | **31** |
 | [Rules in cross-agreement studies](research/studies/README.md) | **529** |
-| [Theorems cited by reports](research/reports/README.md) | **332** |
-| [Current reports](https://lean-cn-law.com/lean4terms/discoveries.html) | **12** |
-| [Report claims](research/reports/) | **59** |
+| [Theorems cited by reports](research/reports/README.md) | **360** |
+| [Current reports](https://lean-cn-law.com/lean4terms/discoveries.html) | **15** |
+| [Report claims](research/reports/) | **69** |
 
 A model may cover only part of an agreement. We count each cited theorem once and exclude indexes from the report count.
 
 - **Company review** · [ByteDance Product Agreements: Authority, Responsibility and Redress across Nine Services](https://lean-cn-law.com/lean4terms/studies/bytedance.html)
 - **Focused company study** · [Baidu Netdisk Membership and Automatic Renewal: Refund Priority and the Effect of Cancellation](https://lean-cn-law.com/lean4terms/studies/baidu-netdisk.html) (Baidu Netdisk · Refunds and cancellation)
 - **Comparative study** · [Platform Notices and the Opportunity to Respond: Microsoft, Taobao and Douyin](https://lean-cn-law.com/lean4terms/studies/notice-opportunity.html) (Microsoft · Taobao · Douyin)
+
+<a name="commercial-use"></a>
+<a name="can-i-use-my-jianying-membership-for-a-100000-ad-if-the-sticker-says-commercial-use"></a>
+
+[Jianying · Does a commercial sticker licence cover paid use of the membership?](https://lean-cn-law.com/lean4terms/studies/commercial-assets.html) · [Lean proof](research/articles/commercial-assets/Priority.lean)
 
 <a name="can-two-zeroes-prove-that-every-charge-has-been-billed"></a>
 
@@ -122,7 +105,8 @@ Start with a [good first issue](https://github.com/lean-cn-law/lean4terms/issues
 Read AGENTS.md and .agents/skills/lean4terms-start/SKILL.md on the latest main of
 https://github.com/lean-cn-law/lean4terms.
 Check reports, discussions, issues and PRs for existing work.
-Pick one open question and make a contribution someone else can verify.
+Identify a loss or remedy at stake. Look for contrary cases and explain
+which facts could change the result and what a proof could add.
 Give the edition, clause, possible exception, checks run and remaining unknowns.
 Use only material cleared for public sharing. Keep full agreements,
 personal data and internal notes local. Show me the result and get my
@@ -135,6 +119,8 @@ In a checkout, try [`$lean4terms-start`](.agents/skills/lean4terms-start/SKILL.m
 
 ## How it works
 
+Identify the loss at stake and look for contrary cases and exceptions. Then check the relevant terms.
+
 ![Trace a clause to a formal rule, search for a counterexample, replay it and check the proof in Lean.](assets/readme/workflow.svg)
 
 We model competing readings separately. An independent evaluator replays each candidate counterexample from Z3 before Lean checks the argument. We test a revision against the original example and check which other permissions or restrictions changed. Ruling out a false positive is a useful result.
@@ -143,10 +129,10 @@ We model competing readings separately. An independent evaluator replays each ca
 
 ## Trace a claim
 
-With Python 3.12, run this from the repository root to trace the two conditions in the Jianying example. It reads public records and needs no Lean installation, private archive or model API.
+With Python 3.12, run this from the repository root to trace the two histories in the ticket study. It reads public records and needs no Lean installation, private archive or model API.
 
 ```sh
-python -B -X utf8 scripts/trace_reports.py --impact commercial-assets/consent
+python -B -X utf8 scripts/trace_reports.py --impact ticket-refund/order
 ```
 
 Look for the claim ID, manuscript path and input fingerprint. Add `--json` to inspect the cited theorems and clause locations. To check the proofs, use a clean checkout with full Git history and no private captures. Install [uv](https://docs.astral.sh/uv/) and the [pinned Lean toolchain](lean-toolchain), then run these commands.

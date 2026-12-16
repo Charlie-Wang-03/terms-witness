@@ -50,15 +50,15 @@ def overview(books, graph, counts, locale):
     def url(path):
         return site.SITE_URL + site.route(locale, path)
 
-    claim = "commercial-assets/consent"
-    theorem = "Repair.Jianying.Audit.twoKeys"
+    claim = "ticket-refund/order"
+    theorem = "Ticket.missingOrder"
     require(theorem in graph["findings"][claim]["proofs"],
             "Check the README example against the cited proofs")
     proof = graph["proofs"][theorem]
     module = proof["module"]
     source = (ROOT / module).read_text(encoding="utf-8")
     declaration = "theorem " + theorem.split(".")[-1] + " "
-    blocks = [b for b in source.split("\n\n") if b.startswith(declaration)]
+    blocks = re.findall("^" + re.escape(declaration) + r".*(?:\n[ \t]+.+)*", source, re.M)
     require(len(blocks) == 1 and " := by" in blocks[0], "Check README proof excerpt")
     caption = pick("Lean proof", "展开证明")
     report = url(books[claim.split("/")[0]]["path"])
@@ -67,7 +67,7 @@ def overview(books, graph, counts, locale):
              f"[{pick('Model and proof', '模型与证明')}]({module}) · "
              f"[{pick('Clause references', '条款依据')}]({proof['registry']})",
              "", "</details>", "",
-             f"[{pick('Read the Jianying study summary', '阅读剪映付费素材专项报告')}]({report}) →", ""]
+             f"[{pick('Read the ticket study summary', '阅读退票案完整研究与修订验证')}]({report}) →", ""]
     if chinese:
         # Preserve the former English homepage's section link.
         lines.extend(['<a name="selected-research"></a>', ""])
@@ -95,7 +95,14 @@ def overview(books, graph, counts, locale):
         title = book["name" if chinese else "title"].replace("[", "\\[").replace("]", "\\]")
         context = "" if chinese or form == "overview" else f" ({book['service']})"
         lines.append(f"- **{kind}** · [{title}]({url(book['path'])}){context}")
-    # Keep bookmarks to the previous worked example pointing to its study.
+    # Preserve links to earlier worked examples.
+    assets = pick("Jianying · Does a commercial sticker licence cover paid use of the membership?",
+                  "剪映 · 素材可商用，能否用个人会员接广告单？")
+    lines.extend(["", '<a name="commercial-use"></a>',
+                  '<a name="素材标着可商用我能用剪映会员接这笔-10-万元的广告单吗"></a>' if chinese else
+                  '<a name="can-i-use-my-jianying-membership-for-a-100000-ad-if-the-sticker-says-commercial-use"></a>',
+                  "", f"[{assets}]({url(books['commercial-assets']['path'])}) · "
+                  f"[{pick('Lean proof', 'Lean 证明')}](research/articles/commercial-assets/Priority.lean)"])
     lines.extend(["", '<a name="can-two-zeroes-prove-that-every-charge-has-been-billed"></a>'])
     if chinese:
         lines.append('<a name="余额和欠费都是零能证明账单已经出齐吗"></a>')

@@ -24,13 +24,13 @@ main h1,main h2,main h3{text-wrap:balance;line-height:1.36}
 .opening p,.issue-intro p{max-width:36em;color:var(--muted);font-size:1.08rem;line-height:1.88}
 .primary-read{display:inline-block;background:var(--accent-dark);color:var(--paper);padding:.74rem 1.25rem;border-radius:3px;font-weight:650;font-size:.96rem;text-decoration:none;margin-top:.45rem}
 .primary-read:hover{color:var(--paper);text-decoration:underline}
-.pipeline{margin:0;background:#103d39;color:#f6f3e9;padding:1.2rem clamp(1.3rem,2.65vw,2.5rem);box-shadow:7px 7px 0 #c0a575;list-style:none;counter-reset:step}
-.pipeline li{counter-increment:step;display:grid;grid-template-columns:2rem minmax(6em,1fr) 1.7fr;align-items:baseline;gap:.5rem;padding:1rem 0;line-height:1.6}
-.pipeline li+li{border-top:1px solid #426962}
-.pipeline li:before{content:counter(step,decimal-leading-zero);color:#f4ca85;font-family:Georgia,serif}
-.pipeline li span{color:#d0e7de;font-size:.9rem}
-:lang(en) .pipeline li{grid-template-columns:2rem 1fr}
-:lang(en) .pipeline li span{grid-column:2}
+.case-list{background:#103d39;color:#f6f3e9;padding:1.6rem clamp(1.3rem,2.65vw,2.5rem) .8rem;box-shadow:7px 7px 0 #c0a575}
+.case-list h2{font-size:.94rem;line-height:1.6;color:#f4ca85;margin:0 0 .6rem}
+.case-list ol{list-style:none;padding:0;margin:0}
+.case-list li+li{border-top:1px solid #426962}
+.case-list a{display:block;padding:1rem 0;color:#f6f3e9;line-height:1.6;font-size:1.13rem;text-decoration:none}
+.case-list a:hover,.case-list a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.case-list span{display:block;font-size:.88rem;color:#d0e7de;margin-bottom:.22rem}
 .issue-intro{padding:3.5rem 0 1.8rem}
 .issue-filter{margin:1rem 0;max-width:46rem;font-size:.88rem;color:var(--muted)}
 .issue-filter input{display:block;width:100%;padding:.86rem 1rem;border:1px solid var(--muted);background:var(--paper);color:var(--ink);font:inherit;font-size:1rem;margin:.4rem 0}
@@ -67,8 +67,8 @@ main h1,main h2,main h3{text-wrap:balance;line-height:1.36}
 .challenge h2{font-size:1.25rem}
 .manuscript [id]{scroll-margin-top:6.5rem}
 @media(max-width:1100px){.desktop-nav{display:none}.mobile-nav{display:block;position:relative}.mobile-nav summary{cursor:pointer;list-style:none;font-weight:650;padding:.4rem .8rem;border:1px solid var(--line)}.mobile-nav[open] nav{position:absolute;right:0;top:2.8rem;min-width:230px;display:grid;gap:.45rem;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:1.2rem;max-height:76vh;overflow:auto;z-index:9}}
-@media(max-width:920px){.paper-layout,.opening{display:block}.paper-layout aside{position:static;max-height:none;margin-bottom:2rem}.paper-layout aside nav a{display:inline-block;padding:.36rem .8rem .36rem 0;border:0}.pipeline{margin-top:2rem;max-width:39rem}.shell{width:calc(100% - 2.5rem)}}
-@media(max-width:600px){.opening,.paper-head,.issue-intro{padding:2rem 0}.paper-layout{padding-top:1.3rem}.manuscript{font-size:1.01rem}.manuscript h2{font-size:1.35rem}.opening h1,:lang(zh-CN) .opening h1,.paper-head h1{font-size:clamp(1.65rem,7.2vw,2.1rem)}.pipeline{padding:.65rem 1rem;box-shadow:4px 4px 0 #c0a575}.pipeline li{grid-template-columns:1.7rem 1fr;gap:0}.pipeline li span{grid-column:2}.connections li{font-size:.81rem}.connections{padding:0}.sheet td,.sheet th{min-width:6em;padding:.65rem}.site-header .header-inner{min-height:64px}.entry h3{font-size:1.3rem}.opening p{font-size:1rem}}
+@media(max-width:920px){.paper-layout,.opening{display:block}.paper-layout aside{position:static;max-height:none;margin-bottom:2rem}.paper-layout aside nav a{display:inline-block;padding:.36rem .8rem .36rem 0;border:0}.case-list{margin-top:2rem;max-width:39rem}.shell{width:calc(100% - 2.5rem)}}
+@media(max-width:600px){.opening,.paper-head,.issue-intro{padding:2rem 0}.paper-layout{padding-top:1.3rem}.manuscript{font-size:1.01rem}.manuscript h2{font-size:1.35rem}.opening h1,:lang(zh-CN) .opening h1,.paper-head h1{font-size:clamp(1.65rem,7.2vw,2.1rem)}.case-list{padding:1rem 1rem .25rem;box-shadow:4px 4px 0 #c0a575}.case-list a{font-size:1rem}.connections li{font-size:.81rem}.connections{padding:0}.sheet td,.sheet th{min-width:6em;padding:.65rem}.site-header .header-inner{min-height:64px}.entry h3{font-size:1.3rem}.opening p{font-size:1rem}}
 @media print{.paper-layout,.opening,.paper-layout aside,.issue-filter,.more-tools,.later{display:none}.sheet{overflow:visible}.sheet table{font-size:8pt}.sheet th,.sheet td{min-width:0;padding:3pt}.manuscript{font-size:11pt}.manuscript h2,.manuscript h3{break-after:avoid}.sheet tr{break-inside:avoid}}
 
 .review-link{font-size:.9rem;color:var(--muted)}

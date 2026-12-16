@@ -6,6 +6,17 @@ from scripts import journal, trace_reports as trace
 
 
 class ChainTests(unittest.TestCase):
+    def test_court_record_and_unrelated_event_remain_distinct(self):
+        from research.articles.case_evidence import anchors
+
+        self.assertEqual(set(trace.affected(self.graph, "wanzhou")), {"ticket-refund/channel"})
+        key = "ticket-refund"
+        record = trace.load(trace.ROOT / "research/articles" / key / "evidence.json")
+        self.assertEqual(anchors(record, key)["wanzhou@unit"]["kind"], "comparison")
+        record["theorems"]["Ticket.controls"] = ["wanzhou@unit"]
+        with self.assertRaises(ValueError):
+            anchors(record, key)
+
     @classmethod
     def setUpClass(cls):
         cls.books = journal.load()

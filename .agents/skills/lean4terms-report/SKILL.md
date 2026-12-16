@@ -5,6 +5,8 @@ description: 在 Lean4Terms 撰写、修订或审阅企业综合报告、专项�
 
 # 从可复算的论点写到公众报告
 
+开头交代争议、实际负担与尚未发生的风险。按[研究方法](../../../docs/research-method.md)区分主张、认定、裁判理由、协议、操作和假设。让读者能复算一个改变结果的对照，说明证明多回答了什么，列出原规则与修订的受益方、代价和剩余风险。
+
 依[项目规范](../../../AGENTS.md)确认基线和任务。只要求审稿时交付意见。先查[报告登记](../../../research/reports/README.md)和[写作与验收指南](../../../docs/report-writing.md)。用 `python -B -X utf8 scripts/trace_reports.py --impact bytedance/selection --json` 这样的查询，核对正文、条款定位、证明和关联讨论。回到实际定义与证明，检查组合判断是否另有依据。
 
 ## 确定正文归属

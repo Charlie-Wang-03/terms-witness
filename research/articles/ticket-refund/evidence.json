@@ -1,0 +1,115 @@
+{
+  "sources": {},
+  "case": {
+    "claim": "购票人要求补退第二张票的剩余价款。",
+    "facts": "同时购买两张，第一张退成，第二张经交涉退八成。",
+    "holding": "法院区分原购与再购，判补第二张余款。",
+    "terms": "购票页票务须知的期限、一次与再购限制，据最高法案例4。",
+    "impact": "本案争议为第二张票款两成。",
+    "assumption": "同人同户同场，完成事件有序，获准与登记同步，不模拟实际支付额。",
+    "rebuttal": "整单限制、起算变化或不同场次可排除逐张办理。",
+    "unknown": "完整页面、平台身份、订单号和交易日志未取得。",
+    "records": {
+      "ticket-refund": {
+        "kind": "court",
+        "edition": "最高法网络消费民事典型案例4（2025）",
+        "url": "https://www.court.gov.cn/zixun/xiangqing/467931.html",
+        "published_on": "2025-06-16",
+        "effective_on": null,
+        "updated_on": null,
+        "observed_at": "2026-12-16T23:41:07.327783+08:00",
+        "limits": "官网刊发日可查，案涉页面生效、更新日期和全文未知。",
+        "raw_sha256": "460f009151eae68dca190154158d1b843bc31490a5fce8997863ae4a4b4657cd",
+        "text_sha256": "4c54218bd250ebe7bf8ed9d5438232a3511e6ce28156efd59bf4ce64c5775830",
+        "spans": {
+          "notice": [
+            3209,
+            3314,
+            "基本案情第一段 · 票务须知",
+            "c401bdbb8372dff8c9a10b3353639de20199beae3dc3fbf5a8769dbda88573d4"
+          ],
+          "result": [
+            3315,
+            3839,
+            "基本案情第二段至裁判结果",
+            "1e3e5b1f9bb3efe1effe90c8415623572bcf1650fe6cc1bd433d33dea7f55b59"
+          ]
+        }
+      },
+      "wanzhou": {
+        "kind": "comparison",
+        "edition": "时光CLASSIC万州站（2023）",
+        "url": "https://show.maoyan.com/detail/278718",
+        "published_on": null,
+        "effective_on": null,
+        "updated_on": null,
+        "observed_at": "2026-12-16T23:41:36.283633+08:00",
+        "limits": "独立场次，页面未见发布、生效、更新日期，时段不代表版本日期。",
+        "raw_sha256": "46ef42d224033a03805da839e092a0dcb29ad4a060c8429c6dc46f543e443a5a",
+        "text_sha256": "a7240f2bcc6545115dfe2fc2276ac22d0b4e81850dced69ca992c6f52a7a5f1d",
+        "spans": {
+          "window": [
+            443,
+            600,
+            "第三项 · 时段与费用",
+            "971809fa09648b640a244efcade4bd05ddf47ceea0a1c3b52cb3bc7d53f47ea5"
+          ],
+          "unit": [
+            601,
+            753,
+            "第四项 · 整单与再购",
+            "5db0597df513c1d0ccab200cfb8b02bfbe490219d6e81f98596fffd8330d3e3b"
+          ]
+        }
+      }
+    }
+  },
+  "theorems": {
+    "Ticket.twoPaths": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.missingOrder": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.witnesses": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.controls": [
+      "ticket-refund@notice",
+      "wanzhou@window",
+      "wanzhou@unit"
+    ],
+    "Ticket.denial": [
+      "ticket-refund@notice",
+      "wanzhou@window",
+      "wanzhou@unit"
+    ],
+    "Ticket.first": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.independent": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.frozen": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.boundary": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.sound": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ],
+    "Ticket.rollingLeak": [
+      "ticket-refund@notice",
+      "ticket-refund@result"
+    ]
+  }
+}

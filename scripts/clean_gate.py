@@ -27,7 +27,7 @@ def main():
     root = args.checkout.resolve()
     if not (root / ".git").exists() or not (root / "uv.lock").exists():
         raise SystemExit("not a project checkout")
-    source_cache_present = any((root / ".cache" / name).exists() for name in ("sources", "versions"))
+    source_cache_present = any((root / ".cache" / name).exists() for name in ("sources", "versions", "disputes"))
     if args.require_no_private_cache and source_cache_present:
         raise SystemExit("private source cache present")
     tier, targets = ("research", args.research) if args.research else selection(root, args.base)

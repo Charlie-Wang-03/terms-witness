@@ -46,10 +46,14 @@ def build(graph):
                 rows[alias]["modules"].setdefault(module, []).append(name)
     for name, proof in graph["proofs"].items():
         for e in proof["evidence"]:
+            if e["basis"] == "case":  # A court extract is not a catalog edition.
+                continue
             row = rows[graph["spans"][e["span"]]["alias"]]
             row["linked"][name] = proof["module"]
     for fid, point in graph["findings"].items():
         for span in point["spans"]:
+            if "kind" in graph["spans"][span]:
+                continue
             rows[graph["spans"][span]["alias"]]["sections"][fid] = point
     companies = defaultdict(list)
     for row in sorted(rows.values(), key=lambda r: r["path"]):

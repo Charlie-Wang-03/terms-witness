@@ -2,6 +2,12 @@
 
 欢迎用中文或英文参与 [LEAN-CHINA-LAW 社区](https://github.com/lean-cn-law)的企业协议研究。一段有出处的纠错也能成为贡献。先看[现行报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html)，按产品、版本或论点[查找原帖](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue)，找到后直接回复。
 
+## 从一项后果出发 · Start from a consequence
+
+新研究先说明谁可能损失什么、哪项证据会推翻推论，以及证明能改善哪项决定。沿[真实争议](research/disputes/README.md)反查案时约定，或从现有规则找出应当始终成立的保障。基础复核可以只交付一个能改变结论的例外。
+
+Identify the affected party, the consequence and a fact that would change the decision. Look for contrary cases and the terms in force at the time. Distinguish a claim, a judgment and an observed payment. Explain what the proof adds.
+
 ## 第一次参与 · First contribution
 
 可以从[初次参与问题](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)挑一个。打开原帖所指的版本，判断改变哪一个条件会改变结论。回复可以很短。
@@ -61,7 +67,7 @@ Issues and draft PRs are public. Share original work, public links and synthetic
 先读[研究方法](docs/research-method.md)，再按[资料索引](docs/sources.md)修改权威记录。请从 Fork 的工作分支提交草稿 PR。写明基线提交、实际修改、影响范围与未验证部分。多人或 Agent 协作可按[协作指南](docs/agent-research.md)复算输入摘要，注明负责文件、工具建议及人工复查结果。维护者按[治理说明](GOVERNANCE.md)记录采纳、排除或保留分歧的理由。
 
 1. Read the [English](README_EN.md) or [Chinese](README.md) introduction, [STATUS.md](STATUS.md) and [AGENTS.md](AGENTS.md). Confirm your working tree before editing.
-2. Start from a version in [the research catalog](research/studies/README.md). Edit the corresponding evidence and handwritten Lean modules. Regenerate derived records and artifacts with the project scripts; do not hand-edit generated Lean declarations, SMT results, or report indexes.
+2. Select a relevant edition in [the research catalog](research/studies/README.md) or a [court extract](research/articles/README.md) for the question. Edit the corresponding evidence and handwritten Lean modules. Regenerate derived records and artifacts with the project scripts; do not hand-edit generated Lean declarations, SMT results, or report indexes.
    The historical `build_registry.py`, `seed_ir.py`, and `seed_observations.py` scripts can replace reviewed records and require `--replace-reviewed-data`; they are not routine regeneration commands.
 3. Record the source URL, observation time, applicable product and jurisdiction, exact excerpt locator, assumptions, exceptions, and any unknown facts. Keep raw responses in the ignored `.cache/sources/` directory.
 4. For a model change, include a satisfiable domain example and relevant boundary or negative case. Treat Z3 SAT as a candidate until Python replay and Lean checking pass. Check actual Lean axiom dependencies.

@@ -43,15 +43,19 @@ class PublicationTests(unittest.TestCase):
                 pub.update_readme(path, summary + " drift", False)
             for key, book in books.items():
                 link = pub.site.SITE_URL + pub.site.route(locale, book["path"])
-                featured = key in pub.FEATURED.values() or key in {"commercial-assets", "account-cutoff"}
+                featured = key in pub.FEATURED.values() or key in {"ticket-refund", "commercial-assets", "account-cutoff"}
                 self.assertEqual(summary.count("](" + link + ")"), int(featured))
             excerpt = summary.split("```lean\n")[1].split("\n```")[0]
-            proof = graph["proofs"]["Repair.Jianying.Audit.twoKeys"]
+            proof = graph["proofs"]["Ticket.missingOrder"]
             model = pub.ROOT / proof["module"]
-            self.assertTrue(excerpt.startswith("theorem twoKeys "))
+            self.assertTrue(excerpt.startswith("theorem missingOrder "))
             self.assertIn(excerpt, model.read_text(encoding="utf-8"))
             self.assertIn("](" + proof["registry"] + ")", summary)
-            self.assertIn("--impact commercial-assets/consent", path.read_text(encoding="utf-8"))
+            text = path.read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("# Lean4Terms"))
+            self.assertIn("--impact ticket-refund/order", text)
+            for key in ("ticket-refund", "broker-source", "stream-exit"):
+                self.assertIn(pub.site.SITE_URL + pub.site.route(locale, books[key]["path"]), text.split(pub.START)[0])
             reader = pages.Reader(locale, rows, counts, {}, {})
             index = reader.directory()
             for row in rows:

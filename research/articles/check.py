@@ -9,6 +9,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from lean4terms import agreements, analyzers, inventory, studies
 from lean4terms.studies import require
 from research.repair import verify
+from research.articles.case_evidence import anchors
 
 
 def check(selected=None, folder=None):
@@ -22,7 +23,7 @@ def check(selected=None, folder=None):
     needs_repair = selected is None
     for manifest in manifests:
         package = studies.load(manifest)
-        bindings = set()
+        bindings = set(anchors(package, manifest.parent.name))
         for key, document in package["sources"].items():
             path, version = sources[key]
             require(document["version"] == version["id"] and
@@ -57,7 +58,7 @@ def check(selected=None, folder=None):
     targets = sorted(set(modules) | imports)
     if targets:  # An empty target list would build the entire default project.
         agreements.invoke(["lake", "build", *targets], folder=folder, name="build", log=calls)
-    source = "\n".join([*("import "+m for m in sorted(imports)), program, *declarations,
+    source = "\n".join(["import Std", *("import "+m for m in sorted(imports)), program, *declarations,
                         *("#print axioms "+n for n in sorted(names))]) + "\n"
     out = agreements.invoke(["lake", "env", "lean", "--stdin"], source, folder, "audit", calls)
     axioms = analyzers.audit(out, names | set(existing))

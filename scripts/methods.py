@@ -17,6 +17,7 @@ def lesson(s, experiments):
         steps.append((anchor, title, content))
 
     step("capture", s("确定条款及其适用范围", "Establish scope and provenance"), f"""
+      <p>{s("先找可能失去的钱、服务或救济。查相反裁判和正常使用的反例，区分当事人请求、法院认定、签约文字和实际执行。判决节录只能支持其中可见的条款。若没有判例，可从不可逆后果反推必要步骤，再寻找足以阻断它的例外。","Start with the money, service or remedy at risk. Look for contrary decisions and ordinary uses. Separate allegations, findings, agreed terms and observed behavior. A court extract supports only the terms it records. Without a case, work back from an irreversible outcome and look for exceptions.")}</p>
       <p>{s("研究从一个可以被推翻的判断开始。它涉及谁的权利或义务？哪个行为、对象和时间点决定结果？我们先限定产品、主体、地区与版本，再沿定义、例外、引用和优先条款追查相关文件。只有明确的适用依据才能把两份协议放在一起。","Start with a claim that could be wrong. Identify whose rights or duties are at stake and which act, object and time matter. Trace definitions, exceptions, references and priority rules across editions. Combining agreements requires evidence that both apply.")}</p>
       <p>{s("官方文件的发布、更新、生效和查阅时间分别记录。我们为原始响应和提取文本分别计算摘要，给段落标注位置。这样，复核者能查明一项判断究竟依据哪一版文字，版本变化后也能找到受影响的推导。","Record publication, revision, effective and observation dates separately. Separate hashes for the raw response and extracted text, together with passage locations, allow reviewers to trace a claim to its edition and identify affected reasoning after a change.")}</p>""")
 

@@ -1,0 +1,43 @@
+{
+  "file": "research/articles/stream-exit/report.md",
+  "label": "熊猫直播 · 独家约定",
+  "service": "Panda Live · Exclusivity",
+  "claim": "平台仍欠合作费，主播为何仍须承担责任？检验解除依据、送达与补救期的先后关系。",
+  "title": "Panda Live and the timing of unpaid fees, termination and competing streams",
+  "summary": "The appellate judgment upheld a penalty against an agency, with the streamer jointly liable, while the platform owed fees. A backup delivery channel alone cannot create a right to terminate. For one undisputed fee, the model isolates when changing a proposed cure period changes the outcome. The proofs preserve earlier valid exits and specify the effect of timely payment. They cannot determine damages.",
+  "keywords": "直播 独家 解除 违约金 指导案例189号",
+  "review": "请核对解除事由、送达时间、款项是否有争议及付款记录。",
+  "form": "focus",
+  "group": "stream-exit",
+  "findings": {
+    "fees": {
+      "section": "欠付合作费与违反独家约定可以并存",
+      "proofs": [
+        "StreamExit.caseControl"
+      ]
+    },
+    "route": {
+      "section": "增配送达渠道能解决哪一种争议",
+      "proofs": [
+        "StreamExit.noDeclaration",
+        "StreamExit.routeLimit"
+      ]
+    },
+    "cure": {
+      "section": "给欠费增加明确的补救期",
+      "proofs": [
+        "StreamExit.changeExactly",
+        "StreamExit.preserveExit",
+        "StreamExit.preserveClaim"
+      ]
+    },
+    "time": {
+      "section": "补救期延长一格会改变哪些结果",
+      "proofs": [
+        "StreamExit.graceBoundary",
+        "StreamExit.anyGrace",
+        "StreamExit.pairedControls"
+      ]
+    }
+  }
+}

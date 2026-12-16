@@ -44,6 +44,15 @@ class JournalTests(unittest.TestCase):
             ed = journal.Edition(self.books, lang)
             home = site.Links()
             home.feed(ed.home())
+            search = ed.directory("discoveries")
+            for key in ("ticket-refund", "broker-source", "stream-exit"):
+                self.assertIn(self.books[key]["path"], home.urls)
+                item = ed.item(key, "discoveries.html", True)
+                self.assertIn("司法案例", item)
+                self.assertIn("court case", item)
+                self.assertLess(search.index(item), search.index('href="studies/bytedance.html"'))
+            for name in ("README", "lounge", "reassessment"):
+                self.assertIn(f"{site.REPO_URL}/blob/main/research/disputes/{name}.md", home.urls)
             self.assertIn("https://github.com/lean-cn-law/lean-cn-law", home.urls)
             self.assertIn("https://lean-cn-law.com/" if ed.zh else "https://lean-cn-law.com/en/", home.urls)
             for path in ("companies", "reports", "method", "discoveries", "contribute"):
