@@ -16,7 +16,10 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(ci.classify({"README.md", "README_EN.md", "README.zh-CN.md",
                                       "scripts/journal.py", "web/journal.css",
                                       "tests/test_journal.py"}), "site")
-        for other in ("unknown.md", "research/reports/r.md", "Lean4Terms.lean",
+        self.assertEqual(ci.classify({"STATUS.md", "docs/sources.md"}), "docs")
+        self.assertEqual(ci.classify({"STATUS.md", "web/journal.js", "scripts/journal.py"}), "site")
+        for other in (".github/actions/lean-build/action.yml", "tests/test_research_pages.py",
+                      "unknown.md", "research/reports/r.md", "Lean4Terms.lean",
                       "scripts/clean_gate.py", "scripts/ci_scope.py", "uv.lock",
                       "web/journal.json", ".github/workflows/ci.yml", "scripts/publish_site.py"):
             with self.subTest(other=other):

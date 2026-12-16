@@ -1,6 +1,9 @@
 name: Verify
 on:
+  # Review feature branches on the PR merge ref. Keep the separate push gate for Pages.
   push:
+    branches: [main]
+    tags: ['**']
   pull_request:
   workflow_dispatch:
     inputs:
@@ -51,12 +54,15 @@ jobs:
           echo "tier=$tier" >> "$GITHUB_OUTPUT"
           echo "base=$BASE" >> "$GITHUB_OUTPUT"
           echo "Verification tier: $tier"
-      - name: Restore trusted Lean build
+      - name: Restore matching Lean build
         id: lean-cache
         if: >-
-          github.repository == 'lean-cn-law/lean4terms' && github.ref == 'refs/heads/main' &&
-          (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-          !inputs.cold && steps.plan.outputs.tier != 'docs'
+          github.repository == 'lean-cn-law/lean4terms' &&
+          !inputs.cold && steps.plan.outputs.tier != 'docs' &&
+          ((github.ref == 'refs/heads/main' &&
+            (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+           (github.event_name == 'pull_request' && github.base_ref == 'main' &&
+            github.event.pull_request.head.repo.full_name == github.repository))
         uses: ./.github/actions/lean-build
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         if: steps.plan.outputs.tier != 'docs'

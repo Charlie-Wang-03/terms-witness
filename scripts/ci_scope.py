@@ -9,11 +9,11 @@ import sys
 
 DOCS = {
     "README.md", "README_EN.md", "README.zh-CN.md", "CONTRIBUTING.md",
-    "docs/README.md", "docs/agent-research.md", "docs/new-company.md",
+    "STATUS.md", "docs/sources.md", "docs/README.md", "docs/agent-research.md", "docs/new-company.md",
     "docs/formalization.md", "docs/report-writing.md", "docs/research-method.md",
 }
 SITE = {
-    "web/style.css", "web/journal.css", "web/longform.css", "web/progress.css",
+    "web/style.css", "web/journal.css", "web/journal.js", "web/longform.css", "web/progress.css",
     "web/reading.css", "web/research.css", "web/review.css",
     "scripts/journal.py", "scripts/longform.py", "scripts/methods.py",
     "scripts/research_pages.py", "tests/test_journal.py",
