@@ -17,6 +17,9 @@ For agent-assisted work, identify the proposed change, human checks and open int
 
 ## 依据与范围 / Evidence and limits
 
+研究要解决谁的什么损失？区分已发生与可能后果，给出最强反证、形式化增量和修订代价。案件说明案时版本、裁判范围及执行证据。
+Whose loss is at stake? Distinguish observed and possible outcomes, counterevidence, what the proof adds and the cost of a fix. Identify the historical terms and limits of any court record.
+
 如涉及研究，注明官方来源、版本、条款位置、适用对象、例外和仍未知的事实。模型变更应包含前提可满足的例子、对照情形及证明范围。
 
 For research changes, give a source, version, locator, scope, exceptions and unknowns. For models, include a feasible example, contrasting case and proof limits.

@@ -15,7 +15,17 @@
 [![CC BY 4.0](https://img.shields.io/badge/Reports-CC_BY_4.0-4d605c)](reports/LICENSE.md)
 [![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean4terms?label=Stars&color=b38c45)](https://github.com/lean-cn-law/lean4terms)
 
-**多份协议同时适用，一份协议承诺的权利还成立吗？** Lean4Terms 是 LEAN-CHINA-LAW 开源社区研究企业协议与平台规则的项目。我们选取中国大陆和美国的用户协议、软件许可、隐私政策及关联规则，用 Lean 4 和 Z3 检验适用条件与例外，寻找反例，再验证改写能否保留原有保障。
+**同买两张票，退了一张，另一张为什么只退八成？** Lean4Terms 从真实争议和可能造成重大损失的情形出发，研究企业协议与平台规则。我们用 Lean 4 和 Z3 检验哪些条件改变了结果，哪些看似可行的路径会被例外阻断，以及修订怎样保护交易双方。
+
+## 从现实争议开始
+
+- [演唱会退票](research/articles/ticket-refund/report.md) · 法院判补第二张票款的两成。即使知道发出多少张、退过哪一张，也可能分不清原购和再购。
+- [房产中介索赔](research/articles/broker-source/report.md) · 带看后三天经别家成交，二审未支持违约金请求。什么证据足以分辨独立成交与利用中介服务？
+- [直播平台欠付与独家义务](research/articles/stream-exit/report.md) · 平台应付合作费，主播仍承担连带清偿责任。多设一个送达渠道能解决什么？
+
+三篇研究稿依据中国大陆公开司法材料中的约定，分别检验案例与合成对照。完整合同和产品实现仍需核实。[案例调查](research/disputes/README.md) · [既有研究复评](research/disputes/reassessment.md) · [选题方法](docs/research-method.md)
+
+以下是从协议主动发现问题的另一条路径。
 
 <a name="commercial-use"></a>
 
@@ -90,9 +100,9 @@ theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
 | [主目录协议版本](research/studies/catalog.json) | **95** |
 | [独立协议模型](research/inventory/agreements.json) | **31** |
 | [组合研究登记规则](research/studies/README.md) | **529** |
-| [报告引用定理](research/reports/README.md) | **332** |
-| [现行研究报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) | **12** |
-| [报告论点](research/reports/) | **59** |
+| [报告引用定理](research/reports/README.md) | **360** |
+| [现行研究报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) | **15** |
+| [报告论点](research/reports/) | **69** |
 
 收录版本不代表已建模全文。多篇报告引用同一定理只计一次，证据索引不计入报告数。
 
@@ -128,7 +138,8 @@ theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
 ```text
 请读 https://github.com/lean-cn-law/lean4terms 最新 main 的
 AGENTS.md 和 .agents/skills/lean4terms-start/SKILL.md。
-先查已有报告、讨论、Issue 和 PR，选一个未解决的具体问题。
+先查已有报告、讨论、Issue 和 PR，找一个涉及实际损失或救济的问题。
+查找支持和反对案例，说明什么事实会改变判断，形式化能多回答什么。
 完成一项可独立核对的贡献，列出版本、条款位置、例外、实际检查和未知项。
 只用获准公开的材料，不上传协议全文、个人资料或内部记录。
 先给我看结果，公开提交前征得我的同意。

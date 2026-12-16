@@ -194,11 +194,12 @@ class Edition:
         s = self.t
         values = [
             (sum(r["form"] != "index" for r in self.books.values()), s("报告", "Reports")),
-            (len({span["version"] for span in self.graph["spans"].values()}), s("文档版本", "Editions")),
+            (len({span["version"] for span in self.graph["spans"].values()}), s("引用文献", "Cited editions")),
             (len(self.graph["proofs"]), s("关联定理", "Linked theorems"))]
         counts = "".join(f"<div><dt>{label}</dt><dd>{n}</dd></div>" for n,label in values)
 
         steps = [
+            (s("现实争议","Real disputes"), s("谁会损失什么，哪项证据可推翻判断","Who stands to lose what? What would refute the claim?")),
             (s("条款原文","Source text"), s("版本、主体与适用范围","Edition, parties and scope")),
             (s("形式化翻译","Formalization"), s("Lean 4 中的条件、权利与义务","Conditions, rights and duties in Lean 4")),
             (s("组合推理","Joint analysis"), s("跨条款检验冲突与遗漏","Conflicts and gaps across clauses")),
@@ -213,18 +214,28 @@ class Edition:
         </nav>
         <section class="opening">
           <div><div class="rubric">Lean4Terms</div>
-          <h1>{s("企业条款的<br>形式化研究","Formal analysis of<br>enterprise terms")}</h1>
-          <p>{s("一份协议中的承诺，在所有相关条款同时适用时，是否依然成立？我们用 Lean 4 写出条款之间的逻辑关系，寻找足以推翻推论的反例，检验怎样修改条文才能弥补缺口。","Do the promises in an agreement hold when all relevant clauses apply together? We use Lean 4 to express their relationships, find counterexamples and test proposed revisions.")}</p>
+          <h1>{s("从现实争议<br>读懂企业协议","Real disputes and<br>enterprise terms")}</h1>
+          <p>{s("同买两张票，退了一张，另一张为何只退八成？我们从真实争议和可能造成重大损失的规则出发，用 Lean 4 检验决定结果的条件，验证改写能否兼顾双方。","Two tickets bought together, but only 80% back on the second. Why? We start with real disputes and risks of serious loss. We use Lean 4 to test which conditions matter and whether a revision protects both parties.")}</p>
           <div class="opening-actions" id="join">
+          <a class="primary-read" href="studies/ticket-refund.html">{s("读退票案","Ticket refunds")} →</a>
+          <a class="lesson-link" href="studies/stream-exit.html">{s("平台欠费与主播解约","Leaving a platform")} →</a>
           <a class="primary-read" href="method.html">{s("研究方法","Research method")}　→</a>
           <a class="lesson-link" href="contribute.html">{s("参与贡献","Contribute")} →</a></div></div>
           <ol class="pipeline">{process}</ol></section>
+        <section class="portals"><div><h2>{s("从判决回到条款","From judgment to terms")}</h2>
+        <p>{s("中介索赔1.65万元，二审未支持。仅凭带看和成交记录，能分辨买方利用了谁的服务吗？","A broker’s claim for CNY 16,500 failed on appeal. Can viewing and sale records identify whose work led to a deal?")}</p>
+        <a class="lesson-link" href="studies/broker-source.html">{s("比较两种证据","Compare the evidence")} →</a></div>
+        <div><h2>{s("仍需流程证据","Open questions")}</h2>
+        <p>{s("零欠费能否安全注销？退订后还有扣款指令吗？通知发出后还剩多久回应？这些是模型问题，尚待真实流程核对。","Can a zero balance hide a later bill? Can payment instructions survive cancellation? Is there time to respond? Operational evidence is still needed.")}</p>
+        <a href="studies/account-cutoff.html">{s("注销","Billing")}</a> ·
+        <a href="studies/baidu-netdisk.html">{s("退订","Cancellation")}</a> ·
+        <a href="studies/notice-opportunity.html">{s("通知","Notices")}</a></div></section>
         <section class="portals"><div><h2><a href="companies.html">{s("企业研究","Company studies")} →</a></h2>
         <p>{s("综合报告梳理一家企业多款产品之间的协议关系。专项报告聚焦某款产品或某项规则，追踪条文依据，检验不同解释下的结论。","Company reviews map the agreements governing a company’s products. Focused studies examine a single product or rule and test how alternative readings affect the outcome.")}</p></div>
         <div><h2><a href="reports.html">{s("专题研究","Comparative studies")} →</a></h2>
         <p>{s("跨企业专题报告围绕同一个问题，先划定可比的产品、主体与适用条件，再比较各家条款的写法、共同缺口和修订思路。","Comparative studies define a common question and establish which products, parties and conditions can be compared. They examine differences in wording, recurring gaps and possible revisions.")}</p></div></section>
         <section class="report-scope"><div><h2>{s("报告与证据","Reports and evidence")}</h2>
-          <p>{s("按报告引用的文档版本和定理分别去重。这里的数量无法衡量协议全文的形式化覆盖率。","Editions and theorems cited by reports are counted separately and deduplicated. These figures do not measure clause coverage.")}</p>
+          <p>{s("文献包括法院案例和独立对照，按版本去重。数量不反映实际损失或协议覆盖率。","Cited editions include case records and separate comparisons. Counts do not measure losses or clause coverage.")}</p>
           <a class="lesson-link" href="discoveries.html">{s("按企业、条号或关键词检索","Search by company, clause or term")} →</a></div>
           <dl>{counts}</dl>
         </section>"""
@@ -252,7 +263,8 @@ class Edition:
         parts = []
         if lookup:
             parts.append('<div class="report-results">'+''.join(self.item(k, "discoveries.html", True)
-                for k,r in self.books.items() if r["form"] in forms)+'</div>')
+                for k,r in sorted(self.books.items(), key=lambda pair: pair[0] not in
+                                  ("ticket-refund", "broker-source", "stream-exit")) if r["form"] in forms)+'</div>')
         else:
             for group, names in self.settings["groups"].items():
                 rows = [self.item(k,kind+".html") for form in forms for k,r in self.books.items()

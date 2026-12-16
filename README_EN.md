@@ -15,7 +15,15 @@
 [![CC BY 4.0](https://img.shields.io/badge/Reports-CC_BY_4.0-4d605c)](reports/LICENSE.md)
 [![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean4terms?label=Stars&color=b38c45)](https://github.com/lean-cn-law/lean4terms)
 
-**When several agreements apply, does a right promised in one still hold?** Lean4Terms is a LEAN-CHINA-LAW community project that studies enterprise agreements and platform rules. We use Lean 4 and Z3 to model selected terms of service, software licenses, privacy policies and related rules in mainland China and the US. We look for counterexamples and test whether proposed revisions preserve existing rights.
+**Two tickets bought together. Why did the second get only an 80% refund?** Lean4Terms studies enterprise agreements and platform rules through real disputes and risks of serious loss. We use Lean 4 and Z3 to identify decisive conditions, rule out false alarms and test whether revisions protect both parties.
+
+## Start with a dispute
+
+- [Concert tickets](research/reports/ticket-refund.json) · The court ordered the balance refunded. Even a list of refunded tickets can leave the timing of a second purchase unknown.
+- [A brokerage claim](research/reports/broker-source.json) · The buyer closed through another broker three days after a viewing. What evidence distinguishes independent sourcing from reliance on the claimant?
+- [Exclusive streaming](research/reports/stream-exit.json) · The platform owed fees and the streamer remained jointly liable. When does another notice channel change the result?
+
+These drafts use clauses reported by courts in mainland China. The links include English summaries and paths to the Chinese manuscripts. Full agreements and operating procedures remain unverified. See the [survey](research/disputes/README.md) and [reassessment](research/disputes/reassessment.md). The example below starts from an agreement and tests a hypothetical risk.
 
 <a name="commercial-use"></a>
 
@@ -88,9 +96,9 @@ theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
 | [Catalog editions](research/studies/catalog.json) | **95** |
 | [Standalone models](research/inventory/agreements.json) | **31** |
 | [Rules in cross-agreement studies](research/studies/README.md) | **529** |
-| [Theorems cited by reports](research/reports/README.md) | **332** |
-| [Current reports](https://lean-cn-law.com/lean4terms/discoveries.html) | **12** |
-| [Report claims](research/reports/) | **59** |
+| [Theorems cited by reports](research/reports/README.md) | **360** |
+| [Current reports](https://lean-cn-law.com/lean4terms/discoveries.html) | **15** |
+| [Report claims](research/reports/) | **69** |
 
 A model may cover only part of an agreement. We count each cited theorem once and exclude indexes from the report count.
 

@@ -1,5 +1,9 @@
 # 企业与专题研究的证据
 
+[演唱会退票](ticket-refund/report.md)、[房产带看](broker-source/report.md)和[直播独家合作](stream-exit/report.md)按法院公开材料研究局部约定。案情、主张、判项、条款、影响、假设、反证和未知项放在相邻 evidence.json 的 case 中。records 分法院材料与独立对照，引用名由文件别名、@ 和片段名组成。按段登记 UTF-8 原响应与提取文本的 SHA-256、字符半开区间及片段摘要。提取见 [Extract](case_evidence.py)，依序连接除脚本和样式外去首尾空白的非空文本节点，以换行分隔。网页刊载日与案涉签约日分别记录。
+
+公开验收检查登记、定理和章节关系，不需要原文。另有获准保存的原始响应时，按别名存为本地忽略目录 `.cache/disputes/别名.html`，运行 `python research/articles/case_evidence.py` 复算。不得将新抓取网页直接认作原版本。此比对只确认本地页面与节录指纹，不验证卷宗或合同全文。
+
 [剪映素材](commercial-assets/report.md)、[通知与回应机会](notice-opportunity/report.md)和[火山引擎账单](account-cutoff/report.md)均为条件性研究。相邻的 evidence.json 把每份留存版本的指纹、证据位置和自建定理关联起来。资料定位还包括帮助理解上下文的条款。仅讨论评价标准的数学命题可以没有合同前提。
 
 [百度综合报告](baidu/report.md)和[百度网盘专项报告](baidu-netdisk/report.md)同时使用独立协议对象和同目录下的选段模型。来源分层和有限枚举的重放方法见[百度企业研究](../inventory/README.md#百度企业研究)。

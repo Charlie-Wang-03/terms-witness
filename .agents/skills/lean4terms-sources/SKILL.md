@@ -5,6 +5,8 @@ description: 在 Lean4Terms 核对企业、产品、协议版本、官方页面�
 
 # 核对来源与版本
 
+遇到司法线索，沿案号追查前后审、生效依据、签约页和相反结果，按[案件取证](../../../docs/research-method.md)分列双方主张、查明事实、理由、判项和执行。日期不明就说明，现行页面只作独立对照。法院节录按[专项](../../../research/articles/README.md)登记，不能算作完整协议。
+
 按[项目规范](../../../AGENTS.md)和[企业研究指南](../../../docs/new-company.md)确认基线。从用户指定的产品或条款开始，不自行扩大采集范围。只读核对无需新建版本。
 
 1. 在仓库根执行 `python -B -X utf8 scripts/company_index.py`，再用实际企业键查询，如 `python -B -X utf8 scripts/company_index.py Baidu`。区分主目录、独立协议模型和冻结试验。在[版本目录](../../../research/studies/catalog.json)解析别名与版本 ID，沿路径查看来源记录及选段。模型数不能代表文档覆盖率。

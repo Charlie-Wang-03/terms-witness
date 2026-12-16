@@ -4,6 +4,12 @@
 
 [中文项目首页](README.md) · [English](README_EN.md) · [完整复现指南](docs/README.md) · [公开研究方向](docs/ROADMAP.md) · [参与共建](CONTRIBUTING.md) · [项目技能](.agents/skills/README.md)
 
+## 现实争议研究稿
+
+[演唱会退票](research/articles/ticket-refund/report.md)考察原购与再购的分界，[上海中原居间协议](research/articles/broker-source/report.md)考察违约金所需的利用证据，[熊猫直播独家合作](research/articles/stream-exit/report.md)考察欠付、解除与竞品直播的时序。均以司法材料所载约定为限，合成对照和修订属于模型研究。未取得完整合同与卷宗，待语义及法律复核。仓库稿与已发布网站分别核对。
+
+[案例调查](research/disputes/README.md)列出相反结果和证据缺口。[既有研究复评](research/disputes/reassessment.md)保留既有结论和历史试验，区分有现实个案的后果与仍待核实的产品机制。
+
 ## 本期报告
 
 [报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。已发布版本为研究稿，仍待独立语义复核。仓库中的后续修订与已发布版本分别核对。[研究概览](README.md#研究概览与代表作)从登记资料和报告依赖生成版本、独立模型、规则、引用定理、报告和论点的统计。早期读本、协议索引和冻结试验单独保留。

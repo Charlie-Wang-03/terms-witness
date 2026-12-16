@@ -50,7 +50,10 @@ def plan(targets):
             else:
                 by_target[file[:-5].replace("/", ".")].add(file)
         for k, _, _ in refs:
-            by_edition[k].add(file)
+            if k in db.editions:
+                by_edition[k].add(file)
+            else:
+                by_target[k].add(file)
 
     for k, row in agreements.REGISTRY.items():
         directory, edition = db.editions[k]
@@ -111,7 +114,8 @@ def plan(targets):
                    "scripts/clean_gate.py", "scripts/journal.py", "research/inventory/profiles.json",
                    "src/lean4terms/inventory.py", "src/lean4terms/studies.py", "src/lean4terms/analyzers.py",
                    "scripts/research_gate.py", "scripts/trace_reports.py", "src/lean4terms/agreements.py",
-                   "research/articles/check.py", "research/studies/check.py"))
+                   "research/articles/check.py", "research/articles/case_evidence.py",
+                   "research/studies/check.py"))
     inputs.update("research/articles/" + cmd[0] for cmd in replays)
     if "baidu-notice" in article_ids:
         inputs.add("research/articles/baidu-notice/search.md")
@@ -163,7 +167,7 @@ def main():
     parser.add_argument("--base")
     parser.add_argument("--require-no-private-cache", action="store_true")
     args = parser.parse_args()
-    cache = any((ROOT / ".cache" / name).exists() for name in ("sources", "versions"))
+    cache = any((ROOT / ".cache" / name).exists() for name in ("sources", "versions", "disputes"))
     if args.require_no_private_cache and cache:
         parser.error("private source cache present")
     if args.plan:

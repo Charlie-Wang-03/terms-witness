@@ -1,5 +1,14 @@
 # Lean4Terms 公开研究方向 · Research directions
 
+## 优先调查的损失与救济
+
+先读[案例调查与取舍](../research/disputes/README.md)及[现有研究复评](../research/disputes/reassessment.md)。下列顺序兼顾已发生后果、可取得证据和证明能改变的决定。相似案件用于提出问题，每家产品另查版本。
+
+1. **百度网盘与剪映自动续费。** [最高法视频平台案例一](https://www.court.gov.cn/zixun/xiangqing/494701.html)中，提前提示仍有显著性争议。把既有退订、价格通知与支付指令模型接在同一笔合成续费上，算出能看到最终价格又来得及阻止扣款的最晚时刻。先补各自渠道的提示页、受理回执与扣款指令形成规则。未知时不指认涉案平台。
+2. **火山引擎后付费注销。** [健康管理预付案四](https://www.court.gov.cn/zixun/xiangqing/459331.html)提示账目不全会妨碍确认可退金额。云服务的结算方向相反，先取得计量回执和申诉时限，沿用已有延迟证明，检验有新账单时恢复身份、付款和异议能否同时可达。不能把预付赔付口径搬到云账单。
+3. **爱奇艺黄金会员历史排期。** [入库案例](https://www.thepaper.cn/newsDetail_forward_29596211)记载旧会员权益争议。区分原定时间与相对领先，比较保留旧层、分批过渡及另行同意。先补购前承诺和逐集日历，确认哪些用户承担等待成本。
+4. **航空附属权益。** 从[三家航司规则和司法对照](../research/disputes/lounge.md)分别核对非自愿变更、已用标志及退费对象。检验不会因改签恢复已消费权益，同时不误扣航司原因产生的补偿。缺券账本、异常航班处理和新旧票关联证据时限于规则分析。
+
 [English](#choose-a-task) · [现有报告](../research/reports/README.md) · [已核实的研究状态](../STATUS.md) · [如何认领](../CONTRIBUTING.md#claim)
 
 ## 现在可以参与什么
@@ -28,6 +37,8 @@
 新选题和建模方法可在 [Discussions](https://github.com/lean-cn-law/lean4terms/discussions) 讨论。涉及成文法衔接时，先说明辖区、法条版本和需要专业判断的问题。模型推导只覆盖写明的前提，不能据此判定企业违法。已有可复现问题请先[查重](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue)，再选[对应表单](https://github.com/lean-cn-law/lean4terms/issues/new/choose)。
 
 ## Choose a task
+
+Start from a documented loss or a protection whose failure would be hard to reverse. Trace the applicable terms, consider contrary outcomes and state what formal verification would add. See the [case survey](../research/disputes/README.md).
 
 Browse [open requests](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22). For example, check the difference between payment and access in [#3](https://github.com/lean-cn-law/lean4terms/issues/3), look for a documented fallback in [#5](https://github.com/lean-cn-law/lean4terms/issues/5), or test whether an open account implies activity in [#7](https://github.com/lean-cn-law/lean4terms/issues/7).
 

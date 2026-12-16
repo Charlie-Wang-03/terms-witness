@@ -12,7 +12,7 @@ body:
     id: target
     attributes:
       label: "报告章节、模型或待检验的命题 / Section, model or claim"
-      description: "给出报告链接、论点标识或 Lean 声明，指出哪一步需要复算。 Link the report, claim or Lean declaration and identify the step to replay."
+      description: "说明谁会失去什么、对应的案例或条款、要复算哪一步以及证明能改变什么判断。 Identify the consequence, source, step to replay and what the proof would add."
     validations:
       required: true
   - type: textarea

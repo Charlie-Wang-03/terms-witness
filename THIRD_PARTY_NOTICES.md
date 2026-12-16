@@ -1,5 +1,7 @@
 # Third-party materials
 
+The [dispute studies](research/disputes/README.md) link to court publications, reporting and event rules. Rights in those materials remain with their respective holders. Only original analysis, locators and verification metadata are included. Court extracts do not establish permission to distribute complete agreements or case files.
+
 Lean4Terms original Python code, Lean models, tests and static site generator use the Apache License 2.0 in `LICENSE`. Original authored reports use CC BY 4.0; see `reports/LICENSE.md`.
 
 The Microsoft Services Agreement, Microsoft account activity policy, Apple Media Services terms, Taobao Platform Service Agreement, WeChat Software License and Service Agreement, and Douyin User Service Agreement remain their owners' materials. The project does not claim a license to redistribute complete responses. Only short source excerpts and factual hashes/locators are stored in tracked `data/` and `research/china-platforms/evidence.json`; complete response bytes and extracted text remain in ignored `.cache/sources/`. Their inclusion in a private local cache does not establish permission to republish them.

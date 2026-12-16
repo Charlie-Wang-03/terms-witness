@@ -7,9 +7,10 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
 from lean4terms import agreements, inventory, studies
 from lean4terms.studies import load, require
+from research.articles.case_evidence import anchors
 
 FORMS = {"overview": ("企业综合报告", "Company review"), "focus": ("企业专项报告", "Focused company study"),
          "topic": ("专题报告", "Comparative study"), "index": ("证据索引", "Evidence index")}
@@ -63,6 +64,7 @@ class Resolver:
         self.outlines = {}
         self.clauses = {}
         self.spans = {}
+        self.case_refs = {}
         self.files = {}
 
         def add(name, module, registry, refs):
@@ -82,6 +84,10 @@ class Resolver:
             evidence = load(path)
             module, = path.parent.glob("*.lean")
             bindings = {}
+            for ref, record in anchors(evidence, path.parent.relative_to(ROOT).as_posix()).items():
+                require(ref not in self.case_refs and record["alias"] not in self.editions, ref)
+                self.case_refs[ref] = record
+                bindings[ref] = record["alias"], ref, record["sha256"]
             for alias, doc in evidence["sources"].items():
                 require(self.editions[alias][1]["id"] == doc["version"], alias)
                 for ref, digest in doc["spans"].items():
@@ -92,6 +98,9 @@ class Resolver:
                     [bindings[x] for x in refs])
 
     def span(self, alias, unit, digest):
+        if unit in self.case_refs:
+            self.spans[unit] = self.case_refs[unit]
+            return dict(span=unit, unit=unit, translation=None)
         directory, edition = self.editions[alias]
         folder = "corpus/" + directory
         if alias not in self.outlines:
@@ -159,7 +168,7 @@ class Resolver:
                 require(a["translation"] in self.files[module], name+" missing import")
             if not a["translation"]:
                 # In these studies interpretation and proof live in the same Lean module.
-                a.update(translation=module, basis="article")
+                a.update(translation=module, basis="case" if a["unit"] in self.case_refs else "article")
             else:
                 a["basis"] = "norm" if a["translation"].endswith(".json") else "clause"
         return dict(module=module, registry=registry, evidence=anchors)
@@ -185,7 +194,14 @@ def resolve(books):
                 files.update(db.files[record["module"]])
                 spans.update(e["span"] for e in record["evidence"])
             require(spans, fid+" lacks textual evidence")
-            companies.update(db.spans[s]["folder"].split("/")[1] for s in spans)
+            for s in spans:
+                row = db.spans[s]
+                if s in db.case_refs:
+                    require(row["folder"] == "research/articles/"+key and
+                            r["file"] == row["folder"]+"/report.md", fid)
+                    companies.add(key)
+                else:
+                    companies.add(row["folder"].split("/")[1])
             findings[fid] = dict(report=r["file"], section=section, url="zh-CN/"+r["path"]+"#claim-"+slug,
                                  proofs=names, spans=sorted(spans), imports=sorted(files),
                                  seeAlso=point.get("seeAlso", []))

@@ -1,0 +1,94 @@
+{
+  "sources": {},
+  "case": {
+    "claim": "平台索违约金，经纪方反诉并主张已解除。",
+    "facts": "催款后主播官宣转平台并在竞品首播。",
+    "holding": "存在欠付且未有效解除，违约金与欠费分别判给。",
+    "terms": "2018年2月28日主播独家合作协议的排他约定。",
+    "impact": "平台获判260万元，主播承担连带责任，平台另付合作费。",
+    "assumption": "补救期为合成设计，单笔无争议费用、可靠事件顺序。",
+    "rebuttal": "事先同意、有效解除或非同类业务均可改变判断。",
+    "unknown": "完整合同、通知原件及实际损失数额未得。",
+    "records": {
+      "stream-exit": {
+        "kind": "court",
+        "edition": "最高法指导案例189号（2022）",
+        "url": "https://www.court.gov.cn/zixun/xiangqing/382481.html",
+        "published_on": "2022-12-09",
+        "effective_on": null,
+        "updated_on": null,
+        "observed_at": "2026-12-16T23:48:50.249336+08:00",
+        "limits": "日期为官网刊载日，案例发布于前一日，合同合作期见案情，条款独立生效和更新日未核。",
+        "raw_sha256": "fc92fe185b4581d050c0ac2eff8a4597962efa905cb10a30a6b4b9669396ceb2",
+        "text_sha256": "53b1196eebc43e2700c042992a0f38184cdce5776636dea58b5051d9dee3e228",
+        "spans": {
+          "contract": [
+            597,
+            1013,
+            "基本案情 · 独家合作协议",
+            "6ccd7b23cc27830178d632cb7f58d4244479613939f89d53bf47fe907f64a628"
+          ],
+          "events": [
+            1014,
+            1581,
+            "催款、开播和诉请",
+            "87889c28b57117fad4ccbba831c17035f779c5568e492c0159e46d398a7317a0"
+          ],
+          "decision": [
+            1587,
+            2686,
+            "裁判结果与理由",
+            "89bcb91058d2748cc0483a2d4b55dd29293f209e0dafcab8cd628a51f0212fbf"
+          ]
+        }
+      }
+    }
+  },
+  "theorems": {
+    "StreamExit.caseControl": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.noDeclaration": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.routeLimit": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.changeExactly": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.preserveExit": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.preserveClaim": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.graceBoundary": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.anyGrace": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ],
+    "StreamExit.pairedControls": [
+      "stream-exit@contract",
+      "stream-exit@events",
+      "stream-exit@decision"
+    ]
+  }
+}

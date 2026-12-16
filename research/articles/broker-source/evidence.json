@@ -1,0 +1,75 @@
+{
+  "sources": {},
+  "case": {
+    "claim": "中原请求买方支付违约金，买方否认利用。",
+    "facts": "多处挂牌，另有先前带看，他方促成交易。",
+    "holding": "条款有效，二审认定未利用，不支持请求。",
+    "terms": "2008年11月27日确认书第2.4条，据指导案例1号。",
+    "impact": "诉请16500元，一审判13800元后被撤销。",
+    "assumption": "范围已核清，贡献可独立变化，已核实的证据真实。",
+    "rebuttal": "独家代理或可核实的磋商证据可能限制可相容情形。",
+    "unknown": "确认书原件及完整卷宗未取得。",
+    "records": {
+      "broker-source": {
+        "kind": "court",
+        "edition": "最高法指导案例1号（2011）",
+        "url": "https://www.court.gov.cn/shenpan/xiangqing/4214.html",
+        "published_on": "2012-01-11",
+        "effective_on": null,
+        "updated_on": null,
+        "observed_at": "2026-12-16T23:41:07.555573+08:00",
+        "limits": "日期为官网刊载日，确认书签订日见案情，条款独立生效及更新日不详。",
+        "raw_sha256": "daaa1674487760912cc4a1e234c341fe9138c7460506c9204075cf7f4c6d60b7",
+        "text_sha256": "f4cb06b117674c2f80e4e65a7a2fc6fe95214d25a591f22ebab74d57a219a62e",
+        "spans": {
+          "facts": [
+            527,
+            1182,
+            "双方主张与查明事实 · 确认书2.4",
+            "e1abba608b9fa1d4232a42d7781d2047778d63fbe51ea0833ac6b43a0c4cda7c"
+          ],
+          "decision": [
+            1188,
+            1838,
+            "两审结果与裁判理由",
+            "dff2dfffea33751b7f309950872196e4191a55c34f516dfd6e2d16a3815cf1b1"
+          ]
+        }
+      }
+    }
+  },
+  "theorems": {
+    "Broker.historicalControl": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ],
+    "Broker.observationLimit": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ],
+    "Broker.readingBoundary": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ],
+    "Broker.evidenceWitness": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ],
+    "Broker.soundReview": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ],
+    "Broker.necessaryDeferral": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ],
+    "Broker.completedReview": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ],
+    "Broker.reviewControls": [
+      "broker-source@facts",
+      "broker-source@decision"
+    ]
+  }
+}

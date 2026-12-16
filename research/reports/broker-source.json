@@ -1,0 +1,37 @@
+{
+  "file": "research/articles/broker-source/report.md",
+  "label": "上海中原 · 防跳单",
+  "service": "Shanghai Centaline · Brokerage",
+  "claim": "买方经别家成交，中介另索违约金。带看记录能证明买方利用了这家中介的服务吗？",
+  "title": "Shanghai Centaline and the evidence needed for a bypass penalty",
+  "summary": "An appellate court rejected a penalty claim after a buyer closed through another broker. Under the reported 2008 clause, visit and closing records alone cannot separate independent buyers from those who used the claimant broker’s contribution in our model. A proposed review procedure defers exactly the ambiguous inputs, assuming reliable evidence and a fixed interpretation. The model cannot verify real evidence or predict court decisions.",
+  "keywords": "中原 跳单 房产 佣金 违约金 指导案例1号",
+  "review": "请核对交易机会的认定、独立来源及暂缓补证的期限。",
+  "form": "focus",
+  "group": "broker-source",
+  "findings": {
+    "price": {
+      "section": "同一笔交易的两次裁判",
+      "proofs": [
+        "Broker.historicalControl"
+      ]
+    },
+    "use": {
+      "section": "带看和成交记录能排除哪些解释",
+      "proofs": [
+        "Broker.observationLimit",
+        "Broker.readingBoundary"
+      ]
+    },
+    "review": {
+      "section": "补证到哪一步才足以作出判断",
+      "proofs": [
+        "Broker.evidenceWitness",
+        "Broker.soundReview",
+        "Broker.necessaryDeferral",
+        "Broker.completedReview",
+        "Broker.reviewControls"
+      ]
+    }
+  }
+}
