@@ -2,7 +2,9 @@
 
 # Lean4Terms · Formal verification of enterprise agreements
 
-[**Research site**](https://lean-cn-law.com/lean4terms/) · [Reports](https://lean-cn-law.com/lean4terms/discoveries.html) · [Research status](STATUS.md) · [Contribute](#contribute) · [Community project](https://github.com/lean-cn-law/lean-cn-law) · [**简体中文**](README.md)
+[**Research site**](https://lean-cn-law.com/lean4terms/) · [Reports](https://lean-cn-law.com/lean4terms/discoveries.html) · [Research status](STATUS.md) · [Contribute](#contribute) · [**简体中文**](README.md)
+
+**LEAN-CHINA-LAW** · Formal modeling and legislative verification of Chinese law · [GitHub repository](https://github.com/lean-cn-law/lean-cn-law) · [Project website](https://lean-cn-law.com/en/)
 
 [![CI](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/website?url=https%3A%2F%2Flean-cn-law.com%2Flean4terms%2F&label=Pages&up_color=153c37)](https://lean-cn-law.com/lean4terms/)

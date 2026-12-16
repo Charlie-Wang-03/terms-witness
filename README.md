@@ -2,7 +2,9 @@
 
 # Lean4Terms · 企业协议与平台规则形式化研究
 
-[**在线研究站**](https://lean-cn-law.com/lean4terms/zh-CN/) · [研究报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) · [研究进展](STATUS.md) · [参与共建](#参与共建) · [社区主项目](https://github.com/lean-cn-law/lean-cn-law) · [**English**](README_EN.md)
+[**在线研究站**](https://lean-cn-law.com/lean4terms/zh-CN/) · [研究报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) · [研究进展](STATUS.md) · [参与共建](#参与共建) · [**English**](README_EN.md)
+
+**社区主项目 LEAN-CHINA-LAW** · 中国法律体系形式化建模与立法验证　[GitHub 仓库](https://github.com/lean-cn-law/lean-cn-law) · [项目官网](https://lean-cn-law.com/)
 
 [![CI](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/website?url=https%3A%2F%2Flean-cn-law.com%2Flean4terms%2F&label=Pages&up_color=153c37)](https://lean-cn-law.com/lean4terms/zh-CN/)

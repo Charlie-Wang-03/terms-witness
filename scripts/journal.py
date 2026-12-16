@@ -205,7 +205,13 @@ class Edition:
             (s("反例与修订","Counterexamples"), s("界定影响，验证修订方案","Test impact and proposed revisions")),
             (s("研究报告","Research reports"), s("论证、证据与结论边界","Arguments, evidence and limits"))]
         process = "".join(f'<li><strong>{label}</strong><span>{note}</span></li>' for label,note in steps)
-        return f"""<section class="opening">
+        return f"""<nav class="community-project" aria-label="LEAN-CHINA-LAW">
+          <strong>LEAN-CHINA-LAW</strong>
+          <span>{s("中国法律体系形式化建模与立法验证","Formal modeling and legislative verification of Chinese law")}</span>
+          <div><a href="https://github.com/lean-cn-law/lean-cn-law">{s("GitHub 仓库","GitHub repo")} ↗</a>
+          <a href="{s("https://lean-cn-law.com/","https://lean-cn-law.com/en/")}">{s("项目官网","Project website")} ↗</a></div>
+        </nav>
+        <section class="opening">
           <div><div class="rubric">Lean4Terms</div>
           <h1>{s("企业条款的<br>形式化研究","Formal analysis of<br>enterprise terms")}</h1>
           <p>{s("一份协议中的承诺，在所有相关条款同时适用时，是否依然成立？我们用 Lean 4 写出条款之间的逻辑关系，寻找足以推翻推论的反例，检验怎样修改条文才能弥补缺口。","Do the promises in an agreement hold when all relevant clauses apply together? We use Lean 4 to express their relationships, find counterexamples and test proposed revisions.")}</p>

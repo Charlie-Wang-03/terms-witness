@@ -2,6 +2,7 @@
 .site-header{border-top:4px solid var(--accent)}
 .shell{width:min(100% - 5rem,1170px)}
 .site-header .header-inner{min-height:78px;gap:1.5rem}
+.site-header .mobile-nav{flex-shrink:0}
 .desktop-nav{gap:clamp(.8rem,1.6vw,1.56rem)}
 .desktop-nav a{font-size:.875rem}
 .desktop-nav [aria-current]{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
@@ -9,6 +10,13 @@ main{overflow-wrap:anywhere}
 main h1,main h2,main h3{text-wrap:balance;line-height:1.36}
 :lang(zh-CN) :is(h1,h2,h3){letter-spacing:.01em}
 :lang(zh-CN) :is(h1,h2){font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:700}
+.community-project,.community-project div{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1rem}
+.community-project{padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.community-project span{color:var(--muted)}
+.community-project div{margin-left:auto}
+.community-project a{padding:.4rem 0;font-weight:650}
+@media(max-width:1000px){.community-project span{display:none}}
+@media(max-width:600px){.community-project div{width:100%}}
 .opening{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center;padding:clamp(3rem,5vw,5rem) 0}
 .rubric{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.075em}
 .opening h1,.issue-intro h1{font-size:clamp(2.4rem,4.3vw,3.75rem);line-height:1.29;margin:.85rem 0 1.2rem;letter-spacing:-.03em}

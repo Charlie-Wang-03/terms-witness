@@ -44,6 +44,8 @@ class JournalTests(unittest.TestCase):
             ed = journal.Edition(self.books, lang)
             home = site.Links()
             home.feed(ed.home())
+            self.assertIn("https://github.com/lean-cn-law/lean-cn-law", home.urls)
+            self.assertIn("https://lean-cn-law.com/" if ed.zh else "https://lean-cn-law.com/en/", home.urls)
             for path in ("companies", "reports", "method", "discoveries", "contribute"):
                 self.assertIn(path+".html", home.urls)
             method = site.Links()

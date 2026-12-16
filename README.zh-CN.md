@@ -2,6 +2,8 @@
 
 中文介绍已移至 [README.md](README.md)。[English](README_EN.md) · [在线研究站](https://lean-cn-law.com/lean4terms/zh-CN/)
 
+**社区主项目 LEAN-CHINA-LAW** · [GitHub 仓库](https://github.com/lean-cn-law/lean-cn-law) · [项目官网](https://lean-cn-law.com/)
+
 ## 剪映会员与付费素材的商业使用
 
 [查看广告制作案例与 Lean 证明](README.md#commercial-use)
