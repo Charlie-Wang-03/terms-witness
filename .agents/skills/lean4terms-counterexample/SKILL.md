@@ -14,10 +14,11 @@ description: 在 Lean4Terms 检验规则冲突、寻找或排除反例、重放 
 
 只读任务限于查公开记录、读证明及上述只读查询。直接推演对照并标明未重跑的检查。以下复验会写入构建产物或日志，仅在允许时执行。先核对定理的 `registry` 和实际覆盖范围，同一报告可能混用几类证据。
 
-- [独立协议](../../../research/inventory/agreements.json)、[协议组合](../../../research/inventory/combinations.json)和[研究模型](../../../research/studies/models.json)运行 `uv run --frozen python research/studies/check.py`。
+- 独立协议和组合证明按[研究专项](../../../docs/maintenance.md#verification)运行 `python scripts/clean_gate.py --research 目标`，选协议别名或完整定理名。核对实际执行的枚举和见证，未包含的搜索按原入口重放。
+- [研究模型](../../../research/studies/models.json)运行 `uv run --frozen python research/studies/check.py`。
 - 仅对[分析器规则集](../../../research/studies/analyzers.json)运行 `uv run --frozen lean4terms analyze --check`，不要据此声称重放了全部模型。
 - 首批 SMT 运行 `uv run --frozen lean4terms search --all --check` 和 `uv run --frozen lean4terms verify --all`。中国平台专题运行 `uv run --frozen python research/china-platforms/check.py`。
-- 报告专项用 `uv run --frozen python research/articles/check.py`。
+- 报告专项以报告或论点标识为目标。交付时复用覆盖最终输入的专项记录。
 - 重放[修订实验](../../../research/repair/README.md)时用 `uv run --frozen python research/repair/verify.py`，保留锁定基线，指明新增假设和未覆盖的试验。
 
 新定理按[形式化技能](../lean4terms-formalize/SKILL.md)登记。

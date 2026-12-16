@@ -54,7 +54,7 @@
 ## 从定稿到页面
 
 1. 中文原稿保留唯一位置。在[报告清单](../research/reports/README.md)用稳定标识绑定二级标题和已登记定理。版本、证据和证明维护在各自的[权威记录](sources.md)。英文摘要要保留条件、反解和未证事项。
-2. 依据[协作指南](agent-research.md)核对受影响章节，再按[复现指南](README.md#reproduce-a-result)同步双语 README、构建网站。检查目录、正文、证据与双语跳转。索引只做查证，通用页面说明方法。
+2. 依据[协作指南](agent-research.md)核对受影响章节，定稿使用[研究专项](maintenance.md#verification)。摘要变化时同步双语 README。涉及网站展示或部署时按[复现指南](README.md#reproduce-a-result)构建网站，检查目录、正文、证据与双语跳转。索引只做查证，通用页面说明方法。
 3. 分别记录稿件判断、技术复算、独立语义复核、必要的专业审查和发布许可。作者自查、Agent 复算和 CI 无法代替独立意见。没有独立人审时保留研究稿状态。未经明确授权不公开交付。
 
 ## Editorial review in brief

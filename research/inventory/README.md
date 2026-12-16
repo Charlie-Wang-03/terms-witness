@@ -2,9 +2,11 @@
 
 ## 百度企业研究
 
-[企业综合报告](../articles/baidu/report.md) · [网盘会员与续费专项报告](../articles/baidu-netdisk/report.md) · [逐节证据](../reports/baidu.json) · [专项证据](../reports/baidu-netdisk.json)
+[通知与用户选择](../articles/baidu-notice/report.md) · [智能云改正与维护](../articles/baidu-cloud/report.md) · [候选问题与误报](../articles/baidu-notice/search.md) · [逐项复核](../articles/baidu-notice/review.md) · [复算说明](../articles/README.md) · [通知证据](../reports/baidu-notice.json) · [智能云证据](../reports/baidu-cloud.json)
 
-`BA`、`BN`、`BV`、`BR` 分别指百度账号、网盘服务、网盘会员与自动续费。由[独立协议](../../Lean4Terms/Corporations/Baidu)和[组合证明](../../Lean4Terms/Analysis/Baidu)核对条件、例外和不同解释。其他产品通过[账号与产品选段](../articles/baidu/evidence.json)及[支付与时间选段](../articles/baidu-netdisk/evidence.json)进入专项模型。文库只取帮助页相关部分。文心与文心一言分列版本，不推定新旧文件同时约束同一订单。[早期留出研究](../holdout/Baidu/Account/CN/UserAgreement/Observed20261213Hbfc673b3.rules)保持封存。与本次账号正文对照时，排除页面题名和页脚，仅忽略空白，文字相同。两次抓取及提取方式不同，不据此宣称发生了协议修订。
+[企业综合报告](../articles/baidu/report.md) · [网盘会员与续费专项报告](../articles/baidu-netdisk/report.md) · [搭子训练与许可专项报告](../articles/baidu-dumate/report.md) · [逐节证据](../reports/baidu.json) · [网盘证据](../reports/baidu-netdisk.json) · [搭子证据](../reports/baidu-dumate.json)
+
+[百度协议覆盖与官网缺口](baidu-coverage.md)逐版列出十一个目录中的十七份文本，含百度搭子 DuMate 的服务协议、个人付费及续费、隐私政策。每份文本由[独立协议](../../Lean4Terms/Corporations/Baidu)和[组合证明](../../Lean4Terms/Analysis/Baidu)核对条件、例外和不同解释。另通过[账号与产品选段](../articles/baidu/evidence.json)及[支付与时间选段](../articles/baidu-netdisk/evidence.json)复算专项问题。文库限所见帮助页。文心与文心一言分列版本，不推定新旧文件同时约束同一订单。[早期留出研究](../holdout/Baidu/Account/CN/UserAgreement/Observed20261213Hbfc673b3.rules)保持封存。与本次账号正文对照时，排除页面题名和页脚，仅忽略空白，文字相同。两次抓取及提取方式不同，不据此宣称发生了协议修订。
 
 在仓库根目录用 `python scripts/company_index.py Baidu` 查版本及正文。运行 `lake build` 后，用 `uv run --frozen python research/articles/baidu/replay.py` 对照独立枚举与 Lean 的逐项输出。三组输入分别改变处分及关联事实、技术差错与其他例外、指令和取消的相对时刻。有限复算不能代替 [Lean 全称证明](../articles/baidu-netdisk/Settlement.lean)或人对原文解释的复核。
 

@@ -2,10 +2,10 @@
   "file": "research/articles/baidu/report.md",
   "label": "百度 · 统一账号与跨产品权益",
   "service": "Baidu · Account governance across services",
-  "claim": "十四份文本显示，统一登录、跨产品处分和付费权益各有适用条件。仅记载账号封禁的通知，可能不足以判断网盘使用及剩余费用的处理依据。",
+  "claim": "十七份文本显示，统一登录、跨产品处分和付费权益各有适用条件。仅记载账号封禁的通知，可能不足以判断网盘使用及剩余费用的处理依据。",
   "title": "Baidu’s Product Agreements: Account Sanctions, Entitlements and Redress across Services",
-  "summary": "This study compares fourteen texts, with independent models for the account terms and three Netdisk agreements. Both Netdisk provisions use the same trigger. If only a unified account ban qualifies, a notice that omits the scope of the ban cannot establish that trigger. Loss of access alone does not establish membership termination or file deletion. Actual enforcement and the applicability of earlier texts remain unverified.",
-  "keywords": "百度 账号 网盘 移动应用 贴吧 地图 翻译 文心 文心一言 文库 百度智能云 统一登录 处分 封禁 联动 申诉 回收 注销 内容许可 会员权益",
+  "summary": "This study compares seventeen texts. DuMate distinguishes local access from authorization to upload sensitive files. The immediate effect of disabling Netdisk memory cannot establish when a DuMate training preference takes effect. In the Yiyan membership terms, payment for a joint subscription and activation of partner benefits are distinct. Both Netdisk cross-product provisions use the same trigger. If only a unified account ban qualifies, a notice that omits the scope of the ban cannot establish that trigger. Loss of access alone does not establish membership termination or file deletion. Suspending a cloud order does not establish a cross-site sanction. A delivery record alone cannot show continued use of the affected product after a change. Actual enforcement and the applicability of earlier texts remain unverified.",
+  "keywords": "百度 账号 网盘 移动应用 贴吧 地图 翻译 文心 文心一言 文库 百度智能云 统一登录 处分 封禁 联动 申诉 回收 注销 内容许可 会员权益 百度搭子 DuMate 本地文件 授权 退订",
   "review": "核对原决定的适用范围、受处分账号与订单的对应关系，以及账号受限后首次提交反证的受理条件。",
   "form": "overview",
   "group": "Baidu",
@@ -15,17 +15,51 @@
       "proofs": [
         "Lean4Terms.Analysis.Baidu.Continuity.thirdPartyMember",
         "Lean4Terms.Analysis.Baidu.Continuity.synchronizationDoesNotMerge",
+        "Lean4Terms.Analysis.Baidu.YiyanMembership.activationGap",
+        "Lean4Terms.Analysis.Baidu.YiyanMembership.overlapWithoutTransfer",
+        "Lean4Terms.Analysis.Baidu.Wenxin.sharedPhoneIsNotMisuse",
+        "Lean4Terms.Analysis.Baidu.WenxinAccess.authenticationBoundary",
+        "Lean4Terms.Analysis.Baidu.WenxinAccess.commonPhoneDistinctAccounts",
         "BaiduMatrix.bridgeAccounts",
         "BaiduMatrix.noPartition",
         "BaiduMatrix.noBenefitByLink",
-        "BaiduMatrix.stackingDoesNotIdentifyOwner"
+        "BaiduMatrix.stackingDoesNotIdentifyOwner",
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.paymentAndLogin",
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.applicationWindows",
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.giftPoints"
+      ],
+      "seeAlso": [
+        "baidu-notice/expiry"
       ]
     },
     "reach": {
       "section": "二、产品处分的效力范围",
       "proofs": [
-        "BaiduMatrix.noUniversalGrace",
-        "BaiduMatrix.pathsIndependent"
+        "BaiduMatrix.pathsIndependent",
+        "Lean4Terms.Analysis.Baidu.SharedPosts.sameSyncCondition",
+        "Lean4Terms.Analysis.Baidu.SharedPosts.syndication",
+        "Lean4Terms.Analysis.Baidu.SharedPosts.reciprocalDuties",
+        "Lean4Terms.Analysis.Baidu.SharedPosts.deletion",
+        "Lean4Terms.Analysis.Baidu.SharedPosts.crossPlatformFinding",
+        "Lean4Terms.Analysis.Baidu.Tieba.duplicate",
+        "Lean4Terms.Analysis.Baidu.MobileApp.complaintNotFinding",
+        "Lean4Terms.Analysis.Baidu.Translate.temporaryFreeze",
+        "Lean4Terms.Analysis.Baidu.Translate.competingDispositions",
+        "Lean4Terms.Analysis.Baidu.ProductBoundaries.localFreeze",
+        "Lean4Terms.Analysis.Baidu.CloudRemedies.orderIncorporation",
+        "Lean4Terms.Analysis.Baidu.CloudService.sharedIdentity",
+        "Lean4Terms.Analysis.Baidu.CloudService.siteEffect",
+        "Lean4Terms.Analysis.Baidu.CloudService.strictThreshold",
+        "Lean4Terms.Analysis.Baidu.CloudRemedies.missedPayment",
+        "Lean4Terms.Analysis.Baidu.CloudRemedies.backups",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.referencesNotOrders",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.separateArrears",
+        "Lean4Terms.Analysis.Baidu.DuMate.sameArrears",
+        "Lean4Terms.Analysis.Baidu.DuMate.demandAlone"
+      ],
+      "seeAlso": [
+        "baidu-cloud/clock",
+        "baidu-cloud/suspension"
       ]
     },
     "scope": {
@@ -40,13 +74,17 @@
         "BaiduMatrix.feesNeedMore",
         "BaiduMatrix.endpointCases",
         "BaiduMatrix.labelInsufficient",
-        "BaiduMatrix.simultaneousRulesSeparateMeasures"
+        "BaiduMatrix.simultaneousRulesSeparateMeasures",
+        "Lean4Terms.Analysis.Baidu.CloudRemedies.sitesAndNetdisk"
       ]
     },
     "appeal": {
       "section": "四、处分复查的实体条件与程序保障",
       "proofs": [
         "BaiduMatrix.obstruction",
+        "Lean4Terms.Analysis.Baidu.Wenxin.disputedOutcome",
+        "Lean4Terms.Analysis.Baidu.Wenxin.restrictionAppeal",
+        "Lean4Terms.Analysis.Baidu.WenxinAccess.independentAppeals",
         "BaiduMatrix.singleChangeFails",
         "BaiduMatrix.dualRepair"
       ]
@@ -62,7 +100,18 @@
         "Lean4Terms.Analysis.Baidu.Account.noSafeHarbour",
         "Lean4Terms.Analysis.Baidu.Account.assistanceWithoutLoginPromise",
         "Lean4Terms.Analysis.Baidu.LinkedAccounts.disablingOneGroundIsInsufficient",
-        "BaiduMatrix.balanceBoundary"
+        "BaiduMatrix.balanceBoundary",
+        "Lean4Terms.Analysis.Baidu.MobileApp.nicknameNotAccount",
+        "Lean4Terms.Analysis.Baidu.ProductBoundaries.credentialScope",
+        "Lean4Terms.Analysis.Baidu.ProductBoundaries.idleReadings",
+        "Lean4Terms.Analysis.Baidu.Wenxin.closureIsNotSettlement",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.pendingClosure",
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.instructions",
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.cancellation",
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.channelWindow",
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.appendixConflict",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.priorAuthorization",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.noticeAnchors"
       ]
     },
     "works": {
@@ -73,7 +122,27 @@
         "Lean4Terms.Analysis.Baidu.Storage.independentAuthorizations",
         "Lean4Terms.Analysis.Baidu.Storage.noPositiveGrantFromException",
         "Lean4Terms.Analysis.Baidu.LinkedAccounts.exposureIsNotARepositoryLocator",
-        "BaiduMatrix.copySurvives"
+        "BaiduMatrix.copySurvives",
+        "Lean4Terms.Analysis.Baidu.MobileApp.transmitOnly",
+        "Lean4Terms.Analysis.Baidu.MobileApp.rebuttal",
+        "Lean4Terms.Analysis.Baidu.ContentLifecycle.privateUpload",
+        "Lean4Terms.Analysis.Baidu.WenkuHelp.failedConversion",
+        "Lean4Terms.Analysis.Baidu.ContentLifecycle.earningsAndMembership",
+        "Lean4Terms.Analysis.Baidu.WenkuHelp.restoration",
+        "Lean4Terms.Analysis.Baidu.ContentLifecycle.independentCopies",
+        "Lean4Terms.Analysis.Baidu.Maps.survival",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.localFile",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.grantNotProved",
+        "Lean4Terms.Analysis.Baidu.DuMate.noImpliedUpload",
+        "Lean4Terms.Analysis.Baidu.DuMatePrivacy.selectiveWithdrawal",
+        "Lean4Terms.Analysis.Baidu.DuMatePrivacy.generalConsent",
+        "Lean4Terms.Analysis.Baidu.DuMateScope.disableSkill",
+        "Lean4Terms.Analysis.Baidu.DuMatePrivacy.skillRevocation",
+        "Lean4Terms.Analysis.Baidu.DuMatePrivacy.backupLag",
+        "Lean4Terms.Analysis.Baidu.DuMatePrivacy.distinctObjects"
+      ],
+      "seeAlso": [
+        "baidu-dumate/scope"
       ]
     },
     "repair": {
@@ -90,7 +159,8 @@
         "Lean4Terms.Analysis.Baidu.Storage.noNoticeDutyVersusEffort"
       ],
       "seeAlso": [
-        "baidu-netdisk/access"
+        "baidu-netdisk/access",
+        "baidu-notice/acceptance"
       ]
     }
   }

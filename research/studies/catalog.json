@@ -366,5 +366,17 @@
   "Baidu/Cloud/CN/OnlineOrder/Observed20261215H2a36f396": {
     "version_id": "baidu-cloud-onlineorder-cn-2a36f3962bcecc06",
     "alias": "BO"
+  },
+  "Baidu/DuMate/CN/ServiceAgreement/Updated20261201H72c554e1": {
+    "version_id": "baidu-dumate-serviceagreement-cn-72c554e1dc4a867e",
+    "alias": "BD"
+  },
+  "Baidu/DuMate/CN/PersonalSubscription/Effective20260507H555abd28": {
+    "version_id": "baidu-dumate-personalsubscription-cn-555abd285aac252b",
+    "alias": "BDP"
+  },
+  "Baidu/DuMate/CN/PrivacyPolicy/Effective20260321H99aea836": {
+    "version_id": "baidu-dumate-privacypolicy-cn-99aea836afe00b49",
+    "alias": "BDI"
   }
 }

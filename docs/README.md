@@ -45,10 +45,14 @@ The offline check replays witnesses, builds Lean proofs, audits dependencies and
 
 ## Reproduce a result
 
-Choose the smallest check that answers the question. A focused check covers just that part of the project.
+Use [scoped verification](maintenance.md#verification) during research and for final delivery. Record all affected targets and reuse passing results for unchanged inputs. A full run is optional for a bounded research change.
+
+研究开发和交付均按[受影响范围](maintenance.md#verification)验收。重复指定 `--research` 合并目标，先加 `--plan` 预览。上面的全量命令用于复现整个项目。
 
 | Command after installation | Inspect |
 | --- | --- |
+| `python scripts/clean_gate.py --research BDP` | Agreement exports, affected combinations, article proofs, replays and report references for a changed agreement |
+| `python scripts/clean_gate.py --research baidu-cloud/clock` | Registered proofs supporting one finding, including proofs shared with another report |
 | `python scripts/company_index.py Baidu` | Compare catalog editions, independent models, report sections and the earlier frozen trial |
 | `lake build` then `uv run --frozen python research/articles/baidu/replay.py` | Compare the [Baidu study](../research/inventory/README.md#百度企业研究) with independent finite enumerations of account sanctions, refunds and renewal timing |
 | `uv run --frozen python research/studies/check.py --sources-only` | Product-specific origin policy, version identities and selected ranges |

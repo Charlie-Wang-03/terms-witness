@@ -66,6 +66,21 @@ class CompanyIndexTests(unittest.TestCase):
         cls.graph = trace_reports.resolve(cls.books)
         cls.companies = company_index.build(cls.graph)
 
+    def test_baidu_matrix_evidence(self):
+        # Check each edition rather than locking the number of products or proofs.
+        for row in self.companies["Baidu"]:
+            alias = studies.CATALOG[row["path"]]["alias"]
+            with self.subTest(edition=alias):
+                self.assertIsNotNone(row["model"])
+                self.assertTrue((studies.ROOT / "corpus" / row["path"] / "reading.json").is_file())
+                proof = company_index.agreements.REGISTRY[alias]["module"]
+                self.assertTrue({"witnesses", "everyRuleHasWitness", "everyInputMatters"}
+                                <= set(row["modules"][proof]))
+                self.assertTrue(set(row["modules"]) & company_index.agreements.COMBINATIONS.keys())
+                self.assertTrue(row["linked"])
+                self.assertTrue(row["sections"])
+                self.assertEqual(set(trace_reports.affected(self.graph, alias)), set(row["sections"]))
+
     def test_edition_and_claim_scope(self):
         rows = [row for group in self.companies.values() for row in group]
         self.assertCountEqual([row["path"] for row in rows], studies.CATALOG)

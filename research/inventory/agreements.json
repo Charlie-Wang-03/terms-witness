@@ -738,6 +738,9 @@
       "linkedDoesNotMeanBanned": [
         "paragraph_668",
         "paragraph_4523"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}
@@ -767,6 +770,9 @@
       "externalGroundDoesNotProveLocalBreach": [
         "paragraph_1223",
         "paragraph_3739"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}
@@ -797,6 +803,9 @@
       "noEraseByNonpayment": [
         "paragraph_6438",
         "paragraph_2886"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}
@@ -829,6 +838,567 @@
       "cooperationNotErased": [
         "paragraph_2255",
         "paragraph_1146"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BJ": {
+    "module": "Lean4Terms.Analysis.Baidu.YiyanRenewal",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "instructionGap": [
+        "paragraph_2673",
+        "paragraph_2718",
+        "paragraph_2951"
+      ],
+      "executionRefinesMandate": [
+        "paragraph_2951",
+        "paragraph_2718"
+      ],
+      "completedInstruction": [
+        "paragraph_2951"
+      ],
+      "noticeAndDebit": [
+        "paragraph_2213",
+        "paragraph_1751"
+      ],
+      "retryNeedsChannel": [
+        "paragraph_692"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BI": {
+    "module": "Lean4Terms.Analysis.Baidu.YiyanMembership",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "activationGap": [
+        "paragraph_4143"
+      ],
+      "overlapWithoutTransfer": [
+        "paragraph_3576",
+        "paragraph_2731",
+        "paragraph_2781"
+      ],
+      "reportBeforeDecision": [
+        "paragraph_7316",
+        "paragraph_7404",
+        "paragraph_7737"
+      ],
+      "technicalAppeal": [
+        "paragraph_5085"
+      ],
+      "exceptionAndTransaction": [
+        "paragraph_7964",
+        "paragraph_7997"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BE": {
+    "module": "Lean4Terms.Analysis.Baidu.Wenxin",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "disputedOutcome": [
+        "paragraph_8326",
+        "paragraph_8786",
+        "paragraph_9521"
+      ],
+      "restrictionAppeal": [
+        "paragraph_9521"
+      ],
+      "separateNotices": [
+        "paragraph_7904",
+        "paragraph_7971",
+        "paragraph_9949"
+      ],
+      "closureIsNotSettlement": [
+        "paragraph_3779",
+        "paragraph_3983"
+      ],
+      "sharedPhoneIsNotMisuse": [
+        "paragraph_3402",
+        "paragraph_4114"
+      ],
+      "exportAndPublication": [
+        "paragraph_6774",
+        "paragraph_6634",
+        "paragraph_5770"
+      ],
+      "retainedRightsAndPurpose": [
+        "paragraph_7303",
+        "paragraph_7597"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BF": {
+    "module": "Lean4Terms.Analysis.Baidu.Translate",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "temporaryFreeze": [
+        "paragraph_6844",
+        "paragraph_7123",
+        "paragraph_7192"
+      ],
+      "competingDispositions": [
+        "paragraph_7123",
+        "paragraph_7192"
+      ],
+      "transactions": [
+        "paragraph_7362",
+        "paragraph_7433"
+      ],
+      "inputStatus": [
+        "paragraph_1361",
+        "paragraph_5624"
+      ],
+      "feedbackClocks": [
+        "paragraph_656",
+        "paragraph_4876"
+      ],
+      "controlBoundary": [
+        "paragraph_8943"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BT": {
+    "module": "Lean4Terms.Analysis.Baidu.Tieba",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "syncWithoutSanction": [
+        "paragraph_559"
+      ],
+      "oneFinding": [
+        "paragraph_559"
+      ],
+      "duplicate": [
+        "paragraph_3634",
+        "paragraph_3463"
+      ],
+      "adjacentRules": [
+        "paragraph_2362"
+      ],
+      "serviceTiming": [
+        "paragraph_6569",
+        "paragraph_6469",
+        "paragraph_6672"
+      ],
+      "overlappingClaims": [
+        "paragraph_3027",
+        "paragraph_3100",
+        "paragraph_5784"
+      ],
+      "exceptionDoesNotGrant": [
+        "paragraph_4754"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BP": {
+    "module": "Lean4Terms.Analysis.Baidu.MobileApp",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "nicknameNotAccount": [
+        "paragraph_3226",
+        "paragraph_3415",
+        "paragraph_3380"
+      ],
+      "accountAndConsent": [
+        "paragraph_3415"
+      ],
+      "complaintNotFinding": [
+        "paragraph_8276"
+      ],
+      "transmitOnly": [
+        "paragraph_11443",
+        "paragraph_10968"
+      ],
+      "rebuttal": [
+        "paragraph_10968",
+        "paragraph_11443"
+      ],
+      "commercialReadings": [
+        "paragraph_7365"
+      ],
+      "exportIsNotPermission": [
+        "paragraph_14080"
+      ],
+      "cleanupClock": [
+        "paragraph_3940"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BM": {
+    "module": "Lean4Terms.Analysis.Baidu.Maps",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "unavailableFeature": [
+        "paragraph_22"
+      ],
+      "handover": [
+        "paragraph_2171",
+        "paragraph_4672"
+      ],
+      "dualCondition": [
+        "paragraph_2424",
+        "paragraph_7326"
+      ],
+      "monitoring": [
+        "paragraph_10590",
+        "paragraph_10780"
+      ],
+      "noticeChannels": [
+        "paragraph_11062",
+        "paragraph_11875"
+      ],
+      "survival": [
+        "paragraph_11427",
+        "paragraph_11467",
+        "paragraph_11546",
+        "paragraph_11626",
+        "paragraph_8883"
+      ],
+      "commentWithoutUpload": [
+        "paragraph_8883"
+      ],
+      "anonymization": [
+        "paragraph_13707"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BW": {
+    "module": "Lean4Terms.Analysis.Baidu.WenkuHelp",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "sizeBoundary": [
+        "paragraph_880",
+        "paragraph_935"
+      ],
+      "sufficientCredit": [
+        "paragraph_2741",
+        "paragraph_562"
+      ],
+      "rewardBands": [
+        "paragraph_3986"
+      ],
+      "capAndBonus": [
+        "paragraph_3809",
+        "paragraph_4685"
+      ],
+      "failedConversion": [
+        "paragraph_5037",
+        "paragraph_7432",
+        "paragraph_7870"
+      ],
+      "restoration": [
+        "paragraph_7965"
+      ],
+      "fairUseException": [
+        "paragraph_8324"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BC": {
+    "module": "Lean4Terms.Analysis.Baidu.CloudService",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "sharedIdentity": [
+        "paragraph_2665",
+        "paragraph_2571",
+        "paragraph_2794"
+      ],
+      "credentials": [
+        "paragraph_1191",
+        "paragraph_2298",
+        "paragraph_2446"
+      ],
+      "siteEffect": [
+        "paragraph_7047"
+      ],
+      "powerAndDetection": [
+        "paragraph_6505",
+        "paragraph_5094"
+      ],
+      "threat": [
+        "paragraph_6150"
+      ],
+      "strictThreshold": [
+        "paragraph_6541"
+      ],
+      "deemedReceipt": [
+        "paragraph_9231",
+        "paragraph_7361",
+        "paragraph_7550"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BO": {
+    "module": "Lean4Terms.Analysis.Baidu.CloudOrder",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "correctionWindow": [
+        "paragraph_3552"
+      ],
+      "repairExceptions": [
+        "paragraph_1657",
+        "paragraph_1698"
+      ],
+      "noGeneralAccess": [
+        "paragraph_5138",
+        "paragraph_5204"
+      ],
+      "consentScope": [
+        "paragraph_5072",
+        "paragraph_4523",
+        "paragraph_5953"
+      ],
+      "noticeOfTermination": [
+        "paragraph_5734"
+      ],
+      "cap": [
+        "paragraph_6711",
+        "paragraph_6062"
+      ],
+      "prepayment": [
+        "paragraph_3964",
+        "paragraph_4056",
+        "paragraph_4268"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BD": {
+    "module": "Lean4Terms.Analysis.Baidu.DuMate",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "noImpliedUpload": [
+        "paragraph_4558",
+        "paragraph_5589"
+      ],
+      "sameArrears": [
+        "paragraph_6861",
+        "paragraph_8593"
+      ],
+      "demandAlone": [
+        "paragraph_6861",
+        "paragraph_8593",
+        "paragraph_8362"
+      ],
+      "terminationAndRetention": [
+        "paragraph_8362",
+        "paragraph_8639"
+      ],
+      "backupOverride": [
+        "paragraph_6223",
+        "paragraph_8639"
+      ],
+      "compensation": [
+        "paragraph_6955",
+        "paragraph_7039"
+      ],
+      "skillsAndIntegration": [
+        "paragraph_4854",
+        "paragraph_4712",
+        "paragraph_8866"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BDP": {
+    "module": "Lean4Terms.Analysis.Baidu.DuMateSubscription",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "applicationWindows": [
+        "paragraph_8676"
+      ],
+      "giftPoints": [
+        "paragraph_8676",
+        "paragraph_7072"
+      ],
+      "adjustment": [
+        "paragraph_7701"
+      ],
+      "instructions": [
+        "paragraph_9401",
+        "paragraph_18442"
+      ],
+      "cancellation": [
+        "paragraph_9459",
+        "paragraph_17440",
+        "paragraph_18442",
+        "paragraph_17580"
+      ],
+      "channelWindow": [
+        "paragraph_18105",
+        "paragraph_16896",
+        "paragraph_9339"
+      ],
+      "appendixConflict": [
+        "paragraph_16690"
+      ],
+      "optimization": [
+        "paragraph_6786",
+        "paragraph_13764"
+      ],
+      "paymentAndLogin": [
+        "paragraph_6094",
+        "paragraph_6315",
+        "paragraph_6390"
+      ],
+      "everyInputMatters": [
+        "agreement"
+      ]
+    },
+    "adapters": {}
+  },
+  "BDI": {
+    "module": "Lean4Terms.Analysis.Baidu.DuMatePrivacy",
+    "proofs": {
+      "witnesses": [
+        "agreement"
+      ],
+      "everyRuleHasWitness": [
+        "agreement"
+      ],
+      "selectiveWithdrawal": [
+        "paragraph_7179",
+        "paragraph_7368",
+        "paragraph_7557",
+        "paragraph_7950"
+      ],
+      "skillRevocation": [
+        "paragraph_11763",
+        "paragraph_15673",
+        "paragraph_15808",
+        "paragraph_15445",
+        "paragraph_15470"
+      ],
+      "backupLag": [
+        "paragraph_15470",
+        "paragraph_13362"
+      ],
+      "distinctObjects": [
+        "paragraph_15123",
+        "paragraph_16135",
+        "paragraph_15940"
+      ],
+      "noticeException": [
+        "paragraph_14651"
+      ],
+      "generalConsent": [
+        "paragraph_4998",
+        "paragraph_7001",
+        "paragraph_7744"
+      ],
+      "responseClock": [
+        "paragraph_16734",
+        "paragraph_16863",
+        "paragraph_18123"
+      ],
+      "everyInputMatters": [
+        "agreement"
       ]
     },
     "adapters": {}

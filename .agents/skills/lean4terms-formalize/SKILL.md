@@ -22,6 +22,6 @@ description: 为 Lean4Terms 建立或检查企业协议的 Lean 4 规则、组�
 
 只读追踪时用 `python -B -X utf8 scripts/trace_reports.py --impact bytedance/selection --json`，替换为实际论点。对照源码和登记，说明未运行的检查。以下构建与审计会写入本地产物。
 
-允许构建时在仓库根使用锁定的 Lean 4 和 Std。运行 `lake build`。独立、组合和[研究模型](../../../research/studies/models.json)运行 `uv run --frozen python research/studies/check.py`，专项证明运行 `uv run --frozen python research/articles/check.py`。中国平台专题运行 `uv run --frozen python research/china-platforms/check.py`。早期正式模型另核对[模型](../../../models/registry.json)、[证明](../../../proofs/registry.json)与 [AxiomAudit](../../../Lean4Terms/AxiomAudit.lean)，运行 `uv run --frozen lean4terms verify --all`。确认实际检查包含新增定理、来源映射和公理依赖。禁止占位证明、未经审查的公理以及绕开内核的判定。
+允许构建时使用锁定的 Lean 4 和 Std。开发和交付按[研究专项](../../../docs/maintenance.md#verification)运行 `python scripts/clean_gate.py --research 目标 --plan`，核对范围后去掉 `--plan`。协议变化选版本别名，证明变化选完整定理名，多项改动重复指定目标。复用覆盖最终输入的成功记录。未纳入专项的[研究模型](../../../research/studies/models.json)运行 `uv run --frozen python research/studies/check.py`。中国平台专题运行 `uv run --frozen python research/china-platforms/check.py`。早期正式模型另核对[模型](../../../models/registry.json)、[证明](../../../proofs/registry.json)与 [AxiomAudit](../../../Lean4Terms/AxiomAudit.lean)，运行 `uv run --frozen lean4terms verify --all`。确认实际检查包含新增定理、来源映射和公理依赖。禁止占位证明、未经审查的公理以及绕开内核的判定。
 
 交付“版本和条款 → 解释 → 模型声明 → 性质和见证 → 登记与检查结果”。注明反解、未验证项及受影响章节。结构追踪、构建成功和语义复核分别说明。只交付本地结果，未经授权不公开。

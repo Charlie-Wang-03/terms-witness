@@ -1,0 +1,20 @@
+{
+  "id": "baidu-dumate-privacypolicy-cn-99aea836afe00b49",
+  "agreement_id": "baidu-dumate-privacypolicy-cn",
+  "official_url": "https://cloud.baidu.com/doc/Dumate/s/Wmnenpwbj",
+  "retrieval_url": "https://cloud.baidu.com/doc/Dumate/s/Wmnenpwbj",
+  "observed_at": "2026-12-16T11:32:04.731691+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-03-21",
+  "last_updated_on": "2026-03-31",
+  "date_evidence": "Policy footer states update 2026-03-31 and effect 2026-03-21. Documentation page timestamp 2026-09-01 is separate. No publication date stated.",
+  "raw_sha256": "99aea836afe00b49c60dea86868078d406b7eb529d5d37677a89bbfd98ad34fa",
+  "normalized_sha256": "116a482cd3a22b4ef7fbe930e8f7651da13c6498aa68d103fbf46f4b97d4ce0a",
+  "raw_bytes": 239984,
+  "normalized_bytes": 56799,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "privacy_policy"
+}

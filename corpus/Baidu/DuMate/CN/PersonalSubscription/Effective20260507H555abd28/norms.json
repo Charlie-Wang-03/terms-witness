@@ -1,0 +1,38 @@
+[
+  {
+    "clause": "附录-4-12a961b561",
+    "id": "BDP01",
+    "article": "附录 4",
+    "modality": "义务",
+    "actor": "公司",
+    "when": "安排续期扣费",
+    "effect": "以扣费日为基准提前五日提示",
+    "start": 17765,
+    "end": 17866,
+    "span_sha256": "12a961b561fcbb1f4a59de07868d4a773254e742ccb09ea26ed3ed967796c4bc"
+  },
+  {
+    "clause": "附录-6-e8892d7cb1",
+    "id": "BDP02",
+    "article": "附录 6",
+    "modality": "可能",
+    "actor": "支付渠道",
+    "when": "部分渠道在到期前24小时内取消",
+    "effect": "可能已代扣下一期费用，成功则延长一期",
+    "start": 18105,
+    "end": 18382,
+    "span_sha256": "e8892d7cb1cde06ea8b8180e9324b2f0a3e492c15b7c11d3e787eab8e74a8472"
+  },
+  {
+    "clause": "附录-7-0e62089a8d",
+    "id": "BDP03",
+    "article": "附录 7",
+    "modality": "效果",
+    "actor": "公司",
+    "when": "退订前已授权指令",
+    "effect": "指令仍有效，按该指令已扣费用不退",
+    "start": 18442,
+    "end": 18502,
+    "span_sha256": "0e62089a8dc3a02ee82071a27aa09f52d8a99991a178055eec4cfb8e59caa823"
+  }
+]

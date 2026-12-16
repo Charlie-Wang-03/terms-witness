@@ -48,15 +48,13 @@ uv run --frozen python research/studies/check.py --sources-only --full-source --
 ## 四、让其他人能推翻判断
 
 ```sh
-lake build
-uv run --frozen lean4terms agreement ALIAS
-uv run --frozen python research/studies/check.py
-uv run --frozen python research/repair/verify.py
+python scripts/clean_gate.py --research ALIAS --plan
+python scripts/clean_gate.py --research ALIAS
 ```
 
-核对导出的条款与段落一一对应、所用术语及例外有出处、证明依赖与登记吻合。组合研究核验会重放搜索、分析及公理审计。查看本次运行目录的 `execution.json` 和协议导出。有限搜索生成候选，须重放并经 Lean 核验证据。未命中只限于所选域。对照竞争解释、原裁决和修订后结果，说明哪一项新增事实能推翻结论。
+将 `ALIAS` 替换为协议别名。仅修改证明时可以指定完整定理名。按[研究专项验收](maintenance.md#verification)核对导出的条款与段落一一对应、所用术语及例外有出处、证明依赖与登记吻合。查看本次运行目录的 `execution.json` 和协议导出。改动组合搜索或冻结修订实验时，分别补跑 `uv run --frozen python research/studies/check.py` 或 `uv run --frozen python research/repair/verify.py`。有限搜索生成候选，须重放并经 Lean 核验证据。未命中只限于所选域。对照竞争解释、原裁决和修订后结果，说明哪一项新增事实能推翻结论。
 
-有权读取全部留存件时，给组合研究检查加 `--full-source`。公开验收、独立语义复核和发布决定分别记录。最后按照[写作与验收指南](report-writing.md)定位唯一正文，并运行[公开总验收](README.md#reproduce-the-public-check)。
+有权读取留存件时，可用 `uv run --frozen python research/studies/check.py --sources-only --full-source --edition ALIAS` 单独比对该版本。按照[写作与验收指南](report-writing.md)定位唯一正文，交付时复用覆盖最终输入的专项记录。公开验收、独立语义复核和发布决定分别记录。
 
 ## Independent agreement checklist
 

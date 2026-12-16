@@ -65,4 +65,4 @@ uv run --frozen python scripts/trace_reports.py --impact bytedance/selection --j
 
 企业分组使用版本目录的企业名。专题分组使用研究议题。已有分组直接复用，新增分组才向[版面设置](../../web/journal.json)补中英文显示名。首页介绍研究目标与贡献入口，企业和专题目录分别收录原稿。方法页说明如何从条款形成报告，具体案例在报告中展开。协作方式见[研究协作指南](../../docs/agent-research.md)。新增普通报告无需修改页面模板或导航。
 
-网站构建检查清单、章节、已登记证明与证据的连接。只有完整执行 `python scripts/clean_gate.py` 才包含公开材料的 Lean 构建、依赖核对和公理审计。公开材料验收、完整来源核验、独立语义复核和发布批准应分别记录。
+运行 `python scripts/clean_gate.py --research baidu-cloud/clock` 这样的[研究专项](../../docs/maintenance.md#verification)，可对指定论点关联的证明执行 Lean 构建、依赖核对和公理审计。若协议也变动，追加对应版本的 `--research` 目标。网站构建另查页面和导航。公开材料验收、完整来源核验、独立语义复核和发布批准应分别记录。

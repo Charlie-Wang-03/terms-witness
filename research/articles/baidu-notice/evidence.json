@@ -1,0 +1,567 @@
+{
+  "sources": {
+    "BA": {
+      "version": "baidu-account-useragreement-cn-82546a844516bcaf",
+      "spans": {
+        "BA@339": "9832b9cdd6c5cffc2a527f9ce9543e8728871d718403cfccaba32e6ccef6adab",
+        "BA@2717": "3e5c2ec730552ac93579474945c5117ec6adeb2df3141b3302113223a9aa8569"
+      },
+      "context": {
+        "232": {
+          "sha256": "00a03ca4b07cd457cbc83272435cafc38597a5b926a177793a3242c875ee5f9b"
+        }
+      }
+    },
+    "BN": {
+      "version": "baidu-netdisk-serviceagreement-cn-3bda766f70acd8c8",
+      "spans": {
+        "BN@6080": "9b0e08e27efd395489ed4f551340b0ec8fb7e9013e8240a07f2a9965b04607b3",
+        "BN@6234": "4a101b15535b57e2a7edde9c6fd86f764c767a0832acdbdff469e97b8137134c",
+        "BN@6341": "07f5393c6b1af1ea4f44249b6f61a9acaabd1e7abc1ddb60b58917f563e2f4f7"
+      },
+      "context": {
+        "6451": {
+          "sha256": "01d2229448e7ee4b41c3ad33f3d218644daf18dff028a184e853991b74d292fe"
+        }
+      }
+    },
+    "BV": {
+      "version": "baidu-netdisk-membership-cn-8a9eb67213b79301",
+      "spans": {
+        "BV@877": "8408577545bc954b1e54bc157af0901aac1932e35f772b84f1b43660059d9327",
+        "BV@6708": "426ef1c93e60cdcdecf031bf5156f28825e476483e999f788ec3fe502b24b9f2",
+        "BV@7831": "d3968500e5d04a1cf820dd53d12e2673c698b869dac56086f748124beebf31a8"
+      },
+      "context": {
+        "1045": {
+          "sha256": "9bfd9d7222fc4b16b869b884eeadb305fe78d20b2f16eaf6c99e805f28eba71e"
+        },
+        "6741": {
+          "sha256": "bb029a52936a3c56fc53f8c70125b23b46b8ec363a1e261aa852b53360bc9698"
+        }
+      }
+    },
+    "BR": {
+      "version": "baidu-netdisk-autorenewal-cn-55c70bd230db296b",
+      "spans": {
+        "BR@985": "8ac3fcd6689940140ff08dfa56ce3c05d3aab08fc555269e1c875030e436789e",
+        "BR@1259": "192d3791e11c891da4df68b54da77b7287e2fd8fa605b6efdff211b8c006ac62",
+        "BR@1421": "f73b50b5aad5bb9cda090c685c89d08b1a079d532d5f0cd08f93c8abca7e8e88"
+      },
+      "context": {
+        "694": {
+          "sha256": "ffc216671911891ce7850a3f8798a30fc508f4797c5d11ac4ee557ef3f71afee"
+        },
+        "2449": {
+          "sha256": "1e761d49dc9143f61c15d69f02730cf3487460eb030bf43e8c584bbb94964cce"
+        },
+        "2494": {
+          "sha256": "8caeb6094678b4c99eda43dda225fe57692ce884869442b871e6ac5d3de85ed4"
+        },
+        "2659": {
+          "sha256": "17cee1dc05733d62def966872c328bc1f144d36dcaf5cf6a0523a92829b9f6cc"
+        }
+      }
+    },
+    "BP": {
+      "version": "baidu-mobileapp-softwareagreement-cn-f23480294bb1c631",
+      "spans": {
+        "BP@3415": "f20cd4fe8b2e8c7b67391accb20b117b1f8fff586bec9a46a50cc4d6a0f1f8e8",
+        "BP@12101": "2a170841d32760894aa21bb432945d929fae114ac16c0124839e6b4105014432"
+      },
+      "context": {
+        "11989": {
+          "sha256": "bd2a4bbf9c9291a205753315234c9c7c54a383052d5e8473729b6c2b82700755"
+        },
+        "12224": {
+          "sha256": "70e622f3c7945b7715894d15619975747c087996b401a1568014fc5a5165269b"
+        }
+      }
+    },
+    "BT": {
+      "version": "baidu-tieba-useragreement-cn-db0b0978d34cbc31",
+      "spans": {
+        "BT@4255": "8145810b70fea2c5a61f4faa950694060732d44ba1dc78ca783322679acfa1f6",
+        "BT@6569": "d924bf6b410fa36efbe0540150ccae7269e444eec173c8b27961f3354340fdef"
+      },
+      "context": {
+        "4754": {
+          "sha256": "9e784701d497068c623bfaf1b2890c69546a583e74f617e2e6c6bd74ddeca506"
+        },
+        "6469": {
+          "sha256": "adb71f27dfc20482c18bb307fd483aa5e3011a6fd8d67c79c3475390b3197e53"
+        },
+        "6672": {
+          "sha256": "67365c1d16e6793a9d29294936ec881401f99368d6304c3104b61c694ca2d29b"
+        },
+        "7786": {
+          "sha256": "e1a8271e0936ca1c3285a19d7d353895648935d9372f68f191e3507bdb470491"
+        }
+      }
+    },
+    "BM": {
+      "version": "baidu-maps-userterms-cn-d25f1adee609c8ce",
+      "spans": {
+        "BM@1116": "016030fd4eae50efe4d9e23681f2ddf72134da9581613c99d3ff262952745ae3",
+        "BM@4367": "a06c8fd4e614a9c9b31126ac275658901f84765507bfef529b5f1f726ab18a04",
+        "BM@11875": "2dc462b6a1ca25d24f0556ba50bbbb8008b3d778a11240fbefdeb1e2453fcbc2"
+      },
+      "context": {
+        "11298": {
+          "sha256": "4130078458e11c8276bd3c84991247ac29b9145016b6b82e18d492f164e23c46"
+        },
+        "12031": {
+          "sha256": "cc44a095ce79b9721d96f6922d45501a6ab11d04ae952935f23004880df4717b"
+        },
+        "12376": {
+          "sha256": "a052aea97f5c33478670a2a970616082d9c9bc4d855713f47f1cdac915be3435"
+        },
+        "12787": {
+          "sha256": "d5ad110ea94cd2edd64b131a699b30aa0549a7a02d8261b012fb1859b611fda3"
+        }
+      }
+    },
+    "BF": {
+      "version": "baidu-translate-serviceagreement-cn-b2798c5d40f92933",
+      "spans": {
+        "BF@656": "6c0e00c3772db4052c83a79128811d891a1c3e92d58911000ed41be792819181",
+        "BF@1640": "043d6e16d11fe9150f976837a0c0e108bfe136f19e7e30617115a9980bf06036",
+        "BF@8853": "daa23d74f023f94b67e0da6672313d48c0a6bd51766995d84ac83f9554b5b8d0"
+      },
+      "context": {
+        "5052": {
+          "sha256": "68030ef97c7a660b89f625a6361a8f63cd90702cbb9d8ed20eaf0fe8c555b859"
+        },
+        "8732": {
+          "sha256": "c82540e6efb9ed9583a985e3d6c1f2062d2b16375ebbe40f9b3aad13390f64b1"
+        },
+        "8779": {
+          "sha256": "c43df62e7059d111659f2e3b90f319e6eda33e804419b7950366cac61052d25e"
+        },
+        "8803": {
+          "sha256": "b03bf512a4d5010753c9f58f8eab3f94201effa86d1c71b07abcf22b16265d54"
+        },
+        "8829": {
+          "sha256": "ab99094a178836a4ea1343f592e1c02222b12c1ce432bed0658b2f0a41ad3179"
+        }
+      }
+    },
+    "BE": {
+      "version": "baidu-wenxin-useragreement-cn-a37fd6d9546f00c6",
+      "spans": {
+        "BE@3612": "3bf92cf7f4de2dfaece1306b84fc3cf79ef80eb48fc550fc04b50cf8a29a04d8",
+        "BE@7904": "22e7d5429979a2cfe5ebc4ec026e2fed8555adf32686fc7e87bd007ebe3f3cf8",
+        "BE@7971": "4ce34ac9738c5b174094fcfd3d7aa7fda9533f6441e73757a12912f01db6e379"
+      },
+      "context": {
+        "1668": {
+          "sha256": "07c89a5144629177cb4f6d04b91e62d9dfcc2e5c8ddf6c02faef4aafc9e180a0"
+        },
+        "7861": {
+          "sha256": "0c66aa5803718eda0434b61ae9ceba0435f80f62f08dfbafa8d0b28bad145238"
+        }
+      }
+    },
+    "BI": {
+      "version": "baidu-yiyan-membership-cn-6b765c3354772a11",
+      "spans": {
+        "BI@4143": "c64bfcd509a5c2f316774eafb085d39a93015fae90f467ce2ad1dfbbb42108ac",
+        "BI@8283": "afa4b527b9d43435de86f83059076ed326afe6848321aee77cac455c48b8dbd2"
+      },
+      "context": {
+        "1287": {
+          "sha256": "e38cea72d7524c61e473d20e9ccf75d28e7054a7fb3d1cb06ce3a3fdcc0b9d76"
+        },
+        "8179": {
+          "sha256": "ed7e1d5097311f0d401f9d9ad79522ac3a3a692287b06346eef91965684983a6"
+        }
+      }
+    },
+    "BJ": {
+      "version": "baidu-yiyan-autorenewal-cn-dc60502f5b41a3a1",
+      "spans": {
+        "BJ@1751": "e1faf800ff23fcfdf58b127294416c7a51ee0c81f8067ce19681fe049edcbee0",
+        "BJ@2213": "8c47d1bba3ee75a0f19f290737941d5c11c5019eca7fd5b7882a2a74075d32f3",
+        "BJ@2285": "eda9648abab70dad2ac2b38fca8a9193cfc4e4b44cfdf8c78484e546996a85f9"
+      },
+      "context": {
+        "889": {
+          "sha256": "9ec967880d8854cd528aca7047af48081515bd5129b12a622b51e8261c76814b"
+        },
+        "2718": {
+          "sha256": "753c86e7d11b953316e668f3c937effebfa9c14e2941801ca5954981ef98f7e1"
+        },
+        "2951": {
+          "sha256": "67d703eb567e086cbc74adc2e4ca480f86de7fe035aa5aebe07d76d25b65772a"
+        }
+      }
+    },
+    "BW": {
+      "version": "baidu-wenku-helpterms-cn-52beaa1997f0141c",
+      "spans": {
+        "BW@2741": "d7023244391cfd4fbf860a097d2aeb02e4104c697839424dd3d5aadbaec9bccc",
+        "BW@2779": "a647121922689f9496e9e1c309629419c5f314e972264838a446370845201600",
+        "BW@2806": "ce074662dda467e89c6aab8e64a4dbc0c118252246dfb101f8faf1c6aaa572b5",
+        "BW@8577": "0b92ba6d8955bb845b62cc4de8ace3cf24cd95baa15a4644549a19b08d7477f9"
+      },
+      "context": {
+        "8798": {
+          "sha256": "2c75f326b400e3dbc5fc908d42328ee95a6743a6a4e161949bf700070254fa25"
+        }
+      }
+    },
+    "BC": {
+      "version": "baidu-cloud-serviceagreement-cn-b03d7a0966c6ce48",
+      "spans": {
+        "BC@491": "ee626a16e7d9ee5cbdb4548a42a3ea1f8de868b2a16c31f471d4d7060a49d436",
+        "BC@1666": "9c142f91355059f89497054ba03729950bdf8161ef23139daad8aded7b09b510",
+        "BC@8093": "02c2e473f16b082611ff5cf54518d4fcd7e6fb7b5523dd45b39f87898dffb807",
+        "BC@8209": "678519e78611714df53c7ca08b03cf4ee431627269bb7d9b960cd56783389653",
+        "BC@9053": "fe2d79a38e025f19684b9b24534ee0be3fcebb37ce3e420ff476e45b55d0b357"
+      },
+      "context": {
+        "9231": {
+          "sha256": "e34e2d8d93f5e8d7325022696b461d1865381fc45e0545b0c69d43bd60061671"
+        },
+        "9401": {
+          "sha256": "a72262d99bfcb46f53032c16d23bc1ac2648e5b3c90e342ff3648d1257e3e594"
+        },
+        "7361": {
+          "sha256": "4fc25de9d6582dd8c39f8d4a07eff1cd7e4143fd2c7ce21c98a82b5d82b45bbe"
+        }
+      }
+    },
+    "BO": {
+      "version": "baidu-cloud-onlineorder-cn-2a36f3962bcecc06",
+      "spans": {
+        "BO@3552": "40ecded9e69133b55fa906e02533715eb73244b796abe3f77a86c962bf2389aa",
+        "BO@6308": "b508664c955a7bb13ac1a719ce6d3fa8c36c590f340e54d140856a8e19c82fcb",
+        "BO@6543": "603b225482b9f50414fa1d3c798b8a02d675a33d8ea895fcc4e09c601477e550",
+        "BO@6987": "ec742df3a16a7638bff6dea2f5ae38c33b06bde69641f21058ac43db19a35004"
+      },
+      "context": {
+        "24": {
+          "sha256": "e4e879e94a78b07cb0d800b02407c8c8d57562150e8645365168f9d0a4bb77d1"
+        },
+        "5734": {
+          "sha256": "499f8666fb915c57568f40c77d48ddfdd16c20f01f83032a1afed405244b1c3f"
+        },
+        "6134": {
+          "sha256": "20f4dccf5432377d502482af9889c55519376a8008336fcbb0cdd7cc0f4db892"
+        },
+        "6062": {
+          "sha256": "e5e3bf0e1d165f1749c92634b983753d18296e8983da24e56bf223bf41499467"
+        }
+      }
+    },
+    "BD": {
+      "version": "baidu-dumate-serviceagreement-cn-72c554e1dc4a867e",
+      "spans": {
+        "BD@6223": "2d2d7b650e937da08721d09b80d7ef8f8cb4f9c2f246de39cd7a0c09b15b70eb",
+        "BD@8410": "a20a6533137dca37f1ae5abeb8bf5224e5fa59c66e0b96db39f84b3b42238e73"
+      },
+      "context": {
+        "8362": {
+          "sha256": "b645d270bd0bd97b36f4bde280baf3ffc9f5776ccfcbf0c1938d6b04868f8ad0"
+        }
+      }
+    },
+    "BDP": {
+      "version": "baidu-dumate-personalsubscription-cn-555abd285aac252b",
+      "spans": {
+        "BDP@4974": "3b077dff5a64f72b0b6333197b3fde85c3ca82febeca579450754de4dd6f7526",
+        "BDP@5002": "132a5387c45f79dd524d259e55e709ec44f08ad0c227e07aa41ed2f792fc915c",
+        "BDP@5270": "80a9de8c4248fc8356edc83067b33ab15319a8f3b898fa92b24c76e65715f3e7",
+        "BDP@6492": "193cd0725795a05b7be767f1254d48768ced6a055906fa252ff006113bb030a1",
+        "BDP@17765": "726758cf8a851e3797e723537527b3882526ed078c3d104628b5dfa29fbdfd81",
+        "BDP@17875": "dff827f41dfc29ca7d64e44ae4859b4b05a8b6da0b6a4583aedd3bb1f3fc8bc8",
+        "BDP@18105": "43bf1edf1a4eba83f1ca81806997f018c02f7e6178ac51247af5087ef8bfcb10"
+      },
+      "context": {
+        "4248": {
+          "sha256": "8ba61d8cf8facb604608cdb1dd386795eeaf374e2d64aee526ef690c46d1436b"
+        },
+        "5393": {
+          "sha256": "6378d29a3b752ec2c17937101d915a2907ce342568e6fa9e1a9ba00af33e2392"
+        },
+        "5550": {
+          "sha256": "0a52d74c62eae79cd89d5729c966571cf1819e222d8d3211ec574061ec0c81b5"
+        },
+        "8024": {
+          "sha256": "44887d29763157622520934c494d4c4aa9763f8f8786b20ee669e0de5bc8dc03"
+        },
+        "8241": {
+          "sha256": "ebcd03a16c3a757b3e9197d0739f4699779feab68612a281c487f4bd4c803b52"
+        },
+        "16690": {
+          "sha256": "c70bffe59aef9a33d6867460f34a36cfaec8b1292f958c4480b2864c82ee4cb9"
+        },
+        "17201": {
+          "sha256": "c201c803292b163e8f3e820bfd08b54046717556aebdb66c3f0d99ffe26e80ab"
+        },
+        "17440": {
+          "sha256": "becd95d05623e4be5f7226db1cd48453c4aa77d43ec30c56f4062e939a2a62ea"
+        },
+        "17580": {
+          "sha256": "379857efcb6e952a3748a3a969acc0fc9ebd55622527647cae2b4ba465852288"
+        },
+        "18442": {
+          "sha256": "fe0b9ce274418ec40bbb557fe2ef80b50bd6268e85611b8034a521ac923d5007"
+        }
+      }
+    },
+    "BDI": {
+      "version": "baidu-dumate-privacypolicy-cn-99aea836afe00b49",
+      "spans": {
+        "BDI@11227": "709910c6356c02fdbbae4abbef963382bac9d9a6d6e2de40e6d2abafb21ad5e8",
+        "BDI@17421": "d853688c76b8c8b0222a35d8bf456de0b86c874e2410440bdccd6ae33936381f",
+        "BDI@17476": "37f16617159767231a2eca6789fbbed1b512e440a88d4166f6c28b5483eff7fa"
+      },
+      "context": {
+        "17781": {
+          "sha256": "278b7bea3b484baccc154e39b3c05dd89376323d88484e89df383117ab01e2b0"
+        },
+        "17697": {
+          "sha256": "cd31f8f88f43eca0b43f9ab6e4f0c424f135bb8c5ce3e652efa50487c4478fcb"
+        }
+      }
+    }
+  },
+  "theorems": {
+    "BaiduNotice.accountUpdate": [
+      "BA@339",
+      "BV@877"
+    ],
+    "BaiduNotice.accountUpdateException": [
+      "BA@2717"
+    ],
+    "BaiduNotice.netdiskPaid": [
+      "BN@6341",
+      "BN@6234"
+    ],
+    "BaiduNotice.netdiskPaidException": [
+      "BN@6080"
+    ],
+    "BaiduNotice.memberAcceptance": [
+      "BV@7831",
+      "BV@877"
+    ],
+    "BaiduNotice.memberAcceptanceException": [
+      "BV@6708"
+    ],
+    "BaiduNotice.renewalReminder": [
+      "BR@1259",
+      "BR@1421"
+    ],
+    "BaiduNotice.renewalReminderException": [
+      "BR@985"
+    ],
+    "BaiduNotice.appMaintenance": [
+      "BP@12101"
+    ],
+    "BaiduNotice.appMaintenanceException": [
+      "BP@3415"
+    ],
+    "BaiduNotice.tiebaMaintenance": [
+      "BT@6569"
+    ],
+    "BaiduNotice.tiebaMaintenanceException": [
+      "BT@4255"
+    ],
+    "BaiduNotice.mapAcceptance": [
+      "BM@11875",
+      "BM@1116"
+    ],
+    "BaiduNotice.mapAcceptanceException": [
+      "BM@4367"
+    ],
+    "BaiduNotice.translationFee": [
+      "BF@8853",
+      "BF@1640"
+    ],
+    "BaiduNotice.translationFeeException": [
+      "BF@656"
+    ],
+    "BaiduNotice.wenxinChange": [
+      "BE@7904",
+      "BE@7971"
+    ],
+    "BaiduNotice.wenxinChangeException": [
+      "BE@3612"
+    ],
+    "BaiduNotice.yiyanDelay": [
+      "BI@8283"
+    ],
+    "BaiduNotice.yiyanDelayException": [
+      "BI@4143"
+    ],
+    "BaiduNotice.yiyanReminder": [
+      "BJ@1751",
+      "BJ@2213"
+    ],
+    "BaiduNotice.yiyanReminderException": [
+      "BJ@2285"
+    ],
+    "BaiduNotice.wenkuPlan": [
+      "BW@8577"
+    ],
+    "BaiduNotice.wenkuPlanException": [
+      "BW@2741",
+      "BW@2779",
+      "BW@2806"
+    ],
+    "BaiduNotice.cloudPublication": [
+      "BC@491",
+      "BC@9053"
+    ],
+    "BaiduNotice.cloudPublicationException": [
+      "BC@1666"
+    ],
+    "BaiduNotice.cloudReceipt": [
+      "BO@6987",
+      "BO@3552"
+    ],
+    "BaiduNotice.cloudReceiptException": [
+      "BO@3552"
+    ],
+    "BaiduNotice.duMateRevision": [
+      "BD@8410"
+    ],
+    "BaiduNotice.duMateRevisionException": [
+      "BD@6223"
+    ],
+    "BaiduNotice.duMatePrice": [
+      "BDP@17765",
+      "BDP@17875"
+    ],
+    "BaiduNotice.duMatePriceException": [
+      "BDP@6492"
+    ],
+    "BaiduNotice.duMateConsent": [
+      "BDI@17476",
+      "BDI@17421"
+    ],
+    "BaiduNotice.duMateConsentException": [
+      "BDI@11227"
+    ],
+    "BaiduNotice.ledger": [
+      "BA@339",
+      "BV@877",
+      "BV@7831",
+      "BM@1116",
+      "BM@11875",
+      "BD@8410",
+      "BDI@17476",
+      "BDI@17421",
+      "BI@8283",
+      "BC@491",
+      "BC@9053"
+    ],
+    "BaiduNotice.maintenanceControl": [
+      "BN@6341",
+      "BP@12101",
+      "BT@6569"
+    ],
+    "BaiduNotice.pageControl": [
+      "BF@1640",
+      "BF@8853",
+      "BE@7971"
+    ],
+    "BaiduNotice.priceGap": [
+      "BDP@17765",
+      "BDP@17875",
+      "BDP@18105"
+    ],
+    "BaiduNotice.priceWitness": [
+      "BDP@17765",
+      "BDP@17875"
+    ],
+    "BaiduNotice.reminderPreserved": [
+      "BDP@17765",
+      "BDP@17875"
+    ],
+    "BaiduNotice.cloudBridge": [
+      "BO@3552"
+    ],
+    "BaiduNotice.clockDifference": [
+      "BO@3552",
+      "BO@6987"
+    ],
+    "BaiduNotice.immediateControl": [
+      "BO@3552",
+      "BO@6987"
+    ],
+    "BaiduNotice.twoRoutes": [
+      "BO@3552"
+    ],
+    "BaiduNotice.expiryBridge": [
+      "BDP@6492"
+    ],
+    "BaiduNotice.expirySplit": [
+      "BDP@6492",
+      "BDP@4974",
+      "BDP@5002"
+    ],
+    "BaiduNotice.bindingControl": [
+      "BDP@6492",
+      "BDP@4974",
+      "BDP@5002",
+      "BDP@5270"
+    ],
+    "BaiduNotice.switchControl": [
+      "BDP@6492",
+      "BDP@4974",
+      "BDP@5002"
+    ],
+    "BaiduNotice.separateNotices": [
+      "BA@339",
+      "BV@877",
+      "BR@1259",
+      "BR@1421",
+      "BJ@1751",
+      "BJ@2213",
+      "BC@491",
+      "BC@9053",
+      "BW@8577",
+      "BDP@17765",
+      "BDP@17875"
+    ],
+    "BaiduNotice.dualMessage": [
+      "BR@1259",
+      "BR@1421"
+    ],
+    "BaiduNotice.privacyChange": [
+      "BDI@17421",
+      "BDI@17476"
+    ],
+    "BaiduNotice.laterUse": [
+      "BM@1116",
+      "BD@8410",
+      "BV@877"
+    ],
+    "BaiduNotice.maintenanceRoutes": [
+      "BC@8093",
+      "BC@8209",
+      "BO@6308",
+      "BO@6543"
+    ],
+    "BaiduNotice.cloudExemption": [
+      "BC@8093",
+      "BC@8209",
+      "BO@6308",
+      "BO@6543"
+    ],
+    "BaiduNotice.singleEditFails": [
+      "BC@8093",
+      "BC@8209",
+      "BO@6308",
+      "BO@6543"
+    ],
+    "BaiduNotice.matchingOrder": [
+      "BC@8093",
+      "BC@8209",
+      "BO@6308",
+      "BO@6543"
+    ]
+  }
+}

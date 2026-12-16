@@ -1,6 +1,6 @@
 """Run the public technical gate locally or in a clean checkout.
 
-Usage: python scripts/clean_gate.py [checkout-path] [--require-no-private-cache]
+Usage: python scripts/clean_gate.py [checkout-path] [--research TARGET ...] [--plan] [--require-no-private-cache]
 Install locked dependencies first. Verification runs offline and never downloads source text.
 """
 import argparse
@@ -11,14 +11,17 @@ import sys
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
-from ci_scope import scope
+from ci_scope import selection
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--require-no-private-cache", action="store_true")
-    parser.add_argument("--base", help="Full SHA of a verified main ancestor for scoped checks")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--base", help="Full SHA of a verified main ancestor for scoped checks")
+    group.add_argument("--research", action="append", metavar="TARGET",
+                       help="Check a registered agreement, proof, module or report. Repeat for a union.")
     parser.add_argument("--plan", action="store_true", help="Print the selected tier without running it")
     args = parser.parse_args()
     root = args.checkout.resolve()
@@ -27,18 +30,28 @@ def main():
     source_cache_present = any((root / ".cache" / name).exists() for name in ("sources", "versions"))
     if args.require_no_private_cache and source_cache_present:
         raise SystemExit("private source cache present")
-    tier = scope(root, args.base)
-    if args.plan:
+    tier, targets = ("research", args.research) if args.research else selection(root, args.base)
+    if args.plan and tier != "research":
         print(tier)
         return 0
-    print("Verification tier:", tier, flush=True)
-    prefix = "clean" if tier == "full" else tier
-    run_dir = root / "artifacts/runs" / (prefix + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
-    run_dir.mkdir(parents=True)
     env = os.environ.copy()
     env["UV_OFFLINE"] = "1"
     for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
         env[key] = "http://127.0.0.1:9"
+    if tier == "research":
+        python = root / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        argv = [str(python) if python.is_file() else sys.executable, "-B", "-X", "utf8", "scripts/research_gate.py"]
+        if args.plan:
+            argv.append("--plan")
+        if args.require_no_private_cache:
+            argv.append("--require-no-private-cache")
+        if args.base:
+            argv.extend(["--base", args.base])
+        return subprocess.call([*argv, "--", *targets], cwd=root, env=env)
+    print("Verification tier:", tier, flush=True)
+    prefix = "clean" if tier == "full" else tier
+    run_dir = root / "artifacts/runs" / (prefix + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    run_dir.mkdir(parents=True)
     commands = [
         ("sync", ["uv", "sync", "--frozen", "--offline"]),
         ("doctor", ["uv", "run", "--frozen", "--offline", "lean4terms", "doctor"]),

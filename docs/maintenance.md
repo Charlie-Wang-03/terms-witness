@@ -38,28 +38,62 @@
 
 ## 分级验收与网站发布
 
-先核对 `main` 基线。下面的 `BASE` 是本仓库已通过推送 CI 的祖先提交的完整 SHA，可以从 [Verify](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml) 核实。首次安装执行 `uv sync --frozen`。
+首次安装执行 `uv sync --frozen`。研究从开发到最终交付使用同一验收范围。先把差异逐项对应到协议、证明和报告，再预览计划。显式指定目标无需联网或提供 Git 基线。
+
+```sh
+python scripts/clean_gate.py --research BDP --plan
+python scripts/clean_gate.py --research BDP
+python scripts/clean_gate.py --research Lean4Terms.Analysis.Baidu.DuMateSubscription.optimization
+python scripts/clean_gate.py --research baidu-cloud/clock --research baidu-dumate
+```
+
+| 改动 | 应选目标及范围 |
+|---|---|
+| 协议正文、分段或规则 | 用协议别名、版本 ID 或已登记文件路径。检查该版本的独立证明、引用它的组合和专题，补入组合所需的其他版本。整家企业可用目录名，如 `Baidu` |
+| 单项证明 | 用完整定理名、分析模块名或证明文件路径。检查所属模块的全部登记定理、见证及下游引用。仅作依赖的协议不会引出所有旁支 |
+| 报告 | 用报告标识、论点标识、正文或清单路径。沿登记追到实际证明文件，包括跨目录共用的证明。核对 `findings` 中的章节和 `related` 中的比较讨论，比较链接本身不引入额外证明 |
+
+`--plan` 只读。多个目标取并集，逐个精确匹配，空范围或未知目标报错。`editions` 列出独立导出核对的协议，`imported_editions` 列出证明导入的协议。专题共用的枚举按完整脚本重放。公开来源登记和报告引用做轻量全局检查。专项记录保存在 `artifacts/runs/research-*/execution.json`，包括目标、输入摘要、证明、实际公理依赖、重放和结果。对照预览和成功记录中的 `fingerprint`，核实目标、依赖和已列入摘要的输入是否相同。
+
+**交付时**，逐项核对最终差异与计划。已有成功记录覆盖相同输入和范围时直接引用，补验新增或变化的部分。明确列出未跑项目。定稿、交付或申请发布均不单独触发全量验收。显式目标不自动检查工作区其余改动，未登记的新研究先完成登记。早期模型、搜索器、冻结试验或网页改动按[各自入口](README.md#reproduce-a-result)补验。共享语义、工具链、验收规则和工作流按影响扩大验证，无法划清影响时做[全量验收](README.md#reproduce-the-public-check)。专项结果不替代私有全文比对、独立人审或发布许可。
+
+### 按 Git 差异自动分级
+
+下面的 `BASE` 是本仓库已通过 `main` 推送 CI 的祖先提交的完整 SHA，可以从 [Verify](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml) 核实。
 
 ```sh
 python scripts/clean_gate.py --base BASE --plan
 python scripts/clean_gate.py --base BASE
 ```
 
-本地命令离线运行，基线的验收状态由调用者核实。干净检出加 `--require-no-private-cache`。无法核实基线或准备正式研究发布时，去掉 `--base BASE` 做[全量验收](README.md#reproduce-the-public-check)。`--plan` 只显示范围。
+本地命令离线运行，基线的验收状态由调用者核实。干净检出加 `--require-no-private-cache`。`--research` 和 `--base` 互斥。两者均省略时仍可显式运行全量验收。
 
 | 级别 | 适用改动 | 验收内容 |
 |---|---|---|
 | `docs` | 指定的 README 与协作文档 | 文档内联链接与锚点、README 摘要及报告引用。新增外部链接另行核实可访问性 |
 | `site` | 指定的网站样式、展示脚本和首页测试，可一并调整上述文档 | 文档检查、网站依赖的 Lean 修订证明重放、中英文网站生成与复查、展示测试 |
-| `full` | 研究、语料、证明、工具链、验收规则、工作流以及其他改动 | 全部研究重放、证明、站点、测试及本地发布检查 |
+| `research` | 已登记协议的阅读记录和 Lean 文件、组合证明、专题证据和证明、报告正文与清单，排除冻结输入 | 对差异中的全部路径执行上述研究专项 |
+| `full` | 共享基础、工具链、验收规则、工作流及其余无法自动限定的改动 | 全部研究重放、证明、站点、测试及本地发布检查 |
 
-[分级规则](../scripts/ci_scope.py)只接受列出的普通文件修改。新增、删除、改名、未跟踪文件、空差异、非祖先和无法判断的情况均执行全量验收。日志保存在本地 `artifacts/runs/`，按级别区分。专项验收不更新研究结论或完整来源核验状态。
+[自动分级](../scripts/ci_scope.py)只接受列出的普通文件修改。新增、删除、改名、未跟踪文件、空差异、非祖先和无法判断的情况自动回退到全量。已完成登记的新研究可在本地用显式目标验收。日志保存在本地 `artifacts/runs/`，按级别区分。
+
+在 64 位 Windows 上可用[内存限制入口](../scripts/windows_budget.py)运行同样的验收。建议从仓库根目录用项目环境执行。
+
+```powershell
+.venv/Scripts/python scripts/windows_budget.py gate --research BDP
+.venv/Scripts/python scripts/windows_budget.py build
+.venv/Scripts/python scripts/windows_budget.py --percent 30 studies --sources-only
+```
+
+默认用系统可见物理内存的 40% 作为整个进程树的[提交内存上限](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information)。Lean 线程数和协议核验并发数各限制到 2，已有的单线程设置保留。结束时打印峰值。提交量与任务管理器显示的物理工作集口径不同，文件映射及其他应用仍会占用内存。接近上限时分配可能失败，检查失败须重新核验。无法建立上限时不会启动任务。
+
+限制仅覆盖本次入口启动的进程树。同一会话、同一工作区内重复启动该入口会被拒绝。直接执行 `lake`、普通验收入口或编辑器的 Lean 服务各自运行，不受此限制。
 
 推送比较推送前的提交，PR 比较目标基线与合并预览。CI 只信任本仓库同一 SHA 的成功 `main` 推送记录，缺失时做全量验收。手动运行 `ci.yml` 始终全量验证，不发布。相同分支或 PR 的新检查会取消过时检查。
 
 仅改文档无需部署。网站变更先核对授权和发布边界，等当前 `main` 的推送 CI 成功，再手动从 `main` 运行 [Publish Pages](https://github.com/lean-cn-law/lean4terms/actions/workflows/pages.yml)。它核对提交与成功任务，从源码生成并检查 `public/`，仅部署本次生成的文件。提交已过期、推送检查失败或记录不可读时停止。先处理原因，再针对最新提交重试。上线后核对部署 SHA、涉及的语言版本和变更链接。
 
-For a scoped local check, replace `BASE` with the full SHA of a verified main ancestor. Use `--plan` to preview the scope. Omit `--base BASE` for a full check. Only a manual run of `pages.yml` on main publishes the site after successful push CI for the same commit.
+Use `--research TARGET` for development and final delivery. Repeat it to cover all affected work. For automatic classification, replace `BASE` with the full SHA of a verified main ancestor. Use `--plan` to preview the scope. Only a manual run of `pages.yml` on main publishes the site after successful push CI for the same commit.
 
 ### 构建缓存与研究复算
 

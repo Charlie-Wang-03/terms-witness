@@ -212,5 +212,10 @@
     {
       "host": "cloud.baidu.com"
     }
+  ],
+  "Baidu/DuMate/CN": [
+    {
+      "host": "cloud.baidu.com"
+    }
   ]
 }
