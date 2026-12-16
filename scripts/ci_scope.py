@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -29,10 +30,36 @@ def classify(paths):
     return "full"
 
 
-def scope(root, base):
+def research_paths(root, paths):
+    """Only existing registered files. The isolated CI planner never imports project code."""
+    root = Path(root)
+
+    def read(path):
+        return json.loads((root / path).read_text(encoding="utf8"))
+
+    editions = read("research/inventory/agreements.json")
+    modules = {v["module"] for v in editions.values()} | read("research/inventory/combinations.json").keys()
+    allowed = {m.replace(".", "/") + ".lean" for m in modules}
+    for directory, row in read("research/studies/catalog.json").items():
+        if row["alias"] in editions:
+            allowed.add("corpus/" + directory + "/reading.json")
+            folder = root / "Lean4Terms/Corporations" / directory
+            allowed.update(p.relative_to(root).as_posix() for p in folder.rglob("*.lean"))
+    for manifest in (root / "research/articles").glob("*/evidence.json"):
+        allowed.add(manifest.relative_to(root).as_posix())
+        allowed.update(p.relative_to(root).as_posix() for p in manifest.parent.glob("*.lean"))
+    for manifest in (root / "research/reports").glob("*.json"):
+        allowed.add(manifest.relative_to(root).as_posix())
+        manuscript = read(manifest)["file"]
+        if re.fullmatch(r"research/(inventory/[\w-]+|articles/[\w-]+/report)\.md", manuscript):
+            allowed.add(manuscript)
+    return paths <= allowed - read("research/holdout/lock.json")["files"].keys()
+
+
+def selection(root, base):
     """Compare the entire working tree, including staged and untracked changes."""
     if not base or not SHA.fullmatch(base):
-        return "full"
+        return "full", []
 
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=root, stderr=subprocess.DEVNULL)
@@ -40,7 +67,7 @@ def scope(root, base):
     try:
         git("merge-base", "--is-ancestor", base, "HEAD")
         if git("ls-files", "--others", "--exclude-standard", "-z"):
-            return "full"
+            return "full", []
         # Include the staged snapshot even when an unstaged edit masks a staged change.
         flags = ("--raw", "--no-ext-diff", "--no-renames", "-z", base, "--")
         raw = git("diff", *flags) + git("diff", "--cached", *flags)
@@ -49,11 +76,18 @@ def scope(root, base):
         for i in range(0, len(fields), 2):
             old, new, _, _, status = fields[i].split()
             if (old, new, status) != (":100644", "100644", "M"):
-                return "full"
+                return "full", []
             paths.add(fields[i+1])
-        return classify(paths)
+        tier = classify(paths)
+        if paths and tier == "full" and research_paths(root, paths):
+            return "research", sorted(paths)
+        return tier, []
     except LOOKUP_ERRORS:
-        return "full"
+        return "full", []
+
+
+def scope(root, base):
+    return selection(root, base)[0]
 
 
 def api(repo, path):

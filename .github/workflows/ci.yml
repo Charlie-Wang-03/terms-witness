@@ -45,7 +45,7 @@ jobs:
           fi
           case "$tier" in
             full) BASE='' ;;
-            docs|site) ;;
+            docs|site|research) ;;
             *) exit 1 ;;
           esac
           echo "tier=$tier" >> "$GITHUB_OUTPUT"

@@ -85,12 +85,12 @@ theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
 
 | Research record | Count |
 | --- | ---: |
-| [Catalog editions](research/studies/catalog.json) | **92** |
-| [Standalone models](research/inventory/agreements.json) | **18** |
-| [Rules in cross-agreement studies](research/studies/README.md) | **522** |
-| [Theorems cited by reports](research/reports/README.md) | **186** |
-| [Current reports](https://lean-cn-law.com/lean4terms/discoveries.html) | **9** |
-| [Report claims](research/reports/) | **44** |
+| [Catalog editions](research/studies/catalog.json) | **95** |
+| [Standalone models](research/inventory/agreements.json) | **31** |
+| [Rules in cross-agreement studies](research/studies/README.md) | **529** |
+| [Theorems cited by reports](research/reports/README.md) | **332** |
+| [Current reports](https://lean-cn-law.com/lean4terms/discoveries.html) | **12** |
+| [Report claims](research/reports/) | **59** |
 
 A model may cover only part of an agreement. We count each cited theorem once and exclude indexes from the report count.
 

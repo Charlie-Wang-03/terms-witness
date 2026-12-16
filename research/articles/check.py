@@ -11,11 +11,16 @@ from lean4terms.studies import require
 from research.repair import verify
 
 
-def check():
+def check(selected=None, folder=None):
     sources = inventory.editions()
-    modules, program, existing = verify.bundle(studies.load(ROOT/"research/repair/sources.json"), {"inputs": {}})
+    manifests = sorted(Path(__file__).parent.glob("*/evidence.json"))
+    if selected is not None:
+        manifests = [p for p in manifests if p.parent.name in selected]
+        require(manifests and {p.parent.name for p in manifests} == set(selected),
+                "Unknown or empty article selection")
     declarations, imports, names = [], set(), set()
-    for manifest in sorted(Path(__file__).parent.glob("*/evidence.json")):
+    needs_repair = selected is None
+    for manifest in manifests:
         package = studies.load(manifest)
         bindings = set()
         for key, document in package["sources"].items():
@@ -39,17 +44,25 @@ def check():
                 and all(set(refs) <= bindings for refs in package["theorems"].values()), proof.name)
         names.update(declared)
         imports.update(re.findall(r"^import (Lean4Terms\.\S+)", text, re.M))
+        needs_repair |= bool(re.search(r"^import research\.repair\.", text, re.M))
         declarations.append(text[text.index("\nnamespace "):])
     require(names, "No article theorems")
-    folder = ROOT/"artifacts/runs"/datetime.now(timezone.utc).strftime("articles-%Y%m%dT%H%M%S%fZ")
+    modules, program, existing = [], "", {}
+    if needs_repair:
+        modules, program, existing = verify.bundle(studies.load(ROOT/"research/repair/sources.json"), {"inputs": {}})
+    if folder is None:
+        folder = ROOT/"artifacts/runs"/datetime.now(timezone.utc).strftime("articles-%Y%m%dT%H%M%S%fZ")
     folder.mkdir(parents=True)
     calls = {}
-    agreements.invoke(["lake", "build", *sorted(set(modules) | imports)], folder=folder, name="build", log=calls)
+    targets = sorted(set(modules) | imports)
+    if targets:  # An empty target list would build the entire default project.
+        agreements.invoke(["lake", "build", *targets], folder=folder, name="build", log=calls)
     source = "\n".join([*("import "+m for m in sorted(imports)), program, *declarations,
                         *("#print axioms "+n for n in sorted(names))]) + "\n"
     out = agreements.invoke(["lake", "env", "lean", "--stdin"], source, folder, "audit", calls)
-    analyzers.audit(out, names | set(existing))
+    axioms = analyzers.audit(out, names | set(existing))
     print(folder.name, len(names), "article proofs checked")
+    return dict(proofs=sorted(names), axioms=axioms, runs=calls)
 
 
 if __name__ == "__main__":

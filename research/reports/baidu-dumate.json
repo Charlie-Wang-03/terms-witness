@@ -1,0 +1,58 @@
+{
+  "file": "research/articles/baidu-dumate/report.md",
+  "label": "百度搭子 DuMate · 训练开关与内容许可",
+  "service": "Baidu DuMate · Training preferences and content licensing",
+  "claim": "同一经营者用同一份服务数据训练模型时，关闭设置是否限制优化许可的行使，取决于两条约定如何联读。仅在排队时检查，可能遗漏使用前已经生效的关闭。",
+  "title": "Baidu DuMate Personal Subscriptions: Training Preferences and the Scope of the Content Licence",
+  "summary": "For training within the optimization licence, two readings differ when the provider and material fall under clause 3.3.8 and the opt-out is effective at use or a required safeguard fails. A separate reading retains a licensing basis. A joint reading excludes it for that use. Checking only at scheduling can miss a later opt-out. Requiring every grantee to check at each new use and retaining the safeguards for matching provider uses makes both readings agree in the model. Actual training, onward grants and the effect of earlier processing remain unverified.",
+  "keywords": "百度搭子 DuMate 个人订阅 付费协议 训练 优化体验 关闭设置 内容许可 再许可 撤回同意 隐私 数据保护",
+  "review": "核对订购时的设置说明、关闭生效和取用材料的时间，查明训练用途、接收方授权、技术保护和另行告知的范围。",
+  "form": "focus",
+  "group": "Baidu",
+  "findings": {
+    "licence": {
+      "section": "一、同一份输入涉及两项约定",
+      "proofs": [
+        "Lean4Terms.Analysis.Baidu.DuMateSubscription.optimization",
+        "DuMateTraining.paidBridge"
+      ]
+    },
+    "scope": {
+      "section": "二、改变一次使用的条件",
+      "proofs": [
+        "DuMateTraining.matchedWitness",
+        "DuMateTraining.objectControl",
+        "DuMateTraining.exactDisagreement",
+        "DuMateTraining.linkedNeedsBasis"
+      ]
+    },
+    "privacy": {
+      "section": "三、关闭设置、撤回同意与删除请求",
+      "proofs": [
+        "DuMateTraining.privacyBoundary"
+      ],
+      "seeAlso": [
+        "baidu/works"
+      ]
+    },
+    "timing": {
+      "section": "四、排队时检查与使用时检查",
+      "proofs": [
+        "DuMateTraining.queueCounterexample",
+        "DuMateTraining.onwardCounterexample",
+        "DuMateTraining.exactResidual",
+        "DuMateTraining.exactRevision",
+        "DuMateTraining.preservation",
+        "DuMateTraining.protectionControl"
+      ]
+    },
+    "repair": {
+      "section": "五、修订后的保障与代价",
+      "proofs": [
+        "DuMateTraining.agreementAfterRepair",
+        "DuMateTraining.exactLoss",
+        "DuMateTraining.stableProtection"
+      ]
+    }
+  }
+}

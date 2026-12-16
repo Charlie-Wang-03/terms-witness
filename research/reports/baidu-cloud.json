@@ -1,0 +1,55 @@
+{
+  "file": "research/articles/baidu-cloud/report.md",
+  "label": "百度智能云 · 停服与维护预告",
+  "service": "Baidu AI Cloud · Suspension and maintenance notices",
+  "claim": "从实际接到通知起算可以推迟逾期停服的依据，但直接处置另有条件。若两项一般免责均可独立适用，单改一项仍不足以落实订单的提前通知要求。",
+  "title": "Baidu AI Cloud Personal Orders: Time to Cure, Direct Suspension and Maintenance Notices",
+  "summary": "For an individual order, counting three working days from actual receipt instead of deemed delivery can delay suspension for failure to cure. A separate power to act directly may remain. If two general exemptions independently cover the same maintenance loss, changing just one leaves the other available. Applying the order’s advance notice condition to both reconciles the two readings for matched outages while preserving independent grounds. Actual orders, losses and liability have not been established.",
+  "keywords": "百度智能云 线上订购 个人订单 改正 送达 三个工作日 直接停服 服务器 维护 免责",
+  "review": "核对个人订单适用版本、改正通知的接收证据和处置依据，区分同一中断中的维护条件、其他产品免责及实际损失。",
+  "form": "focus",
+  "group": "Baidu",
+  "findings": {
+    "clock": {
+      "section": "一、发送日与接到日之间的改正机会",
+      "proofs": [
+        "BaiduNotice.cloudReceipt",
+        "BaiduNotice.cloudBridge",
+        "BaiduNotice.clockDifference",
+        "Lean4Terms.Analysis.Baidu.CloudOrder.correctionWindow",
+        "Lean4Terms.Analysis.Baidu.CloudRemedies.sentAndReceived",
+        "Lean4Terms.Analysis.Baidu.CloudRemedies.notification",
+        "Lean4Terms.Analysis.Baidu.CloudOrder.noticeOfTermination"
+      ]
+    },
+    "suspension": {
+      "section": "二、改正期内仍然存在的处置依据",
+      "proofs": [
+        "BaiduNotice.immediateControl",
+        "BaiduNotice.twoRoutes",
+        "BaiduMatrix.noUniversalGrace"
+      ],
+      "seeAlso": [
+        "baidu/reach"
+      ]
+    },
+    "exemption": {
+      "section": "三、服务器维护中的三项免责文字",
+      "proofs": [
+        "BaiduNotice.maintenanceRoutes",
+        "Lean4Terms.Analysis.Baidu.CloudRemedies.maintenance"
+      ]
+    },
+    "repair": {
+      "section": "四、让提前通知条件适用于同一损失",
+      "proofs": [
+        "BaiduNotice.cloudExemption",
+        "BaiduNotice.singleEditFails",
+        "BaiduNotice.matchingOrder"
+      ],
+      "seeAlso": [
+        "baidu-notice/maintenance"
+      ]
+    }
+  }
+}

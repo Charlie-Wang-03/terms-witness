@@ -157,11 +157,26 @@ def extract(key, record, folder=None, log=None):
     return doc
 
 
-def audit(folder, *, workers=1):
+def audit(folder, *, workers=1, selection=None):
+    """Optionally audit a closed set of editions and combination modules."""
     structure()
     log = {}
-    modules = [r["module"] for r in REGISTRY.values()] + list(COMBINATIONS)
-    invoke(["lake", "build", "Lean4Terms.Analysis", *modules], folder=folder,
+    registry, combinations = REGISTRY, COMBINATIONS
+    if selection is not None:
+        keys, groups = map(set, selection)
+        require(keys and keys <= REGISTRY.keys() and groups <= COMBINATIONS.keys(),
+                "Unknown or empty research scope")
+        registry = {k: v for k, v in REGISTRY.items() if k in keys}
+        combinations = {k: v for k, v in COMBINATIONS.items() if k in groups}
+        for module, claims in combinations.items():
+            require(all(x.split(".")[0] in keys for deps in claims.values() for x in deps),
+                    "Missing combination input " + module)
+    modules = [r["module"] for r in registry.values()] + list(combinations)
+    if selection is None:
+        modules.insert(0, "Lean4Terms.Analysis")
+    else:
+        modules.extend(studies.MODELS[m]["module"] for r in registry.values() for m in r["adapters"])
+    invoke(["lake", "build", *modules], folder=folder,
            name="agreement-build", log=log)
     records = inventory.load_all()
     documents, expected, prior = {}, {}, {}
@@ -172,8 +187,8 @@ def audit(folder, *, workers=1):
 
     # Independent Lean imports share only the completed build. Merge in registry order.
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        imports = dict(zip(REGISTRY, pool.map(read, REGISTRY), strict=True))
-    for key, item in REGISTRY.items():
+        imports = dict(zip(registry, pool.map(read, registry), strict=True))
+    for key, item in registry.items():
         doc, calls = imports[key]
         log.update(calls)
         documents[key] = doc["summary"]
@@ -186,12 +201,12 @@ def audit(folder, *, workers=1):
             prior[studies.MODELS[model]["module"] + ".witness"] = {ns + d for d in deps}
 
     combined = {}
-    for module, claims in COMBINATIONS.items():
+    for module, claims in combinations.items():
         for prop, deps in claims.items():
             combined[module + "." + prop] = {
                 namespace(k) + "." + d for k, d in (x.split(".") for x in deps)}
     expected.update(combined)
-    source = "import Lean\nimport Lean4Terms.Analysis\n"
+    source = "import Lean\n"
     source += "".join(f"import {m}\n" for m in modules) + REACH
     names = sorted({**expected, **prior})
     for name in names:
@@ -205,7 +220,7 @@ def audit(folder, *, workers=1):
     for name, deps in combined.items():
         linked = {sym for sym in reach[name] if re.search(r"\.(art\w+|paragraph_\d+)$", sym)}
         require(linked == deps, "Unmapped combined dependency " + name)
-    for key, row in REGISTRY.items():
+    for key, row in registry.items():
         ns = namespace(key) + "."
         for prop, direct in row["proofs"].items():
             if "agreement" in direct:

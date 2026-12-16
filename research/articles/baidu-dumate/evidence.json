@@ -1,0 +1,146 @@
+{
+  "sources": {
+    "BDP": {
+      "version": "baidu-dumate-personalsubscription-cn-555abd285aac252b",
+      "spans": {
+        "BDP@4185": "dc89e681c5ec5c6aefe8c8fd8baf6716550ba5bd7b9bc5837a0a25e2ba23c196",
+        "BDP@4248": "8ba61d8cf8facb604608cdb1dd386795eeaf374e2d64aee526ef690c46d1436b",
+        "BDP@6786": "a31a432bb53e9462cd58a5b7ec4f9ead7522e8f4cd8faa18a4bcc0e493d20c0d",
+        "BDP@6925": "ef90c679ad4a9747f5ccf6872e8abf4631905915aa5310ec5178de7e2c60c456",
+        "BDP@13764": "f03f81ef73bf6551b9f4c612ef7fc3753cbfb9cc4e4c75b4716ff64c942dbaac"
+      },
+      "context": {
+        "4154": {
+          "sha256": "77dfc40ec0ebb3edae7309a1831f5bbbd52c1d4af6b02b1d4579cd320c74a17d"
+        },
+        "4649": {
+          "sha256": "6419fc9ae1257cd20f5233268c4d7c56d943332928a7348dfbc7a757324afdd8"
+        },
+        "10819": {
+          "sha256": "2ea3a4993280fe5ba810f83494a22171894f38689491a46fcb999e077c6b3848"
+        },
+        "16690": {
+          "sha256": "c70bffe59aef9a33d6867460f34a36cfaec8b1292f958c4480b2864c82ee4cb9"
+        }
+      }
+    },
+    "BDI": {
+      "version": "baidu-dumate-privacypolicy-cn-99aea836afe00b49",
+      "spans": {
+        "BDI@10448": "8792931da8957994365a5edae55326508f8f85297dc783070ba11ce93e121070",
+        "BDI@15445": "e523951bdade09b020f48bf965d4c23ee26196189310bca8c159e0c4f862005a",
+        "BDI@15808": "8b17e40a17b293834fbe4e92ea9f7a976fd6a97e89222cb15c2731e538474499",
+        "BDI@19143": "d18c2d6a081de96fb6190b4e5e2ab096ad7a0e08e2b1433a562317d0213e6240"
+      },
+      "context": {
+        "4998": {
+          "sha256": "9c5d808a15755a9045936c25c08f8591ce1de0f267715d1a4cf279401be71817"
+        },
+        "10333": {
+          "sha256": "205d916a1269fb2d6488a77a189587eb244bac3372425bdbe6ab1542942e0355"
+        },
+        "15470": {
+          "sha256": "d43eace8e24b1ae19a6ea0e2339fa6cbc6447540129847cd15957f078178616f"
+        },
+        "15613": {
+          "sha256": "a2a7f2b0484789ae13290965bbb523f5ad03aae58c00d3bb5bcf2d1e99d21fb2"
+        },
+        "17781": {
+          "sha256": "278b7bea3b484baccc154e39b3c05dd89376323d88484e89df383117ab01e2b0"
+        },
+        "19560": {
+          "sha256": "0eab640f19665c047987792b7a101ee5ecde32dff8f842bc2cc114d8d23819c6"
+        },
+        "19576": {
+          "sha256": "c1fbb385d27a3d6e7f7823af585497dd69761b3369274dc2cfb0f07785209698"
+        }
+      }
+    },
+    "BD": {
+      "version": "baidu-dumate-serviceagreement-cn-72c554e1dc4a867e",
+      "spans": {},
+      "context": {
+        "3913": {
+          "sha256": "abe8ec2fe2134b9205cec6e9c2cb754e0237ae3a9d974f66df1fcc1fa51e4c9a"
+        },
+        "5481": {
+          "sha256": "f19b6be944a19cfa7dd853218c24c3aa5a5566836a8340589a965b160bfef7ff"
+        },
+        "5589": {
+          "sha256": "0c2b78b1c625afbaf08132170f2e1dc9acd1f0c5f2371702610a66033b90cdb6"
+        },
+        "6671": {
+          "sha256": "866313448a9e95415a74220365a56062d5648826f10520b67799556e73a7c271"
+        }
+      }
+    }
+  },
+  "theorems": {
+    "DuMateTraining.paidBridge": [
+      "BDP@4185",
+      "BDP@4248",
+      "BDP@6925",
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.privacyBoundary": [
+      "BDP@6786",
+      "BDI@10448",
+      "BDI@15445",
+      "BDI@15808",
+      "BDI@19143"
+    ],
+    "DuMateTraining.matchedWitness": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.objectControl": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.exactDisagreement": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.linkedNeedsBasis": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.queueCounterexample": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.onwardCounterexample": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.exactResidual": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.exactRevision": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.preservation": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.protectionControl": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.agreementAfterRepair": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.exactLoss": [
+      "BDP@6786",
+      "BDP@13764"
+    ],
+    "DuMateTraining.stableProtection": [
+      "BDP@6786",
+      "BDP@13764"
+    ]
+  }
+}

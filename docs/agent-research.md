@@ -73,7 +73,7 @@ python scripts/trace_reports.py --impact account-cutoff/queue --json
 
 草稿 PR 应指明基线提交、报告章节、适用版本和查询命令。写明改变了哪个条件，给出可行见证、相反对照与实际验证结果。使用 Agent 时，区分工具建议与人工确认的判断。只附获准公开的证据和必要摘要。
 
-运行 [专项核验或公开总验收](README.md)。如需修改报告，把判断写到[唯一归属章节](research-method.md)，同步检查直接依赖及引用它的比较讨论。
+开发和交付按[研究专项](maintenance.md#verification)核对实际受影响的协议和证明。如需修改报告，把判断写到[唯一归属章节](research-method.md)，同步检查直接依赖及引用它的比较讨论。交付列出最终输入已覆盖的目标和未跑项目。
 
 ## Trust and reproducibility
 

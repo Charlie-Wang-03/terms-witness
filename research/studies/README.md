@@ -10,7 +10,7 @@ uv run lean4terms lookup ByteDance/Volcengine/CN/CancellationFAQ
 uv run lean4terms lookup VC01
 ```
 
-[百度账号与产品研究](../inventory/README.md#百度企业研究)从账号和网盘独立协议出发，结合其他产品的选段模型。查验处分范围、退款顺位或退订时点时，应同时核对[组合证明](../../Lean4Terms/Analysis/Baidu)及[报告专用证据](../articles/README.md)。
+[百度账号与产品研究](../inventory/README.md#百度企业研究)按[产品与版本](../inventory/baidu-coverage.md)分别建立独立模型，另有跨产品证明和报告选段。查验处分范围、退款顺位或退订时点时，应同时核对[组合证明](../../Lean4Terms/Analysis/Baidu)及[报告专用证据](../articles/README.md)。
 
 [字节跳动产品组合研究](matrix/README.md) 沿账号、交易、内容与数据四条路径，检查身份迁移、扣款顺序、分发许可和删除范围。美国版单列。
 

@@ -1,12 +1,12 @@
 # Lean4Terms 研究状态
 
-2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [提交核验](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml) · [网站部署](https://github.com/lean-cn-law/lean4terms/actions/workflows/pages.yml)
+2026-12-16 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [提交核验](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml) · [网站部署](https://github.com/lean-cn-law/lean4terms/actions/workflows/pages.yml)
 
 [中文项目首页](README.md) · [English](README_EN.md) · [完整复现指南](docs/README.md) · [公开研究方向](docs/ROADMAP.md) · [参与共建](CONTRIBUTING.md) · [项目技能](.agents/skills/README.md)
 
 ## 本期报告
 
-[报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。现行稿已通过编辑验收，按研究稿发布，仍待独立语义复核。[研究概览](README.md#研究概览与代表作)从登记资料和报告依赖生成版本、独立模型、规则、引用定理、报告和论点的统计。早期读本、协议索引和冻结试验单独保留。
+[报告目录](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html)收录字节跳动与百度的企业综合报告、企业专项报告，以及平台通知与回应机会的跨企业专题。已发布版本为研究稿，仍待独立语义复核。仓库中的后续修订与已发布版本分别核对。[研究概览](README.md#研究概览与代表作)从登记资料和报告依赖生成版本、独立模型、规则、引用定理、报告和论点的统计。早期读本、协议索引和冻结试验单独保留。
 
 复核现行报告请注明章节与版本。查找[早期公开复核问题](https://github.com/lean-cn-law/lean4terms/issues?q=is%3Aissue%20label%3A%22help%20wanted%22)时请沿用原问题编号，并核实后续研究是否改变了原来的前提。开放的 Issue 仅表示仍可讨论。
 
@@ -27,7 +27,9 @@
 
 ### 百度账号与产品协议
 
-[企业综合报告](research/articles/baidu/report.md)对照十四份文本，区分统一登录、跨产品处分、权益归属和救济条件。[网盘专项报告](research/articles/baidu-netdisk/report.md)检验退款规则的适用顺位、退订后指令的效力及受限账号的解除途径。[协议与复算入口](research/inventory/README.md#百度企业研究)区分独立协议、其他产品选段及冻结样本。两篇报告均未认定真实扣款、数据损失或违法行为。
+[企业综合报告](research/articles/baidu/report.md)对照十七份文本，区分统一登录、跨产品处分、权益归属和救济条件。百度搭子 DuMate 部分另核对文件访问与上传授权、个人订阅退款和网盘有资料时的注销条件。[网盘专项报告](research/articles/baidu-netdisk/report.md)检验退款规则的适用顺位、退订后指令的效力及受限账号的解除途径。[协议与复算入口](research/inventory/README.md#百度企业研究)区分独立协议、专题选段及冻结样本。[版本清单](research/inventory/baidu-coverage.md)另列官网目录缺口。[百度搭子专项报告](research/articles/baidu-dumate/report.md)比较训练开关与优化许可的两种解释，检验使用时核对选择和保留技术条件的效果。
+
+[通知专项报告](research/articles/baidu-notice/report.md)对照十七份文本中的告知、接受和订阅选择。[智能云专项报告](research/articles/baidu-cloud/report.md)检验改正期限、直接停服和维护免责。可按[候选清单](research/articles/baidu-notice/search.md)和[逐项复核](research/articles/baidu-notice/review.md)复查每份文本的反例与误报。以上均为研究稿，未认定实际训练、扣款、数据损失或违法行为。
 
 ## 研究范围与证据查询
 

@@ -1,0 +1,20 @@
+{
+  "id": "baidu-dumate-personalsubscription-cn-555abd285aac252b",
+  "agreement_id": "baidu-dumate-personalsubscription-cn",
+  "official_url": "https://cloud.baidu.com/doc/Dumate/s/ymowkv4zo",
+  "retrieval_url": "https://cloud.baidu.com/doc/Dumate/s/ymowkv4zo",
+  "observed_at": "2026-12-16T11:32:04.259857+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": "2026-05-07",
+  "last_updated_on": "2026-12-04",
+  "date_evidence": "Page update 2026-12-04. Effective date 2026-05-07 in body. No publication date stated.",
+  "raw_sha256": "555abd285aac252b118057c00bbc90cf659a412fcb7fc129a69a8a0472bf9259",
+  "normalized_sha256": "5d013dc322f8f5b22d81b1a11413663b3c0057656ba9a18fb1657b15e2e4e130",
+  "raw_bytes": 220856,
+  "normalized_bytes": 54002,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

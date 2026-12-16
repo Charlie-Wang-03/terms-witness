@@ -1,0 +1,20 @@
+{
+  "id": "baidu-dumate-serviceagreement-cn-72c554e1dc4a867e",
+  "agreement_id": "baidu-dumate-serviceagreement-cn",
+  "official_url": "https://cloud.baidu.com/doc/Dumate/s/0mmu8q4r3",
+  "retrieval_url": "https://cloud.baidu.com/doc/Dumate/s/0mmu8q4r3",
+  "observed_at": "2026-12-16T11:32:03.766546+00:00",
+  "language": "zh-CN",
+  "country_version": "CN",
+  "published_on": null,
+  "effective_on": null,
+  "last_updated_on": "2026-12-01",
+  "date_evidence": "Page update 2026-12-01. No publication or fixed effective date. Acceptance determines individual effect.",
+  "raw_sha256": "72c554e1dc4a867e4f8029ef691f775df65691b986456db656bf6bed4fe5f83b",
+  "normalized_sha256": "9ae59888a87dca7daa3389ebae898b26ee1b360ea2f7c68e110adc475911897e",
+  "raw_bytes": 172592,
+  "normalized_bytes": 27039,
+  "normalizer": "htmlparser_text_nfc_v1",
+  "redistribution": "private_raw_cache",
+  "source_role": "primary_agreement"
+}

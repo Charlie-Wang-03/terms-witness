@@ -8,7 +8,7 @@
 | 协议及版本 | [版本目录](../research/studies/catalog.json)记录路径和版本引用。首批版本在 [data/versions](../data/versions) 和[中国平台证据](../research/china-platforms/evidence.json)，其他版本在对应 corpus 目录的 source.json | 以版本 ID 关联条款。分开记录发布、更新、生效与观察时间。不得以观察日代替生效日 |
 | 段落、选段和正式协议 | [盘点方法](../research/inventory/README.md)、各版本的 outline.json、norms.json、reading.json 与 [Lean 协议登记](../research/inventory/agreements.json) | 按字符范围和哈希定位。段落索引、规则提取、进入证明的依赖分别检查 |
 | 规则与证明 | [企业规则](../Lean4Terms/Corporations)、[分析](../Lean4Terms/Analysis)、[登记模型](../models/registry.json)、[登记证明](../proofs/registry.json)、[组合研究](../research/studies/README.md) | 用对应模型的证明和依赖审计复现。主登记、专题与独立研究各有口径 |
-| 企业研究 | [字节跳动](../research/inventory/README.md#字节跳动企业研究)按产品和协议区分版本。[百度](../research/inventory/README.md#百度企业研究)分列账号、网盘独立模型及其他产品选段 | 综合报告维护跨产品判断，专项报告维护具体争议。目录注明覆盖口径与复算入口。百度账号的早期留出样本独立封存，不并入主目录统计 |
+| 企业研究 | [字节跳动](../research/inventory/README.md#字节跳动企业研究)按产品和协议区分版本。[百度](../research/inventory/README.md#百度企业研究)分列[各产品独立模型及官网目录缺口](../research/inventory/baidu-coverage.md) | 综合报告维护跨产品判断，专项报告维护具体争议。目录注明覆盖口径与复算入口。百度账号的早期留出样本独立封存，不并入主目录统计 |
 | 两轮盲测 | [首轮封存](../research/holdout/first.json)、[第二轮封存](../research/transfer/first.json)及各自目录的 sources.json 和 .rules | 版本样本单列，保留原始命中与误报。按[首轮](../research/holdout/reproduce.md)和[第二轮](../research/transfer/reproduce.md)分别重放 |
 | 方法与实验 | [web/research.json](../web/research.json) 只维护排序、产品关联、双语摘要、核验任务和原报告路径 | 每篇以 id 确定唯一双语路径。研究方法页的实验目录从此处派生。首页介绍研究范围、方法与贡献路径，具体案例由报告展开，报告与证据计数从报告清单和证明映射去重派生。完整结论以链接的研究原稿为准 |
 | 跨协议修订 | [证据映射](../research/repair/sources.json)、[修订模型](../research/repair/Engine.lean)与 [Lean 输出](../research/repair/Results.lean) | 网站直接调用 [verify.py](../research/repair/verify.py)，从本次核验返回的候选、规则状态、冲突对和公理审计生成对照。没有手填总数，不读取旧日志 |

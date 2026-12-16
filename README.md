@@ -87,12 +87,12 @@ theorem twoKeys (u : Use) (c : Context) (hit : (book u).target = true)
 
 | 研究记录 | 数量 |
 | --- | ---: |
-| [主目录协议版本](research/studies/catalog.json) | **92** |
-| [独立协议模型](research/inventory/agreements.json) | **18** |
-| [组合研究登记规则](research/studies/README.md) | **522** |
-| [报告引用定理](research/reports/README.md) | **186** |
-| [现行研究报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) | **9** |
-| [报告论点](research/reports/) | **44** |
+| [主目录协议版本](research/studies/catalog.json) | **95** |
+| [独立协议模型](research/inventory/agreements.json) | **31** |
+| [组合研究登记规则](research/studies/README.md) | **529** |
+| [报告引用定理](research/reports/README.md) | **332** |
+| [现行研究报告](https://lean-cn-law.com/lean4terms/zh-CN/discoveries.html) | **12** |
+| [报告论点](research/reports/) | **59** |
 
 收录版本不代表已建模全文。多篇报告引用同一定理只计一次，证据索引不计入报告数。
 

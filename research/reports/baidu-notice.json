@@ -1,0 +1,106 @@
+{
+  "file": "research/articles/baidu-notice/report.md",
+  "label": "百度 · 通知与用户选择",
+  "service": "Baidu · Notices and user choice",
+  "claim": "发送日视为送达，仍须另查变更后的使用。续期提醒可能早于新价格确定，不能仅凭提醒日期判断用户留有多少退订时间。",
+  "title": "Notices and User Choice across Seventeen Baidu Texts",
+  "summary": "When acceptance depends on continued use, deemed delivery alone does not establish that use. A renewal reminder can precede a price change. Under a proposed five-day rule for a changed price, the later of the reminder and the price notice determines whether the lead time is met. A change of subscription tier can end old benefits without returning the account to ordinary status. These are conditional findings about selected terms. Actual delivery, billing and use remain unverified.",
+  "keywords": "百度 通知 送达 变更 公告 维护 收费 续期提醒 订阅 换档 同意 账号 贴吧 移动应用 地图 网盘 翻译 文心 文心一言 文库 智能云 搭子 DuMate",
+  "review": "核对变更版本、消息内容和生效后的继续使用，查明新价格何时确定、能否及时退订，以及换购后的新订阅是否已经生效。",
+  "form": "focus",
+  "group": "Baidu",
+  "findings": {
+    "acceptance": {
+      "section": "一、通知的对象与接受的条件",
+      "proofs": [
+        "BaiduNotice.accountUpdate",
+        "BaiduNotice.memberAcceptance",
+        "BaiduNotice.cloudPublication",
+        "BaiduNotice.mapAcceptance",
+        "BaiduNotice.duMateRevision",
+        "BaiduNotice.yiyanDelay",
+        "BaiduNotice.ledger",
+        "BaiduNotice.laterUse"
+      ],
+      "seeAlso": [
+        "baidu/identity"
+      ]
+    },
+    "price": {
+      "section": "二、收费变化与续期扣费的先后",
+      "proofs": [
+        "BaiduNotice.translationFee",
+        "BaiduNotice.wenxinChange",
+        "BaiduNotice.pageControl",
+        "BaiduNotice.renewalReminder",
+        "BaiduNotice.yiyanReminder",
+        "BaiduNotice.duMatePrice",
+        "BaiduNotice.separateNotices",
+        "BaiduNotice.dualMessage",
+        "BaiduNotice.priceGap",
+        "BaiduNotice.priceWitness",
+        "BaiduNotice.reminderPreserved"
+      ],
+      "seeAlso": [
+        "baidu-netdisk/survival"
+      ]
+    },
+    "maintenance": {
+      "section": "三、维护免责与预告努力",
+      "proofs": [
+        "BaiduNotice.netdiskPaid",
+        "BaiduNotice.appMaintenance",
+        "BaiduNotice.tiebaMaintenance",
+        "BaiduNotice.wenkuPlan",
+        "BaiduNotice.maintenanceControl"
+      ],
+      "seeAlso": [
+        "baidu-cloud/exemption"
+      ]
+    },
+    "consent": {
+      "section": "四、重大变更通知与明确同意",
+      "proofs": [
+        "BaiduNotice.duMateConsent",
+        "BaiduNotice.privacyChange"
+      ],
+      "seeAlso": [
+        "baidu-dumate/privacy"
+      ]
+    },
+    "expiry": {
+      "section": "五、续购、账号与权益的区分",
+      "proofs": [
+        "BaiduNotice.expiryBridge",
+        "BaiduNotice.expirySplit",
+        "BaiduNotice.bindingControl",
+        "BaiduNotice.switchControl"
+      ],
+      "seeAlso": [
+        "baidu/identity"
+      ]
+    },
+    "exceptions": {
+      "section": "六、如何复查被排除的推论",
+      "proofs": [
+        "BaiduNotice.accountUpdateException",
+        "BaiduNotice.netdiskPaidException",
+        "BaiduNotice.memberAcceptanceException",
+        "BaiduNotice.renewalReminderException",
+        "BaiduNotice.appMaintenanceException",
+        "BaiduNotice.tiebaMaintenanceException",
+        "BaiduNotice.mapAcceptanceException",
+        "BaiduNotice.translationFeeException",
+        "BaiduNotice.wenxinChangeException",
+        "BaiduNotice.yiyanDelayException",
+        "BaiduNotice.yiyanReminderException",
+        "BaiduNotice.wenkuPlanException",
+        "BaiduNotice.cloudPublicationException",
+        "BaiduNotice.cloudReceiptException",
+        "BaiduNotice.duMateRevisionException",
+        "BaiduNotice.duMatePriceException",
+        "BaiduNotice.duMateConsentException"
+      ]
+    }
+  }
+}

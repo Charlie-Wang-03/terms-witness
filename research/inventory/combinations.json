@@ -853,6 +853,42 @@
       "BR.paragraph_2255"
     ]
   },
+  "Lean4Terms.Analysis.Baidu.WenxinAccess": {
+    "authenticationBoundary": [
+      "BA.paragraph_668",
+      "BA.paragraph_1313",
+      "BE.paragraph_2512"
+    ],
+    "commonPhoneDistinctAccounts": [
+      "BE.paragraph_3402",
+      "BI.paragraph_1517",
+      "BI.paragraph_2781"
+    ],
+    "independentAppeals": [
+      "BE.paragraph_8326",
+      "BE.paragraph_9521",
+      "BA.paragraph_4631"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.YiyanSettlement": {
+    "genericReference": [
+      "BI.paragraph_1287",
+      "BJ.paragraph_889"
+    ],
+    "differenceInClassification": [
+      "BI.paragraph_5085",
+      "BJ.paragraph_2431"
+    ],
+    "parallelNotices": [
+      "BR.paragraph_1421",
+      "BJ.paragraph_1751",
+      "BJ.paragraph_2213"
+    ],
+    "completionDifference": [
+      "BR.paragraph_2659",
+      "BJ.paragraph_2951"
+    ]
+  },
   "Lean4Terms.Analysis.Baidu.Continuity": {
     "thirdPartyMember": [
       "BV.paragraph_423",
@@ -896,6 +932,170 @@
     "cancellationIsNotAccountClosure": [
       "BR.paragraph_2449",
       "BA.paragraph_2717"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.SharedPosts": {
+    "sameSyncCondition": [
+      "BT.paragraph_559",
+      "BP.paragraph_518"
+    ],
+    "syndication": [
+      "BT.paragraph_559",
+      "BP.paragraph_518",
+      "BP.paragraph_2793",
+      "BP.paragraph_11443"
+    ],
+    "reciprocalDuties": [
+      "BP.paragraph_518",
+      "BP.paragraph_2793",
+      "BT.paragraph_559"
+    ],
+    "deletion": [
+      "BP.paragraph_518",
+      "BT.paragraph_559",
+      "BP.paragraph_8276"
+    ],
+    "crossPlatformFinding": [
+      "BT.paragraph_559",
+      "BP.paragraph_3415",
+      "BP.paragraph_3551"
+    ],
+    "generatedPublication": [
+      "BT.paragraph_4106",
+      "BP.paragraph_14080",
+      "BT.paragraph_3993"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.ProductBoundaries": {
+    "credentialScope": [
+      "BP.paragraph_3226",
+      "BM.paragraph_2926",
+      "BA.paragraph_3028"
+    ],
+    "idleReadings": [
+      "BM.paragraph_2926",
+      "BA.paragraph_3028"
+    ],
+    "localFreeze": [
+      "BF.paragraph_6844",
+      "BF.paragraph_7123",
+      "BA.paragraph_1941",
+      "BA.paragraph_2717"
+    ],
+    "controlEvidence": [
+      "BF.paragraph_8943",
+      "BM.paragraph_13756"
+    ],
+    "noticeContrast": [
+      "BM.paragraph_11062",
+      "BP.paragraph_11989",
+      "BT.paragraph_6469"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.CloudRemedies": {
+    "orderIncorporation": [
+      "BO.paragraph_24",
+      "BO.paragraph_552",
+      "BC.paragraph_74",
+      "BC.paragraph_1191"
+    ],
+    "maintenance": [
+      "BC.paragraph_8209",
+      "BO.paragraph_6308",
+      "BO.paragraph_6062"
+    ],
+    "sentAndReceived": [
+      "BC.paragraph_9231",
+      "BO.paragraph_6987"
+    ],
+    "notification": [
+      "BC.paragraph_7361",
+      "BO.paragraph_6987",
+      "BO.paragraph_3552"
+    ],
+    "missedPayment": [
+      "BO.paragraph_1894",
+      "BO.paragraph_4268",
+      "BC.paragraph_6541",
+      "BC.paragraph_7047"
+    ],
+    "sitesAndNetdisk": [
+      "BC.paragraph_7047",
+      "BN.paragraph_1223",
+      "BV.paragraph_7614"
+    ],
+    "backups": [
+      "BO.paragraph_2355",
+      "BC.paragraph_5290",
+      "BC.paragraph_6541"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.ContentLifecycle": {
+    "privateUpload": [
+      "BW.paragraph_8220",
+      "BA.paragraph_8816"
+    ],
+    "separatePermissions": [
+      "BM.paragraph_8883",
+      "BP.paragraph_11443"
+    ],
+    "independentCopies": [
+      "BW.paragraph_7965",
+      "BT.paragraph_6672"
+    ],
+    "earningsAndMembership": [
+      "BW.paragraph_4337",
+      "BV.paragraph_7614"
+    ],
+    "privateData": [
+      "BO.paragraph_5204",
+      "BF.paragraph_1361",
+      "BF.paragraph_5624"
+    ]
+  },
+  "Lean4Terms.Analysis.Baidu.DuMateScope": {
+    "localFile": [
+      "BDI.paragraph_7001",
+      "BD.paragraph_4558",
+      "BD.paragraph_5589",
+      "BDP.paragraph_6786"
+    ],
+    "grantNotProved": [
+      "BDI.paragraph_7001",
+      "BD.paragraph_5589"
+    ],
+    "disableSkill": [
+      "BD.paragraph_4854",
+      "BDI.paragraph_11763",
+      "BDI.paragraph_15808",
+      "BDI.paragraph_15445",
+      "BD.paragraph_8639"
+    ],
+    "pendingClosure": [
+      "BA.paragraph_2717",
+      "BDI.paragraph_15940",
+      "BD.paragraph_8362"
+    ],
+    "referencesNotOrders": [
+      "BD.paragraph_3913",
+      "BD.paragraph_4163",
+      "BDP.paragraph_4185",
+      "BO.paragraph_1894"
+    ],
+    "separateArrears": [
+      "BO.paragraph_1894",
+      "BD.paragraph_6861",
+      "BD.paragraph_8593",
+      "BC.paragraph_6541"
+    ],
+    "priorAuthorization": [
+      "BR.paragraph_2494",
+      "BJ.paragraph_2951",
+      "BDP.paragraph_18442"
+    ],
+    "noticeAnchors": [
+      "BJ.paragraph_2213",
+      "BDP.paragraph_17765"
     ]
   }
 }
