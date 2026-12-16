@@ -34,6 +34,33 @@
 
 合入记录以 [PR](https://github.com/lean-cn-law/lean4terms/pulls?q=is%3Apr%20is%3Amerged) 为准。出现新版本或相反依据时复用原帖，重查范围并重新分流。标签、关闭状态与独立复核记录分别维护。不要因任务关闭而补签复核、变更署名或发布结论。
 
+<a id="verification"></a>
+
+## 分级验收与网站发布
+
+先核对 `main` 基线。下面的 `BASE` 是本仓库已通过推送 CI 的祖先提交的完整 SHA，可以从 [Verify](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml) 核实。首次安装执行 `uv sync --frozen`。
+
+```sh
+python scripts/clean_gate.py --base BASE --plan
+python scripts/clean_gate.py --base BASE
+```
+
+本地命令离线运行，基线的验收状态由调用者核实。干净检出加 `--require-no-private-cache`。无法核实基线或准备正式研究发布时，去掉 `--base BASE` 做[全量验收](README.md#reproduce-the-public-check)。`--plan` 只显示范围。
+
+| 级别 | 适用改动 | 验收内容 |
+|---|---|---|
+| `docs` | 指定的 README 与协作文档 | 文档内联链接与锚点、README 摘要及报告引用。新增外部链接另行核实可访问性 |
+| `site` | 指定的网站样式、展示脚本和首页测试，可一并调整上述文档 | 文档检查、网站依赖的 Lean 修订证明重放、中英文网站生成与复查、展示测试 |
+| `full` | 研究、语料、证明、工具链、验收规则、工作流以及其他改动 | 全部研究重放、证明、站点、测试及本地发布检查 |
+
+[分级规则](../scripts/ci_scope.py)只接受列出的普通文件修改。新增、删除、改名、未跟踪文件、空差异、非祖先和无法判断的情况均执行全量验收。日志保存在本地 `artifacts/runs/`，按级别区分。专项验收不更新研究结论或完整来源核验状态。
+
+推送比较推送前的提交，PR 比较目标基线与合并预览。CI 只信任本仓库同一 SHA 的成功 `main` 推送记录，缺失时做全量验收。手动运行 `ci.yml` 始终全量验证，不发布。相同分支或 PR 的新检查会取消过时检查。
+
+仅改文档无需部署。网站变更先核对授权和发布边界，等当前 `main` 的推送 CI 成功，再手动从 `main` 运行 [Publish Pages](https://github.com/lean-cn-law/lean4terms/actions/workflows/pages.yml)。它核对提交与成功任务，从源码生成并检查 `public/`，仅部署本次生成的文件。提交已过期、推送检查失败或记录不可读时停止。先处理原因，再针对最新提交重试。上线后核对部署 SHA、涉及的语言版本和变更链接。
+
+For a scoped local check, replace `BASE` with the full SHA of a verified main ancestor. Use `--plan` to preview the scope. Omit `--base BASE` for a full check. Only a manual run of `pages.yml` on main publishes the site after successful push CI for the same commit.
+
 ## 运行前检查
 
 - 在允许外部工作流运行前审查整个差异、提交历史和最近一次变更。特别检查工作流、依赖与构建钩子、Lean 元程序、生成器、外部 URL 和生成文件。没有可信隔离环境时仅做人读审查。不要在带有私密缓存的主工作树执行外部代码。

@@ -11,12 +11,15 @@ import sys
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
+from ci_scope import scope
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", nargs="?", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--require-no-private-cache", action="store_true")
+    parser.add_argument("--base", help="Full SHA of a verified main ancestor for scoped checks")
+    parser.add_argument("--plan", action="store_true", help="Print the selected tier without running it")
     args = parser.parse_args()
     root = args.checkout.resolve()
     if not (root / ".git").exists() or not (root / "uv.lock").exists():
@@ -24,7 +27,13 @@ def main():
     source_cache_present = any((root / ".cache" / name).exists() for name in ("sources", "versions"))
     if args.require_no_private_cache and source_cache_present:
         raise SystemExit("private source cache present")
-    run_dir = root / "artifacts/runs" / ("clean-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
+    tier = scope(root, args.base)
+    if args.plan:
+        print(tier)
+        return 0
+    print("Verification tier:", tier, flush=True)
+    prefix = "clean" if tier == "full" else tier
+    run_dir = root / "artifacts/runs" / (prefix + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     run_dir.mkdir(parents=True)
     env = os.environ.copy()
     env["UV_OFFLINE"] = "1"
@@ -52,6 +61,16 @@ def main():
         ("tests", ["uv", "run", "--frozen", "--offline", "python", "-m", "unittest", "discover", "-s", "tests", "-v"]),
         ("release", ["uv", "run", "--frozen", "--offline", "lean4terms", "release-check", "--local"]),
     ]
+    if tier != "full":
+        keep = {"sync"}
+        suites = ["docs", "research_pages"]
+        if tier == "site":
+            keep.update({"pages", "pages_check"})
+            suites.extend(["journal", "publication", "company_index"])
+        commands = [(name, argv) for name, argv in commands if name in keep]
+        for suite in suites:
+            commands.append((suite, ["uv", "run", "--frozen", "--offline", "python", "-m",
+                                     "unittest", "discover", "-s", "tests", "-p", f"test_{suite}.py", "-v"]))
     steps = []
     for name, argv in commands:
         start = datetime.now(timezone.utc).isoformat()
@@ -67,6 +86,7 @@ def main():
         if proc.returncode:
             break
     payload = {"status": "passed" if len(steps) == len(commands) and all(s["exit_code"] == 0 for s in steps) else "failed",
+               "tier": tier, "base": args.base if tier != "full" else None,
                "source_cache_present": source_cache_present, "require_no_private_cache": args.require_no_private_cache,
                "uv_offline": True, "proxy_disabled": True,
                "network_namespace_isolated": False,

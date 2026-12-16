@@ -1,6 +1,6 @@
 # Lean4Terms 研究状态
 
-2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [对应提交的核验与部署](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)
+2026-12-15 · [研究报告与证据](research/reports/README.md) · [资料索引](docs/sources.md) · [提交核验](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml) · [网站部署](https://github.com/lean-cn-law/lean4terms/actions/workflows/pages.yml)
 
 [中文项目首页](README.md) · [English](README_EN.md) · [完整复现指南](docs/README.md) · [公开研究方向](docs/ROADMAP.md) · [参与共建](CONTRIBUTING.md) · [项目技能](.agents/skills/README.md)
 

@@ -1,10 +1,14 @@
-name: verify-and-publish
+name: Verify
 on:
   push:
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -22,9 +26,31 @@ jobs:
         run: |
           set -euo pipefail
           git show "$BASE_SHA:scripts/check_contribution.py" | python3 -I - --base "$BASE_SHA"
+      - name: Select verification tier
+        id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tier=full
+          # Never select a lighter tier with a modified policy.
+          if [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] && git diff --quiet "$BASE" HEAD -- scripts/ci_scope.py; then
+            tier=$(python3 -I scripts/ci_scope.py --base "$BASE")
+          fi
+          case "$tier" in
+            full) BASE='' ;;
+            docs|site) ;;
+            *) exit 1 ;;
+          esac
+          echo "tier=$tier" >> "$GITHUB_OUTPUT"
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "Verification tier: $tier"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        if: steps.plan.outputs.tier != 'docs'
         with:
-          build: "true"
+          auto-config: "false"
+          build: ${{ steps.plan.outputs.tier == 'full' && 'true' || 'false' }}
           test: "false"
           use-mathlib-cache: "false"
           use-github-cache: "false"
@@ -36,24 +62,7 @@ jobs:
         run: |
           uv python install 3.12
           uv sync --frozen
-      - name: Verify public package without private source cache
-        run: python3 scripts/clean_gate.py --require-no-private-cache
-      - name: Upload site for Pages
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
-        with:
-          path: public
-  deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: verify
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy verified site
-        id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+      - name: Run verification
+        env:
+          BASE: ${{ steps.plan.outputs.base }}
+        run: python3 scripts/clean_gate.py --require-no-private-cache --base "$BASE"
