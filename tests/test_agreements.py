@@ -1,9 +1,47 @@
 """Check agreement anchors against compiled Lean, without any private cache."""
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from lean4terms import agreements, benchmark, inventory, studies
+
+
+class CertificateTests(unittest.TestCase):
+    header = "set_option maxRecDepth 8192\n"
+    first = ("def slice0 : Nat := 0\ndef slice2 : Nat := 2\n"
+             "theorem GuardBatch1 : slice0 + slice2 = 2 := by decide\n#print axioms GuardBatch1\n")
+    second = ("def slice4 : Nat := 4\n"
+              "theorem GuardBatch3 : slice4 = 4 := by decide\n#print axioms GuardBatch3\n")
+    source = header + first + second
+    names = {"GuardBatch1", "GuardBatch3"}
+
+    def test_partition_preserves_delayed_checks_and_header(self):
+        self.assertEqual(benchmark.certificate_parts(self.source, 2),
+                         [self.header + self.first, self.header + self.second])
+        self.assertEqual(benchmark.certificate_parts(self.source, 1), [self.source])
+        extended = self.source + "#check slice4\n"
+        self.assertEqual(benchmark.certificate_parts(extended, 2), [extended])
+
+    def test_lean_rejects_a_false_second_part(self):
+        with TemporaryDirectory(dir=agreements.ROOT / "artifacts") as tmp:
+            folder = Path(tmp)
+            serial = benchmark.check_certificate(self.source, self.names, folder, {}, 1)
+            calls = {}
+            parallel = benchmark.check_certificate(self.source, self.names, folder, calls, 2)
+            self.assertEqual(serial, parallel)
+            self.assertEqual(list(calls), ["discovery-0", "discovery-1"])
+            with self.assertRaisesRegex(ValueError, "discovery-1 failed"):
+                benchmark.check_certificate(self.source.replace("slice4 = 4", "slice4 = 5"),
+                                            self.names, folder, {}, 2)
+
+    def test_incomplete_or_unexpected_audit_fails(self):
+        def invoke(cmd, src, folder, key, log):
+            return "'GuardBatch1' does not depend on any axioms\n"
+
+        with patch.object(agreements, "invoke", invoke), self.assertRaisesRegex(ValueError, "Incomplete"):
+            benchmark.check_certificate(self.source, self.names, None, {}, 2)
 
 
 class AgreementTests(unittest.TestCase):

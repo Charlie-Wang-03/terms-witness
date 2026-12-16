@@ -68,4 +68,4 @@ uv run --frozen python research/repair/verify.py --full-source
 
 输出位于 `artifacts/runs/repair-*/`。在 `results.json` 按模型查看 `candidates`，其中 `firstFailure` 是 `samples` 的零起始下标。`counterexample` 记录误删，`samples` 中的 `introduced` 和 `removed` 记录实际规则对。`decisionAfter` 仅评价原目标对。全部冲突看 `new`。`Proofs.lean`、`proofs.log` 和 `execution.json` 分别保存送检源码、Lean 输出和核验记录。
 
-[复算清单](replay.json) 单列当前工作树相对冻结版本的文件摘要变化。网站、阅读栏目、贡献说明、进展与版本对照的变动只涉及展示层。历史引擎及预期研究结果仍按原摘要核对。
+[复算清单](replay.json) 单列当前工作树相对冻结版本的文件摘要变化。网站、阅读栏目、贡献说明、进展与版本对照的变动只涉及展示层。`agreements.py` 和 `benchmark.py` 支持当前组合研究并行导入协议、分批检查证书。历史引擎及预期研究结果仍按原摘要核对。

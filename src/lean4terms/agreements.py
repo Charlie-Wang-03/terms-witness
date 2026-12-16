@@ -1,5 +1,6 @@
 """Inspect compiled contract objects. Metadata locates rules, never supplies missing rules."""
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import subprocess
@@ -156,7 +157,7 @@ def extract(key, record, folder=None, log=None):
     return doc
 
 
-def audit(folder):
+def audit(folder, *, workers=1):
     structure()
     log = {}
     modules = [r["module"] for r in REGISTRY.values()] + list(COMBINATIONS)
@@ -164,8 +165,17 @@ def audit(folder):
            name="agreement-build", log=log)
     records = inventory.load_all()
     documents, expected, prior = {}, {}, {}
+
+    def read(key):
+        calls = {}
+        return extract(key, records[key], folder, calls), calls
+
+    # Independent Lean imports share only the completed build. Merge in registry order.
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        imports = dict(zip(REGISTRY, pool.map(read, REGISTRY), strict=True))
     for key, item in REGISTRY.items():
-        doc = extract(key, records[key], folder, log)
+        doc, calls = imports[key]
+        log.update(calls)
         documents[key] = doc["summary"]
         (folder / ("agreement-" + key + ".json")).write_text(
             json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

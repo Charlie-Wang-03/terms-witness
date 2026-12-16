@@ -61,6 +61,14 @@ python scripts/clean_gate.py --base BASE
 
 For a scoped local check, replace `BASE` with the full SHA of a verified main ancestor. Use `--plan` to preview the scope. Omit `--base BASE` for a full check. Only a manual run of `pages.yml` on main publishes the site after successful push CI for the same commit.
 
+### 构建缓存与研究复算
+
+上游 `main` 的非文档验收和手动 Pages 发布可以恢复 [Lean 构建缓存](../.github/actions/lean-build/action.yml)。只有推送后的全量验收成功才写入 `.lake/build`。PR、其他分支和 Fork 的工作流不读写该缓存。默认分支缓存可能被其他工作流读取，切勿加入原文、密钥、运行记录或网页。操作系统、架构、Lean 工具链、Lake 配置、模块树或工作流变化都会更换缓存键。未精确命中时从源码构建。
+
+缓存命中后仍执行相应级别的检查。需要独立冷构建时，从 `main` 手动运行 [Verify](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)，勾选 `cold`。比较两次全量运行中 `Report replay digests` 的文件摘要，忽略运行目录的时间戳。若结果不同，暂停发布并核对提交、工具链和输入。
+
+当前组合研究默认按可用处理器数最多并行四个任务。协议逐份导入，证书按实际输出的 `GuardBatch` 分段，各段独立运行 Lean 并检查公理，按原序合并后再次检查全部定理。长表达式限制同时执行的数量。内存紧张或需要对照时，将 `LEAN4TERMS_JOBS` 设为 `1` 后运行 `python scripts/clean_gate.py`，可选范围为 1 至 4。单任务使用整份证书。两种方式都保留原始 `discovery.lean`，分段调用的输入和输出摘要见本地研究验收记录。
+
 ## 运行前检查
 
 - 在允许外部工作流运行前审查整个差异、提交历史和最近一次变更。特别检查工作流、依赖与构建钩子、Lean 元程序、生成器、外部 URL 和生成文件。没有可信隔离环境时仅做人读审查。不要在带有私密缓存的主工作树执行外部代码。

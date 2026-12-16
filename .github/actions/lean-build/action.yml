@@ -1,0 +1,44 @@
+name: Restore Lean build
+description: Restore Lake build outputs for identical inputs on the upstream main branch
+outputs:
+  key:
+    description: Exact platform and build input key
+    value: ${{ steps.inputs.outputs.key }}
+  hit:
+    description: Whether the exact cache entry was restored
+    value: ${{ steps.restore.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    - name: Identify Lean build inputs
+      id: inputs
+      shell: bash
+      run: |
+        set -euo pipefail
+        test "$GITHUB_REPOSITORY" = lean-cn-law/lean4terms
+        test "$GITHUB_REF" = refs/heads/main
+        [[ "$GITHUB_EVENT_NAME" == push || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]
+        test ! -e .lake/build
+        # Include file names and modes as well as the content of every Lean module.
+        digest=$(git ls-tree -rz HEAD -- lean-toolchain lakefile.toml lake-manifest.json Lean4Terms.lean Lean4Terms .github/workflows .github/actions | sha256sum | cut -d' ' -f1)
+        echo "key=lean-v1-$RUNNER_OS-$RUNNER_ARCH-$digest" >> "$GITHUB_OUTPUT"
+    - name: Restore compiled modules
+      id: restore
+      uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+      with:
+        path: .lake/build
+        key: ${{ steps.inputs.outputs.key }}
+    - name: Require exact cache match or start clean
+      shell: bash
+      env:
+        HIT: ${{ steps.restore.outputs.cache-hit }}
+      run: |
+        set -euo pipefail
+        if [[ "$HIT" == true ]]; then
+          echo "Lean build cache hit"
+        else
+          if [[ -e .lake/build ]]; then
+            mv .lake/build "$(mktemp -d "$RUNNER_TEMP/unused-lean-XXXXXXXX")/build"
+          fi
+          echo "Lean build cache miss"
+        fi

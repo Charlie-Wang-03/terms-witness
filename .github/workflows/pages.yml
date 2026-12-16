@@ -23,6 +23,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I scripts/ci_scope.py --pages
+      - name: Restore trusted Lean build
+        if: github.repository == 'lean-cn-law/lean4terms' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/lean-build
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           auto-config: "false"

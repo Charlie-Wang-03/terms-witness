@@ -1,6 +1,7 @@
 """Verify cross-agreement studies. Only --full-source reads private captures."""
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -305,11 +306,15 @@ def main():
         log["history"] = history.check(args.full_source)
         log["inventory"] = inventory.audit(args.full_source)
         check_lean(names, folder, log)
-        log["agreements"] = agreements.audit(folder)
+        workers = int(os.environ.get("LEAN4TERMS_JOBS", min(4, os.cpu_count() or 1)))
+        require(1 <= workers <= 4, "LEAN4TERMS_JOBS must be between 1 and 4")
+        log["workers"] = workers
+        log["agreements"] = agreements.audit(folder, workers=workers)
         log["paired_rules"] = paired_rules.audit(folder)
         log["semantics"] = semantics.audit(folder)
         docs = [studies.load(folder / ("agreement-" + k + ".json")) for k in agreements.REGISTRY]
-        log["discovery"] = benchmark.transfer(folder, docs, studies.load(benchmark.BASE), current=True)
+        log["discovery"] = benchmark.transfer(folder, docs, studies.load(benchmark.BASE),
+                                              current=True, workers=workers)
         log["derivation"] = derive.audit(folder / "derivation", docs)
         spans = {(rule_source(r["id"]), r["start"], r["end"]) for r in rules.values()}
         log["counts"] = dict(rules=len(rules), spans=len(spans), analyses=len(studies.ANALYSES),

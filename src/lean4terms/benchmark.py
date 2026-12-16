@@ -1,4 +1,5 @@
 """Repeat the original sample or transfer the same search to another fixed sample."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -91,7 +92,66 @@ def leads(docs, out):
     return rows
 
 
-def transfer(folder, docs, baseline, *, current=False):
+def certificate_parts(src, workers):
+    """Cut only after an actual guard audit, never at a nominal table number."""
+    if workers == 1:
+        return [src]
+    first = re.search(r"^def slice\d+ :", src, re.M)
+    ends = [m.end() for m in re.finditer(r"^#print axioms GuardBatch\d+\n", src, re.M)]
+    if not first or not ends or ends[-1] != len(src):
+        return [src]
+    start = first.start()
+    header = src[:start]
+    # Later batches have many more sample theorems. Balance by source length.
+    target = max(1, (len(src) - start) // (4 * workers))
+    parts = []
+    for end in ends:
+        if end - start >= target or end == len(src):
+            parts.append(header + src[start:end])
+            start = end
+    require(header + "".join(p[len(header):] for p in parts) == src, "Certificate partition drift")
+    return parts
+
+
+def check_certificate(src, names, folder, log, workers):
+    parts = certificate_parts(src, workers)
+    cmd = ["lake", "env", "lean", "--stdin"]
+    if len(parts) == 1:
+        return analyzers.audit(agreements.invoke(cmd, src, folder, "discovery", log), names)
+
+    def check(i):
+        part = parts[i]
+        key = f"discovery-{i}"
+        record = {}
+        raw = agreements.invoke([*cmd, "-j1"], part, folder, key, record)
+        expected = set(re.findall(r"^#print axioms (\w+)$", part, re.M))
+        analyzers.audit(raw, expected)
+        return raw, record
+
+    # Long kernel reductions can take several GiB each. Line lengths are
+    # scheduling hints only. All parts go through exactly the same checks.
+    lengths = [max(map(len, part.splitlines())) for part in parts]
+    dense = [i for i, size in enumerate(lengths) if 7000 <= size < 24000]
+    dense.sort(key=lengths.__getitem__, reverse=True)
+    groups = [dense[::2], dense[1::2]] + [[i] for i, size in enumerate(lengths) if size < 7000]
+
+    def check_group(indices):
+        return {i: check(i) for i in indices}
+
+    # Run the largest parts alone, before starting any other Lean processes.
+    done = {i: check(i) for i, size in enumerate(lengths) if size >= 24000}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for records in pool.map(check_group, groups):
+            done.update(records)
+    results = [done[i] for i in range(len(parts))]
+    for _, record in results:
+        log.update(record)
+    combined = "".join(raw for raw, _ in results)
+    (folder / "discovery.log").write_bytes(combined.encode())
+    return analyzers.audit(combined, names)
+
+
+def transfer(folder, docs, baseline, *, current=False, workers=1):
     # Keep the search implementation and its emitted Lean source byte-for-byte frozen.
     paths = [Path(m.__file__) for m in (probes, projection, discovery, discovery_replay, certify, finite)]
     paths.extend(studies.module_path("Lean4Terms." + m) for m in ("Domains.Terms.Probe", "Analysis.Finite"))
@@ -103,8 +163,7 @@ def transfer(folder, docs, baseline, *, current=False):
     log = {}
     args = ["lake", "build", "Lean4Terms.Domains.Terms.Probe", "Lean4Terms.Analysis.Finite"]
     agreements.invoke(args, folder=folder, name="probe-build", log=log)
-    raw = agreements.invoke(["lake", "env", "lean", "--stdin"], src, folder, "discovery", log)
-    out["axioms"] = analyzers.audit(raw, names)
+    out["axioms"] = check_certificate(src, names, folder, log, workers if current else 1)
     extra = {}
     if current:
         # Keep the live post-search controls separate from the fixed transfer cohort.
