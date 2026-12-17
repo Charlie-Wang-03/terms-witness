@@ -11,7 +11,7 @@ import sys
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
-from ci_scope import selection
+from ci_scope import clean_inputs, same_studies, selection
 
 
 def main():
@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--require-no-private-cache", action="store_true")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--base", help="Full SHA of a verified main ancestor for scoped checks")
+    group.add_argument("--studies-from", help="Full main replay verified by the CI planner (or the local caller)")
     group.add_argument("--research", action="append", metavar="TARGET",
                        help="Check a registered agreement, proof, module or report. Repeat for a union.")
     parser.add_argument("--plan", action="store_true", help="Print the selected tier without running it")
@@ -31,14 +32,19 @@ def main():
     if args.require_no_private_cache and source_cache_present:
         raise SystemExit("private source cache present")
     tier, targets = ("research", args.research) if args.research else selection(root, args.base)
+    if args.studies_from:
+        fingerprint = clean_inputs(root)
+        if not same_studies(root, args.studies_from, fingerprint):
+            parser.error("Study inputs or ancestry differ")
+        tier = "review"
     if args.plan and tier != "research":
-        print(tier)
+        print(tier, *targets)
         return 0
     env = os.environ.copy()
     env["UV_OFFLINE"] = "1"
     for key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
         env[key] = "http://127.0.0.1:9"
-    if tier == "research":
+    if tier in ("research", "combined"):
         python = root / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         argv = [str(python) if python.is_file() else sys.executable, "-B", "-X", "utf8", "scripts/research_gate.py"]
         if args.plan:
@@ -47,7 +53,9 @@ def main():
             argv.append("--require-no-private-cache")
         if args.base:
             argv.extend(["--base", args.base])
-        return subprocess.call([*argv, "--", *targets], cwd=root, env=env)
+        status = subprocess.call([*argv, "--", *targets], cwd=root, env=env)
+        if status or tier == "research":
+            return status
     print("Verification tier:", tier, flush=True)
     prefix = "clean" if tier == "full" else tier
     run_dir = root / "artifacts/runs" / (prefix + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
@@ -74,10 +82,15 @@ def main():
         ("tests", ["uv", "run", "--frozen", "--offline", "python", "-m", "unittest", "discover", "-s", "tests", "-v"]),
         ("release", ["uv", "run", "--frozen", "--offline", "lean4terms", "release-check", "--local"]),
     ]
-    if tier != "full":
+    if tier == "review":
+        # Only replace the cross-agreement replay. Still check all sources and
+        # run the complete article, test, publication and release checks.
+        commands = [("study_sources", [*argv, "--sources-only"]) if name == "studies" else (name, argv)
+                    for name, argv in commands]
+    elif tier != "full":
         keep = {"sync"}
         suites = ["docs", "research_pages"]
-        if tier == "site":
+        if tier in ("site", "combined"):
             keep.update({"pages", "pages_check"})
             suites.extend(["journal", "publication", "company_index"])
         commands = [(name, argv) for name, argv in commands if name in keep]
@@ -95,7 +108,8 @@ def main():
                       "finished_at": end, "exit_code": proc.returncode,
                       "stdout_sha256": sha256(proc.stdout.encode()).hexdigest(),
                       "stderr_sha256": sha256(proc.stderr.encode()).hexdigest()})
-        print(name, proc.returncode, flush=True)
+        seconds = (datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds()
+        print(name, proc.returncode, f"{seconds:.1f}s", flush=True)
         if proc.returncode:
             break
     payload = {"status": "passed" if len(steps) == len(commands) and all(s["exit_code"] == 0 for s in steps) else "failed",
@@ -105,6 +119,11 @@ def main():
                "network_namespace_isolated": False,
                "input_sha256": {p: sha256((root / p).read_bytes()).hexdigest() for p in ("uv.lock", "lean-toolchain", "models/registry.json", "proofs/registry.json")},
                "steps": steps}
+    if tier == "review":
+        payload.update(studies_from=args.studies_from, study_inputs=fingerprint)
+        if clean_inputs(root) != fingerprint:
+            payload["status"] = "failed"
+            payload["error"] = "Study inputs changed during verification"
     (run_dir / "execution.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(run_dir.relative_to(root).as_posix(), payload["status"])
     return 0 if payload["status"] == "passed" else 1

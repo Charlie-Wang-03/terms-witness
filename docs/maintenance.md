@@ -72,12 +72,14 @@ python scripts/clean_gate.py --base BASE
 
 | 级别 | 适用改动 | 验收内容 |
 |---|---|---|
-| `docs` | 指定的 README 与协作文档 | 文档内联链接与锚点、README 摘要及报告引用。新增外部链接另行核实可访问性 |
-| `site` | 指定的网站样式、展示脚本和首页测试，可一并调整上述文档 | 文档检查、网站依赖的 Lean 修订证明重放、中英文网站生成与复查、展示测试 |
+| `docs` | 指定的 README、STATUS.md、docs/sources.md 与协作文档 | 文档内联链接与锚点、README 摘要及报告引用。新增外部链接另行核实可访问性 |
+| `site` | 指定的网站样式、展示脚本（含 web/journal.js）和首页测试，可一并调整上述文档 | 文档检查、网站依赖的 Lean 修订证明重放、中英文网站生成与复查、展示测试 |
 | `research` | 已登记协议的阅读记录和 Lean 文件、组合证明、专题证据和证明、报告正文与清单，排除冻结输入 | 对差异中的全部路径执行上述研究专项 |
+| `combined` | 已登记研究文件与上述文档或网站文件一并修改 | 先做研究专项，再核查文档和网站。任一部分失败均阻止合并 |
+| `review` | 原计划需要全量验收，跨协议研究输入和运行环境与可信的全量重放完全一致 | 复用跨协议重放，重新核查来源，保留其他全部步骤，包括专题证明、分析、双语生成、全部测试与本地发布检查 |
 | `full` | 共享基础、工具链、验收规则、工作流及其余无法自动限定的改动 | 全部研究重放、证明、站点、测试及本地发布检查 |
 
-[自动分级](../scripts/ci_scope.py)只接受列出的普通文件修改。新增、删除、改名、未跟踪文件、空差异、非祖先和无法判断的情况自动回退到全量。已完成登记的新研究可在本地用显式目标验收。日志保存在本地 `artifacts/runs/`，按级别区分。
+[自动分级](../scripts/ci_scope.py)的前三档及混合检查只接受列出的普通文件修改。新增、删除、改名、空差异、非祖先和无法判断的情况先按全量计划。全量计划在满足下文全部条件时可单独复用未受影响的跨协议重放。已完成登记的新研究可在本地用显式目标验收。日志保存在本地 `artifacts/runs/`，按级别区分。
 
 在 64 位 Windows 上可用[内存限制入口](../scripts/windows_budget.py)运行同样的验收。建议从仓库根目录用项目环境执行。
 
@@ -91,15 +93,29 @@ python scripts/clean_gate.py --base BASE
 
 限制仅覆盖本次入口启动的进程树。同一会话、同一工作区内重复启动该入口会被拒绝。直接执行 `lake`、普通验收入口或编辑器的 Lean 服务各自运行，不受此限制。
 
-推送比较推送前的提交，PR 比较目标基线与合并预览。CI 只信任本仓库同一 SHA 的成功 `main` 推送记录，缺失时做全量验收。手动运行 `ci.yml` 始终全量验证，不发布。相同分支或 PR 的新检查会取消过时检查。
+开发分支通过 PR 自动验收。开草稿 PR 即可检查，追加提交会更新同一 PR 的检查。只推送开发分支而未开 PR 时，不再自动运行第二份 `verify`。需要在开 PR 前远程复算时，手动选择该分支运行 [Verify](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)。标签推送仍触发验证。
+
+`main` 推送比较推送前的提交，PR 比较目标基线与合并预览。CI 只信任本仓库同一 SHA 的成功 `main` 推送记录，缺失时做全量验收。手动运行 `ci.yml` 始终全量验证，不发布。相同分支或 PR 的新检查会取消过时检查。
 
 仅改文档无需部署。网站变更先核对授权和发布边界，等当前 `main` 的推送 CI 成功，再手动从 `main` 运行 [Publish Pages](https://github.com/lean-cn-law/lean4terms/actions/workflows/pages.yml)。它核对提交与成功任务，从源码生成并检查 `public/`，仅部署本次生成的文件。提交已过期、推送检查失败或记录不可读时停止。先处理原因，再针对最新提交重试。上线后核对部署 SHA、涉及的语言版本和变更链接。
 
 Use `--research TARGET` for development and final delivery. Repeat it to cover all affected work. For automatic classification, replace `BASE` with the full SHA of a verified main ancestor. Use `--plan` to preview the scope. Only a manual run of `pages.yml` on main publishes the site after successful push CI for the same commit.
 
+### 怎样确认复用的重放有效
+
+1. 在 `Check for a verified main replay` 查看输入、环境和来源提交。`fresh replay` 表示本次重跑。分级时显示的 `full` 是初始计划，实际执行级别以 `Run verification` 为准。
+2. 规划器核对基线的本仓库 `main` 推送验收，沿第一父提交最多检查八个版本，遇到输入变化即止。只认最新尝试已成功的 `verify` 作业，同时要求其中的 `Run verification` 与带精确指纹的 `Report replay digests` 都成功。复用、专项、手动运行及 PR 均不能提供该依据。找不到记录或 API 不可用时重新计算。
+3. 输入按 Git 路径、文件模式和对象 ID 计算。只排除明确独立的文档、展示和报告材料，其他文件默认纳入。语料、共享 Lean 模块、引擎、依赖锁、验证器和工作流变化均会失效。环境另核对运行镜像、架构、Python、已安装依赖、uv、Lean 和 Lake。运行前后检查工作树，存在未跟踪输入或中途变化时停止。GitHub 不下载其他运行的证明或日志作为本次结果。
+4. 从 `main` 手动运行 `ci.yml` 始终先做全量。勾选 `benchmark` 可在同一检出再运行一次 `review` 对照，须已有匹配的全量推送记录。比较两个步骤和各子命令用时，注明是否命中编译缓存。整个工作流用时包含双份验收，不能当成常规增量耗时。
+5. 离线入口 `python scripts/clean_gate.py --studies-from SHA` 只复查本地祖先、输入和工作树，不联网验证运行记录。仅在已核实对应完整重放和环境后使用，不能据此标注新的全量验证。没有依据时省略参数。手动对照和自动验收均不发布网站。
+
 ### 构建缓存与研究复算
 
-上游 `main` 的非文档验收和手动 Pages 发布可以恢复 [Lean 构建缓存](../.github/actions/lean-build/action.yml)。只有推送后的全量验收成功才写入 `.lake/build`。PR、其他分支和 Fork 的工作流不读写该缓存。默认分支缓存可能被其他工作流读取，切勿加入原文、密钥、运行记录或网页。操作系统、架构、Lean 工具链、Lake 配置、模块树或工作流变化都会更换缓存键。未精确命中时从源码构建。
+[Lean 构建缓存](../.github/actions/lean-build/action.yml)只存 `.lake/build`。只有上游 `main` 的推送通过全量验收才能保存。默认分支缓存可能被其他工作流读取，切勿加入原文、密钥、运行记录或网页。
+
+- 上游 `main` 非文档验收与手动 Pages 可以恢复精确匹配的编译产物。键包含系统、架构、工具链、Lake 配置、模块树、工作流和本地 Action。
+- 同仓库且目标为 `main` 的 PR 仅在合并预览与基线的上述构建输入相同时尝试恢复。Fork PR、其他目标分支与手动冷构建均不使用该缓存。输入不同或缓存未精确命中时从源码构建。改动工作流后的首次运行也可能需要冷构建。
+- PR 不执行缓存保存步骤。[GitHub 的缓存隔离规则](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)允许 PR 读取默认分支缓存，PR 自身作用域的缓存不能供 `main` 恢复。精确键不证明来源，合并后仍独立验收，Pages 不读取 PR 提供的报告或网页。
 
 缓存命中后仍执行相应级别的检查。需要独立冷构建时，从 `main` 手动运行 [Verify](https://github.com/lean-cn-law/lean4terms/actions/workflows/ci.yml)，勾选 `cold`。比较两次全量运行中 `Report replay digests` 的文件摘要，忽略运行目录的时间戳。若结果不同，暂停发布并核对提交、工具链和输入。
 

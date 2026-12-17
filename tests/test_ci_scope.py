@@ -16,7 +16,10 @@ class ScopeTests(unittest.TestCase):
         self.assertEqual(ci.classify({"README.md", "README_EN.md", "README.zh-CN.md",
                                       "scripts/journal.py", "web/journal.css",
                                       "tests/test_journal.py"}), "site")
-        for other in ("unknown.md", "research/reports/r.md", "Lean4Terms.lean",
+        self.assertEqual(ci.classify({"STATUS.md", "docs/sources.md"}), "docs")
+        self.assertEqual(ci.classify({"STATUS.md", "web/journal.js", "scripts/journal.py"}), "site")
+        for other in (".github/actions/lean-build/action.yml", "tests/test_research_pages.py",
+                      "unknown.md", "research/reports/r.md", "Lean4Terms.lean",
                       "scripts/clean_gate.py", "scripts/ci_scope.py", "uv.lock",
                       "web/journal.json", ".github/workflows/ci.yml", "scripts/publish_site.py"):
             with self.subTest(other=other):
@@ -81,6 +84,52 @@ class EvidenceTests(unittest.TestCase):
                      [dict(self.job, steps=[dict(name="Run verification", conclusion="skipped")])]):
             with patch.object(ci, "api", side_effect=[{"workflow_runs": [self.run]}, {"jobs": jobs}]):
                 self.assertFalse(ci.verified_push(self.repo, self.sha))
+
+    def test_full_replay_needs_matching_key_in_same_successful_job(self):
+        marker = "Report replay digests " + "c" * 64
+        full = dict(self.job, steps=[*self.job["steps"], dict(name=marker, conclusion="success")])
+        for extra, expected in ((full, True), (self.job, False),
+                                (dict(full, steps=[dict(name=marker, conclusion="success")]), False),
+                                (dict(full, steps=[*self.job["steps"], dict(name=marker, conclusion="skipped")]), False)):
+            with patch.object(ci, "api", side_effect=[{"workflow_runs": [self.run]},
+                                                     {"jobs": [self.job, extra]}]):
+                self.assertEqual(ci.verified_push(self.repo, self.sha, marker), expected)
+        with patch.object(ci, "api", side_effect=[{"workflow_runs": [self.run]}, {"jobs": [full]}]):
+            self.assertFalse(ci.verified_push(self.repo, self.sha, marker + "0"))
+
+    def test_replay_requires_verified_base_and_unbroken_history(self):
+        previous = "b" * 40
+        with patch.object(ci, "same_studies", return_value=True), \
+                patch.object(ci.subprocess, "check_output", return_value=self.sha + "\n" + previous), \
+                patch.object(ci, "verified_push") as pushed, patch.object(ci, "study_inputs") as inputs:
+            def lookup():
+                return ci.study_source(self.repo, self.sha, "tree", "key")
+            pushed.side_effect = [True, False, True]
+            inputs.return_value = "tree"
+            self.assertEqual(lookup(), previous)
+            self.assertEqual(pushed.call_args.args, (self.repo, previous, "Report replay digests key"))
+            pushed.side_effect = [True, False]
+            inputs.side_effect = ["tree", "other"]
+            self.assertFalse(lookup())
+            for failure in [False, OSError("offline"), KeyError("jobs")]:
+                pushed.side_effect = [failure]
+                self.assertFalse(lookup())
+
+    def test_study_fingerprint_includes_unknown_and_shared_inputs(self):
+        def fingerprint(path, mode="100644"):
+            tree = (mode + " blob " + "b"*40 + "\t" + path + "\0").encode()
+            with patch.object(ci.subprocess, "check_output", return_value=tree):
+                return ci.study_inputs(".", "HEAD")
+        empty = fingerprint("README.md")
+        for name in ("docs/maintenance.md", "research/reports/example.json",
+                     "research/articles/example/Name.lean", "research/articles/example/evidence.json"):
+            self.assertEqual(fingerprint(name), empty, name)
+        for name in ("research/studies/check.py", "research/articles/check.py", "scripts/clean_gate.py",
+                     ".github/workflows/ci.yml", ".github/actions/lean-build/action.yml", "uv.lock",
+                     "lean-toolchain", "lakefile.toml", "lake-manifest.json", "src/lean4terms/benchmark.py",
+                     "Lean4Terms/Analysis/Model.lean", "corpus/test/norms.json", "new-input"):
+            self.assertNotEqual(fingerprint(name), empty, name)
+        self.assertNotEqual(fingerprint("README.md", "120000"), empty)
 
     def test_unavailable_baseline_forces_full(self):
         with patch.object(ci, "os", environ={"GITHUB_REPOSITORY": self.repo}), \
