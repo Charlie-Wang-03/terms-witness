@@ -1,5 +1,6 @@
 """Choose a conservative verification scope and bind Pages to successful main CI."""
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -79,8 +80,9 @@ def selection(root, base):
                 return "full", []
             paths.add(fields[i+1])
         tier = classify(paths)
-        if paths and tier == "full" and research_paths(root, paths):
-            return "research", sorted(paths)
+        targets = paths - DOCS - SITE
+        if targets and tier == "full" and research_paths(root, targets):
+            return ("research" if paths == targets else "combined"), sorted(targets)
         return tier, []
     except LOOKUP_ERRORS:
         return "full", []
@@ -95,7 +97,7 @@ def api(repo, path):
         ["gh", "api", f"repos/{repo}/{path}"], timeout=30))
 
 
-def verified_push(repo, sha):
+def verified_push(repo, sha, marker=None):
     """Only the latest push CI for this exact SHA can serve as evidence."""
     if not SHA.fullmatch(sha):
         return False
@@ -110,18 +112,97 @@ def verified_push(repo, sha):
             or run["head_repository"]["full_name"] != repo or run["repository"]["full_name"] != repo):
         return False
     jobs = api(repo, f"actions/runs/{int(run['id'])}/attempts/{int(run['run_attempt'])}/jobs")["jobs"]
+    required = {"Run verification"}
+    if marker:
+        required.add(marker)
     return any(job["name"] == "verify" and job["conclusion"] == "success"
-               and any(step["name"] == "Run verification" and step["conclusion"] == "success"
-                       for step in job["steps"]) for job in jobs)
+               and required <= {s["name"] for s in job["steps"] if s["conclusion"] == "success"}
+               for job in jobs)
+
+
+# Exclude only material outside the cross-agreement checker. All other blobs,
+# including new paths, workflows, validators, lockfiles and shared Lean, count.
+INDEPENDENT = re.compile(
+    r"docs/[\w/-]+\.md|research/disputes/[\w-]+\.md|research/reports/[\w-]+\.(?:md|json)"
+    r"|research/articles/[\w-]+/(?:report\.md|evidence\.json|[\w-]+\.lean)"
+    r"|\.agents/skills/[\w-]+/SKILL\.md|\.github/(?:PULL_REQUEST_TEMPLATE\.md|ISSUE_TEMPLATE/[\w-]+\.yml)"
+)
+EXTRA = {"AGENTS.md", "THIRD_PARTY_NOTICES.md", "research/articles/README.md", "web/journal.json"}
+
+
+def study_inputs(root, revision):
+    """Hash tracked modes, paths and blob IDs. Do not trust a PR-supplied manifest."""
+    if revision != "HEAD" and not SHA.fullmatch(revision):
+        raise ValueError("Invalid revision")
+    tree = subprocess.check_output(["git", "ls-tree", "-rz", revision], cwd=root)
+    digest = sha256()
+    for entry in tree.split(b"\0")[:-1]:
+        meta, path = entry.split(b"\t", 1)
+        name = path.decode()
+        if meta.startswith(b"100644 blob ") and (
+                name in DOCS or name in SITE or name in EXTRA or INDEPENDENT.fullmatch(name)):
+            continue
+        digest.update(entry + b"\0")
+    return digest.hexdigest()
+
+
+def clean_inputs(root):
+    for args in (["diff", "--quiet", "--no-ext-diff", "HEAD", "--"],
+                 ["diff", "--cached", "--quiet", "--no-ext-diff", "HEAD", "--"]):
+        subprocess.check_call(["git", *args], cwd=root)
+    if subprocess.check_output(["git", "ls-files", "--others", "--exclude-standard", "-z"], cwd=root):
+        raise ValueError("Untracked inputs")
+    return study_inputs(root, "HEAD")
+
+
+def same_studies(root, source, expected):
+    if not SHA.fullmatch(source):
+        return False
+    return (subprocess.run(["git", "merge-base", "--is-ancestor", source, "HEAD"], cwd=root).returncode == 0
+            and study_inputs(root, source) == expected)
+
+
+def study_source(repo, base, inputs, key):
+    """Find an actual full run. A successful incremental job cannot attest another one."""
+    try:
+        if not SHA.fullmatch(base) or not same_studies(".", base, inputs) or not verified_push(repo, base):
+            return ""
+        # Bounded history. Older results must be ancestors of the verified baseline.
+        candidates = subprocess.check_output(
+            ["git", "rev-list", "--first-parent", "--max-count=8", base], text=True).splitlines()
+        for sha in candidates:
+            if study_inputs(".", sha) != inputs:
+                break
+            if verified_push(repo, sha, "Report replay digests " + key):
+                return sha
+    except LOOKUP_ERRORS:
+        pass
+    return ""
+
+
+def study_plan(repo, base):
+    inputs = clean_inputs(".")
+    runtime = os.environ["STUDY_RUNTIME"]
+    if not re.fullmatch("[a-f0-9]{64}", runtime):
+        raise ValueError("Invalid study runtime fingerprint")
+    key = sha256(f"studies-v1:{inputs}:{runtime}".encode()).hexdigest()
+    source = study_source(repo, base, inputs, key)
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as stream:
+        print("key=" + key, "source=" + source, sep="\n", file=stream)
+    print("Study inputs", inputs, "runtime", runtime, "source", source or "fresh replay")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--base", help="Candidate main SHA. Print the CI tier.")
+    group.add_argument("--studies", help="Check main evidence for an unchanged cross-agreement replay")
     group.add_argument("--pages", action="store_true", help="Require current main with green push CI.")
     args = parser.parse_args()
     repo = os.environ["GITHUB_REPOSITORY"]
+    if args.studies is not None:
+        study_plan(repo, args.studies)
+        return
     if args.pages:
         sha = os.environ["GITHUB_SHA"]
         if (os.environ["GITHUB_EVENT_NAME"] != "workflow_dispatch"

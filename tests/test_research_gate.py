@@ -112,6 +112,7 @@ class ResearchTests(unittest.TestCase):
                 return ci.selection(gate.ROOT, "a"*40)
         paths = [FILE, "research/articles/baidu-notice/Notice.lean", "research/reports/baidu-cloud.json"]
         self.assertEqual(select(*paths), ("research", sorted(paths)))
+        self.assertEqual(select(*paths, "README.md", "web/journal.js"), ("combined", sorted(paths)))
         for extra in ("scripts/research_gate.py", "Lean4Terms/Analysis/Unknown.lean",
                       "Lean4Terms/Domains/Terms/Agreement.lean", "research/repair/replay.json",
                       "Lean4Terms/Analysis/ByteDance/DoubaoAgreement.lean", "research/reports/missing.json"):

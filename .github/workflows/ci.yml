@@ -7,6 +7,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      benchmark:
+        description: On main, time the incremental gate after a full replay (requires prior main push evidence)
+        type: boolean
+        default: false
       cold:
         description: Rebuild without reading or writing the Lean cache
         type: boolean
@@ -48,7 +52,7 @@ jobs:
           fi
           case "$tier" in
             full) BASE='' ;;
-            docs|site|research) ;;
+            docs|site|research|combined) ;;
             *) exit 1 ;;
           esac
           echo "tier=$tier" >> "$GITHUB_OUTPUT"
@@ -80,18 +84,66 @@ jobs:
         run: |
           uv python install 3.12
           uv sync --frozen
+      - name: Identify replay environment
+        if: steps.plan.outputs.tier == 'full'
+        run: |
+          set -euo pipefail
+          {
+            echo "$RUNNER_OS $RUNNER_ARCH ${ImageOS:-} ${ImageVersion:-}"
+            python3 --version
+            uv --version
+            .venv/bin/python -I -VV
+            uv pip freeze --offline --exclude-editable
+            lean --version
+            lake --version
+          } | tee "$RUNNER_TEMP/replay-runtime"
+          echo "STUDY_RUNTIME=$(sha256sum "$RUNNER_TEMP/replay-runtime" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+      - name: Check for a verified main replay
+        if: steps.plan.outputs.tier == 'full'
+        id: studies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$GITHUB_REPOSITORY" != lean-cn-law/lean4terms ]]; then
+            BASE=''
+          fi
+          python3 -I scripts/ci_scope.py --studies "$BASE"
       - name: Run verification
         env:
           BASE: ${{ steps.plan.outputs.base }}
-        run: python3 scripts/clean_gate.py --require-no-private-cache --base "$BASE"
-      - name: Report replay digests
-        if: steps.plan.outputs.tier == 'full'
+          SOURCE: ${{ steps.studies.outputs.source }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$SOURCE" ]]; then
+            python3 scripts/clean_gate.py --require-no-private-cache --studies-from "$SOURCE"
+          else
+            python3 scripts/clean_gate.py --require-no-private-cache --base "$BASE"
+          fi
+      - name: Report replay digests ${{ steps.studies.outputs.key }}
+        if: steps.plan.outputs.tier == 'full' && !steps.studies.outputs.source
         run: sha256sum artifacts/runs/studies-*/{search-input.json,discovery.lean,results.json,controls.json,leads.json}
+      - name: Look up main evidence for the benchmark
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.benchmark
+        id: benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/ci_scope.py --studies "$GITHUB_SHA"
+      - name: Measure incremental verification on the same checkout
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.benchmark
+        env:
+          SOURCE: ${{ steps.benchmark.outputs.source }}
+        run: |
+          set -euo pipefail
+          test -n "$SOURCE" || { echo "No compatible main replay"; exit 1; }
+          python3 scripts/clean_gate.py --require-no-private-cache --studies-from "$SOURCE"
       - name: Cache successful full main build
         if: >-
           success() && github.repository == 'lean-cn-law/lean4terms' &&
           github.ref == 'refs/heads/main' && github.event_name == 'push' &&
-          steps.plan.outputs.tier == 'full' && steps.lean-cache.outputs.key != '' &&
+          steps.plan.outputs.tier == 'full' && !steps.studies.outputs.source &&
+          steps.lean-cache.outputs.key != '' &&
           steps.lean-cache.outputs.hit != 'true'
         uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
